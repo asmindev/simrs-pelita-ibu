@@ -2,6 +2,7 @@ import { useForm } from '@inertiajs/react';
 import { CheckSquare, Key, Loader2, Square } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { route } from '@/shared/lib/route';
 import { Button } from '@/shared/ui/button';
@@ -31,6 +32,7 @@ export function RoleMatrixDialog({
     onOpenChange,
     groupedPermissions,
 }: Props) {
+    const { t } = useTranslation('rbac');
     const isSuperAdmin = role?.name === 'super-admin';
 
     const { data, setData, put, processing, reset } = useForm({
@@ -98,25 +100,24 @@ export function RoleMatrixDialog({
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2">
                         <Key className="size-5 text-primary" />
-                        Matriks Hak Akses: {role?.name}
+                        {t('roles.matrix.title', { name: role?.name ?? '' })}
                     </DialogTitle>
                     <DialogDescription>
                         {isSuperAdmin
-                            ? 'Role super-admin memiliki semua hak akses secara default (Gate::before).'
-                            : `Atur izin spesifik untuk peran "${role?.name}".`}
+                            ? t('roles.matrix.superAdminDescription')
+                            : t('roles.matrix.roleDescription', {
+                                  name: role?.name ?? '',
+                              })}
                     </DialogDescription>
                 </DialogHeader>
 
                 {isSuperAdmin && (
                     <div className="rounded-lg border border-primary/20 bg-primary/5 p-3 text-xs text-foreground">
                         <div className="font-semibold text-primary">
-                            Hak Akses Super Admin Tidak Terbatas
+                            {t('roles.matrix.superAdminBannerTitle')}
                         </div>
                         <p className="mt-0.5 text-[11px] text-muted-foreground">
-                            Role ini secara otomatis mem-bypass semua
-                            pemeriksaan otorisasi di seluruh modul backend dan
-                            frontend. Seluruh izin di bawah otomatis aktif tanpa
-                            perlu disimpan manual.
+                            {t('roles.matrix.superAdminBannerDesc')}
                         </p>
                     </div>
                 )}
@@ -155,12 +156,16 @@ export function RoleMatrixDialog({
                                                 {allSelected ? (
                                                     <>
                                                         <Square className="mr-1 size-3" />
-                                                        Batal Pilih Semua
+                                                        {t(
+                                                            'roles.matrix.deselectAll',
+                                                        )}
                                                     </>
                                                 ) : (
                                                     <>
                                                         <CheckSquare className="mr-1 size-3" />
-                                                        Pilih Semua
+                                                        {t(
+                                                            'roles.matrix.selectAll',
+                                                        )}
                                                     </>
                                                 )}
                                             </Button>
@@ -211,17 +216,17 @@ export function RoleMatrixDialog({
                             variant="outline"
                             onClick={() => onOpenChange(false)}
                         >
-                            Tutup
+                            {t('roles.matrix.close')}
                         </Button>
                         {!isSuperAdmin && (
                             <Button type="submit" disabled={processing}>
                                 {processing ? (
                                     <>
                                         <Loader2 className="mr-1.5 size-4 animate-spin" />
-                                        Menyimpan...
+                                        {t('roles.matrix.submitting')}
                                     </>
                                 ) : (
-                                    'Simpan Izin Akses'
+                                    t('roles.matrix.saveSubmit')
                                 )}
                             </Button>
                         )}

@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { Key, ShieldAlert, UserPlus } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { DataTable } from '@/shared/components/data-table';
 import { Pagination } from '@/shared/components/pagination';
@@ -36,6 +37,7 @@ export default function UserListIndex({
     availableRoles,
     availableUnits,
 }: Props) {
+    const { t } = useTranslation('rbac');
     const [formOpen, setFormOpen] = useState(false);
     const [selectedUser, setSelectedUser] = useState<User | null>(null);
 
@@ -49,11 +51,14 @@ export default function UserListIndex({
         setFormOpen(true);
     }
 
-    const columns = useMemo(() => getUserColumns({ onEdit: handleEdit }), []);
+    const columns = useMemo(
+        () => getUserColumns({ onEdit: handleEdit, t }),
+        [t],
+    );
 
     return (
         <div className="space-y-4">
-            <Head title="Manajemen Pengguna & Staf — SIMRS" />
+            <Head title={t('users.pageTitle')} />
 
             <UserStatistics statistics={statistics} />
 
@@ -61,7 +66,7 @@ export default function UserListIndex({
                 columns={columns}
                 rows={users.data}
                 rowKey={(u) => u.id}
-                empty="Tidak ada pengguna yang sesuai dengan kriteria."
+                empty={t('users.empty')}
                 toolbar={
                     <UserFilters
                         filters={filters}
@@ -78,7 +83,7 @@ export default function UserListIndex({
                                 >
                                     <Link href={route('rbac.roles.index')}>
                                         <Key className="size-3.5" />
-                                        Matriks Role
+                                        {t('users.roleMatrixLink')}
                                     </Link>
                                 </Button>
                                 <Button
@@ -91,7 +96,7 @@ export default function UserListIndex({
                                         href={route('rbac.break-glass.index')}
                                     >
                                         <ShieldAlert className="size-3.5" />
-                                        Break-Glass
+                                        {t('users.breakGlassLink')}
                                     </Link>
                                 </Button>
                                 <Button
@@ -100,7 +105,7 @@ export default function UserListIndex({
                                     className="h-8 gap-1.5 text-xs font-medium"
                                 >
                                     <UserPlus className="size-3.5" />
-                                    Tambah Pengguna
+                                    {t('users.addUserButton')}
                                 </Button>
                             </div>
                         }

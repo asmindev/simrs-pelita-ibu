@@ -58,6 +58,8 @@ function buildInitOptions(locale: Locale) {
             'pharmacy',
             'inventory',
             'cashier',
+            'rbac',
+            'audit',
         ],
         interpolation: {
             escapeValue: false,

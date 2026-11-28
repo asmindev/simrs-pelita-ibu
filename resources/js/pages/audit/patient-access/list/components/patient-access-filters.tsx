@@ -2,6 +2,7 @@ import { router } from '@inertiajs/react';
 import { Search, UserCheck } from 'lucide-react';
 import type { FormEvent, ReactNode } from 'react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { FilterPopover } from '@/shared/components/filter-popover';
 import { TableToolbar } from '@/shared/components/table-toolbar';
@@ -34,6 +35,7 @@ export function PatientAccessFilters({
     total,
     actions,
 }: Props) {
+    const { t } = useTranslation('audit');
     const [search, setSearch] = useState(filters.search || '');
     const [action, setAction] = useState(filters.action || 'all');
     const [date, setDate] = useState(filters.date || '');
@@ -87,8 +89,8 @@ export function PatientAccessFilters({
 
     return (
         <TableToolbar
-            title="Log Akses Rekam Medis Pasien"
-            description="Audit kepatuhan privasi (UU PDP): pemantauan pembukaan data sensitif pasien."
+            title={t('patientAccess.filters.title')}
+            description={t('patientAccess.filters.description')}
             icon={UserCheck}
             current={current}
             total={total}
@@ -101,7 +103,9 @@ export function PatientAccessFilters({
                 <div className="relative min-w-48 flex-1 sm:w-64 sm:flex-none">
                     <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
                     <Input
-                        placeholder="Nama pasien, RM, atau user..."
+                        placeholder={t(
+                            'patientAccess.filters.searchPlaceholder',
+                        )}
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         className="h-8 bg-background pl-8 text-xs"
@@ -113,7 +117,7 @@ export function PatientAccessFilters({
                     variant="secondary"
                     className="h-8 text-xs"
                 >
-                    Cari
+                    {t('patientAccess.filters.searchButton')}
                 </Button>
                 <FilterPopover
                     activeCount={activeFilterCount}
@@ -121,7 +125,9 @@ export function PatientAccessFilters({
                 >
                     <div className="space-y-4">
                         <div className="space-y-2">
-                            <Label htmlFor="action-filter">Tipe Akses</Label>
+                            <Label htmlFor="action-filter">
+                                {t('patientAccess.filters.actionLabel')}
+                            </Label>
                             <Select
                                 value={action}
                                 onValueChange={(val) => {
@@ -133,27 +139,37 @@ export function PatientAccessFilters({
                                     id="action-filter"
                                     className="bg-background text-xs"
                                 >
-                                    <SelectValue placeholder="Pilih Aksi" />
+                                    <SelectValue
+                                        placeholder={t(
+                                            'patientAccess.filters.actionPlaceholder',
+                                        )}
+                                    />
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value="all">
-                                        Semua Aksi
+                                        {t('patientAccess.filters.allActions')}
                                     </SelectItem>
                                     <SelectItem value="view">
-                                        Melihat (View)
+                                        {t('patientAccess.filters.actionView')}
                                     </SelectItem>
                                     <SelectItem value="export">
-                                        Ekspor Data (Export)
+                                        {t(
+                                            'patientAccess.filters.actionExport',
+                                        )}
                                     </SelectItem>
                                     <SelectItem value="break_glass">
-                                        Break-Glass Darurat
+                                        {t(
+                                            'patientAccess.filters.actionBreakGlass',
+                                        )}
                                     </SelectItem>
                                 </SelectContent>
                             </Select>
                         </div>
 
                         <div className="space-y-2">
-                            <Label htmlFor="date-filter">Tanggal</Label>
+                            <Label htmlFor="date-filter">
+                                {t('patientAccess.filters.dateLabel')}
+                            </Label>
                             <Input
                                 id="date-filter"
                                 type="date"

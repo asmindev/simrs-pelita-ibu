@@ -90,7 +90,7 @@ class BreakGlassController extends Controller
             ->performedOn($grant)
             ->log("Meninjau akses darurat break-glass #{$grant->id}");
 
-        return redirect()->route('rbac.break-glass.index')->with('success', 'Review akses darurat berhasil disimpan.');
+        return redirect()->route('rbac.break-glass.index')->with('success', __('rbac.break_glass.reviewed'));
     }
 
     public function revoke(Request $request, BreakGlassGrant $grant): RedirectResponse
@@ -106,6 +106,6 @@ class BreakGlassController extends Controller
             ->performedOn($grant)
             ->log("Mencabut akses darurat break-glass #{$grant->id}");
 
-        return redirect()->route('rbac.break-glass.index')->with('success', 'Akses darurat break-glass berhasil dicabut.');
+        return redirect()->route('rbac.break-glass.index')->with('success', __('rbac.break_glass.revoked'));
     }
 }

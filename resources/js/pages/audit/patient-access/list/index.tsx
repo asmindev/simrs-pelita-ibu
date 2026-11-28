@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { FileText } from 'lucide-react';
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { DataTable } from '@/shared/components/data-table';
 import { Pagination } from '@/shared/components/pagination';
@@ -29,17 +30,18 @@ export default function PatientAccessLogListIndex({
     filters,
     statistics: _statistics,
 }: Props) {
-    const columns = useMemo(() => getPatientAccessColumns(), []);
+    const { t } = useTranslation('audit');
+    const columns = useMemo(() => getPatientAccessColumns(t), [t]);
 
     return (
         <div className="space-y-4">
-            <Head title="Log Akses Pasien — SIMRS" />
+            <Head title={t('patientAccess.pageTitle')} />
 
             <DataTable<PatientAccessLog>
                 columns={columns}
                 rows={logs.data}
                 rowKey={(l) => l.id}
-                empty="Tidak ada catatan akses pasien yang sesuai kriteria pencarian."
+                empty={t('patientAccess.empty')}
                 toolbar={
                     <PatientAccessFilters
                         filters={filters}
@@ -54,7 +56,7 @@ export default function PatientAccessLogListIndex({
                             >
                                 <Link href={route('audit.logs.index')}>
                                     <FileText className="size-3.5" />
-                                    Log Aktivitas Sistem
+                                    {t('patientAccess.activityLogsLink')}
                                 </Link>
                             </Button>
                         }

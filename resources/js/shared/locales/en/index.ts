@@ -1,3 +1,4 @@
+import { audit } from './audit';
 import { auth } from './auth';
 import { cashier } from './cashier';
 import { common } from './common';
@@ -10,6 +11,7 @@ import { masterData } from './master-data';
 import { medicalRecord } from './medical-record';
 import { navigation } from './navigation';
 import { pharmacy } from './pharmacy';
+import { rbac } from './rbac';
 import { registration } from './registration';
 import { settings } from './settings';
 import { welcome } from './welcome';
@@ -30,4 +32,6 @@ export const en = {
     pharmacy,
     inventory,
     cashier,
+    rbac,
+    audit,
 };

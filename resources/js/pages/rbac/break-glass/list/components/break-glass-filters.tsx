@@ -2,6 +2,7 @@ import { router } from '@inertiajs/react';
 import { Search, ShieldAlert } from 'lucide-react';
 import type { FormEvent, ReactNode } from 'react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { FilterPopover } from '@/shared/components/filter-popover';
 import { TableToolbar } from '@/shared/components/table-toolbar';
@@ -28,6 +29,7 @@ type Props = {
 };
 
 export function BreakGlassFilters({ filters, current, total, actions }: Props) {
+    const { t } = useTranslation('rbac');
     const [search, setSearch] = useState(filters.search || '');
     const [status, setStatus] = useState(filters.status || 'all');
 
@@ -72,8 +74,8 @@ export function BreakGlassFilters({ filters, current, total, actions }: Props) {
 
     return (
         <TableToolbar
-            title="Daftar Akses Darurat (Break-Glass)"
-            description="Monitoring pembukaan akses darurat rekam medis dan peninjauan alasan klinis."
+            title={t('breakGlass.filters.title')}
+            description={t('breakGlass.filters.description')}
             icon={ShieldAlert}
             current={current}
             total={total}
@@ -86,7 +88,7 @@ export function BreakGlassFilters({ filters, current, total, actions }: Props) {
                 <div className="relative min-w-48 flex-1 sm:w-64 sm:flex-none">
                     <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
                     <Input
-                        placeholder="Nama dokter, pasien, atau RM..."
+                        placeholder={t('breakGlass.filters.searchPlaceholder')}
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         className="h-8 bg-background pl-8 text-xs"
@@ -98,7 +100,7 @@ export function BreakGlassFilters({ filters, current, total, actions }: Props) {
                     variant="secondary"
                     className="h-8 text-xs"
                 >
-                    Cari
+                    {t('breakGlass.filters.searchButton')}
                 </Button>
                 <FilterPopover
                     activeCount={activeFilterCount}
@@ -106,7 +108,9 @@ export function BreakGlassFilters({ filters, current, total, actions }: Props) {
                 >
                     <div className="space-y-4">
                         <div className="space-y-2">
-                            <Label htmlFor="status-filter">Status Review</Label>
+                            <Label htmlFor="status-filter">
+                                {t('breakGlass.filters.statusLabel')}
+                            </Label>
                             <Select
                                 value={status}
                                 onValueChange={(val) => {
@@ -118,23 +122,27 @@ export function BreakGlassFilters({ filters, current, total, actions }: Props) {
                                     id="status-filter"
                                     className="bg-background text-xs"
                                 >
-                                    <SelectValue placeholder="Pilih Status" />
+                                    <SelectValue
+                                        placeholder={t(
+                                            'breakGlass.filters.statusPlaceholder',
+                                        )}
+                                    />
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value="all">
-                                        Semua Status
+                                        {t('breakGlass.filters.allStatuses')}
                                     </SelectItem>
                                     <SelectItem value="active">
-                                        Sedang Aktif
+                                        {t('breakGlass.filters.statusActive')}
                                     </SelectItem>
                                     <SelectItem value="pending_review">
-                                        Perlu Review
+                                        {t('breakGlass.filters.statusPending')}
                                     </SelectItem>
                                     <SelectItem value="reviewed">
-                                        Sudah Ditinjau
+                                        {t('breakGlass.filters.statusReviewed')}
                                     </SelectItem>
                                     <SelectItem value="revoked">
-                                        Dicabut
+                                        {t('breakGlass.filters.statusRevoked')}
                                     </SelectItem>
                                 </SelectContent>
                             </Select>

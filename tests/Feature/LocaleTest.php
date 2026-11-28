@@ -13,6 +13,7 @@ use App\Enums\StockMoveType;
 use App\Enums\TariffCategory;
 use App\Enums\UnitType;
 use App\Models\Bed;
+use App\Models\BreakGlassGrant;
 use App\Models\Encounter;
 use App\Models\Guarantor;
 use App\Models\Invoice;
@@ -26,6 +27,7 @@ use Database\Seeders\RoleSeeder;
 use Database\Seeders\StockLocationSeeder;
 use Illuminate\Support\Facades\App;
 use Inertia\Testing\AssertableInertia as Assert;
+use Spatie\Permission\Models\Role;
 
 beforeEach(function () {
     $this->seed([PermissionSeeder::class, RoleSeeder::class]);
@@ -440,4 +442,144 @@ test('pharmacy, inventory, and cashier messages follow active locale', function 
         ->assertSessionHasErrors([
             'amount' => __('cashier.validation.non_cash_exceeds_balance', ['balance' => '100.000'], 'en'),
         ]);
+});
+
+test('rbac and audit messages and labels follow active locale', function () {
+    $this->seed([PermissionSeeder::class, RoleSeeder::class]);
+
+    $admin = User::factory()->create();
+    $admin->assignRole(RoleName::SuperAdmin->value);
+
+    $auditor = User::factory()->create();
+    $auditor->assignRole(RoleName::Auditor->value);
+
+    $patient = Patient::factory()->create();
+    $superAdminRole = Role::findByName(RoleName::SuperAdmin->value, 'web');
+
+    $grantId = BreakGlassGrant::create([
+        'user_id' => $auditor->id,
+        'patient_id' => $patient->id,
+        'reason' => 'Emergency review',
+        'granted_at' => now(),
+        'expires_at' => now()->addHour(),
+    ]);
+
+    $grantEn = BreakGlassGrant::create([
+        'user_id' => $auditor->id,
+        'patient_id' => $patient->id,
+        'reason' => 'Emergency review EN',
+        'granted_at' => now(),
+        'expires_at' => now()->addHour(),
+    ]);
+
+    // Default Indonesian locale
+    $this->actingAs($auditor)
+        ->get(route('audit.logs.index'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('audit/log/list/index')
+            ->where('locale', 'id')
+        );
+
+    $this->actingAs($auditor)
+        ->get(route('audit.patient-access.index'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('audit/patient-access/list/index')
+            ->where('locale', 'id')
+        );
+
+    $this->actingAs($admin)
+        ->get(route('rbac.roles.index'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('rbac/role/list/index')
+            ->where('locale', 'id')
+            ->has('groupedPermissions')
+        );
+
+    $this->actingAs($admin)
+        ->post(route('rbac.roles.store'), [
+            'name' => 'locale-role-id',
+        ])
+        ->assertSessionHas('success', __('rbac.roles.created', ['name' => 'locale-role-id'], 'id'));
+
+    $this->actingAs($admin)
+        ->put(route('rbac.roles.update', $superAdminRole->id), [
+            'name' => 'renamed-super-admin',
+        ])
+        ->assertSessionHas('error', __('rbac.roles.errors.super_admin_rename', [], 'id'));
+
+    $this->actingAs($admin)
+        ->post(route('rbac.users.store'), [
+            'name' => 'User Locale ID',
+            'email' => 'locale-id@example.com',
+            'password' => 'password123',
+        ])
+        ->assertSessionHas('success', __('rbac.users.created', [], 'id'));
+
+    $this->actingAs($auditor)
+        ->post(route('rbac.break-glass.review', $grantId->id), [
+            'review_notes' => 'Disetujui saat audit',
+        ])
+        ->assertSessionHas('success', __('rbac.break_glass.reviewed', [], 'id'));
+
+    // English locale via cookie
+    $this->actingAs($auditor)
+        ->withUnencryptedCookie('locale', 'en')
+        ->get(route('audit.logs.index'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('audit/log/list/index')
+            ->where('locale', 'en')
+        );
+
+    $this->actingAs($auditor)
+        ->withUnencryptedCookie('locale', 'en')
+        ->get(route('audit.patient-access.index'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('audit/patient-access/list/index')
+            ->where('locale', 'en')
+        );
+
+    $this->actingAs($admin)
+        ->withUnencryptedCookie('locale', 'en')
+        ->get(route('rbac.roles.index'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('rbac/role/list/index')
+            ->where('locale', 'en')
+            ->has('groupedPermissions')
+        );
+
+    $this->actingAs($admin)
+        ->withUnencryptedCookie('locale', 'en')
+        ->post(route('rbac.roles.store'), [
+            'name' => 'locale-role-en',
+        ])
+        ->assertSessionHas('success', __('rbac.roles.created', ['name' => 'locale-role-en'], 'en'));
+
+    $this->actingAs($admin)
+        ->withUnencryptedCookie('locale', 'en')
+        ->put(route('rbac.roles.update', $superAdminRole->id), [
+            'name' => 'renamed-super-admin-en',
+        ])
+        ->assertSessionHas('error', __('rbac.roles.errors.super_admin_rename', [], 'en'));
+
+    $this->actingAs($admin)
+        ->withUnencryptedCookie('locale', 'en')
+        ->post(route('rbac.users.store'), [
+            'name' => 'User Locale EN',
+            'email' => 'locale-en@example.com',
+            'password' => 'password123',
+        ])
+        ->assertSessionHas('success', __('rbac.users.created', [], 'en'));
+
+    $this->actingAs($auditor)
+        ->withUnencryptedCookie('locale', 'en')
+        ->post(route('rbac.break-glass.review', $grantEn->id), [
+            'review_notes' => 'Approved during audit',
+        ])
+        ->assertSessionHas('success', __('rbac.break_glass.reviewed', [], 'en'));
 });

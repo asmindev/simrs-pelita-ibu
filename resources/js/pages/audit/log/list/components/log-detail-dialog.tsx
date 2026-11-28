@@ -1,4 +1,5 @@
 import { FileText } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { formatDateTime } from '@/shared/lib/format';
 import { Button } from '@/shared/ui/button';
@@ -20,6 +21,7 @@ type Props = {
 };
 
 export function LogDetailDialog({ log, open, onOpenChange }: Props) {
+    const { t } = useTranslation('audit');
     if (!log) return null;
 
     return (
@@ -28,10 +30,10 @@ export function LogDetailDialog({ log, open, onOpenChange }: Props) {
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2">
                         <FileText className="size-5 text-primary" />
-                        Detail Audit Log #{log.id}
+                        {t('logs.detailDialog.title', { id: log.id })}
                     </DialogTitle>
                     <DialogDescription>
-                        Rincian payload perubahan dan metadata aktivitas sistem.
+                        {t('logs.detailDialog.description')}
                     </DialogDescription>
                 </DialogHeader>
 
@@ -39,10 +41,11 @@ export function LogDetailDialog({ log, open, onOpenChange }: Props) {
                     <div className="grid grid-cols-2 gap-2 rounded-lg border border-border bg-card p-3">
                         <div>
                             <span className="text-muted-foreground">
-                                Pelaku (Causer):
+                                {t('logs.detailDialog.causerLabel')}
                             </span>
                             <div className="font-semibold text-foreground">
-                                {log.causer?.name ?? 'Sistem / Anonim'}
+                                {log.causer?.name ??
+                                    t('logs.detailDialog.anonymousCauser')}
                             </div>
                             <div className="text-[11px] text-muted-foreground">
                                 {log.causer?.email}
@@ -50,20 +53,22 @@ export function LogDetailDialog({ log, open, onOpenChange }: Props) {
                         </div>
                         <div>
                             <span className="text-muted-foreground">
-                                Waktu:
+                                {t('logs.detailDialog.timeLabel')}
                             </span>
                             <div className="font-semibold text-foreground">
                                 {formatDateTime(log.created_at)}
                             </div>
                             <div className="text-[11px] text-muted-foreground">
-                                Modul: {log.log_name ?? 'default'}
+                                {t('logs.detailDialog.modulePrefix', {
+                                    module: log.log_name ?? 'default',
+                                })}
                             </div>
                         </div>
                     </div>
 
                     <div className="rounded-lg border border-border bg-card p-3">
                         <span className="text-muted-foreground">
-                            Deskripsi Aktivitas:
+                            {t('logs.detailDialog.descriptionLabel')}
                         </span>
                         <div className="mt-1 font-medium text-foreground">
                             {log.description}
@@ -74,7 +79,7 @@ export function LogDetailDialog({ log, open, onOpenChange }: Props) {
                         Object.keys(log.properties).length > 0 && (
                             <div className="space-y-1.5">
                                 <span className="text-muted-foreground">
-                                    Snapshot Data (Properties / Payload):
+                                    {t('logs.detailDialog.payloadLabel')}
                                 </span>
                                 <pre className="max-h-60 overflow-x-auto rounded-md border border-border bg-muted/40 p-3 font-mono text-[11px] text-foreground">
                                     {JSON.stringify(log.properties, null, 2)}
@@ -89,7 +94,7 @@ export function LogDetailDialog({ log, open, onOpenChange }: Props) {
                         variant="outline"
                         onClick={() => onOpenChange(false)}
                     >
-                        Tutup
+                        {t('logs.detailDialog.close')}
                     </Button>
                 </DialogFooter>
             </DialogContent>

@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { Key, Plus, ShieldAlert, Users } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
     DataTable,
@@ -21,6 +22,7 @@ type Props = {
 };
 
 export default function RoleIndex({ roles, groupedPermissions }: Props) {
+    const { t } = useTranslation('rbac');
     const [selectedRole, setSelectedRole] = useState<Role | null>(null);
     const [matrixOpen, setMatrixOpen] = useState(false);
     const [formOpen, setFormOpen] = useState(false);
@@ -45,23 +47,24 @@ export default function RoleIndex({ roles, groupedPermissions }: Props) {
             getRoleColumns({
                 onConfigurePermissions: handleOpenMatrix,
                 onEdit: handleEditRole,
+                t,
             }),
-        [],
+        [t],
     );
 
     return (
         <div className="space-y-4">
-            <Head title="Manajemen Peran & Hak Akses (RBAC) — SIMRS" />
+            <Head title={t('roles.pageTitle')} />
 
             <DataTable<Role>
                 columns={columns}
                 rows={roles}
                 rowKey={(r) => r.id}
-                empty="Belum ada peran pengguna yang terdaftar."
+                empty={t('roles.empty')}
                 toolbar={
                     <TableToolbar
-                        title="Daftar Peran & Matriks Akses"
-                        description="Kelola peran pengguna dan tentukan matriks izin (permissions) per modul."
+                        title={t('roles.toolbarTitle')}
+                        description={t('roles.toolbarDescription')}
                         icon={Key}
                         current={roles.length}
                         total={roles.length}
@@ -75,7 +78,7 @@ export default function RoleIndex({ roles, groupedPermissions }: Props) {
                                 >
                                     <Link href={route('rbac.users.index')}>
                                         <Users className="size-3.5" />
-                                        Daftar Pengguna
+                                        {t('roles.usersLink')}
                                     </Link>
                                 </Button>
                                 <Button
@@ -88,7 +91,7 @@ export default function RoleIndex({ roles, groupedPermissions }: Props) {
                                         href={route('rbac.break-glass.index')}
                                     >
                                         <ShieldAlert className="size-3.5" />
-                                        Break-Glass
+                                        {t('roles.breakGlassLink')}
                                     </Link>
                                 </Button>
                                 <Button
@@ -97,7 +100,7 @@ export default function RoleIndex({ roles, groupedPermissions }: Props) {
                                     className="h-8 gap-1.5 text-xs font-medium"
                                 >
                                     <Plus className="size-3.5" />
-                                    Tambah Role
+                                    {t('roles.addRoleButton')}
                                 </Button>
                             </div>
                         }

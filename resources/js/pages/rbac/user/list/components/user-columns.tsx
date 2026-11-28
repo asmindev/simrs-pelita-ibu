@@ -1,4 +1,5 @@
 import { router } from '@inertiajs/react';
+import type { TFunction } from 'i18next';
 import { Edit2, MoreHorizontal, Trash2 } from 'lucide-react';
 
 import type { DataTableColumn } from '@/shared/components/data-table';
@@ -18,15 +19,17 @@ import { UserRoleBadge } from './user-status-badge';
 
 type ColumnOptions = {
     onEdit: (user: User) => void;
+    t: TFunction<'rbac'>;
 };
 
 export function getUserColumns({
     onEdit,
+    t,
 }: ColumnOptions): DataTableColumn<User>[] {
     return [
         {
             key: 'user_info',
-            header: 'Nama & Email',
+            header: t('users.columns.nameEmail'),
             render: (user) => (
                 <div className="space-y-0.5">
                     <div className="text-xs font-semibold text-foreground">
@@ -40,13 +43,13 @@ export function getUserColumns({
         },
         {
             key: 'roles',
-            header: 'Peran (Roles)',
+            header: t('users.columns.roles'),
             render: (user) => {
                 const roles = user.roles || [];
                 if (roles.length === 0) {
                     return (
                         <span className="text-xs text-muted-foreground italic">
-                            Tanpa Role
+                            {t('users.columns.noRole')}
                         </span>
                     );
                 }
@@ -61,13 +64,13 @@ export function getUserColumns({
         },
         {
             key: 'units',
-            header: 'Unit Terdaftar',
+            header: t('users.columns.units'),
             render: (user) => {
                 const units = user.units || [];
                 if (units.length === 0) {
                     return (
                         <span className="text-xs text-muted-foreground italic">
-                            Semua Unit / Global
+                            {t('users.columns.allUnitsGlobal')}
                         </span>
                     );
                 }
@@ -88,7 +91,7 @@ export function getUserColumns({
         },
         {
             key: 'created_at',
-            header: 'Terdaftar',
+            header: t('users.columns.registeredAt'),
             render: (user) => (
                 <span className="text-xs text-muted-foreground">
                     {formatDate(user.created_at)}
@@ -109,20 +112,24 @@ export function getUserColumns({
                                 className="size-8 p-0"
                             >
                                 <MoreHorizontal className="size-4" />
-                                <span className="sr-only">Buka menu aksi</span>
+                                <span className="sr-only">
+                                    {t('users.columns.openActions')}
+                                </span>
                             </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="w-36">
                             <DropdownMenuItem onClick={() => onEdit(user)}>
                                 <Edit2 className="mr-2 size-3.5" />
-                                Edit User
+                                {t('users.columns.editUser')}
                             </DropdownMenuItem>
                             <DropdownMenuItem
                                 variant="destructive"
                                 onClick={() => {
                                     if (
                                         confirm(
-                                            `Hapus user ${user.name}? Tindakan ini tidak dapat dibatalkan.`,
+                                            t('users.columns.confirmDelete', {
+                                                name: user.name,
+                                            }),
                                         )
                                     ) {
                                         router.delete(
@@ -135,7 +142,7 @@ export function getUserColumns({
                                 }}
                             >
                                 <Trash2 className="mr-2 size-3.5" />
-                                Hapus User
+                                {t('users.columns.deleteUser')}
                             </DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>

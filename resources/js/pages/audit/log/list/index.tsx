@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { UserCheck } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { DataTable } from '@/shared/components/data-table';
 import { Pagination } from '@/shared/components/pagination';
@@ -32,6 +33,7 @@ export default function ActivityLogListIndex({
     statistics: _statistics,
     availableLogNames,
 }: Props) {
+    const { t } = useTranslation('audit');
     const [detailOpen, setDetailOpen] = useState(false);
     const [selectedLog, setSelectedLog] = useState<ActivityLog | null>(null);
 
@@ -41,19 +43,19 @@ export default function ActivityLogListIndex({
     }
 
     const columns = useMemo(
-        () => getLogColumns({ onViewDetail: handleViewDetail }),
-        [],
+        () => getLogColumns({ onViewDetail: handleViewDetail, t }),
+        [t],
     );
 
     return (
         <div className="space-y-4">
-            <Head title="Audit Trail Log — SIMRS" />
+            <Head title={t('logs.pageTitle')} />
 
             <DataTable<ActivityLog>
                 columns={columns}
                 rows={logs.data}
                 rowKey={(l) => l.id}
-                empty="Tidak ada log aktivitas yang cocok dengan kriteria pencarian."
+                empty={t('logs.empty')}
                 toolbar={
                     <LogFilters
                         filters={filters}
@@ -71,7 +73,7 @@ export default function ActivityLogListIndex({
                                     href={route('audit.patient-access.index')}
                                 >
                                     <UserCheck className="size-3.5" />
-                                    Log Akses Pasien
+                                    {t('logs.patientAccessLink')}
                                 </Link>
                             </Button>
                         }

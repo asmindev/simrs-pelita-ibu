@@ -263,5 +263,12 @@ return [
         'usage' => 'tipe lokasi',
         'is_default_warehouse' => 'gudang utama default',
         'is_active' => 'status aktif',
+        'review_notes' => 'catatan review',
+        'permissions' => 'hak akses',
+        'permissions.*' => 'izin akses',
+        'roles' => 'peran',
+        'roles.*' => 'peran',
+        'unit_ids' => 'unit kerja',
+        'unit_ids.*' => 'unit kerja',
     ],
 ];

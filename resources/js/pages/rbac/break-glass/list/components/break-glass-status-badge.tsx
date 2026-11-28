@@ -1,10 +1,12 @@
 import { AlertTriangle, CheckCircle2, Clock, XCircle } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { Badge } from '@/shared/ui/badge';
 
 import type { BreakGlassGrant } from '../../../types/rbac';
 
 export function BreakGlassStatusBadge({ grant }: { grant: BreakGlassGrant }) {
+    const { t } = useTranslation('rbac');
     const isRevoked = Boolean(grant.revoked_at);
     const isReviewed = Boolean(grant.reviewed_at);
     const isExpired = new Date(grant.expires_at) < new Date();
@@ -13,7 +15,7 @@ export function BreakGlassStatusBadge({ grant }: { grant: BreakGlassGrant }) {
         return (
             <Badge variant="destructive" className="text-[11px]">
                 <XCircle className="mr-1 size-3" />
-                Dicabut (Revoked)
+                {t('breakGlass.status.revoked')}
             </Badge>
         );
     }
@@ -25,7 +27,7 @@ export function BreakGlassStatusBadge({ grant }: { grant: BreakGlassGrant }) {
                 className="border-primary/50 text-[11px] text-primary"
             >
                 <Clock className="mr-1 size-3" />
-                Aktif Digunakan
+                {t('breakGlass.status.active')}
             </Badge>
         );
     }
@@ -34,7 +36,7 @@ export function BreakGlassStatusBadge({ grant }: { grant: BreakGlassGrant }) {
         return (
             <Badge variant="default" className="text-[11px]">
                 <CheckCircle2 className="mr-1 size-3" />
-                Sudah Ditinjau
+                {t('breakGlass.status.reviewed')}
             </Badge>
         );
     }
@@ -42,7 +44,7 @@ export function BreakGlassStatusBadge({ grant }: { grant: BreakGlassGrant }) {
     return (
         <Badge variant="secondary" className="text-[11px]">
             <AlertTriangle className="mr-1 size-3 text-muted-foreground" />
-            Menunggu Review
+            {t('breakGlass.status.pending')}
         </Badge>
     );
 }

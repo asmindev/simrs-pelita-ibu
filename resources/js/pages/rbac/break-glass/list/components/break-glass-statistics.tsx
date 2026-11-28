@@ -1,4 +1,5 @@
 import { AlertCircle, CheckCircle2, Clock, ShieldAlert } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 
@@ -12,12 +13,14 @@ type Props = {
 };
 
 export function BreakGlassStatistics({ statistics }: Props) {
+    const { t } = useTranslation('rbac');
+
     return (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                     <CardTitle className="text-xs font-medium text-muted-foreground">
-                        Total Permintaan
+                        {t('breakGlass.statistics.total')}
                     </CardTitle>
                     <ShieldAlert className="size-4 text-muted-foreground" />
                 </CardHeader>
@@ -26,7 +29,7 @@ export function BreakGlassStatistics({ statistics }: Props) {
                         {statistics.total_grants}
                     </div>
                     <p className="text-[11px] text-muted-foreground">
-                        Semua akses darurat
+                        {t('breakGlass.statistics.totalDesc')}
                     </p>
                 </CardContent>
             </Card>
@@ -34,7 +37,7 @@ export function BreakGlassStatistics({ statistics }: Props) {
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                     <CardTitle className="text-xs font-medium text-muted-foreground">
-                        Sedang Aktif
+                        {t('breakGlass.statistics.active')}
                     </CardTitle>
                     <Clock className="size-4 text-primary" />
                 </CardHeader>
@@ -43,7 +46,7 @@ export function BreakGlassStatistics({ statistics }: Props) {
                         {statistics.active_grants}
                     </div>
                     <p className="text-[11px] text-muted-foreground">
-                        Sesi belum kadaluarsa
+                        {t('breakGlass.statistics.activeDesc')}
                     </p>
                 </CardContent>
             </Card>
@@ -51,7 +54,7 @@ export function BreakGlassStatistics({ statistics }: Props) {
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                     <CardTitle className="text-xs font-medium text-muted-foreground">
-                        Perlu Review
+                        {t('breakGlass.statistics.pendingReview')}
                     </CardTitle>
                     <AlertCircle className="size-4 text-destructive" />
                 </CardHeader>
@@ -60,7 +63,7 @@ export function BreakGlassStatistics({ statistics }: Props) {
                         {statistics.pending_review}
                     </div>
                     <p className="text-[11px] text-muted-foreground">
-                        Belum diverifikasi auditor
+                        {t('breakGlass.statistics.pendingReviewDesc')}
                     </p>
                 </CardContent>
             </Card>
@@ -68,7 +71,7 @@ export function BreakGlassStatistics({ statistics }: Props) {
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                     <CardTitle className="text-xs font-medium text-muted-foreground">
-                        Telah Ditinjau
+                        {t('breakGlass.statistics.reviewed')}
                     </CardTitle>
                     <CheckCircle2 className="size-4 text-muted-foreground" />
                 </CardHeader>
@@ -77,7 +80,7 @@ export function BreakGlassStatistics({ statistics }: Props) {
                         {statistics.reviewed_grants}
                     </div>
                     <p className="text-[11px] text-muted-foreground">
-                        Selesai diaudit
+                        {t('breakGlass.statistics.reviewedDesc')}
                     </p>
                 </CardContent>
             </Card>

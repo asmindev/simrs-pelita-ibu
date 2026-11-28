@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Eye, MoreHorizontal } from 'lucide-react';
 
 import type { DataTableColumn } from '@/shared/components/data-table';
@@ -15,15 +16,17 @@ import type { ActivityLog } from '../../../types/audit';
 
 type ColumnOptions = {
     onViewDetail: (log: ActivityLog) => void;
+    t: TFunction<'audit'>;
 };
 
 export function getLogColumns({
     onViewDetail,
+    t,
 }: ColumnOptions): DataTableColumn<ActivityLog>[] {
     return [
         {
             key: 'time',
-            header: 'Waktu Aktivitas',
+            header: t('logs.columns.time'),
             className: 'w-40',
             render: (log) => (
                 <div className="space-y-0.5">
@@ -40,22 +43,22 @@ export function getLogColumns({
         },
         {
             key: 'causer',
-            header: 'Pelaku (User)',
+            header: t('logs.columns.causer'),
             className: 'w-48',
             render: (log) => (
                 <div className="space-y-0.5">
                     <div className="text-xs font-semibold text-foreground">
-                        {log.causer?.name ?? 'Sistem'}
+                        {log.causer?.name ?? t('logs.columns.systemCauser')}
                     </div>
                     <div className="text-[11px] text-muted-foreground">
-                        {log.causer?.email ?? 'Otomatis'}
+                        {log.causer?.email ?? t('logs.columns.automaticEmail')}
                     </div>
                 </div>
             ),
         },
         {
             key: 'description',
-            header: 'Deskripsi Log',
+            header: t('logs.columns.description'),
             render: (log) => (
                 <div className="text-xs font-medium text-foreground">
                     {log.description}
@@ -76,13 +79,15 @@ export function getLogColumns({
                                 className="size-8 p-0"
                             >
                                 <MoreHorizontal className="size-4" />
-                                <span className="sr-only">Buka menu aksi</span>
+                                <span className="sr-only">
+                                    {t('logs.columns.openActions')}
+                                </span>
                             </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="w-36">
                             <DropdownMenuItem onClick={() => onViewDetail(log)}>
                                 <Eye className="mr-2 size-3.5" />
-                                Detail Snapshot
+                                {t('logs.columns.viewDetail')}
                             </DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>

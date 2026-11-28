@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { Key, Users } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { DataTable } from '@/shared/components/data-table';
 import { Pagination } from '@/shared/components/pagination';
@@ -32,6 +33,7 @@ export default function BreakGlassListIndex({
     filters,
     statistics,
 }: Props) {
+    const { t } = useTranslation('rbac');
     const [reviewOpen, setReviewOpen] = useState(false);
     const [selectedGrant, setSelectedGrant] = useState<BreakGlassGrant | null>(
         null,
@@ -43,13 +45,13 @@ export default function BreakGlassListIndex({
     }
 
     const columns = useMemo(
-        () => getBreakGlassColumns({ onReview: handleReview }),
-        [],
+        () => getBreakGlassColumns({ onReview: handleReview, t }),
+        [t],
     );
 
     return (
         <div className="space-y-4">
-            <Head title="Akses Darurat Break-Glass — SIMRS" />
+            <Head title={t('breakGlass.pageTitle')} />
 
             <BreakGlassStatistics statistics={statistics} />
 
@@ -57,7 +59,7 @@ export default function BreakGlassListIndex({
                 columns={columns}
                 rows={grants.data}
                 rowKey={(g) => g.id}
-                empty="Tidak ada catatan akses break-glass yang ditemukan."
+                empty={t('breakGlass.empty')}
                 toolbar={
                     <BreakGlassFilters
                         filters={filters}
@@ -73,7 +75,7 @@ export default function BreakGlassListIndex({
                                 >
                                     <Link href={route('rbac.users.index')}>
                                         <Users className="size-3.5" />
-                                        Daftar Pengguna
+                                        {t('breakGlass.usersLink')}
                                     </Link>
                                 </Button>
                                 <Button
@@ -84,7 +86,7 @@ export default function BreakGlassListIndex({
                                 >
                                     <Link href={route('rbac.roles.index')}>
                                         <Key className="size-3.5" />
-                                        Matriks Role
+                                        {t('breakGlass.roleMatrixLink')}
                                     </Link>
                                 </Button>
                             </div>

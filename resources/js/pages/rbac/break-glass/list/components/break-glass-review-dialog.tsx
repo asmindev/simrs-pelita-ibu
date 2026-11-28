@@ -2,6 +2,7 @@ import { useForm } from '@inertiajs/react';
 import { CheckCircle2, Loader2, ShieldAlert } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { formatDateTime } from '@/shared/lib/format';
 import { route } from '@/shared/lib/route';
@@ -26,6 +27,7 @@ type Props = {
 };
 
 export function BreakGlassReviewDialog({ grant, open, onOpenChange }: Props) {
+    const { t } = useTranslation('rbac');
     const { data, setData, post, processing, errors, reset } = useForm({
         review_notes: grant?.review_notes || '',
     });
@@ -58,38 +60,48 @@ export function BreakGlassReviewDialog({ grant, open, onOpenChange }: Props) {
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2">
                         <ShieldAlert className="size-5 text-primary" />
-                        Tinjau Akses Break-Glass
+                        {t('breakGlass.reviewDialog.title')}
                     </DialogTitle>
                     <DialogDescription>
-                        Verifikasi justifikasi klinis atas pembukaan rekam medis
-                        darurat.
+                        {t('breakGlass.reviewDialog.description')}
                     </DialogDescription>
                 </DialogHeader>
 
                 <div className="space-y-3 rounded-lg border border-border bg-card p-3 text-xs">
                     <div>
-                        <span className="text-muted-foreground">Pemohon:</span>{' '}
+                        <span className="text-muted-foreground">
+                            {t('breakGlass.reviewDialog.requesterLabel')}
+                        </span>{' '}
                         <span className="font-semibold text-foreground">
                             {grant.user?.name}
                         </span>
                     </div>
                     <div>
-                        <span className="text-muted-foreground">Pasien:</span>{' '}
+                        <span className="text-muted-foreground">
+                            {t('breakGlass.reviewDialog.patientLabel')}
+                        </span>{' '}
                         <span className="font-semibold text-foreground">
-                            {grant.patient?.name} (RM:{' '}
-                            {grant.patient?.medical_record_number})
+                            {grant.patient?.name}{' '}
+                            {t('breakGlass.reviewDialog.mrnInline', {
+                                mrn:
+                                    grant.patient?.medical_record_number ?? '-',
+                            })}
                         </span>
                     </div>
                     <div>
-                        <span className="text-muted-foreground">Waktu:</span>{' '}
+                        <span className="text-muted-foreground">
+                            {t('breakGlass.reviewDialog.timeLabel')}
+                        </span>{' '}
                         <span className="text-foreground">
-                            {formatDateTime(grant.granted_at)} s/d{' '}
-                            {formatDateTime(grant.expires_at)}
+                            {t('breakGlass.reviewDialog.timeRange', {
+                                start: formatDateTime(grant.granted_at),
+                                end: formatDateTime(grant.expires_at),
+                            })}
                         </span>
                     </div>
                     <div className="border-t border-border pt-2">
                         <span className="text-muted-foreground">
-                            Alasan Klinis:
+                            {t('breakGlass.reviewDialog.reasonLabel')}
                         </span>
                         <p className="mt-1 font-medium text-foreground italic">
                             "{grant.reason}"
@@ -100,7 +112,7 @@ export function BreakGlassReviewDialog({ grant, open, onOpenChange }: Props) {
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="space-y-1.5">
                         <Label htmlFor="review-notes">
-                            Catatan Audit & Evaluasi
+                            {t('breakGlass.reviewDialog.notesLabel')}
                         </Label>
                         <Textarea
                             id="review-notes"
@@ -108,7 +120,9 @@ export function BreakGlassReviewDialog({ grant, open, onOpenChange }: Props) {
                             onChange={(e) =>
                                 setData('review_notes', e.target.value)
                             }
-                            placeholder="Tuliskan catatan hasil verifikasi pemohon dan alasan akses..."
+                            placeholder={t(
+                                'breakGlass.reviewDialog.notesPlaceholder',
+                            )}
                             className="resize-none bg-background text-xs"
                             rows={3}
                         />
@@ -125,18 +139,18 @@ export function BreakGlassReviewDialog({ grant, open, onOpenChange }: Props) {
                             variant="outline"
                             onClick={() => onOpenChange(false)}
                         >
-                            Tutup
+                            {t('breakGlass.reviewDialog.close')}
                         </Button>
                         <Button type="submit" disabled={processing}>
                             {processing ? (
                                 <>
                                     <Loader2 className="mr-1.5 size-4 animate-spin" />
-                                    Menyimpan...
+                                    {t('breakGlass.reviewDialog.submitting')}
                                 </>
                             ) : (
                                 <>
                                     <CheckCircle2 className="mr-1.5 size-4" />
-                                    Simpan Review
+                                    {t('breakGlass.reviewDialog.submit')}
                                 </>
                             )}
                         </Button>

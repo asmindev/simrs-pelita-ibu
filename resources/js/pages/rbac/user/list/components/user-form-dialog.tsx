@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { route } from '@/shared/lib/route';
 import { Badge } from '@/shared/ui/badge';
@@ -43,6 +44,7 @@ export function UserFormDialog({
     availableRoles,
     availableUnits,
 }: Props) {
+    const { t } = useTranslation('rbac');
     const isEdit = Boolean(user);
 
     const { data, setData, post, put, processing, errors, reset } = useForm({
@@ -128,19 +130,19 @@ export function UserFormDialog({
                         {isEdit ? (
                             <>
                                 <Users className="size-5 text-primary" />
-                                Edit Data Pengguna & Hak Akses
+                                {t('users.form.editTitle')}
                             </>
                         ) : (
                             <>
                                 <UserPlus className="size-5 text-primary" />
-                                Tambah Pengguna Baru
+                                {t('users.form.createTitle')}
                             </>
                         )}
                     </DialogTitle>
                     <DialogDescription>
                         {isEdit
-                            ? 'Ubah informasi profil, penugasan peran medis/administrasi, dan unit kerja staf.'
-                            : 'Daftarkan akun staf baru dan tentukan peran akses serta unit kerjanya.'}
+                            ? t('users.form.editDescription')
+                            : t('users.form.createDescription')}
                     </DialogDescription>
                 </DialogHeader>
 
@@ -148,7 +150,7 @@ export function UserFormDialog({
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div className="space-y-1.5 sm:col-span-2">
                             <Label htmlFor="user-name">
-                                Nama Lengkap{' '}
+                                {t('users.form.nameLabel')}{' '}
                                 <span className="text-destructive">*</span>
                             </Label>
                             <Input
@@ -157,7 +159,7 @@ export function UserFormDialog({
                                 onChange={(e) =>
                                     setData('name', e.target.value)
                                 }
-                                placeholder="Contoh: dr. Budi Santoso, Sp.A"
+                                placeholder={t('users.form.namePlaceholder')}
                                 className="bg-background text-xs"
                                 required
                             />
@@ -170,7 +172,7 @@ export function UserFormDialog({
 
                         <div className="space-y-1.5">
                             <Label htmlFor="user-email">
-                                Alamat Email{' '}
+                                {t('users.form.emailLabel')}{' '}
                                 <span className="text-destructive">*</span>
                             </Label>
                             <Input
@@ -180,7 +182,7 @@ export function UserFormDialog({
                                 onChange={(e) =>
                                     setData('email', e.target.value)
                                 }
-                                placeholder="budi@rs.local"
+                                placeholder={t('users.form.emailPlaceholder')}
                                 className="bg-background text-xs"
                                 required
                             />
@@ -193,13 +195,13 @@ export function UserFormDialog({
 
                         <div className="space-y-1.5">
                             <Label htmlFor="user-password">
-                                Password{' '}
+                                {t('users.form.passwordLabel')}{' '}
                                 {!isEdit && (
                                     <span className="text-destructive">*</span>
                                 )}
                                 {isEdit && (
                                     <span className="text-[11px] text-muted-foreground">
-                                        (kosongkan jika tidak ingin diubah)
+                                        {t('users.form.passwordOptionalHint')}
                                     </span>
                                 )}
                             </Label>
@@ -210,7 +212,9 @@ export function UserFormDialog({
                                 onChange={(e) =>
                                     setData('password', e.target.value)
                                 }
-                                placeholder="Minimal 8 karakter"
+                                placeholder={t(
+                                    'users.form.passwordPlaceholder',
+                                )}
                                 className="bg-background text-xs"
                                 required={!isEdit}
                             />
@@ -227,11 +231,10 @@ export function UserFormDialog({
                         <div className="flex items-center justify-between">
                             <div>
                                 <Label className="text-xs font-semibold">
-                                    Penugasan Peran (Roles)
+                                    {t('users.form.rolesTitle')}
                                 </Label>
                                 <p className="text-[11px] text-muted-foreground">
-                                    Pengguna dapat memiliki lebih dari satu
-                                    peran operasional (cross-role).
+                                    {t('users.form.rolesHint')}
                                 </p>
                             </div>
                             {data.roles.length > 0 && (
@@ -239,7 +242,9 @@ export function UserFormDialog({
                                     variant="secondary"
                                     className="text-[11px]"
                                 >
-                                    {data.roles.length} peran dipilih
+                                    {t('users.form.selectedRolesCount', {
+                                        count: data.roles.length,
+                                    })}
                                 </Badge>
                             )}
                         </div>
@@ -249,13 +254,10 @@ export function UserFormDialog({
                                 <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" />
                                 <div>
                                     <div className="font-semibold text-primary">
-                                        Role Super Administrator Aktif
+                                        {t('users.form.superAdminActiveTitle')}
                                     </div>
                                     <p className="text-[11px] text-muted-foreground">
-                                        Akun ini secara otomatis memiliki akses
-                                        penuh tanpa batasan ke seluruh menu,
-                                        tindakan, serta unit pelayanan di rumah
-                                        sakit (bypass otorisasi global).
+                                        {t('users.form.superAdminActiveDesc')}
                                     </p>
                                 </div>
                             </div>
@@ -298,7 +300,9 @@ export function UserFormDialog({
                                                         variant="default"
                                                         className="h-4 px-1 text-[9px]"
                                                     >
-                                                        Global
+                                                        {t(
+                                                            'users.form.globalBadge',
+                                                        )}
                                                     </Badge>
                                                 )}
                                             </div>
@@ -314,11 +318,10 @@ export function UserFormDialog({
                         <div className="flex items-center justify-between">
                             <div>
                                 <Label className="text-xs font-semibold">
-                                    Unit Pelayanan Terkait (Scoping Akses Data)
+                                    {t('users.form.unitsTitle')}
                                 </Label>
                                 <p className="text-[11px] text-muted-foreground">
-                                    Membatasi data pasien, kunjungan, dan order
-                                    yang dapat diakses staf.
+                                    {t('users.form.unitsHint')}
                                 </p>
                             </div>
                             <Button
@@ -332,12 +335,14 @@ export function UserFormDialog({
                                 availableUnits.length ? (
                                     <>
                                         <Square className="mr-1 size-3" />
-                                        Batal Semua
+                                        {t('users.form.deselectAll')}
                                     </>
                                 ) : (
                                     <>
                                         <CheckSquare className="mr-1 size-3" />
-                                        Pilih Semua ({availableUnits.length})
+                                        {t('users.form.selectAllCount', {
+                                            count: availableUnits.length,
+                                        })}
                                     </>
                                 )}
                             </Button>
@@ -346,11 +351,7 @@ export function UserFormDialog({
                         {data.unit_ids.length === 0 && (
                             <div className="flex items-center gap-2 rounded-md border border-border bg-muted/30 px-3 py-2 text-[11px] text-muted-foreground">
                                 <Info className="size-3.5 shrink-0 text-muted-foreground" />
-                                <span>
-                                    Jika tidak ada unit yang dipilih, staf dapat
-                                    mengakses seluruh unit pelayanan (akses
-                                    lintas fasilitas).
-                                </span>
+                                <span>{t('users.form.noUnitsNotice')}</span>
                             </div>
                         )}
 
@@ -397,18 +398,18 @@ export function UserFormDialog({
                             variant="outline"
                             onClick={() => onOpenChange(false)}
                         >
-                            Batal
+                            {t('users.form.cancel')}
                         </Button>
                         <Button type="submit" disabled={processing}>
                             {processing ? (
                                 <>
                                     <Loader2 className="mr-1.5 size-4 animate-spin" />
-                                    Menyimpan...
+                                    {t('users.form.submitting')}
                                 </>
                             ) : isEdit ? (
-                                'Simpan Perubahan'
+                                t('users.form.saveChanges')
                             ) : (
-                                'Buat Pengguna'
+                                t('users.form.createSubmit')
                             )}
                         </Button>
                     </DialogFooter>

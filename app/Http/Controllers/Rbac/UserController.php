@@ -85,7 +85,7 @@ class UserController extends Controller
             ->withProperties(['name' => $user->name, 'roles' => $validated['roles'] ?? []])
             ->log("Membuat user staf baru: {$user->name} ({$user->email})");
 
-        return redirect()->route('rbac.users.index')->with('success', 'User berhasil ditambahkan.');
+        return redirect()->route('rbac.users.index')->with('success', __('rbac.users.created'));
     }
 
     public function update(UpdateUserRequest $request, User $user): RedirectResponse
@@ -108,7 +108,7 @@ class UserController extends Controller
             if ($user->hasRole('super-admin') && ! in_array('super-admin', $validated['roles'], true)) {
                 $superAdminCount = User::role('super-admin')->count();
                 if ($superAdminCount <= 1) {
-                    return back()->with('error', 'Tidak dapat menghapus role super-admin dari akun super-admin terakhir.');
+                    return back()->with('error', __('rbac.users.errors.last_super_admin'));
                 }
             }
 
@@ -125,7 +125,7 @@ class UserController extends Controller
             ->withProperties(['name' => $user->name, 'roles' => $validated['roles'] ?? []])
             ->log("Memperbarui user staf: {$user->name}");
 
-        return redirect()->route('rbac.users.index')->with('success', 'User berhasil diperbarui.');
+        return redirect()->route('rbac.users.index')->with('success', __('rbac.users.updated'));
     }
 
     public function destroy(Request $request, User $user): RedirectResponse
@@ -133,11 +133,11 @@ class UserController extends Controller
         Gate::authorize('delete', $user);
 
         if ($request->user()?->id === $user->id) {
-            abort(403, 'Tidak dapat menghapus akun sendiri.');
+            abort(403, __('rbac.users.errors.delete_self'));
         }
 
         if ($user->hasRole('super-admin')) {
-            abort(403, 'Tidak dapat menghapus akun super administrator.');
+            abort(403, __('rbac.users.errors.delete_super_admin'));
         }
 
         $userName = $user->name;
@@ -149,6 +149,6 @@ class UserController extends Controller
             ->causedBy($request->user())
             ->log("Menghapus user staf: {$userName} ({$userEmail})");
 
-        return redirect()->route('rbac.users.index')->with('success', 'User berhasil dihapus.');
+        return redirect()->route('rbac.users.index')->with('success', __('rbac.users.deleted'));
     }
 }

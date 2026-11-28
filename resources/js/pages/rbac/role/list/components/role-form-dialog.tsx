@@ -2,6 +2,7 @@ import { useForm } from '@inertiajs/react';
 import { Edit2, Key, Loader2 } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { route } from '@/shared/lib/route';
 import { Button } from '@/shared/ui/button';
@@ -25,6 +26,7 @@ type Props = {
 };
 
 export function RoleFormDialog({ role, open, onOpenChange }: Props) {
+    const { t } = useTranslation('rbac');
     const isEdit = Boolean(role);
 
     const { data, setData, post, put, processing, errors, reset } = useForm({
@@ -67,26 +69,28 @@ export function RoleFormDialog({ role, open, onOpenChange }: Props) {
                         {isEdit ? (
                             <>
                                 <Edit2 className="size-5 text-primary" />
-                                Edit Nama Peran (Role)
+                                {t('roles.form.editTitle')}
                             </>
                         ) : (
                             <>
                                 <Key className="size-5 text-primary" />
-                                Tambah Peran (Role) Baru
+                                {t('roles.form.createTitle')}
                             </>
                         )}
                     </DialogTitle>
                     <DialogDescription>
                         {isEdit
-                            ? `Ubah nama pengenal peran "${role?.name}".`
-                            : 'Buat kategori hak akses baru (gunakan huruf kecil dan tanda hubung, contoh: billing-admin).'}
+                            ? t('roles.form.editDescription', {
+                                  name: role?.name ?? '',
+                              })
+                            : t('roles.form.createDescription')}
                     </DialogDescription>
                 </DialogHeader>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="space-y-1.5">
                         <Label htmlFor="role-name">
-                            Nama Role{' '}
+                            {t('roles.form.nameLabel')}{' '}
                             <span className="text-destructive">*</span>
                         </Label>
                         <Input
@@ -95,7 +99,7 @@ export function RoleFormDialog({ role, open, onOpenChange }: Props) {
                             onChange={(e) =>
                                 setData('name', e.target.value.toLowerCase())
                             }
-                            placeholder="contoh: radiologist-assistant"
+                            placeholder={t('roles.form.namePlaceholder')}
                             className="bg-background text-xs"
                             disabled={role?.name === 'super-admin'}
                             required
@@ -113,7 +117,7 @@ export function RoleFormDialog({ role, open, onOpenChange }: Props) {
                             variant="outline"
                             onClick={() => onOpenChange(false)}
                         >
-                            Batal
+                            {t('roles.form.cancel')}
                         </Button>
                         <Button
                             type="submit"
@@ -124,12 +128,12 @@ export function RoleFormDialog({ role, open, onOpenChange }: Props) {
                             {processing ? (
                                 <>
                                     <Loader2 className="mr-1.5 size-4 animate-spin" />
-                                    Menyimpan...
+                                    {t('roles.form.submitting')}
                                 </>
                             ) : isEdit ? (
-                                'Simpan Perubahan'
+                                t('roles.form.saveChanges')
                             ) : (
-                                'Buat Role'
+                                t('roles.form.createSubmit')
                             )}
                         </Button>
                     </DialogFooter>

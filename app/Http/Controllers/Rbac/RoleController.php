@@ -31,15 +31,15 @@ class RoleController extends Controller
         // Group permissions by prefix/domain
         $groupedPermissions = [];
         $domainLabels = [
-            'master-data' => 'Master Data',
-            'registration' => 'Pendaftaran Kunjungan',
-            'medical-record' => 'Rekam Medis (EMR)',
-            'pharmacy' => 'Farmasi & Apotek',
-            'cashier' => 'Kasir & Tagihan',
-            'diagnostics' => 'Penunjang Medis (Lab/Rad)',
-            'inpatient' => 'Rawat Inap',
-            'rbac' => 'RBAC & Akses',
-            'audit' => 'Audit & Log Trail',
+            'master-data' => __('rbac.domains.master-data'),
+            'registration' => __('rbac.domains.registration'),
+            'medical-record' => __('rbac.domains.medical-record'),
+            'pharmacy' => __('rbac.domains.pharmacy'),
+            'cashier' => __('rbac.domains.cashier'),
+            'diagnostics' => __('rbac.domains.diagnostics'),
+            'inpatient' => __('rbac.domains.inpatient'),
+            'rbac' => __('rbac.domains.rbac'),
+            'audit' => __('rbac.domains.audit'),
         ];
 
         foreach ($allPermissions as $perm) {
@@ -87,13 +87,13 @@ class RoleController extends Controller
             ->withProperties(['role' => $role->name, 'permissions' => $validated['permissions'] ?? []])
             ->log("Membuat role baru: {$role->name}");
 
-        return redirect()->route('rbac.roles.index')->with('success', "Role {$role->name} berhasil dibuat.");
+        return redirect()->route('rbac.roles.index')->with('success', __('rbac.roles.created', ['name' => $role->name]));
     }
 
     public function update(UpdateRoleRequest $request, Role $role): RedirectResponse
     {
         if ($role->name === 'super-admin') {
-            return back()->with('error', 'Nama role super-admin tidak dapat diubah.');
+            return back()->with('error', __('rbac.roles.errors.super_admin_rename'));
         }
 
         $validated = $request->validated();
@@ -109,7 +109,7 @@ class RoleController extends Controller
             ->withProperties(['old_name' => $oldName, 'new_name' => $role->name])
             ->log("Mengubah nama role dari {$oldName} menjadi {$role->name}");
 
-        return redirect()->route('rbac.roles.index')->with('success', "Role {$role->name} berhasil diperbarui.");
+        return redirect()->route('rbac.roles.index')->with('success', __('rbac.roles.updated', ['name' => $role->name]));
     }
 
     public function updatePermissions(UpdateRolePermissionsRequest $request, Role $role): RedirectResponse
@@ -117,7 +117,7 @@ class RoleController extends Controller
         $validated = $request->validated();
 
         if ($role->name === 'super-admin') {
-            return back()->with('error', 'Hak akses super-admin tidak dapat diubah.');
+            return back()->with('error', __('rbac.roles.errors.super_admin_permissions'));
         }
 
         $role->syncPermissions($validated['permissions']);
@@ -128,6 +128,6 @@ class RoleController extends Controller
             ->withProperties(['role' => $role->name, 'permission_count' => count($validated['permissions'])])
             ->log("Memperbarui permissions untuk role {$role->name}");
 
-        return redirect()->route('rbac.roles.index')->with('success', "Hak akses role {$role->name} berhasil diperbarui.");
+        return redirect()->route('rbac.roles.index')->with('success', __('rbac.roles.permissions_updated', ['name' => $role->name]));
     }
 }

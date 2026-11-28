@@ -6,8 +6,8 @@
       "_createLucideIcon-BT2KQa3H.js"
     ]
   },
-  "_addendum-dialog-Vt1WIzYb.js": {
-    "file": "assets/addendum-dialog-Vt1WIzYb.js",
+  "_addendum-dialog-BbaA2fm9.js": {
+    "file": "assets/addendum-dialog-BbaA2fm9.js",
     "name": "addendum-dialog",
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
@@ -16,13 +16,13 @@
       "_plus-DBnwe9zN.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_input-DJ8oYM64.js",
       "_textarea-CxlppQK4.js"
     ]
   },
-  "_admission-status-badge-BFRdIsMx.js": {
-    "file": "assets/admission-status-badge-BFRdIsMx.js",
+  "_admission-status-badge-DxQgacWa.js": {
+    "file": "assets/admission-status-badge-DxQgacWa.js",
     "name": "admission-status-badge",
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
@@ -76,8 +76,8 @@
       "_createLucideIcon-BT2KQa3H.js"
     ]
   },
-  "_bed-status-badge-cJZzqRr6.js": {
-    "file": "assets/bed-status-badge-cJZzqRr6.js",
+  "_bed-status-badge-cP84gO98.js": {
+    "file": "assets/bed-status-badge-cP84gO98.js",
     "name": "bed-status-badge",
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
@@ -88,11 +88,12 @@
       "_badge-D0FF5eUD.js"
     ]
   },
-  "_break-glass-status-badge-Bo5S7VEl.js": {
-    "file": "assets/break-glass-status-badge-Bo5S7VEl.js",
+  "_break-glass-status-badge-BdXHlBV3.js": {
+    "file": "assets/break-glass-status-badge-BdXHlBV3.js",
     "name": "break-glass-status-badge",
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
+      "_useTranslation-BD1tjhNg.js",
       "_circle-check-DjFm8WaW.js",
       "_circle-x-DMoq8x9R.js",
       "_clock-8wVc2Tv8.js",
@@ -107,8 +108,8 @@
       "_createLucideIcon-BT2KQa3H.js"
     ]
   },
-  "_can-Bd2h1Tq2.js": {
-    "file": "assets/can-Bd2h1Tq2.js",
+  "_can-CvXu590-.js": {
+    "file": "assets/can-CvXu590-.js",
     "name": "can",
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
@@ -123,8 +124,8 @@
       "_dist-wxbqfqV1.js"
     ]
   },
-  "_checkbox-CgxrbJ50.js": {
-    "file": "assets/checkbox-CgxrbJ50.js",
+  "_checkbox-Dd0EBzKT.js": {
+    "file": "assets/checkbox-Dd0EBzKT.js",
     "name": "checkbox",
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
@@ -177,8 +178,8 @@
       "_createLucideIcon-BT2KQa3H.js"
     ]
   },
-  "_combobox-LmtLfzir.js": {
-    "file": "assets/combobox-LmtLfzir.js",
+  "_combobox-DHLOlA06.js": {
+    "file": "assets/combobox-DHLOlA06.js",
     "name": "combobox",
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
@@ -212,8 +213,8 @@
       "_dist-wxbqfqV1.js"
     ]
   },
-  "_dashboard-bed-occupancy-card-BqWTnqfD.js": {
-    "file": "assets/dashboard-bed-occupancy-card-BqWTnqfD.js",
+  "_dashboard-bed-occupancy-card-DhNSzWCQ.js": {
+    "file": "assets/dashboard-bed-occupancy-card-DhNSzWCQ.js",
     "name": "dashboard-bed-occupancy-card",
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
@@ -224,8 +225,8 @@
       "_card-C6Q1Pga8.js"
     ]
   },
-  "_dashboard-doctor-schedule-card-BlzVBQTZ.js": {
-    "file": "assets/dashboard-doctor-schedule-card-BlzVBQTZ.js",
+  "_dashboard-doctor-schedule-card-COXLVQtO.js": {
+    "file": "assets/dashboard-doctor-schedule-card-COXLVQtO.js",
     "name": "dashboard-doctor-schedule-card",
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
@@ -247,8 +248,8 @@
       "_table-ypeXsDCF.js"
     ]
   },
-  "_dialog-pMRJc2nK.js": {
-    "file": "assets/dialog-pMRJc2nK.js",
+  "_dialog-B70NNg61.js": {
+    "file": "assets/dialog-B70NNg61.js",
     "name": "dialog",
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
@@ -355,8 +356,8 @@
       "_badge-D0FF5eUD.js"
     ]
   },
-  "_error-page-DrmNjAuP.js": {
-    "file": "assets/error-page-DrmNjAuP.js",
+  "_error-page-YQB883Dt.js": {
+    "file": "assets/error-page-YQB883Dt.js",
     "name": "error-page",
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
@@ -390,8 +391,8 @@
       "_createLucideIcon-BT2KQa3H.js"
     ]
   },
-  "_filter-popover-DREvQCtd.js": {
-    "file": "assets/filter-popover-DREvQCtd.js",
+  "_filter-popover-C639K0vm.js": {
+    "file": "assets/filter-popover-C639K0vm.js",
     "name": "filter-popover",
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
@@ -550,8 +551,8 @@
       "_createLucideIcon-BT2KQa3H.js"
     ]
   },
-  "_pagination-DM4atPfw.js": {
-    "file": "assets/pagination-DM4atPfw.js",
+  "_pagination-spCd9Krw.js": {
+    "file": "assets/pagination-spCd9Krw.js",
     "name": "pagination",
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
@@ -561,8 +562,8 @@
       "resources/js/app.tsx"
     ]
   },
-  "_patient-merge-dialog-BnhqSv0e.js": {
-    "file": "assets/patient-merge-dialog-BnhqSv0e.js",
+  "_patient-merge-dialog-Dg8ZS5mg.js": {
+    "file": "assets/patient-merge-dialog-Dg8ZS5mg.js",
     "name": "patient-merge-dialog",
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
@@ -572,33 +573,33 @@
       "_triangle-alert-DDGioDfc.js",
       "resources/js/app.tsx",
       "_badge-D0FF5eUD.js",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_card-C6Q1Pga8.js",
       "_textarea-CxlppQK4.js",
-      "_can-Bd2h1Tq2.js",
+      "_can-CvXu590-.js",
       "_form-field-DXcUIEyw.js",
-      "_patient-picker-CXGdxxSb.js"
+      "_patient-picker-CK84dFtw.js"
     ]
   },
-  "_patient-picker-CXGdxxSb.js": {
-    "file": "assets/patient-picker-CXGdxxSb.js",
+  "_patient-picker-CK84dFtw.js": {
+    "file": "assets/patient-picker-CK84dFtw.js",
     "name": "patient-picker",
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_loader-circle-CZPSwGqW.js",
       "_plus-DBnwe9zN.js",
       "_search-14OANPHz.js",
       "_user-check-CUE-7PQk.js",
       "_user-plus-tBSo8DPo.js",
       "_dist-wxbqfqV1.js",
-      "_checkbox-CgxrbJ50.js",
+      "_checkbox-Dd0EBzKT.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
       "_badge-D0FF5eUD.js",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_input-DJ8oYM64.js",
       "_card-C6Q1Pga8.js",
       "_textarea-CxlppQK4.js",
@@ -633,14 +634,14 @@
       "_createLucideIcon-BT2KQa3H.js"
     ]
   },
-  "_prescription-items-editor-ExQxqM8J.js": {
-    "file": "assets/prescription-items-editor-ExQxqM8J.js",
+  "_prescription-items-editor-eQ2JHqff.js": {
+    "file": "assets/prescription-items-editor-eQ2JHqff.js",
     "name": "prescription-items-editor",
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
       "_useTranslation-BD1tjhNg.js",
       "_createLucideIcon-BT2KQa3H.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_plus-DBnwe9zN.js",
       "_trash-2-DHKGceaK.js",
       "_triangle-alert-DDGioDfc.js",
@@ -649,19 +650,11 @@
       "_format-POpf5dP_.js",
       "_badge-D0FF5eUD.js",
       "_input-DJ8oYM64.js",
-      "_combobox-LmtLfzir.js"
+      "_combobox-DHLOlA06.js"
     ]
   },
-  "_prescription-status-badge-CKHkQtlV.js": {
-    "file": "assets/prescription-status-badge-CKHkQtlV.js",
-    "name": "prescription-status-badge",
-    "imports": [
-      "_jsx-runtime-CjTjEmbm.js",
-      "_prescription-status-badge-Dp1iL5X5.js"
-    ]
-  },
-  "_prescription-status-badge-Dp1iL5X5.js": {
-    "file": "assets/prescription-status-badge-Dp1iL5X5.js",
+  "_prescription-status-badge-1OmkjpcZ.js": {
+    "file": "assets/prescription-status-badge-1OmkjpcZ.js",
     "name": "prescription-status-badge",
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
@@ -670,6 +663,14 @@
       "_clock-8wVc2Tv8.js",
       "resources/js/app.tsx",
       "_badge-D0FF5eUD.js"
+    ]
+  },
+  "_prescription-status-badge-aYQdeVXM.js": {
+    "file": "assets/prescription-status-badge-aYQdeVXM.js",
+    "name": "prescription-status-badge",
+    "imports": [
+      "_jsx-runtime-CjTjEmbm.js",
+      "_prescription-status-badge-1OmkjpcZ.js"
     ]
   },
   "_printer-DwaV1acq.js": {
@@ -683,8 +684,8 @@
     "file": "assets/product-BqKNiSdJ.js",
     "name": "product"
   },
-  "_product-category-dialog-BvoCSXL9.js": {
-    "file": "assets/product-category-dialog-BvoCSXL9.js",
+  "_product-category-dialog-BVQbtiWM.js": {
+    "file": "assets/product-category-dialog-BVQbtiWM.js",
     "name": "product-category-dialog",
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
@@ -694,7 +695,7 @@
       "_trash-2-DHKGceaK.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_input-DJ8oYM64.js",
       "_textarea-CxlppQK4.js"
     ]
@@ -734,8 +735,8 @@
       "_createLucideIcon-BT2KQa3H.js"
     ]
   },
-  "_select-CAU1zOF1.js": {
-    "file": "assets/select-CAU1zOF1.js",
+  "_select-DsCeF0F1.js": {
+    "file": "assets/select-DsCeF0F1.js",
     "name": "select",
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
@@ -752,8 +753,8 @@
       "resources/js/app.tsx"
     ]
   },
-  "_selected-patient-card-95ARq7Dz.js": {
-    "file": "assets/selected-patient-card-95ARq7Dz.js",
+  "_selected-patient-card-yclHh5vS.js": {
+    "file": "assets/selected-patient-card-yclHh5vS.js",
     "name": "selected-patient-card",
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
@@ -987,7 +988,7 @@
     ]
   },
   "resources/js/app.tsx": {
-    "file": "assets/app-BHKnHYBP.js",
+    "file": "assets/app-Ab5AOYJW.js",
     "name": "app",
     "src": "resources/js/app.tsx",
     "isEntry": true,
@@ -1029,8 +1030,8 @@
       "resources/js/pages/cashier/invoice/show/index.tsx",
       "resources/js/pages/dashboard/components/dashboard-action-feed.tsx",
       "_dashboard-alerts-Dlf0HPTc.js",
-      "_dashboard-bed-occupancy-card-BqWTnqfD.js",
-      "_dashboard-doctor-schedule-card-BlzVBQTZ.js",
+      "_dashboard-bed-occupancy-card-DhNSzWCQ.js",
+      "_dashboard-doctor-schedule-card-COXLVQtO.js",
       "resources/js/pages/dashboard/components/dashboard-facility-snapshot.tsx",
       "resources/js/pages/dashboard/components/dashboard-financial-summary-table.tsx",
       "resources/js/pages/dashboard/components/dashboard-header.tsx",
@@ -1050,7 +1051,7 @@
       "resources/js/pages/inpatient/admission/list/components/admission-columns.tsx",
       "resources/js/pages/inpatient/admission/list/components/admission-filters.tsx",
       "resources/js/pages/inpatient/admission/list/components/admission-statistics.tsx",
-      "_admission-status-badge-BFRdIsMx.js",
+      "_admission-status-badge-DxQgacWa.js",
       "resources/js/pages/inpatient/admission/list/components/new-admission-dialog.tsx",
       "resources/js/pages/inpatient/admission/list/index.tsx",
       "resources/js/pages/inpatient/admission/show/components/daily-note-dialog.tsx",
@@ -1060,7 +1061,7 @@
       "resources/js/pages/inpatient/bed/list/components/bed-columns.tsx",
       "resources/js/pages/inpatient/bed/list/components/bed-filters.tsx",
       "resources/js/pages/inpatient/bed/list/components/bed-statistics.tsx",
-      "_bed-status-badge-cJZzqRr6.js",
+      "_bed-status-badge-cP84gO98.js",
       "resources/js/pages/inpatient/bed/list/components/new-bed-dialog.tsx",
       "resources/js/pages/inpatient/bed/list/index.tsx",
       "resources/js/pages/inventory/components/stock-move-dialog.tsx",
@@ -1102,13 +1103,13 @@
       "resources/js/pages/master-data/home/index.tsx",
       "resources/js/pages/master-data/patient/components/patient-filters.tsx",
       "resources/js/pages/master-data/patient/components/patient-form.tsx",
-      "_patient-merge-dialog-BnhqSv0e.js",
+      "_patient-merge-dialog-Dg8ZS5mg.js",
       "resources/js/pages/master-data/patient/create/index.tsx",
       "resources/js/pages/master-data/patient/edit/index.tsx",
       "resources/js/pages/master-data/patient/list/components/patient-columns.tsx",
       "resources/js/pages/master-data/patient/list/components/patient-form-dialog.tsx",
       "resources/js/pages/master-data/patient/list/index.tsx",
-      "_product-category-dialog-BvoCSXL9.js",
+      "_product-category-dialog-BVQbtiWM.js",
       "resources/js/pages/master-data/product/components/product-filters.tsx",
       "resources/js/pages/master-data/product/components/product-form.tsx",
       "resources/js/pages/master-data/product/create/index.tsx",
@@ -1136,7 +1137,7 @@
       "resources/js/pages/master-data/unit/list/components/unit-columns.tsx",
       "resources/js/pages/master-data/unit/list/components/unit-form-dialog.tsx",
       "resources/js/pages/master-data/unit/list/index.tsx",
-      "_addendum-dialog-Vt1WIzYb.js",
+      "_addendum-dialog-BbaA2fm9.js",
       "resources/js/pages/medical-record/encounter/components/assessment-form.tsx",
       "resources/js/pages/medical-record/encounter/components/diagnosis-editor.tsx",
       "resources/js/pages/medical-record/encounter/components/patient-context-bar.tsx",
@@ -1152,7 +1153,7 @@
       "resources/js/pages/medical-record/report/create/index.tsx",
       "resources/js/pages/medical-record/report/list/index.tsx",
       "resources/js/pages/medical-record/report/show/index.tsx",
-      "_prescription-status-badge-CKHkQtlV.js",
+      "_prescription-status-badge-aYQdeVXM.js",
       "resources/js/pages/pharmacy/prescription/list/components/create-prescription-dialog.tsx",
       "resources/js/pages/pharmacy/prescription/list/components/prescription-columns.tsx",
       "resources/js/pages/pharmacy/prescription/list/components/prescription-filters.tsx",
@@ -1163,7 +1164,7 @@
       "resources/js/pages/rbac/break-glass/list/components/break-glass-filters.tsx",
       "resources/js/pages/rbac/break-glass/list/components/break-glass-review-dialog.tsx",
       "resources/js/pages/rbac/break-glass/list/components/break-glass-statistics.tsx",
-      "_break-glass-status-badge-Bo5S7VEl.js",
+      "_break-glass-status-badge-BdXHlBV3.js",
       "resources/js/pages/rbac/break-glass/list/index.tsx",
       "resources/js/pages/rbac/role/list/components/role-columns.tsx",
       "resources/js/pages/rbac/role/list/components/role-form-dialog.tsx",
@@ -1177,7 +1178,7 @@
       "resources/js/pages/rbac/user/list/index.tsx",
       "resources/js/pages/registration/home/index.tsx",
       "resources/js/pages/registration/visit/create/components/encounter-form.tsx",
-      "_selected-patient-card-95ARq7Dz.js",
+      "_selected-patient-card-yclHh5vS.js",
       "resources/js/pages/registration/visit/create/index.tsx",
       "resources/js/pages/registration/visit/list/components/encounter-columns.tsx",
       "resources/js/pages/registration/visit/list/components/encounter-filters.tsx",
@@ -1196,7 +1197,7 @@
     ]
   },
   "resources/js/pages/audit/log/list/components/log-columns.tsx": {
-    "file": "assets/log-columns-BJO6IBXR.js",
+    "file": "assets/log-columns-C67jvWX-.js",
     "name": "log-columns",
     "src": "resources/js/pages/audit/log/list/components/log-columns.tsx",
     "isDynamicEntry": true,
@@ -1210,53 +1211,56 @@
     ]
   },
   "resources/js/pages/audit/log/list/components/log-detail-dialog.tsx": {
-    "file": "assets/log-detail-dialog-DoMjxpUc.js",
+    "file": "assets/log-detail-dialog-BiliyIDZ.js",
     "name": "log-detail-dialog",
     "src": "resources/js/pages/audit/log/list/components/log-detail-dialog.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
+      "_useTranslation-BD1tjhNg.js",
       "resources/js/app.tsx",
       "_format-POpf5dP_.js",
-      "_dialog-pMRJc2nK.js"
+      "_dialog-B70NNg61.js"
     ]
   },
   "resources/js/pages/audit/log/list/components/log-filters.tsx": {
-    "file": "assets/log-filters-DwUd2VUi.js",
+    "file": "assets/log-filters-BIuAXbR7.js",
     "name": "log-filters",
     "src": "resources/js/pages/audit/log/list/components/log-filters.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
-      "_select-CAU1zOF1.js",
+      "_useTranslation-BD1tjhNg.js",
+      "_select-DsCeF0F1.js",
       "_search-14OANPHz.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_filter-popover-DREvQCtd.js",
+      "_filter-popover-C639K0vm.js",
       "_table-toolbar-iqS4pwNT.js",
       "_input-DJ8oYM64.js"
     ]
   },
   "resources/js/pages/audit/log/list/index.tsx": {
-    "file": "assets/list-Co2fj9ko.js",
+    "file": "assets/list-CoyFfWRX.js",
     "name": "list",
     "src": "resources/js/pages/audit/log/list/index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
+      "_useTranslation-BD1tjhNg.js",
       "_user-check-CUE-7PQk.js",
       "resources/js/app.tsx",
       "resources/js/pages/audit/log/list/components/log-columns.tsx",
       "resources/js/pages/audit/log/list/components/log-detail-dialog.tsx",
       "resources/js/pages/audit/log/list/components/log-filters.tsx",
       "_data-table-2NuFLN1c.js",
-      "_pagination-DM4atPfw.js"
+      "_pagination-spCd9Krw.js"
     ]
   },
   "resources/js/pages/audit/patient-access/list/components/patient-access-columns.tsx": {
-    "file": "assets/patient-access-columns-CJT-iNYB.js",
+    "file": "assets/patient-access-columns-3MihiBlS.js",
     "name": "patient-access-columns",
     "src": "resources/js/pages/audit/patient-access/list/components/patient-access-columns.tsx",
     "isDynamicEntry": true,
@@ -1267,40 +1271,42 @@
     ]
   },
   "resources/js/pages/audit/patient-access/list/components/patient-access-filters.tsx": {
-    "file": "assets/patient-access-filters-qZx-Lkfy.js",
+    "file": "assets/patient-access-filters-Dj_jBIIt.js",
     "name": "patient-access-filters",
     "src": "resources/js/pages/audit/patient-access/list/components/patient-access-filters.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
-      "_select-CAU1zOF1.js",
+      "_useTranslation-BD1tjhNg.js",
+      "_select-DsCeF0F1.js",
       "_search-14OANPHz.js",
       "_user-check-CUE-7PQk.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_filter-popover-DREvQCtd.js",
+      "_filter-popover-C639K0vm.js",
       "_table-toolbar-iqS4pwNT.js",
       "_input-DJ8oYM64.js"
     ]
   },
   "resources/js/pages/audit/patient-access/list/index.tsx": {
-    "file": "assets/list-DgYUO3fF.js",
+    "file": "assets/list-BgRZiMH6.js",
     "name": "list",
     "src": "resources/js/pages/audit/patient-access/list/index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
+      "_useTranslation-BD1tjhNg.js",
       "resources/js/app.tsx",
       "_data-table-2NuFLN1c.js",
-      "_pagination-DM4atPfw.js",
+      "_pagination-spCd9Krw.js",
       "resources/js/pages/audit/patient-access/list/components/patient-access-columns.tsx",
       "resources/js/pages/audit/patient-access/list/components/patient-access-filters.tsx"
     ]
   },
   "resources/js/pages/auth/forgot-password/index.tsx": {
-    "file": "assets/forgot-password-6KmGk-C5.js",
+    "file": "assets/forgot-password-CCiXUpIP.js",
     "name": "forgot-password",
     "src": "resources/js/pages/auth/forgot-password/index.tsx",
     "isDynamicEntry": true,
@@ -1317,7 +1323,7 @@
     ]
   },
   "resources/js/pages/auth/login/index.tsx": {
-    "file": "assets/login-X4jmxAE6.js",
+    "file": "assets/login-sLToyFwi.js",
     "name": "login",
     "src": "resources/js/pages/auth/login/index.tsx",
     "isDynamicEntry": true,
@@ -1325,7 +1331,7 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_checkbox-CgxrbJ50.js",
+      "_checkbox-Dd0EBzKT.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
       "_input-DJ8oYM64.js",
@@ -1333,7 +1339,7 @@
     ]
   },
   "resources/js/pages/auth/reset-password/index.tsx": {
-    "file": "assets/reset-password-BXc3AnOY.js",
+    "file": "assets/reset-password-Did8Tkq9.js",
     "name": "reset-password",
     "src": "resources/js/pages/auth/reset-password/index.tsx",
     "isDynamicEntry": true,
@@ -1350,7 +1356,7 @@
     ]
   },
   "resources/js/pages/cashier/invoice/components/payment-dialog.tsx": {
-    "file": "assets/payment-dialog-D_gPV9wH.js",
+    "file": "assets/payment-dialog-kDimNf0M.js",
     "name": "payment-dialog",
     "src": "resources/js/pages/cashier/invoice/components/payment-dialog.tsx",
     "isDynamicEntry": true,
@@ -1358,18 +1364,18 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_circle-check-DjFm8WaW.js",
       "_wallet-yWSKBJSh.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
       "_format-POpf5dP_.js",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_input-DJ8oYM64.js"
     ]
   },
   "resources/js/pages/cashier/invoice/list/components/invoice-columns.tsx": {
-    "file": "assets/invoice-columns-BRo4Kk-p.js",
+    "file": "assets/invoice-columns-91sjQXpn.js",
     "name": "invoice-columns",
     "src": "resources/js/pages/cashier/invoice/list/components/invoice-columns.tsx",
     "isDynamicEntry": true,
@@ -1385,7 +1391,7 @@
     ]
   },
   "resources/js/pages/cashier/invoice/list/components/invoice-filters.tsx": {
-    "file": "assets/invoice-filters-BKuiyIKH.js",
+    "file": "assets/invoice-filters-B1asZuTW.js",
     "name": "invoice-filters",
     "src": "resources/js/pages/cashier/invoice/list/components/invoice-filters.tsx",
     "isDynamicEntry": true,
@@ -1393,17 +1399,17 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_search-14OANPHz.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_filter-popover-DREvQCtd.js",
+      "_filter-popover-C639K0vm.js",
       "_table-toolbar-iqS4pwNT.js",
       "_input-DJ8oYM64.js"
     ]
   },
   "resources/js/pages/cashier/invoice/list/components/invoice-statistics.tsx": {
-    "file": "assets/invoice-statistics-FGXB_ZZZ.js",
+    "file": "assets/invoice-statistics-De96ps1C.js",
     "name": "invoice-statistics",
     "src": "resources/js/pages/cashier/invoice/list/components/invoice-statistics.tsx",
     "isDynamicEntry": true,
@@ -1419,7 +1425,7 @@
     ]
   },
   "resources/js/pages/cashier/invoice/list/index.tsx": {
-    "file": "assets/list-N603nQOg.js",
+    "file": "assets/list-B-Etad9Z.js",
     "name": "list",
     "src": "resources/js/pages/cashier/invoice/list/index.tsx",
     "isDynamicEntry": true,
@@ -1428,7 +1434,7 @@
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
       "_data-table-2NuFLN1c.js",
-      "_pagination-DM4atPfw.js",
+      "_pagination-spCd9Krw.js",
       "resources/js/pages/cashier/invoice/components/payment-dialog.tsx",
       "resources/js/pages/cashier/invoice/list/components/invoice-columns.tsx",
       "resources/js/pages/cashier/invoice/list/components/invoice-filters.tsx",
@@ -1449,7 +1455,7 @@
     ]
   },
   "resources/js/pages/cashier/invoice/payment/components/payment-table.tsx": {
-    "file": "assets/payment-table-LZlN3dUW.js",
+    "file": "assets/payment-table-8DsCygBg.js",
     "name": "payment-table",
     "src": "resources/js/pages/cashier/invoice/payment/components/payment-table.tsx",
     "isDynamicEntry": true,
@@ -1465,7 +1471,7 @@
     ]
   },
   "resources/js/pages/cashier/invoice/payment/index.tsx": {
-    "file": "assets/payment-CAJGwYF_.js",
+    "file": "assets/payment-C2QJZy7F.js",
     "name": "payment",
     "src": "resources/js/pages/cashier/invoice/payment/index.tsx",
     "isDynamicEntry": true,
@@ -1482,7 +1488,7 @@
     ]
   },
   "resources/js/pages/cashier/invoice/show/components/void-invoice-dialog.tsx": {
-    "file": "assets/void-invoice-dialog-BuBBaoYL.js",
+    "file": "assets/void-invoice-dialog-BC7oR7SF.js",
     "name": "void-invoice-dialog",
     "src": "resources/js/pages/cashier/invoice/show/components/void-invoice-dialog.tsx",
     "isDynamicEntry": true,
@@ -1492,12 +1498,12 @@
       "_useTranslation-BD1tjhNg.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_textarea-CxlppQK4.js"
     ]
   },
   "resources/js/pages/cashier/invoice/show/index.tsx": {
-    "file": "assets/show-9bqFwaHi.js",
+    "file": "assets/show-omq9C0In.js",
     "name": "show",
     "src": "resources/js/pages/cashier/invoice/show/index.tsx",
     "isDynamicEntry": true,
@@ -1520,7 +1526,7 @@
     ]
   },
   "resources/js/pages/dashboard/components/dashboard-action-feed.tsx": {
-    "file": "assets/dashboard-action-feed-DXfzIqEa.js",
+    "file": "assets/dashboard-action-feed-FkQcN9YO.js",
     "name": "dashboard-action-feed",
     "src": "resources/js/pages/dashboard/components/dashboard-action-feed.tsx",
     "isDynamicEntry": true,
@@ -1540,19 +1546,19 @@
     ]
   },
   "resources/js/pages/dashboard/components/dashboard-facility-snapshot.tsx": {
-    "file": "assets/dashboard-facility-snapshot-ayRpH6SK.js",
+    "file": "assets/dashboard-facility-snapshot-C7JmuO9I.js",
     "name": "dashboard-facility-snapshot",
     "src": "resources/js/pages/dashboard/components/dashboard-facility-snapshot.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
       "_dashboard-alerts-Dlf0HPTc.js",
-      "_dashboard-bed-occupancy-card-BqWTnqfD.js",
-      "_dashboard-doctor-schedule-card-BlzVBQTZ.js"
+      "_dashboard-bed-occupancy-card-DhNSzWCQ.js",
+      "_dashboard-doctor-schedule-card-COXLVQtO.js"
     ]
   },
   "resources/js/pages/dashboard/components/dashboard-financial-summary-table.tsx": {
-    "file": "assets/dashboard-financial-summary-table-Cw_qyCuv.js",
+    "file": "assets/dashboard-financial-summary-table-BreCdnjl.js",
     "name": "dashboard-financial-summary-table",
     "src": "resources/js/pages/dashboard/components/dashboard-financial-summary-table.tsx",
     "isDynamicEntry": true,
@@ -1569,7 +1575,7 @@
     ]
   },
   "resources/js/pages/dashboard/components/dashboard-header.tsx": {
-    "file": "assets/dashboard-header-B_95cRvr.js",
+    "file": "assets/dashboard-header-DGBPfV1u.js",
     "name": "dashboard-header",
     "src": "resources/js/pages/dashboard/components/dashboard-header.tsx",
     "isDynamicEntry": true,
@@ -1584,7 +1590,7 @@
     ]
   },
   "resources/js/pages/dashboard/components/dashboard-pipeline-bar.tsx": {
-    "file": "assets/dashboard-pipeline-bar-D9H6oOTD.js",
+    "file": "assets/dashboard-pipeline-bar-Ba52A9EL.js",
     "name": "dashboard-pipeline-bar",
     "src": "resources/js/pages/dashboard/components/dashboard-pipeline-bar.tsx",
     "isDynamicEntry": true,
@@ -1599,7 +1605,7 @@
     ]
   },
   "resources/js/pages/dashboard/components/dashboard-unit-queue-table.tsx": {
-    "file": "assets/dashboard-unit-queue-table-AIiKqiiQ.js",
+    "file": "assets/dashboard-unit-queue-table-D8aOB72a.js",
     "name": "dashboard-unit-queue-table",
     "src": "resources/js/pages/dashboard/components/dashboard-unit-queue-table.tsx",
     "isDynamicEntry": true,
@@ -1615,7 +1621,7 @@
     ]
   },
   "resources/js/pages/dashboard/index.tsx": {
-    "file": "assets/dashboard-BwW_H57M.js",
+    "file": "assets/dashboard-D8LAvN-b.js",
     "name": "dashboard",
     "src": "resources/js/pages/dashboard/index.tsx",
     "isDynamicEntry": true,
@@ -1632,7 +1638,7 @@
     ]
   },
   "resources/js/pages/diagnostics/order/list/components/order-columns.tsx": {
-    "file": "assets/order-columns-C2ChCk_9.js",
+    "file": "assets/order-columns-BdfRTYcu.js",
     "name": "order-columns",
     "src": "resources/js/pages/diagnostics/order/list/components/order-columns.tsx",
     "isDynamicEntry": true,
@@ -1647,7 +1653,7 @@
     ]
   },
   "resources/js/pages/diagnostics/order/list/components/order-filters.tsx": {
-    "file": "assets/order-filters-mtenD0db.js",
+    "file": "assets/order-filters-HHWADsis.js",
     "name": "order-filters",
     "src": "resources/js/pages/diagnostics/order/list/components/order-filters.tsx",
     "isDynamicEntry": true,
@@ -1655,12 +1661,12 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_microscope-C0KsrkCw.js",
       "_search-14OANPHz.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_filter-popover-DREvQCtd.js",
+      "_filter-popover-C639K0vm.js",
       "_table-toolbar-iqS4pwNT.js",
       "_input-DJ8oYM64.js"
     ]
@@ -1681,7 +1687,7 @@
     ]
   },
   "resources/js/pages/diagnostics/order/list/index.tsx": {
-    "file": "assets/list-RJK6JaId.js",
+    "file": "assets/list-DcC6U2k2.js",
     "name": "list",
     "src": "resources/js/pages/diagnostics/order/list/index.tsx",
     "isDynamicEntry": true,
@@ -1690,14 +1696,14 @@
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
       "_data-table-2NuFLN1c.js",
-      "_pagination-DM4atPfw.js",
+      "_pagination-spCd9Krw.js",
       "resources/js/pages/diagnostics/order/list/components/order-columns.tsx",
       "resources/js/pages/diagnostics/order/list/components/order-filters.tsx",
       "resources/js/pages/diagnostics/order/list/components/order-statistics.tsx"
     ]
   },
   "resources/js/pages/diagnostics/order/show/components/input-result-dialog.tsx": {
-    "file": "assets/input-result-dialog-CGU1WCIP.js",
+    "file": "assets/input-result-dialog-D61iJ0Bs.js",
     "name": "input-result-dialog",
     "src": "resources/js/pages/diagnostics/order/show/components/input-result-dialog.tsx",
     "isDynamicEntry": true,
@@ -1705,19 +1711,19 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_circle-check-DjFm8WaW.js",
       "_triangle-alert-DDGioDfc.js",
-      "_checkbox-CgxrbJ50.js",
+      "_checkbox-Dd0EBzKT.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_input-DJ8oYM64.js",
       "_textarea-CxlppQK4.js"
     ]
   },
   "resources/js/pages/diagnostics/order/show/index.tsx": {
-    "file": "assets/show-DyJwFC91.js",
+    "file": "assets/show-D3JiDew7.js",
     "name": "show",
     "src": "resources/js/pages/diagnostics/order/show/index.tsx",
     "isDynamicEntry": true,
@@ -1741,40 +1747,40 @@
     ]
   },
   "resources/js/pages/errors/403/index.tsx": {
-    "file": "assets/403-BhGoq8Vs.js",
+    "file": "assets/403-CnxqETA-.js",
     "name": "403",
     "src": "resources/js/pages/errors/403/index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
       "_useTranslation-BD1tjhNg.js",
-      "_error-page-DrmNjAuP.js"
+      "_error-page-YQB883Dt.js"
     ]
   },
   "resources/js/pages/errors/404/index.tsx": {
-    "file": "assets/404-CoSj6yPj.js",
+    "file": "assets/404-Ci3dsiV4.js",
     "name": "404",
     "src": "resources/js/pages/errors/404/index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
       "_useTranslation-BD1tjhNg.js",
-      "_error-page-DrmNjAuP.js"
+      "_error-page-YQB883Dt.js"
     ]
   },
   "resources/js/pages/errors/500/index.tsx": {
-    "file": "assets/500-DsYRE7GO.js",
+    "file": "assets/500-2-zT622O.js",
     "name": "500",
     "src": "resources/js/pages/errors/500/index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
       "_useTranslation-BD1tjhNg.js",
-      "_error-page-DrmNjAuP.js"
+      "_error-page-YQB883Dt.js"
     ]
   },
   "resources/js/pages/inpatient/admission/list/components/admission-columns.tsx": {
-    "file": "assets/admission-columns-DchTZ5Xv.js",
+    "file": "assets/admission-columns-DS2_YTDe.js",
     "name": "admission-columns",
     "src": "resources/js/pages/inpatient/admission/list/components/admission-columns.tsx",
     "isDynamicEntry": true,
@@ -1785,11 +1791,11 @@
       "_eye-q4t6YYT7.js",
       "resources/js/app.tsx",
       "_format-POpf5dP_.js",
-      "_admission-status-badge-BFRdIsMx.js"
+      "_admission-status-badge-DxQgacWa.js"
     ]
   },
   "resources/js/pages/inpatient/admission/list/components/admission-filters.tsx": {
-    "file": "assets/admission-filters--WE5kKKM.js",
+    "file": "assets/admission-filters-DusXA_hX.js",
     "name": "admission-filters",
     "src": "resources/js/pages/inpatient/admission/list/components/admission-filters.tsx",
     "isDynamicEntry": true,
@@ -1797,18 +1803,18 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_hospital-gF-U3Yob.js",
       "_search-14OANPHz.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_filter-popover-DREvQCtd.js",
+      "_filter-popover-C639K0vm.js",
       "_table-toolbar-iqS4pwNT.js",
       "_input-DJ8oYM64.js"
     ]
   },
   "resources/js/pages/inpatient/admission/list/components/admission-statistics.tsx": {
-    "file": "assets/admission-statistics-BmikYFC8.js",
+    "file": "assets/admission-statistics-DQRTp09P.js",
     "name": "admission-statistics",
     "src": "resources/js/pages/inpatient/admission/list/components/admission-statistics.tsx",
     "isDynamicEntry": true,
@@ -1821,7 +1827,7 @@
     ]
   },
   "resources/js/pages/inpatient/admission/list/components/new-admission-dialog.tsx": {
-    "file": "assets/new-admission-dialog-Bexu9KaB.js",
+    "file": "assets/new-admission-dialog-5Y5-RD7A.js",
     "name": "new-admission-dialog",
     "src": "resources/js/pages/inpatient/admission/list/components/new-admission-dialog.tsx",
     "isDynamicEntry": true,
@@ -1829,17 +1835,17 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_hospital-gF-U3Yob.js",
       "_loader-circle-CZPSwGqW.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_textarea-CxlppQK4.js"
     ]
   },
   "resources/js/pages/inpatient/admission/list/index.tsx": {
-    "file": "assets/list-B5BKDRpM.js",
+    "file": "assets/list-DZ6nOi34.js",
     "name": "list",
     "src": "resources/js/pages/inpatient/admission/list/index.tsx",
     "isDynamicEntry": true,
@@ -1850,7 +1856,7 @@
       "_plus-DBnwe9zN.js",
       "resources/js/app.tsx",
       "_data-table-2NuFLN1c.js",
-      "_pagination-DM4atPfw.js",
+      "_pagination-spCd9Krw.js",
       "resources/js/pages/inpatient/admission/list/components/admission-columns.tsx",
       "resources/js/pages/inpatient/admission/list/components/admission-filters.tsx",
       "resources/js/pages/inpatient/admission/list/components/admission-statistics.tsx",
@@ -1858,7 +1864,7 @@
     ]
   },
   "resources/js/pages/inpatient/admission/show/components/daily-note-dialog.tsx": {
-    "file": "assets/daily-note-dialog-BkWZNSfw.js",
+    "file": "assets/daily-note-dialog-Bzg-SEUY.js",
     "name": "daily-note-dialog",
     "src": "resources/js/pages/inpatient/admission/show/components/daily-note-dialog.tsx",
     "isDynamicEntry": true,
@@ -1866,17 +1872,17 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_loader-circle-CZPSwGqW.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_input-DJ8oYM64.js",
       "_textarea-CxlppQK4.js"
     ]
   },
   "resources/js/pages/inpatient/admission/show/components/discharge-dialog.tsx": {
-    "file": "assets/discharge-dialog-C0GnR8P4.js",
+    "file": "assets/discharge-dialog-B-h14KOb.js",
     "name": "discharge-dialog",
     "src": "resources/js/pages/inpatient/admission/show/components/discharge-dialog.tsx",
     "isDynamicEntry": true,
@@ -1887,12 +1893,12 @@
       "_loader-circle-CZPSwGqW.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_textarea-CxlppQK4.js"
     ]
   },
   "resources/js/pages/inpatient/admission/show/components/transfer-bed-dialog.tsx": {
-    "file": "assets/transfer-bed-dialog-R8MRjDHL.js",
+    "file": "assets/transfer-bed-dialog-fw2LuCjZ.js",
     "name": "transfer-bed-dialog",
     "src": "resources/js/pages/inpatient/admission/show/components/transfer-bed-dialog.tsx",
     "isDynamicEntry": true,
@@ -1901,16 +1907,16 @@
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
       "_createLucideIcon-BT2KQa3H.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_loader-circle-CZPSwGqW.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_textarea-CxlppQK4.js"
     ]
   },
   "resources/js/pages/inpatient/admission/show/index.tsx": {
-    "file": "assets/show-SejVDCT4.js",
+    "file": "assets/show-BcCe7uB4.js",
     "name": "show",
     "src": "resources/js/pages/inpatient/admission/show/index.tsx",
     "isDynamicEntry": true,
@@ -1933,7 +1939,7 @@
     ]
   },
   "resources/js/pages/inpatient/bed/list/components/bed-columns.tsx": {
-    "file": "assets/bed-columns-D85jsx1b.js",
+    "file": "assets/bed-columns-DY4WOx7z.js",
     "name": "bed-columns",
     "src": "resources/js/pages/inpatient/bed/list/components/bed-columns.tsx",
     "isDynamicEntry": true,
@@ -1942,11 +1948,11 @@
       "_dist-DP7gv5IG.js",
       "resources/js/app.tsx",
       "_format-POpf5dP_.js",
-      "_bed-status-badge-cJZzqRr6.js"
+      "_bed-status-badge-cP84gO98.js"
     ]
   },
   "resources/js/pages/inpatient/bed/list/components/bed-filters.tsx": {
-    "file": "assets/bed-filters-CctzDguC.js",
+    "file": "assets/bed-filters-swt_qcrS.js",
     "name": "bed-filters",
     "src": "resources/js/pages/inpatient/bed/list/components/bed-filters.tsx",
     "isDynamicEntry": true,
@@ -1954,17 +1960,17 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_search-14OANPHz.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_filter-popover-DREvQCtd.js",
+      "_filter-popover-C639K0vm.js",
       "_table-toolbar-iqS4pwNT.js",
       "_input-DJ8oYM64.js"
     ]
   },
   "resources/js/pages/inpatient/bed/list/components/bed-statistics.tsx": {
-    "file": "assets/bed-statistics-DZSaixVY.js",
+    "file": "assets/bed-statistics-CGrqm0M2.js",
     "name": "bed-statistics",
     "src": "resources/js/pages/inpatient/bed/list/components/bed-statistics.tsx",
     "isDynamicEntry": true,
@@ -1978,7 +1984,7 @@
     ]
   },
   "resources/js/pages/inpatient/bed/list/components/new-bed-dialog.tsx": {
-    "file": "assets/new-bed-dialog-B4zt0f5O.js",
+    "file": "assets/new-bed-dialog-D1OSieLC.js",
     "name": "new-bed-dialog",
     "src": "resources/js/pages/inpatient/bed/list/components/new-bed-dialog.tsx",
     "isDynamicEntry": true,
@@ -1986,17 +1992,17 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_loader-circle-CZPSwGqW.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_input-DJ8oYM64.js",
       "_textarea-CxlppQK4.js"
     ]
   },
   "resources/js/pages/inpatient/bed/list/index.tsx": {
-    "file": "assets/list-BdZj7Ety.js",
+    "file": "assets/list-CIa9VSd1.js",
     "name": "list",
     "src": "resources/js/pages/inpatient/bed/list/index.tsx",
     "isDynamicEntry": true,
@@ -2008,7 +2014,7 @@
       "_plus-DBnwe9zN.js",
       "resources/js/app.tsx",
       "_data-table-2NuFLN1c.js",
-      "_pagination-DM4atPfw.js",
+      "_pagination-spCd9Krw.js",
       "resources/js/pages/inpatient/bed/list/components/bed-columns.tsx",
       "resources/js/pages/inpatient/bed/list/components/bed-filters.tsx",
       "resources/js/pages/inpatient/bed/list/components/bed-statistics.tsx",
@@ -2016,7 +2022,7 @@
     ]
   },
   "resources/js/pages/inventory/components/stock-move-dialog.tsx": {
-    "file": "assets/stock-move-dialog-Cvk9QPTU.js",
+    "file": "assets/stock-move-dialog-CfmsQU3R.js",
     "name": "stock-move-dialog",
     "src": "resources/js/pages/inventory/components/stock-move-dialog.tsx",
     "isDynamicEntry": true,
@@ -2027,20 +2033,20 @@
       "_arrow-down-right-CsJPBMyU.js",
       "_arrow-right-CLYMex39.js",
       "_arrow-up-right-DAYsNNxo.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_loader-circle-CZPSwGqW.js",
       "_sliders-horizontal-COGYZidY.js",
       "_dist-wxbqfqV1.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
       "_badge-D0FF5eUD.js",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_input-DJ8oYM64.js",
       "_textarea-CxlppQK4.js"
     ]
   },
   "resources/js/pages/inventory/move/components/stock-move-table.tsx": {
-    "file": "assets/stock-move-table-Dn2p0l3H.js",
+    "file": "assets/stock-move-table-DLVrpoAF.js",
     "name": "stock-move-table",
     "src": "resources/js/pages/inventory/move/components/stock-move-table.tsx",
     "isDynamicEntry": true,
@@ -2051,7 +2057,7 @@
       "_arrow-down-right-CsJPBMyU.js",
       "_arrow-right-CLYMex39.js",
       "_arrow-up-right-DAYsNNxo.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_plus-DBnwe9zN.js",
       "_rotate-ccw-zwcuPoWe.js",
       "_search-14OANPHz.js",
@@ -2060,16 +2066,16 @@
       "resources/js/app.tsx",
       "_format-POpf5dP_.js",
       "_badge-D0FF5eUD.js",
-      "_filter-popover-DREvQCtd.js",
+      "_filter-popover-C639K0vm.js",
       "_table-toolbar-iqS4pwNT.js",
       "_input-DJ8oYM64.js",
       "_data-table-2NuFLN1c.js",
-      "_pagination-DM4atPfw.js",
-      "_can-Bd2h1Tq2.js"
+      "_pagination-spCd9Krw.js",
+      "_can-CvXu590-.js"
     ]
   },
   "resources/js/pages/inventory/move/index.tsx": {
-    "file": "assets/move-YHkO1BbP.js",
+    "file": "assets/move-Bo_HbEGh.js",
     "name": "move",
     "src": "resources/js/pages/inventory/move/index.tsx",
     "isDynamicEntry": true,
@@ -2087,7 +2093,7 @@
     ]
   },
   "resources/js/pages/inventory/stock/components/new-stock-dialog.tsx": {
-    "file": "assets/new-stock-dialog-DXPmgkof.js",
+    "file": "assets/new-stock-dialog-DaFLgOla.js",
     "name": "new-stock-dialog",
     "src": "resources/js/pages/inventory/stock/components/new-stock-dialog.tsx",
     "isDynamicEntry": true,
@@ -2102,13 +2108,13 @@
       "_dist-wxbqfqV1.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_input-DJ8oYM64.js",
-      "_combobox-LmtLfzir.js"
+      "_combobox-DHLOlA06.js"
     ]
   },
   "resources/js/pages/inventory/stock/components/stock-adjust-dialog.tsx": {
-    "file": "assets/stock-adjust-dialog-C1Ny78-O.js",
+    "file": "assets/stock-adjust-dialog-p8sPQUOc.js",
     "name": "stock-adjust-dialog",
     "src": "resources/js/pages/inventory/stock/components/stock-adjust-dialog.tsx",
     "isDynamicEntry": true,
@@ -2116,17 +2122,17 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
       "_format-POpf5dP_.js",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_input-DJ8oYM64.js",
       "_textarea-CxlppQK4.js"
     ]
   },
   "resources/js/pages/inventory/stock/components/stock-filters.tsx": {
-    "file": "assets/stock-filters-DYg4B-uz.js",
+    "file": "assets/stock-filters-C9OWIgzI.js",
     "name": "stock-filters",
     "src": "resources/js/pages/inventory/stock/components/stock-filters.tsx",
     "isDynamicEntry": true,
@@ -2134,15 +2140,15 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_plus-DBnwe9zN.js",
       "_search-14OANPHz.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_filter-popover-DREvQCtd.js",
+      "_filter-popover-C639K0vm.js",
       "_table-toolbar-iqS4pwNT.js",
       "_input-DJ8oYM64.js",
-      "_can-Bd2h1Tq2.js"
+      "_can-CvXu590-.js"
     ]
   },
   "resources/js/pages/inventory/stock/components/stock-item-columns.tsx": {
@@ -2157,7 +2163,7 @@
     ]
   },
   "resources/js/pages/inventory/stock/components/stock-statistics.tsx": {
-    "file": "assets/stock-statistics-C_LkK4hK.js",
+    "file": "assets/stock-statistics-DcsIDguC.js",
     "name": "stock-statistics",
     "src": "resources/js/pages/inventory/stock/components/stock-statistics.tsx",
     "isDynamicEntry": true,
@@ -2173,7 +2179,7 @@
     ]
   },
   "resources/js/pages/inventory/stock/index.tsx": {
-    "file": "assets/stock-D7Rc2xz3.js",
+    "file": "assets/stock-Bc36PCGx.js",
     "name": "stock",
     "src": "resources/js/pages/inventory/stock/index.tsx",
     "isDynamicEntry": true,
@@ -2183,7 +2189,7 @@
       "_useTranslation-BD1tjhNg.js",
       "resources/js/app.tsx",
       "_data-table-2NuFLN1c.js",
-      "_pagination-DM4atPfw.js",
+      "_pagination-spCd9Krw.js",
       "resources/js/pages/inventory/components/stock-move-dialog.tsx",
       "resources/js/pages/inventory/stock/components/new-stock-dialog.tsx",
       "resources/js/pages/inventory/stock/components/stock-filters.tsx",
@@ -2192,7 +2198,7 @@
     ]
   },
   "resources/js/pages/inventory/stock/show/components/stock-expiry-table.tsx": {
-    "file": "assets/stock-expiry-table-DVfkFXTc.js",
+    "file": "assets/stock-expiry-table-BpzXm5SW.js",
     "name": "stock-expiry-table",
     "src": "resources/js/pages/inventory/stock/show/components/stock-expiry-table.tsx",
     "isDynamicEntry": true,
@@ -2207,12 +2213,12 @@
       "_table-toolbar-iqS4pwNT.js",
       "_input-DJ8oYM64.js",
       "_data-table-2NuFLN1c.js",
-      "_can-Bd2h1Tq2.js",
+      "_can-CvXu590-.js",
       "resources/js/pages/inventory/stock/components/stock-item-columns.tsx"
     ]
   },
   "resources/js/pages/inventory/stock/show/components/stock-item-movement-table.tsx": {
-    "file": "assets/stock-item-movement-table-CoEgZApG.js",
+    "file": "assets/stock-item-movement-table-C1Jrt8K1.js",
     "name": "stock-item-movement-table",
     "src": "resources/js/pages/inventory/stock/show/components/stock-item-movement-table.tsx",
     "isDynamicEntry": true,
@@ -2230,7 +2236,7 @@
     ]
   },
   "resources/js/pages/inventory/stock/show/index.tsx": {
-    "file": "assets/show-Cii3LkbV.js",
+    "file": "assets/show-CJCQhN0s.js",
     "name": "show",
     "src": "resources/js/pages/inventory/stock/show/index.tsx",
     "isDynamicEntry": true,
@@ -2247,7 +2253,7 @@
       "_badge-D0FF5eUD.js",
       "_card-C6Q1Pga8.js",
       "resources/js/pages/inventory/components/stock-move-dialog.tsx",
-      "_can-Bd2h1Tq2.js",
+      "_can-CvXu590-.js",
       "resources/js/pages/inventory/stock/components/stock-adjust-dialog.tsx",
       "resources/js/pages/inventory/stock/components/stock-item-columns.tsx",
       "resources/js/pages/inventory/stock/show/components/stock-expiry-table.tsx",
@@ -2255,7 +2261,7 @@
     ]
   },
   "resources/js/pages/inventory/valuation/components/stock-valuation-table.tsx": {
-    "file": "assets/stock-valuation-table-CQj8p8a6.js",
+    "file": "assets/stock-valuation-table-SCg_marw.js",
     "name": "stock-valuation-table",
     "src": "resources/js/pages/inventory/valuation/components/stock-valuation-table.tsx",
     "isDynamicEntry": true,
@@ -2263,20 +2269,20 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_search-14OANPHz.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
       "_format-POpf5dP_.js",
-      "_filter-popover-DREvQCtd.js",
+      "_filter-popover-C639K0vm.js",
       "_table-toolbar-iqS4pwNT.js",
       "_input-DJ8oYM64.js",
       "_data-table-2NuFLN1c.js",
-      "_pagination-DM4atPfw.js"
+      "_pagination-spCd9Krw.js"
     ]
   },
   "resources/js/pages/inventory/valuation/index.tsx": {
-    "file": "assets/valuation-cz408can.js",
+    "file": "assets/valuation-Doh1yLQL.js",
     "name": "valuation",
     "src": "resources/js/pages/inventory/valuation/index.tsx",
     "isDynamicEntry": true,
@@ -2293,7 +2299,7 @@
     ]
   },
   "resources/js/pages/inventory/warehouse/components/warehouse-form-dialog.tsx": {
-    "file": "assets/warehouse-form-dialog-a-ay0zWS.js",
+    "file": "assets/warehouse-form-dialog-BEdmjUA8.js",
     "name": "warehouse-form-dialog",
     "src": "resources/js/pages/inventory/warehouse/components/warehouse-form-dialog.tsx",
     "isDynamicEntry": true,
@@ -2301,18 +2307,18 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
-      "_checkbox-CgxrbJ50.js",
+      "_select-DsCeF0F1.js",
+      "_checkbox-Dd0EBzKT.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_input-DJ8oYM64.js",
       "_textarea-CxlppQK4.js",
       "_form-field-DXcUIEyw.js"
     ]
   },
   "resources/js/pages/inventory/warehouse/list/components/warehouse-columns.tsx": {
-    "file": "assets/warehouse-columns-DpYFcZhc.js",
+    "file": "assets/warehouse-columns-CM7WidUc.js",
     "name": "warehouse-columns",
     "src": "resources/js/pages/inventory/warehouse/list/components/warehouse-columns.tsx",
     "isDynamicEntry": true,
@@ -2325,11 +2331,11 @@
       "resources/js/app.tsx",
       "_format-POpf5dP_.js",
       "_badge-D0FF5eUD.js",
-      "_can-Bd2h1Tq2.js"
+      "_can-CvXu590-.js"
     ]
   },
   "resources/js/pages/inventory/warehouse/list/components/warehouse-filters.tsx": {
-    "file": "assets/warehouse-filters-Bh0o8lnT.js",
+    "file": "assets/warehouse-filters-D9NLvILg.js",
     "name": "warehouse-filters",
     "src": "resources/js/pages/inventory/warehouse/list/components/warehouse-filters.tsx",
     "isDynamicEntry": true,
@@ -2337,18 +2343,18 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_search-14OANPHz.js",
       "_warehouse-aJJj23bt.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_filter-popover-DREvQCtd.js",
+      "_filter-popover-C639K0vm.js",
       "_table-toolbar-iqS4pwNT.js",
       "_input-DJ8oYM64.js"
     ]
   },
   "resources/js/pages/inventory/warehouse/list/components/warehouse-statistics.tsx": {
-    "file": "assets/warehouse-statistics-m8Y1DDAE.js",
+    "file": "assets/warehouse-statistics-BWYNhMxO.js",
     "name": "warehouse-statistics",
     "src": "resources/js/pages/inventory/warehouse/list/components/warehouse-statistics.tsx",
     "isDynamicEntry": true,
@@ -2363,7 +2369,7 @@
     ]
   },
   "resources/js/pages/inventory/warehouse/list/index.tsx": {
-    "file": "assets/list-C5SU58UE.js",
+    "file": "assets/list-iMtH4UyC.js",
     "name": "list",
     "src": "resources/js/pages/inventory/warehouse/list/index.tsx",
     "isDynamicEntry": true,
@@ -2374,8 +2380,8 @@
       "_plus-DBnwe9zN.js",
       "resources/js/app.tsx",
       "_data-table-2NuFLN1c.js",
-      "_pagination-DM4atPfw.js",
-      "_can-Bd2h1Tq2.js",
+      "_pagination-spCd9Krw.js",
+      "_can-CvXu590-.js",
       "resources/js/pages/inventory/warehouse/components/warehouse-form-dialog.tsx",
       "resources/js/pages/inventory/warehouse/list/components/warehouse-columns.tsx",
       "resources/js/pages/inventory/warehouse/list/components/warehouse-filters.tsx",
@@ -2383,7 +2389,7 @@
     ]
   },
   "resources/js/pages/inventory/warehouse/show/components/warehouse-movement-table.tsx": {
-    "file": "assets/warehouse-movement-table-BbMzNZaz.js",
+    "file": "assets/warehouse-movement-table-Dctu3fjn.js",
     "name": "warehouse-movement-table",
     "src": "resources/js/pages/inventory/warehouse/show/components/warehouse-movement-table.tsx",
     "isDynamicEntry": true,
@@ -2401,7 +2407,7 @@
     ]
   },
   "resources/js/pages/inventory/warehouse/show/components/warehouse-quant-table.tsx": {
-    "file": "assets/warehouse-quant-table-0QsBelV4.js",
+    "file": "assets/warehouse-quant-table-Ca1bmhrA.js",
     "name": "warehouse-quant-table",
     "src": "resources/js/pages/inventory/warehouse/show/components/warehouse-quant-table.tsx",
     "isDynamicEntry": true,
@@ -2419,7 +2425,7 @@
     ]
   },
   "resources/js/pages/inventory/warehouse/show/index.tsx": {
-    "file": "assets/show-2-cHVHZA.js",
+    "file": "assets/show-DpmvztC2.js",
     "name": "show",
     "src": "resources/js/pages/inventory/warehouse/show/index.tsx",
     "isDynamicEntry": true,
@@ -2437,14 +2443,14 @@
       "_format-POpf5dP_.js",
       "_badge-D0FF5eUD.js",
       "_card-C6Q1Pga8.js",
-      "_can-Bd2h1Tq2.js",
+      "_can-CvXu590-.js",
       "resources/js/pages/inventory/warehouse/components/warehouse-form-dialog.tsx",
       "resources/js/pages/inventory/warehouse/show/components/warehouse-movement-table.tsx",
       "resources/js/pages/inventory/warehouse/show/components/warehouse-quant-table.tsx"
     ]
   },
   "resources/js/pages/master-data/doctor/components/doctor-filters.tsx": {
-    "file": "assets/doctor-filters-Crl-l4Xb.js",
+    "file": "assets/doctor-filters-CGlL82BL.js",
     "name": "doctor-filters",
     "src": "resources/js/pages/master-data/doctor/components/doctor-filters.tsx",
     "isDynamicEntry": true,
@@ -2452,7 +2458,7 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_search-14OANPHz.js",
       "resources/js/app.tsx",
       "_table-toolbar-iqS4pwNT.js",
@@ -2460,7 +2466,7 @@
     ]
   },
   "resources/js/pages/master-data/doctor/components/doctor-form.tsx": {
-    "file": "assets/doctor-form-DP0LKan7.js",
+    "file": "assets/doctor-form-BDAIYQo3.js",
     "name": "doctor-form",
     "src": "resources/js/pages/master-data/doctor/components/doctor-form.tsx",
     "isDynamicEntry": true,
@@ -2468,7 +2474,7 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_checkbox-CgxrbJ50.js",
+      "_checkbox-Dd0EBzKT.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
       "_input-DJ8oYM64.js",
@@ -2476,7 +2482,7 @@
     ]
   },
   "resources/js/pages/master-data/doctor/components/doctor-schedule-manager.tsx": {
-    "file": "assets/doctor-schedule-manager-C3o_7Vzp.js",
+    "file": "assets/doctor-schedule-manager-C0x8zGeu.js",
     "name": "doctor-schedule-manager",
     "src": "resources/js/pages/master-data/doctor/components/doctor-schedule-manager.tsx",
     "isDynamicEntry": true,
@@ -2484,14 +2490,14 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "resources/js/app.tsx",
       "_input-DJ8oYM64.js",
       "_form-field-DXcUIEyw.js"
     ]
   },
   "resources/js/pages/master-data/doctor/create/index.tsx": {
-    "file": "assets/create-pYsK0sqx.js",
+    "file": "assets/create-BM16WPoJ.js",
     "name": "create",
     "src": "resources/js/pages/master-data/doctor/create/index.tsx",
     "isDynamicEntry": true,
@@ -2503,7 +2509,7 @@
     ]
   },
   "resources/js/pages/master-data/doctor/edit/index.tsx": {
-    "file": "assets/edit-CvePXtgF.js",
+    "file": "assets/edit-C1DzJxhR.js",
     "name": "edit",
     "src": "resources/js/pages/master-data/doctor/edit/index.tsx",
     "isDynamicEntry": true,
@@ -2516,7 +2522,7 @@
     ]
   },
   "resources/js/pages/master-data/doctor/list/components/doctor-columns.tsx": {
-    "file": "assets/doctor-columns-D8nBrAqo.js",
+    "file": "assets/doctor-columns-BKaHM2tJ.js",
     "name": "doctor-columns",
     "src": "resources/js/pages/master-data/doctor/list/components/doctor-columns.tsx",
     "isDynamicEntry": true,
@@ -2532,7 +2538,7 @@
     ]
   },
   "resources/js/pages/master-data/doctor/list/components/doctor-form-dialog.tsx": {
-    "file": "assets/doctor-form-dialog-CFQvgiid.js",
+    "file": "assets/doctor-form-dialog-LOjrIKU4.js",
     "name": "doctor-form-dialog",
     "src": "resources/js/pages/master-data/doctor/list/components/doctor-form-dialog.tsx",
     "isDynamicEntry": true,
@@ -2541,16 +2547,16 @@
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
       "_loader-circle-CZPSwGqW.js",
-      "_checkbox-CgxrbJ50.js",
+      "_checkbox-Dd0EBzKT.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_input-DJ8oYM64.js",
       "_form-field-DXcUIEyw.js"
     ]
   },
   "resources/js/pages/master-data/doctor/list/index.tsx": {
-    "file": "assets/list-C0Vjy5kV.js",
+    "file": "assets/list-B7dWN6Rm.js",
     "name": "list",
     "src": "resources/js/pages/master-data/doctor/list/index.tsx",
     "isDynamicEntry": true,
@@ -2561,15 +2567,15 @@
       "_plus-DBnwe9zN.js",
       "resources/js/app.tsx",
       "_data-table-2NuFLN1c.js",
-      "_pagination-DM4atPfw.js",
-      "_can-Bd2h1Tq2.js",
+      "_pagination-spCd9Krw.js",
+      "_can-CvXu590-.js",
       "resources/js/pages/master-data/doctor/components/doctor-filters.tsx",
       "resources/js/pages/master-data/doctor/list/components/doctor-columns.tsx",
       "resources/js/pages/master-data/doctor/list/components/doctor-form-dialog.tsx"
     ]
   },
   "resources/js/pages/master-data/guarantor/components/guarantor-filters.tsx": {
-    "file": "assets/guarantor-filters-BUXbrDiz.js",
+    "file": "assets/guarantor-filters-DVkLp1Cp.js",
     "name": "guarantor-filters",
     "src": "resources/js/pages/master-data/guarantor/components/guarantor-filters.tsx",
     "isDynamicEntry": true,
@@ -2577,7 +2583,7 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_search-14OANPHz.js",
       "resources/js/app.tsx",
       "_table-toolbar-iqS4pwNT.js",
@@ -2586,7 +2592,7 @@
     ]
   },
   "resources/js/pages/master-data/guarantor/components/guarantor-form.tsx": {
-    "file": "assets/guarantor-form-DbwZXT5j.js",
+    "file": "assets/guarantor-form-CQoDcLs4.js",
     "name": "guarantor-form",
     "src": "resources/js/pages/master-data/guarantor/components/guarantor-form.tsx",
     "isDynamicEntry": true,
@@ -2594,8 +2600,8 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
-      "_checkbox-CgxrbJ50.js",
+      "_select-DsCeF0F1.js",
+      "_checkbox-Dd0EBzKT.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
       "_input-DJ8oYM64.js",
@@ -2605,7 +2611,7 @@
     ]
   },
   "resources/js/pages/master-data/guarantor/create/index.tsx": {
-    "file": "assets/create-DTHm44yj.js",
+    "file": "assets/create-yJxKV3Vy.js",
     "name": "create",
     "src": "resources/js/pages/master-data/guarantor/create/index.tsx",
     "isDynamicEntry": true,
@@ -2618,7 +2624,7 @@
     ]
   },
   "resources/js/pages/master-data/guarantor/edit/index.tsx": {
-    "file": "assets/edit-DcL14864.js",
+    "file": "assets/edit-_mDFiHx4.js",
     "name": "edit",
     "src": "resources/js/pages/master-data/guarantor/edit/index.tsx",
     "isDynamicEntry": true,
@@ -2631,7 +2637,7 @@
     ]
   },
   "resources/js/pages/master-data/guarantor/list/components/guarantor-columns.tsx": {
-    "file": "assets/guarantor-columns-BqwXaxrf.js",
+    "file": "assets/guarantor-columns-CPOJLBi_.js",
     "name": "guarantor-columns",
     "src": "resources/js/pages/master-data/guarantor/list/components/guarantor-columns.tsx",
     "isDynamicEntry": true,
@@ -2646,7 +2652,7 @@
     ]
   },
   "resources/js/pages/master-data/guarantor/list/index.tsx": {
-    "file": "assets/list-D5_Ag_XJ.js",
+    "file": "assets/list-DZPzeRos.js",
     "name": "list",
     "src": "resources/js/pages/master-data/guarantor/list/index.tsx",
     "isDynamicEntry": true,
@@ -2657,14 +2663,14 @@
       "_plus-DBnwe9zN.js",
       "resources/js/app.tsx",
       "_data-table-2NuFLN1c.js",
-      "_pagination-DM4atPfw.js",
-      "_can-Bd2h1Tq2.js",
+      "_pagination-spCd9Krw.js",
+      "_can-CvXu590-.js",
       "resources/js/pages/master-data/guarantor/components/guarantor-filters.tsx",
       "resources/js/pages/master-data/guarantor/list/components/guarantor-columns.tsx"
     ]
   },
   "resources/js/pages/master-data/home/index.tsx": {
-    "file": "assets/home-C4BAyJCX.js",
+    "file": "assets/home-Ch4NpIvQ.js",
     "name": "home",
     "src": "resources/js/pages/master-data/home/index.tsx",
     "isDynamicEntry": true,
@@ -2673,11 +2679,11 @@
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
       "resources/js/app.tsx",
-      "_can-Bd2h1Tq2.js"
+      "_can-CvXu590-.js"
     ]
   },
   "resources/js/pages/master-data/patient/components/patient-filters.tsx": {
-    "file": "assets/patient-filters-CFGCAvi1.js",
+    "file": "assets/patient-filters-DsOY4pzV.js",
     "name": "patient-filters",
     "src": "resources/js/pages/master-data/patient/components/patient-filters.tsx",
     "isDynamicEntry": true,
@@ -2685,7 +2691,7 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_search-14OANPHz.js",
       "resources/js/app.tsx",
       "_table-toolbar-iqS4pwNT.js",
@@ -2693,7 +2699,7 @@
     ]
   },
   "resources/js/pages/master-data/patient/components/patient-form.tsx": {
-    "file": "assets/patient-form-C5ArCxMK.js",
+    "file": "assets/patient-form-mFkMLLUL.js",
     "name": "patient-form",
     "src": "resources/js/pages/master-data/patient/components/patient-form.tsx",
     "isDynamicEntry": true,
@@ -2701,20 +2707,20 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
-      "_checkbox-CgxrbJ50.js",
+      "_select-DsCeF0F1.js",
+      "_checkbox-Dd0EBzKT.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
       "_badge-D0FF5eUD.js",
       "_input-DJ8oYM64.js",
       "_textarea-CxlppQK4.js",
-      "_can-Bd2h1Tq2.js",
+      "_can-CvXu590-.js",
       "_form-field-DXcUIEyw.js",
-      "_patient-merge-dialog-BnhqSv0e.js"
+      "_patient-merge-dialog-Dg8ZS5mg.js"
     ]
   },
   "resources/js/pages/master-data/patient/create/index.tsx": {
-    "file": "assets/create-CB_MUuQ_.js",
+    "file": "assets/create-BJwVQ3Yn.js",
     "name": "create",
     "src": "resources/js/pages/master-data/patient/create/index.tsx",
     "isDynamicEntry": true,
@@ -2726,7 +2732,7 @@
     ]
   },
   "resources/js/pages/master-data/patient/edit/index.tsx": {
-    "file": "assets/edit-TpTF9bor.js",
+    "file": "assets/edit-D_oTaTpw.js",
     "name": "edit",
     "src": "resources/js/pages/master-data/patient/edit/index.tsx",
     "isDynamicEntry": true,
@@ -2738,13 +2744,13 @@
       "_history-B5NhPVfg.js",
       "_triangle-alert-DDGioDfc.js",
       "resources/js/app.tsx",
-      "_can-Bd2h1Tq2.js",
-      "_patient-merge-dialog-BnhqSv0e.js",
+      "_can-CvXu590-.js",
+      "_patient-merge-dialog-Dg8ZS5mg.js",
       "resources/js/pages/master-data/patient/components/patient-form.tsx"
     ]
   },
   "resources/js/pages/master-data/patient/list/components/patient-columns.tsx": {
-    "file": "assets/patient-columns-DHvBXVIm.js",
+    "file": "assets/patient-columns-D0kD1DAC.js",
     "name": "patient-columns",
     "src": "resources/js/pages/master-data/patient/list/components/patient-columns.tsx",
     "isDynamicEntry": true,
@@ -2759,7 +2765,7 @@
     ]
   },
   "resources/js/pages/master-data/patient/list/components/patient-form-dialog.tsx": {
-    "file": "assets/patient-form-dialog-bIvWSYEV.js",
+    "file": "assets/patient-form-dialog-AtU3XZ6r.js",
     "name": "patient-form-dialog",
     "src": "resources/js/pages/master-data/patient/list/components/patient-form-dialog.tsx",
     "isDynamicEntry": true,
@@ -2767,20 +2773,20 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_loader-circle-CZPSwGqW.js",
       "_user-plus-tBSo8DPo.js",
-      "_checkbox-CgxrbJ50.js",
+      "_checkbox-Dd0EBzKT.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_input-DJ8oYM64.js",
       "_textarea-CxlppQK4.js",
       "_form-field-DXcUIEyw.js"
     ]
   },
   "resources/js/pages/master-data/patient/list/index.tsx": {
-    "file": "assets/list-DmlyD0ca.js",
+    "file": "assets/list-ndiqZ8Ln.js",
     "name": "list",
     "src": "resources/js/pages/master-data/patient/list/index.tsx",
     "isDynamicEntry": true,
@@ -2791,15 +2797,15 @@
       "_plus-DBnwe9zN.js",
       "resources/js/app.tsx",
       "_data-table-2NuFLN1c.js",
-      "_pagination-DM4atPfw.js",
-      "_can-Bd2h1Tq2.js",
+      "_pagination-spCd9Krw.js",
+      "_can-CvXu590-.js",
       "resources/js/pages/master-data/patient/components/patient-filters.tsx",
       "resources/js/pages/master-data/patient/list/components/patient-columns.tsx",
       "resources/js/pages/master-data/patient/list/components/patient-form-dialog.tsx"
     ]
   },
   "resources/js/pages/master-data/product/components/product-filters.tsx": {
-    "file": "assets/product-filters-RmkJENTV.js",
+    "file": "assets/product-filters-D2Zjex5F.js",
     "name": "product-filters",
     "src": "resources/js/pages/master-data/product/components/product-filters.tsx",
     "isDynamicEntry": true,
@@ -2807,17 +2813,17 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_search-14OANPHz.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_filter-popover-DREvQCtd.js",
+      "_filter-popover-C639K0vm.js",
       "_table-toolbar-iqS4pwNT.js",
       "_input-DJ8oYM64.js"
     ]
   },
   "resources/js/pages/master-data/product/components/product-form.tsx": {
-    "file": "assets/product-form-DLSXuDPc.js",
+    "file": "assets/product-form-Diuom8ms.js",
     "name": "product-form",
     "src": "resources/js/pages/master-data/product/components/product-form.tsx",
     "isDynamicEntry": true,
@@ -2825,21 +2831,21 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_trash-2-DHKGceaK.js",
       "_upload-BFRoEPDu.js",
-      "_checkbox-CgxrbJ50.js",
+      "_checkbox-Dd0EBzKT.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
       "_input-DJ8oYM64.js",
       "_textarea-CxlppQK4.js",
       "_form-field-DXcUIEyw.js",
-      "_product-category-dialog-BvoCSXL9.js",
+      "_product-category-dialog-BVQbtiWM.js",
       "_product-BqKNiSdJ.js"
     ]
   },
   "resources/js/pages/master-data/product/create/index.tsx": {
-    "file": "assets/create-D7oiUT8r.js",
+    "file": "assets/create-B33c06HM.js",
     "name": "create",
     "src": "resources/js/pages/master-data/product/create/index.tsx",
     "isDynamicEntry": true,
@@ -2852,7 +2858,7 @@
     ]
   },
   "resources/js/pages/master-data/product/edit/index.tsx": {
-    "file": "assets/edit-Cx0bNJfx.js",
+    "file": "assets/edit-CzKmHLgW.js",
     "name": "edit",
     "src": "resources/js/pages/master-data/product/edit/index.tsx",
     "isDynamicEntry": true,
@@ -2865,7 +2871,7 @@
     ]
   },
   "resources/js/pages/master-data/product/list/components/product-columns.tsx": {
-    "file": "assets/product-columns-DKKqnozV.js",
+    "file": "assets/product-columns-Dgltg37s.js",
     "name": "product-columns",
     "src": "resources/js/pages/master-data/product/list/components/product-columns.tsx",
     "isDynamicEntry": true,
@@ -2877,7 +2883,7 @@
     ]
   },
   "resources/js/pages/master-data/product/list/index.tsx": {
-    "file": "assets/list-BbKMOsyh.js",
+    "file": "assets/list-cSvCpTqA.js",
     "name": "list",
     "src": "resources/js/pages/master-data/product/list/index.tsx",
     "isDynamicEntry": true,
@@ -2888,14 +2894,14 @@
       "_plus-DBnwe9zN.js",
       "resources/js/app.tsx",
       "_data-table-2NuFLN1c.js",
-      "_pagination-DM4atPfw.js",
-      "_can-Bd2h1Tq2.js",
+      "_pagination-spCd9Krw.js",
+      "_can-CvXu590-.js",
       "resources/js/pages/master-data/product/components/product-filters.tsx",
       "resources/js/pages/master-data/product/list/components/product-columns.tsx"
     ]
   },
   "resources/js/pages/master-data/product/show/components/product-batch-table.tsx": {
-    "file": "assets/product-batch-table-D5T8FUHM.js",
+    "file": "assets/product-batch-table-CzqT9O17.js",
     "name": "product-batch-table",
     "src": "resources/js/pages/master-data/product/show/components/product-batch-table.tsx",
     "isDynamicEntry": true,
@@ -2912,20 +2918,20 @@
     ]
   },
   "resources/js/pages/master-data/product/show/components/product-general-tab.tsx": {
-    "file": "assets/product-general-tab-DzkI0SeS.js",
+    "file": "assets/product-general-tab-B4LdKbrb.js",
     "name": "product-general-tab",
     "src": "resources/js/pages/master-data/product/show/components/product-general-tab.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
-      "_checkbox-CgxrbJ50.js",
+      "_select-DsCeF0F1.js",
+      "_checkbox-Dd0EBzKT.js",
       "_label-Mb7ZfnRP.js",
       "_format-POpf5dP_.js",
       "_input-DJ8oYM64.js",
       "_textarea-CxlppQK4.js",
-      "_product-category-dialog-BvoCSXL9.js",
+      "_product-category-dialog-BVQbtiWM.js",
       "_product-BqKNiSdJ.js"
     ]
   },
@@ -2947,7 +2953,7 @@
     ]
   },
   "resources/js/pages/master-data/product/show/components/product-sheet-header.tsx": {
-    "file": "assets/product-sheet-header-B_Ug7wh-.js",
+    "file": "assets/product-sheet-header-CpFTEEiX.js",
     "name": "product-sheet-header",
     "src": "resources/js/pages/master-data/product/show/components/product-sheet-header.tsx",
     "isDynamicEntry": true,
@@ -2961,7 +2967,7 @@
     ]
   },
   "resources/js/pages/master-data/product/show/components/product-smart-buttons.tsx": {
-    "file": "assets/product-smart-buttons-BUVuzfjc.js",
+    "file": "assets/product-smart-buttons-y10_j1xy.js",
     "name": "product-smart-buttons",
     "src": "resources/js/pages/master-data/product/show/components/product-smart-buttons.tsx",
     "isDynamicEntry": true,
@@ -2975,7 +2981,7 @@
     ]
   },
   "resources/js/pages/master-data/product/show/components/product-stock-movement-table.tsx": {
-    "file": "assets/product-stock-movement-table-BBJxedPx.js",
+    "file": "assets/product-stock-movement-table-fZYuqtU1.js",
     "name": "product-stock-movement-table",
     "src": "resources/js/pages/master-data/product/show/components/product-stock-movement-table.tsx",
     "isDynamicEntry": true,
@@ -2997,7 +3003,7 @@
     ]
   },
   "resources/js/pages/master-data/product/show/components/product-valuation-table.tsx": {
-    "file": "assets/product-valuation-table-CR4w24R_.js",
+    "file": "assets/product-valuation-table-BicaXwRl.js",
     "name": "product-valuation-table",
     "src": "resources/js/pages/master-data/product/show/components/product-valuation-table.tsx",
     "isDynamicEntry": true,
@@ -3014,7 +3020,7 @@
     ]
   },
   "resources/js/pages/master-data/product/show/index.tsx": {
-    "file": "assets/show-MYn7OlIW.js",
+    "file": "assets/show-oQZOhKL3.js",
     "name": "show",
     "src": "resources/js/pages/master-data/product/show/index.tsx",
     "isDynamicEntry": true,
@@ -3033,7 +3039,7 @@
       "resources/js/app.tsx",
       "_badge-D0FF5eUD.js",
       "_card-C6Q1Pga8.js",
-      "_can-Bd2h1Tq2.js",
+      "_can-CvXu590-.js",
       "resources/js/pages/master-data/product/show/components/product-batch-table.tsx",
       "resources/js/pages/master-data/product/show/components/product-general-tab.tsx",
       "resources/js/pages/master-data/product/show/components/product-quant-table.tsx",
@@ -3044,7 +3050,7 @@
     ]
   },
   "resources/js/pages/master-data/tariff/components/tariff-filters.tsx": {
-    "file": "assets/tariff-filters-DLhh3rbT.js",
+    "file": "assets/tariff-filters-BixtJO-M.js",
     "name": "tariff-filters",
     "src": "resources/js/pages/master-data/tariff/components/tariff-filters.tsx",
     "isDynamicEntry": true,
@@ -3052,7 +3058,7 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_search-14OANPHz.js",
       "resources/js/app.tsx",
       "_table-toolbar-iqS4pwNT.js",
@@ -3061,7 +3067,7 @@
     ]
   },
   "resources/js/pages/master-data/tariff/components/tariff-form.tsx": {
-    "file": "assets/tariff-form-HOWd7EF6.js",
+    "file": "assets/tariff-form-B0SlYzkG.js",
     "name": "tariff-form",
     "src": "resources/js/pages/master-data/tariff/components/tariff-form.tsx",
     "isDynamicEntry": true,
@@ -3069,8 +3075,8 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
-      "_checkbox-CgxrbJ50.js",
+      "_select-DsCeF0F1.js",
+      "_checkbox-Dd0EBzKT.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
       "_input-DJ8oYM64.js",
@@ -3080,7 +3086,7 @@
     ]
   },
   "resources/js/pages/master-data/tariff/create/index.tsx": {
-    "file": "assets/create-BHEDPU7N.js",
+    "file": "assets/create-Coh9S0WN.js",
     "name": "create",
     "src": "resources/js/pages/master-data/tariff/create/index.tsx",
     "isDynamicEntry": true,
@@ -3093,7 +3099,7 @@
     ]
   },
   "resources/js/pages/master-data/tariff/edit/index.tsx": {
-    "file": "assets/edit-BfoI6W7u.js",
+    "file": "assets/edit-DCHO4exZ.js",
     "name": "edit",
     "src": "resources/js/pages/master-data/tariff/edit/index.tsx",
     "isDynamicEntry": true,
@@ -3106,7 +3112,7 @@
     ]
   },
   "resources/js/pages/master-data/tariff/list/components/tariff-columns.tsx": {
-    "file": "assets/tariff-columns-C-f0ncPQ.js",
+    "file": "assets/tariff-columns-DDVKUqpL.js",
     "name": "tariff-columns",
     "src": "resources/js/pages/master-data/tariff/list/components/tariff-columns.tsx",
     "isDynamicEntry": true,
@@ -3122,7 +3128,7 @@
     ]
   },
   "resources/js/pages/master-data/tariff/list/index.tsx": {
-    "file": "assets/list-CPCmHzzd.js",
+    "file": "assets/list-Z4KoDwIj.js",
     "name": "list",
     "src": "resources/js/pages/master-data/tariff/list/index.tsx",
     "isDynamicEntry": true,
@@ -3133,14 +3139,14 @@
       "_plus-DBnwe9zN.js",
       "resources/js/app.tsx",
       "_data-table-2NuFLN1c.js",
-      "_pagination-DM4atPfw.js",
-      "_can-Bd2h1Tq2.js",
+      "_pagination-spCd9Krw.js",
+      "_can-CvXu590-.js",
       "resources/js/pages/master-data/tariff/components/tariff-filters.tsx",
       "resources/js/pages/master-data/tariff/list/components/tariff-columns.tsx"
     ]
   },
   "resources/js/pages/master-data/unit/components/unit-filters.tsx": {
-    "file": "assets/unit-filters-yrP1a0y1.js",
+    "file": "assets/unit-filters-C8mjWa0c.js",
     "name": "unit-filters",
     "src": "resources/js/pages/master-data/unit/components/unit-filters.tsx",
     "isDynamicEntry": true,
@@ -3148,7 +3154,7 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_search-14OANPHz.js",
       "resources/js/app.tsx",
       "_table-toolbar-iqS4pwNT.js",
@@ -3157,7 +3163,7 @@
     ]
   },
   "resources/js/pages/master-data/unit/components/unit-form.tsx": {
-    "file": "assets/unit-form-E1ExPSZh.js",
+    "file": "assets/unit-form-BbHBCona.js",
     "name": "unit-form",
     "src": "resources/js/pages/master-data/unit/components/unit-form.tsx",
     "isDynamicEntry": true,
@@ -3165,8 +3171,8 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
-      "_checkbox-CgxrbJ50.js",
+      "_select-DsCeF0F1.js",
+      "_checkbox-Dd0EBzKT.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
       "_input-DJ8oYM64.js",
@@ -3176,7 +3182,7 @@
     ]
   },
   "resources/js/pages/master-data/unit/create/index.tsx": {
-    "file": "assets/create--sBP00Jy.js",
+    "file": "assets/create-CnSRcwkz.js",
     "name": "create",
     "src": "resources/js/pages/master-data/unit/create/index.tsx",
     "isDynamicEntry": true,
@@ -3188,7 +3194,7 @@
     ]
   },
   "resources/js/pages/master-data/unit/edit/index.tsx": {
-    "file": "assets/edit-CushQXl3.js",
+    "file": "assets/edit-DzlyBbNJ.js",
     "name": "edit",
     "src": "resources/js/pages/master-data/unit/edit/index.tsx",
     "isDynamicEntry": true,
@@ -3200,7 +3206,7 @@
     ]
   },
   "resources/js/pages/master-data/unit/list/components/unit-columns.tsx": {
-    "file": "assets/unit-columns-BM-Hgci5.js",
+    "file": "assets/unit-columns-BIx25wgx.js",
     "name": "unit-columns",
     "src": "resources/js/pages/master-data/unit/list/components/unit-columns.tsx",
     "isDynamicEntry": true,
@@ -3214,7 +3220,7 @@
     ]
   },
   "resources/js/pages/master-data/unit/list/components/unit-form-dialog.tsx": {
-    "file": "assets/unit-form-dialog-C60jyGOK.js",
+    "file": "assets/unit-form-dialog-oyTQIIh1.js",
     "name": "unit-form-dialog",
     "src": "resources/js/pages/master-data/unit/list/components/unit-form-dialog.tsx",
     "isDynamicEntry": true,
@@ -3222,12 +3228,12 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_loader-circle-CZPSwGqW.js",
-      "_checkbox-CgxrbJ50.js",
+      "_checkbox-Dd0EBzKT.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_input-DJ8oYM64.js",
       "_textarea-CxlppQK4.js",
       "_form-field-DXcUIEyw.js",
@@ -3235,7 +3241,7 @@
     ]
   },
   "resources/js/pages/master-data/unit/list/index.tsx": {
-    "file": "assets/list-MH-eVE4V.js",
+    "file": "assets/list-BgHoo7y-.js",
     "name": "list",
     "src": "resources/js/pages/master-data/unit/list/index.tsx",
     "isDynamicEntry": true,
@@ -3246,15 +3252,15 @@
       "_plus-DBnwe9zN.js",
       "resources/js/app.tsx",
       "_data-table-2NuFLN1c.js",
-      "_pagination-DM4atPfw.js",
-      "_can-Bd2h1Tq2.js",
+      "_pagination-spCd9Krw.js",
+      "_can-CvXu590-.js",
       "resources/js/pages/master-data/unit/components/unit-filters.tsx",
       "resources/js/pages/master-data/unit/list/components/unit-columns.tsx",
       "resources/js/pages/master-data/unit/list/components/unit-form-dialog.tsx"
     ]
   },
   "resources/js/pages/medical-record/encounter/components/assessment-form.tsx": {
-    "file": "assets/assessment-form-CjZ3jnzL.js",
+    "file": "assets/assessment-form-j_lm1lPQ.js",
     "name": "assessment-form",
     "src": "resources/js/pages/medical-record/encounter/components/assessment-form.tsx",
     "isDynamicEntry": true,
@@ -3263,7 +3269,7 @@
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
       "_createLucideIcon-BT2KQa3H.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_circle-alert-eo-3OOI6.js",
       "_circle-check-DjFm8WaW.js",
       "_clock-8wVc2Tv8.js",
@@ -3275,11 +3281,11 @@
       "_input-DJ8oYM64.js",
       "_card-C6Q1Pga8.js",
       "_textarea-CxlppQK4.js",
-      "_addendum-dialog-Vt1WIzYb.js"
+      "_addendum-dialog-BbaA2fm9.js"
     ]
   },
   "resources/js/pages/medical-record/encounter/components/diagnosis-editor.tsx": {
-    "file": "assets/diagnosis-editor-D0ttxwHm.js",
+    "file": "assets/diagnosis-editor-D4s2eUup.js",
     "name": "diagnosis-editor",
     "src": "resources/js/pages/medical-record/encounter/components/diagnosis-editor.tsx",
     "isDynamicEntry": true,
@@ -3287,7 +3293,7 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_circle-alert-eo-3OOI6.js",
       "_plus-DBnwe9zN.js",
       "_trash-2-DHKGceaK.js",
@@ -3300,7 +3306,7 @@
     ]
   },
   "resources/js/pages/medical-record/encounter/components/patient-context-bar.tsx": {
-    "file": "assets/patient-context-bar-BdFeKOoC.js",
+    "file": "assets/patient-context-bar-C07SjaOw.js",
     "name": "patient-context-bar",
     "src": "resources/js/pages/medical-record/encounter/components/patient-context-bar.tsx",
     "isDynamicEntry": true,
@@ -3318,13 +3324,13 @@
       "_user-Dpo8vQCS.js",
       "resources/js/app.tsx",
       "_badge-D0FF5eUD.js",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_card-C6Q1Pga8.js",
-      "_can-Bd2h1Tq2.js"
+      "_can-CvXu590-.js"
     ]
   },
   "resources/js/pages/medical-record/encounter/components/prescription-editor.tsx": {
-    "file": "assets/prescription-editor-CkGHEKRu.js",
+    "file": "assets/prescription-editor-DLkA9iek.js",
     "name": "prescription-editor",
     "src": "resources/js/pages/medical-record/encounter/components/prescription-editor.tsx",
     "isDynamicEntry": true,
@@ -3334,19 +3340,19 @@
       "_useTranslation-BD1tjhNg.js",
       "_external-link-CGr1gUpj.js",
       "_loader-circle-CZPSwGqW.js",
-      "_prescription-items-editor-ExQxqM8J.js",
+      "_prescription-items-editor-eQ2JHqff.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
       "_format-POpf5dP_.js",
       "_card-C6Q1Pga8.js",
       "_table-ypeXsDCF.js",
       "_textarea-CxlppQK4.js",
-      "_can-Bd2h1Tq2.js",
-      "_prescription-status-badge-Dp1iL5X5.js"
+      "_can-CvXu590-.js",
+      "_prescription-status-badge-1OmkjpcZ.js"
     ]
   },
   "resources/js/pages/medical-record/encounter/components/procedure-editor.tsx": {
-    "file": "assets/procedure-editor-Drwexk7Q.js",
+    "file": "assets/procedure-editor-CS6q1QRy.js",
     "name": "procedure-editor",
     "src": "resources/js/pages/medical-record/encounter/components/procedure-editor.tsx",
     "isDynamicEntry": true,
@@ -3354,7 +3360,7 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_circle-alert-eo-3OOI6.js",
       "_plus-DBnwe9zN.js",
       "_trash-2-DHKGceaK.js",
@@ -3366,7 +3372,7 @@
     ]
   },
   "resources/js/pages/medical-record/encounter/components/report-list-tab.tsx": {
-    "file": "assets/report-list-tab-ngrzOGD3.js",
+    "file": "assets/report-list-tab-CPbAuMsq.js",
     "name": "report-list-tab",
     "src": "resources/js/pages/medical-record/encounter/components/report-list-tab.tsx",
     "isDynamicEntry": true,
@@ -3383,7 +3389,7 @@
     ]
   },
   "resources/js/pages/medical-record/encounter/components/sensitive-note-box.tsx": {
-    "file": "assets/sensitive-note-box-B1Vc7GQg.js",
+    "file": "assets/sensitive-note-box-3aNsDkyx.js",
     "name": "sensitive-note-box",
     "src": "resources/js/pages/medical-record/encounter/components/sensitive-note-box.tsx",
     "isDynamicEntry": true,
@@ -3391,7 +3397,7 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_circle-alert-eo-3OOI6.js",
       "_lock-BMwWg1pf.js",
       "_plus-DBnwe9zN.js",
@@ -3403,7 +3409,7 @@
     ]
   },
   "resources/js/pages/medical-record/encounter/show/index.tsx": {
-    "file": "assets/show-UxmxwPYN.js",
+    "file": "assets/show-CsECcrMe.js",
     "name": "show",
     "src": "resources/js/pages/medical-record/encounter/show/index.tsx",
     "isDynamicEntry": true,
@@ -3427,7 +3433,7 @@
     ]
   },
   "resources/js/pages/medical-record/home/components/medical-record-filters.tsx": {
-    "file": "assets/medical-record-filters-Dqnzlfv9.js",
+    "file": "assets/medical-record-filters-u-NH8cXE.js",
     "name": "medical-record-filters",
     "src": "resources/js/pages/medical-record/home/components/medical-record-filters.tsx",
     "isDynamicEntry": true,
@@ -3436,17 +3442,17 @@
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
       "_activity-Drd6Bkcu.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_search-14OANPHz.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_filter-popover-DREvQCtd.js",
+      "_filter-popover-C639K0vm.js",
       "_table-toolbar-iqS4pwNT.js",
       "_input-DJ8oYM64.js"
     ]
   },
   "resources/js/pages/medical-record/home/index.tsx": {
-    "file": "assets/home-BenMu7p7.js",
+    "file": "assets/home-BgRPDpYC.js",
     "name": "home",
     "src": "resources/js/pages/medical-record/home/index.tsx",
     "isDynamicEntry": true,
@@ -3462,12 +3468,12 @@
       "_badge-D0FF5eUD.js",
       "_card-C6Q1Pga8.js",
       "_data-table-2NuFLN1c.js",
-      "_pagination-DM4atPfw.js",
+      "_pagination-spCd9Krw.js",
       "resources/js/pages/medical-record/home/components/medical-record-filters.tsx"
     ]
   },
   "resources/js/pages/medical-record/patient/history/index.tsx": {
-    "file": "assets/history-DJDkgZOe.js",
+    "file": "assets/history-BkPbvnbm.js",
     "name": "history",
     "src": "resources/js/pages/medical-record/patient/history/index.tsx",
     "isDynamicEntry": true,
@@ -3484,13 +3490,13 @@
       "resources/js/app.tsx",
       "_badge-D0FF5eUD.js",
       "_card-C6Q1Pga8.js",
-      "_pagination-DM4atPfw.js",
-      "_can-Bd2h1Tq2.js",
-      "_prescription-status-badge-Dp1iL5X5.js"
+      "_pagination-spCd9Krw.js",
+      "_can-CvXu590-.js",
+      "_prescription-status-badge-1OmkjpcZ.js"
     ]
   },
   "resources/js/pages/medical-record/report/components/clinical-report-filters.tsx": {
-    "file": "assets/clinical-report-filters-CQuy9MBJ.js",
+    "file": "assets/clinical-report-filters-BQL_F7GJ.js",
     "name": "clinical-report-filters",
     "src": "resources/js/pages/medical-record/report/components/clinical-report-filters.tsx",
     "isDynamicEntry": true,
@@ -3498,7 +3504,7 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_search-14OANPHz.js",
       "resources/js/app.tsx",
       "_table-toolbar-iqS4pwNT.js",
@@ -3506,7 +3512,7 @@
     ]
   },
   "resources/js/pages/medical-record/report/create/index.tsx": {
-    "file": "assets/create-DQtjX3qD.js",
+    "file": "assets/create-BtZ4XAU3.js",
     "name": "create",
     "src": "resources/js/pages/medical-record/report/create/index.tsx",
     "isDynamicEntry": true,
@@ -3515,7 +3521,7 @@
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
       "_arrow-left-DCuFT0aU.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_save-CAECTNyw.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
@@ -3525,7 +3531,7 @@
     ]
   },
   "resources/js/pages/medical-record/report/list/index.tsx": {
-    "file": "assets/list-BjpLQwFA.js",
+    "file": "assets/list-C6KlHQa8.js",
     "name": "list",
     "src": "resources/js/pages/medical-record/report/list/index.tsx",
     "isDynamicEntry": true,
@@ -3538,12 +3544,12 @@
       "resources/js/app.tsx",
       "_badge-D0FF5eUD.js",
       "_data-table-2NuFLN1c.js",
-      "_pagination-DM4atPfw.js",
+      "_pagination-spCd9Krw.js",
       "resources/js/pages/medical-record/report/components/clinical-report-filters.tsx"
     ]
   },
   "resources/js/pages/medical-record/report/show/index.tsx": {
-    "file": "assets/show-B8pD7GZ8.js",
+    "file": "assets/show-DAXI4Z16.js",
     "name": "show",
     "src": "resources/js/pages/medical-record/report/show/index.tsx",
     "isDynamicEntry": true,
@@ -3559,7 +3565,7 @@
     ]
   },
   "resources/js/pages/pharmacy/prescription/list/components/create-prescription-dialog.tsx": {
-    "file": "assets/create-prescription-dialog-Dm4Dnukd.js",
+    "file": "assets/create-prescription-dialog-BwhR4_c0.js",
     "name": "create-prescription-dialog",
     "src": "resources/js/pages/pharmacy/prescription/list/components/create-prescription-dialog.tsx",
     "isDynamicEntry": true,
@@ -3568,17 +3574,17 @@
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
       "_loader-circle-CZPSwGqW.js",
-      "_prescription-items-editor-ExQxqM8J.js",
+      "_prescription-items-editor-eQ2JHqff.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
       "_format-POpf5dP_.js",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_textarea-CxlppQK4.js",
-      "_combobox-LmtLfzir.js"
+      "_combobox-DHLOlA06.js"
     ]
   },
   "resources/js/pages/pharmacy/prescription/list/components/prescription-columns.tsx": {
-    "file": "assets/prescription-columns-BLsTLhm9.js",
+    "file": "assets/prescription-columns-FmW3WxXu.js",
     "name": "prescription-columns",
     "src": "resources/js/pages/pharmacy/prescription/list/components/prescription-columns.tsx",
     "isDynamicEntry": true,
@@ -3589,11 +3595,11 @@
       "_eye-q4t6YYT7.js",
       "resources/js/app.tsx",
       "_badge-D0FF5eUD.js",
-      "_prescription-status-badge-CKHkQtlV.js"
+      "_prescription-status-badge-aYQdeVXM.js"
     ]
   },
   "resources/js/pages/pharmacy/prescription/list/components/prescription-filters.tsx": {
-    "file": "assets/prescription-filters-BsL3aRXt.js",
+    "file": "assets/prescription-filters-C3vgvnmv.js",
     "name": "prescription-filters",
     "src": "resources/js/pages/pharmacy/prescription/list/components/prescription-filters.tsx",
     "isDynamicEntry": true,
@@ -3601,17 +3607,17 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_search-14OANPHz.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_filter-popover-DREvQCtd.js",
+      "_filter-popover-C639K0vm.js",
       "_table-toolbar-iqS4pwNT.js",
       "_input-DJ8oYM64.js"
     ]
   },
   "resources/js/pages/pharmacy/prescription/list/components/prescription-statistics.tsx": {
-    "file": "assets/prescription-statistics-9PfjuZP7.js",
+    "file": "assets/prescription-statistics-D1vAKyO_.js",
     "name": "prescription-statistics",
     "src": "resources/js/pages/pharmacy/prescription/list/components/prescription-statistics.tsx",
     "isDynamicEntry": true,
@@ -3625,7 +3631,7 @@
     ]
   },
   "resources/js/pages/pharmacy/prescription/list/index.tsx": {
-    "file": "assets/list-CC8-ERkY.js",
+    "file": "assets/list-BEz_z2yb.js",
     "name": "list",
     "src": "resources/js/pages/pharmacy/prescription/list/index.tsx",
     "isDynamicEntry": true,
@@ -3636,8 +3642,8 @@
       "_plus-DBnwe9zN.js",
       "resources/js/app.tsx",
       "_data-table-2NuFLN1c.js",
-      "_pagination-DM4atPfw.js",
-      "_can-Bd2h1Tq2.js",
+      "_pagination-spCd9Krw.js",
+      "_can-CvXu590-.js",
       "resources/js/pages/pharmacy/prescription/list/components/create-prescription-dialog.tsx",
       "resources/js/pages/pharmacy/prescription/list/components/prescription-columns.tsx",
       "resources/js/pages/pharmacy/prescription/list/components/prescription-filters.tsx",
@@ -3645,7 +3651,7 @@
     ]
   },
   "resources/js/pages/pharmacy/prescription/show/index.tsx": {
-    "file": "assets/show-D2l6KV8x.js",
+    "file": "assets/show-BHTwQ3KV.js",
     "name": "show",
     "src": "resources/js/pages/pharmacy/prescription/show/index.tsx",
     "isDynamicEntry": true,
@@ -3659,17 +3665,17 @@
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
       "_badge-D0FF5eUD.js",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_input-DJ8oYM64.js",
       "_card-C6Q1Pga8.js",
       "_table-ypeXsDCF.js",
       "_textarea-CxlppQK4.js",
-      "_can-Bd2h1Tq2.js",
-      "_prescription-status-badge-CKHkQtlV.js"
+      "_can-CvXu590-.js",
+      "_prescription-status-badge-aYQdeVXM.js"
     ]
   },
   "resources/js/pages/rbac/break-glass/list/components/break-glass-columns.tsx": {
-    "file": "assets/break-glass-columns-B-Npa6C1.js",
+    "file": "assets/break-glass-columns-BTFWwCg7.js",
     "name": "break-glass-columns",
     "src": "resources/js/pages/rbac/break-glass/list/components/break-glass-columns.tsx",
     "isDynamicEntry": true,
@@ -3681,50 +3687,53 @@
       "_eye-q4t6YYT7.js",
       "resources/js/app.tsx",
       "_format-POpf5dP_.js",
-      "_break-glass-status-badge-Bo5S7VEl.js"
+      "_break-glass-status-badge-BdXHlBV3.js"
     ]
   },
   "resources/js/pages/rbac/break-glass/list/components/break-glass-filters.tsx": {
-    "file": "assets/break-glass-filters-C0Xl9fY6.js",
+    "file": "assets/break-glass-filters-DJQ41iIh.js",
     "name": "break-glass-filters",
     "src": "resources/js/pages/rbac/break-glass/list/components/break-glass-filters.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
-      "_select-CAU1zOF1.js",
+      "_useTranslation-BD1tjhNg.js",
+      "_select-DsCeF0F1.js",
       "_search-14OANPHz.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_filter-popover-DREvQCtd.js",
+      "_filter-popover-C639K0vm.js",
       "_table-toolbar-iqS4pwNT.js",
       "_input-DJ8oYM64.js"
     ]
   },
   "resources/js/pages/rbac/break-glass/list/components/break-glass-review-dialog.tsx": {
-    "file": "assets/break-glass-review-dialog-DcpTgksi.js",
+    "file": "assets/break-glass-review-dialog-CKmUSakd.js",
     "name": "break-glass-review-dialog",
     "src": "resources/js/pages/rbac/break-glass/list/components/break-glass-review-dialog.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
+      "_useTranslation-BD1tjhNg.js",
       "_circle-check-DjFm8WaW.js",
       "_loader-circle-CZPSwGqW.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
       "_format-POpf5dP_.js",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_textarea-CxlppQK4.js"
     ]
   },
   "resources/js/pages/rbac/break-glass/list/components/break-glass-statistics.tsx": {
-    "file": "assets/break-glass-statistics-CKjWppic.js",
+    "file": "assets/break-glass-statistics-DbBU_fbj.js",
     "name": "break-glass-statistics",
     "src": "resources/js/pages/rbac/break-glass/list/components/break-glass-statistics.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
+      "_useTranslation-BD1tjhNg.js",
       "_circle-alert-eo-3OOI6.js",
       "_circle-check-DjFm8WaW.js",
       "_clock-8wVc2Tv8.js",
@@ -3733,16 +3742,17 @@
     ]
   },
   "resources/js/pages/rbac/break-glass/list/index.tsx": {
-    "file": "assets/list-DPcFmBZc.js",
+    "file": "assets/list-Dzf91FKs.js",
     "name": "list",
     "src": "resources/js/pages/rbac/break-glass/list/index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
+      "_useTranslation-BD1tjhNg.js",
       "resources/js/app.tsx",
       "_data-table-2NuFLN1c.js",
-      "_pagination-DM4atPfw.js",
+      "_pagination-spCd9Krw.js",
       "resources/js/pages/rbac/break-glass/list/components/break-glass-columns.tsx",
       "resources/js/pages/rbac/break-glass/list/components/break-glass-filters.tsx",
       "resources/js/pages/rbac/break-glass/list/components/break-glass-review-dialog.tsx",
@@ -3750,7 +3760,7 @@
     ]
   },
   "resources/js/pages/rbac/role/list/components/role-columns.tsx": {
-    "file": "assets/role-columns-DWKwbnQK.js",
+    "file": "assets/role-columns-B551ngH9.js",
     "name": "role-columns",
     "src": "resources/js/pages/rbac/role/list/components/role-columns.tsx",
     "isDynamicEntry": true,
@@ -3763,46 +3773,49 @@
     ]
   },
   "resources/js/pages/rbac/role/list/components/role-form-dialog.tsx": {
-    "file": "assets/role-form-dialog-CREu8M0A.js",
+    "file": "assets/role-form-dialog-mINqtHDy.js",
     "name": "role-form-dialog",
     "src": "resources/js/pages/rbac/role/list/components/role-form-dialog.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
+      "_useTranslation-BD1tjhNg.js",
       "_loader-circle-CZPSwGqW.js",
       "_pen-CUCq0h3y.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_input-DJ8oYM64.js"
     ]
   },
   "resources/js/pages/rbac/role/list/components/role-matrix-dialog.tsx": {
-    "file": "assets/role-matrix-dialog-CNc1FiRX.js",
+    "file": "assets/role-matrix-dialog-DcTWTXdO.js",
     "name": "role-matrix-dialog",
     "src": "resources/js/pages/rbac/role/list/components/role-matrix-dialog.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
+      "_useTranslation-BD1tjhNg.js",
       "_loader-circle-CZPSwGqW.js",
       "_square-check-big-BENluGeW.js",
       "_square-CCrewmGj.js",
-      "_checkbox-CgxrbJ50.js",
+      "_checkbox-Dd0EBzKT.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_dialog-pMRJc2nK.js"
+      "_dialog-B70NNg61.js"
     ]
   },
   "resources/js/pages/rbac/role/list/index.tsx": {
-    "file": "assets/list-CzcCqD2Z.js",
+    "file": "assets/list-DuoZoemq.js",
     "name": "list",
     "src": "resources/js/pages/rbac/role/list/index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
+      "_useTranslation-BD1tjhNg.js",
       "_plus-DBnwe9zN.js",
       "resources/js/app.tsx",
       "_table-toolbar-iqS4pwNT.js",
@@ -3813,7 +3826,7 @@
     ]
   },
   "resources/js/pages/rbac/user/list/components/user-columns.tsx": {
-    "file": "assets/user-columns-DiKqK73M.js",
+    "file": "assets/user-columns-DXEDUNaW.js",
     "name": "user-columns",
     "src": "resources/js/pages/rbac/user/list/components/user-columns.tsx",
     "isDynamicEntry": true,
@@ -3830,66 +3843,70 @@
     ]
   },
   "resources/js/pages/rbac/user/list/components/user-filters.tsx": {
-    "file": "assets/user-filters-VFpb1w4k.js",
+    "file": "assets/user-filters-DVEZRprF.js",
     "name": "user-filters",
     "src": "resources/js/pages/rbac/user/list/components/user-filters.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
-      "_select-CAU1zOF1.js",
+      "_useTranslation-BD1tjhNg.js",
+      "_select-DsCeF0F1.js",
       "_search-14OANPHz.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_filter-popover-DREvQCtd.js",
+      "_filter-popover-C639K0vm.js",
       "_table-toolbar-iqS4pwNT.js",
       "_input-DJ8oYM64.js"
     ]
   },
   "resources/js/pages/rbac/user/list/components/user-form-dialog.tsx": {
-    "file": "assets/user-form-dialog-CizXYwFu.js",
+    "file": "assets/user-form-dialog-CN-oYZ58.js",
     "name": "user-form-dialog",
     "src": "resources/js/pages/rbac/user/list/components/user-form-dialog.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
+      "_useTranslation-BD1tjhNg.js",
       "_info-DGXSoPY8.js",
       "_loader-circle-CZPSwGqW.js",
       "_square-check-big-BENluGeW.js",
       "_square-CCrewmGj.js",
       "_user-plus-tBSo8DPo.js",
-      "_checkbox-CgxrbJ50.js",
+      "_checkbox-Dd0EBzKT.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
       "_badge-D0FF5eUD.js",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_input-DJ8oYM64.js"
     ]
   },
   "resources/js/pages/rbac/user/list/components/user-statistics.tsx": {
-    "file": "assets/user-statistics-CUMyRE85.js",
+    "file": "assets/user-statistics-CJLjn922.js",
     "name": "user-statistics",
     "src": "resources/js/pages/rbac/user/list/components/user-statistics.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
+      "_useTranslation-BD1tjhNg.js",
       "resources/js/app.tsx",
       "_card-C6Q1Pga8.js"
     ]
   },
   "resources/js/pages/rbac/user/list/index.tsx": {
-    "file": "assets/list-DjQM7Wqw.js",
+    "file": "assets/list-BIq7z7eK.js",
     "name": "list",
     "src": "resources/js/pages/rbac/user/list/index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
+      "_useTranslation-BD1tjhNg.js",
       "_user-plus-tBSo8DPo.js",
       "resources/js/app.tsx",
       "_data-table-2NuFLN1c.js",
-      "_pagination-DM4atPfw.js",
+      "_pagination-spCd9Krw.js",
       "resources/js/pages/rbac/user/list/components/user-columns.tsx",
       "resources/js/pages/rbac/user/list/components/user-filters.tsx",
       "resources/js/pages/rbac/user/list/components/user-form-dialog.tsx",
@@ -3897,7 +3914,7 @@
     ]
   },
   "resources/js/pages/registration/home/index.tsx": {
-    "file": "assets/home-sZ3L03je.js",
+    "file": "assets/home-BX5PC_Ww.js",
     "name": "home",
     "src": "resources/js/pages/registration/home/index.tsx",
     "isDynamicEntry": true,
@@ -3915,7 +3932,7 @@
     ]
   },
   "resources/js/pages/registration/visit/create/components/encounter-form.tsx": {
-    "file": "assets/encounter-form-CuKlE6eN.js",
+    "file": "assets/encounter-form-BNc6Zi6s.js",
     "name": "encounter-form",
     "src": "resources/js/pages/registration/visit/create/components/encounter-form.tsx",
     "isDynamicEntry": true,
@@ -3928,7 +3945,7 @@
       "_circle-alert-eo-3OOI6.js",
       "_credit-card-SahgFG6p.js",
       "_user-check-CUE-7PQk.js",
-      "_checkbox-CgxrbJ50.js",
+      "_checkbox-Dd0EBzKT.js",
       "_label-Mb7ZfnRP.js",
       "_tabs-BU2rFuPl.js",
       "resources/js/app.tsx",
@@ -3936,14 +3953,14 @@
       "_input-DJ8oYM64.js",
       "_card-C6Q1Pga8.js",
       "_textarea-CxlppQK4.js",
-      "_combobox-LmtLfzir.js",
+      "_combobox-DHLOlA06.js",
       "_form-field-DXcUIEyw.js",
-      "_patient-picker-CXGdxxSb.js",
-      "_selected-patient-card-95ARq7Dz.js"
+      "_patient-picker-CK84dFtw.js",
+      "_selected-patient-card-yclHh5vS.js"
     ]
   },
   "resources/js/pages/registration/visit/create/index.tsx": {
-    "file": "assets/create-CK3MRYik.js",
+    "file": "assets/create-D2Zwkvu8.js",
     "name": "create",
     "src": "resources/js/pages/registration/visit/create/index.tsx",
     "isDynamicEntry": true,
@@ -3965,7 +3982,7 @@
     ]
   },
   "resources/js/pages/registration/visit/list/components/encounter-filters.tsx": {
-    "file": "assets/encounter-filters-1YqIAFsQ.js",
+    "file": "assets/encounter-filters-CcsW3oWC.js",
     "name": "encounter-filters",
     "src": "resources/js/pages/registration/visit/list/components/encounter-filters.tsx",
     "isDynamicEntry": true,
@@ -3973,17 +3990,17 @@
       "_jsx-runtime-CjTjEmbm.js",
       "_dist-DP7gv5IG.js",
       "_useTranslation-BD1tjhNg.js",
-      "_select-CAU1zOF1.js",
+      "_select-DsCeF0F1.js",
       "_search-14OANPHz.js",
       "_label-Mb7ZfnRP.js",
       "resources/js/app.tsx",
-      "_filter-popover-DREvQCtd.js",
+      "_filter-popover-C639K0vm.js",
       "_table-toolbar-iqS4pwNT.js",
       "_input-DJ8oYM64.js"
     ]
   },
   "resources/js/pages/registration/visit/list/index.tsx": {
-    "file": "assets/list-CVNzq9nL.js",
+    "file": "assets/list-BA6pEAeL.js",
     "name": "list",
     "src": "resources/js/pages/registration/visit/list/index.tsx",
     "isDynamicEntry": true,
@@ -3994,14 +4011,14 @@
       "_plus-DBnwe9zN.js",
       "resources/js/app.tsx",
       "_data-table-2NuFLN1c.js",
-      "_pagination-DM4atPfw.js",
-      "_can-Bd2h1Tq2.js",
+      "_pagination-spCd9Krw.js",
+      "_can-CvXu590-.js",
       "resources/js/pages/registration/visit/list/components/encounter-columns.tsx",
       "resources/js/pages/registration/visit/list/components/encounter-filters.tsx"
     ]
   },
   "resources/js/pages/registration/visit/show/components/cancel-visit-dialog.tsx": {
-    "file": "assets/cancel-visit-dialog-C7lsfk1m.js",
+    "file": "assets/cancel-visit-dialog-nZh8wtQr.js",
     "name": "cancel-visit-dialog",
     "src": "resources/js/pages/registration/visit/show/components/cancel-visit-dialog.tsx",
     "isDynamicEntry": true,
@@ -4011,13 +4028,13 @@
       "_useTranslation-BD1tjhNg.js",
       "_ban-CRJ14ihl.js",
       "resources/js/app.tsx",
-      "_dialog-pMRJc2nK.js",
+      "_dialog-B70NNg61.js",
       "_textarea-CxlppQK4.js",
       "_form-field-DXcUIEyw.js"
     ]
   },
   "resources/js/pages/registration/visit/show/components/visit-billing-tab.tsx": {
-    "file": "assets/visit-billing-tab-E6C5XKXG.js",
+    "file": "assets/visit-billing-tab-Cx-B70cx.js",
     "name": "visit-billing-tab",
     "src": "resources/js/pages/registration/visit/show/components/visit-billing-tab.tsx",
     "isDynamicEntry": true,
@@ -4034,7 +4051,7 @@
     ]
   },
   "resources/js/pages/registration/visit/show/components/visit-control-bar.tsx": {
-    "file": "assets/visit-control-bar-aYjtrJtT.js",
+    "file": "assets/visit-control-bar-o3fPjk2H.js",
     "name": "visit-control-bar",
     "src": "resources/js/pages/registration/visit/show/components/visit-control-bar.tsx",
     "isDynamicEntry": true,
@@ -4054,7 +4071,7 @@
       "resources/js/app.tsx",
       "_format-POpf5dP_.js",
       "_badge-D0FF5eUD.js",
-      "_can-Bd2h1Tq2.js"
+      "_can-CvXu590-.js"
     ]
   },
   "resources/js/pages/registration/visit/show/components/visit-overview-tab.tsx": {
@@ -4070,7 +4087,7 @@
     ]
   },
   "resources/js/pages/registration/visit/show/components/visit-prescriptions-tab.tsx": {
-    "file": "assets/visit-prescriptions-tab-BUFx2r_4.js",
+    "file": "assets/visit-prescriptions-tab-rRMYdahO.js",
     "name": "visit-prescriptions-tab",
     "src": "resources/js/pages/registration/visit/show/components/visit-prescriptions-tab.tsx",
     "isDynamicEntry": true,
@@ -4083,12 +4100,12 @@
       "_format-POpf5dP_.js",
       "_card-C6Q1Pga8.js",
       "_table-ypeXsDCF.js",
-      "_can-Bd2h1Tq2.js",
-      "_prescription-status-badge-Dp1iL5X5.js"
+      "_can-CvXu590-.js",
+      "_prescription-status-badge-1OmkjpcZ.js"
     ]
   },
   "resources/js/pages/registration/visit/show/components/visit-sheet-header.tsx": {
-    "file": "assets/visit-sheet-header-CbMmjClF.js",
+    "file": "assets/visit-sheet-header-1vrfxX8s.js",
     "name": "visit-sheet-header",
     "src": "resources/js/pages/registration/visit/show/components/visit-sheet-header.tsx",
     "isDynamicEntry": true,
@@ -4107,7 +4124,7 @@
     ]
   },
   "resources/js/pages/registration/visit/show/index.tsx": {
-    "file": "assets/show-PO6lCuOb.js",
+    "file": "assets/show-PTnvvalI.js",
     "name": "show",
     "src": "resources/js/pages/registration/visit/show/index.tsx",
     "isDynamicEntry": true,
@@ -4127,7 +4144,7 @@
     ]
   },
   "resources/js/pages/settings/components/setting-form.tsx": {
-    "file": "assets/setting-form-B2lhAxXq.js",
+    "file": "assets/setting-form-B35K_Qfx.js",
     "name": "setting-form",
     "src": "resources/js/pages/settings/components/setting-form.tsx",
     "isDynamicEntry": true,
@@ -4148,7 +4165,7 @@
     ]
   },
   "resources/js/pages/settings/index.tsx": {
-    "file": "assets/settings-Dhi477UY.js",
+    "file": "assets/settings-CBeyGTBH.js",
     "name": "settings",
     "src": "resources/js/pages/settings/index.tsx",
     "isDynamicEntry": true,
@@ -4160,7 +4177,7 @@
     ]
   },
   "resources/js/pages/welcome/home/index.tsx": {
-    "file": "assets/home-DS0ugRA0.js",
+    "file": "assets/home-Dzzj10KD.js",
     "name": "home",
     "src": "resources/js/pages/welcome/home/index.tsx",
     "isDynamicEntry": true,

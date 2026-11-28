@@ -2,6 +2,7 @@ import { router } from '@inertiajs/react';
 import { Search, Users } from 'lucide-react';
 import type { FormEvent, ReactNode } from 'react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { FilterPopover } from '@/shared/components/filter-popover';
 import { TableToolbar } from '@/shared/components/table-toolbar';
@@ -37,6 +38,7 @@ export function UserFilters({
     total,
     actions,
 }: Props) {
+    const { t } = useTranslation('rbac');
     const [search, setSearch] = useState(filters.search || '');
     const [role, setRole] = useState(filters.role || 'all');
 
@@ -80,8 +82,8 @@ export function UserFilters({
 
     return (
         <TableToolbar
-            title="Daftar Pengguna / Staf"
-            description="Manajemen akun pegawai dan penugasan peran (role assignment)."
+            title={t('users.filters.title')}
+            description={t('users.filters.description')}
             icon={Users}
             current={current}
             total={total}
@@ -94,7 +96,7 @@ export function UserFilters({
                 <div className="relative min-w-48 flex-1 sm:w-64 sm:flex-none">
                     <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
                     <Input
-                        placeholder="Nama staf atau email..."
+                        placeholder={t('users.filters.searchPlaceholder')}
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         className="h-8 bg-background pl-8 text-xs"
@@ -106,7 +108,7 @@ export function UserFilters({
                     variant="secondary"
                     className="h-8 text-xs"
                 >
-                    Cari
+                    {t('users.filters.searchButton')}
                 </Button>
                 <FilterPopover
                     activeCount={activeFilterCount}
@@ -114,7 +116,9 @@ export function UserFilters({
                 >
                     <div className="space-y-4">
                         <div className="space-y-2">
-                            <Label htmlFor="role-filter">Filter Role</Label>
+                            <Label htmlFor="role-filter">
+                                {t('users.filters.roleLabel')}
+                            </Label>
                             <Select
                                 value={role}
                                 onValueChange={(val) => {
@@ -126,11 +130,15 @@ export function UserFilters({
                                     id="role-filter"
                                     className="bg-background text-xs"
                                 >
-                                    <SelectValue placeholder="Pilih Role" />
+                                    <SelectValue
+                                        placeholder={t(
+                                            'users.filters.rolePlaceholder',
+                                        )}
+                                    />
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value="all">
-                                        Semua Role
+                                        {t('users.filters.allRoles')}
                                     </SelectItem>
                                     {availableRoles.map((r) => (
                                         <SelectItem key={r.id} value={r.name}>

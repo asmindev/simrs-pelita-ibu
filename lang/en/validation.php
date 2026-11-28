@@ -297,6 +297,13 @@ return [
         'usage' => 'location type',
         'is_default_warehouse' => 'default main warehouse',
         'is_active' => 'active status',
+        'review_notes' => 'review notes',
+        'permissions' => 'permissions',
+        'permissions.*' => 'permission',
+        'roles' => 'roles',
+        'roles.*' => 'role',
+        'unit_ids' => 'units',
+        'unit_ids.*' => 'unit',
     ],
 
 ];

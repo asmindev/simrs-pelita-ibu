@@ -1,4 +1,5 @@
 import { router } from '@inertiajs/react';
+import type { TFunction } from 'i18next';
 import { Eye, MoreHorizontal, XCircle } from 'lucide-react';
 
 import type { DataTableColumn } from '@/shared/components/data-table';
@@ -17,22 +18,26 @@ import { BreakGlassStatusBadge } from './break-glass-status-badge';
 
 type ColumnOptions = {
     onReview: (grant: BreakGlassGrant) => void;
+    t: TFunction<'rbac'>;
 };
 
 export function getBreakGlassColumns({
     onReview,
+    t,
 }: ColumnOptions): DataTableColumn<BreakGlassGrant>[] {
     return [
         {
             key: 'patient',
-            header: 'Pasien & Alasan',
+            header: t('breakGlass.columns.patientReason'),
             render: (grant) => (
                 <div className="space-y-0.5">
                     <div className="text-xs font-semibold text-foreground">
                         {grant.patient?.name}
                     </div>
                     <div className="font-mono text-[11px] text-muted-foreground">
-                        RM: {grant.patient?.medical_record_number}
+                        {t('breakGlass.columns.mrnPrefix', {
+                            mrn: grant.patient?.medical_record_number ?? '-',
+                        })}
                     </div>
                     <div className="line-clamp-1 text-[11px] text-muted-foreground italic">
                         "{grant.reason}"
@@ -42,7 +47,7 @@ export function getBreakGlassColumns({
         },
         {
             key: 'user',
-            header: 'Pemohon Akses',
+            header: t('breakGlass.columns.requester'),
             render: (grant) => (
                 <div className="space-y-0.5">
                     <div className="text-xs font-medium text-foreground">
@@ -56,21 +61,25 @@ export function getBreakGlassColumns({
         },
         {
             key: 'time',
-            header: 'Waktu Akses',
+            header: t('breakGlass.columns.accessWindow'),
             render: (grant) => (
                 <div className="space-y-0.5 text-xs">
                     <div className="text-foreground">
-                        Mulai: {formatDateTime(grant.granted_at)}
+                        {t('breakGlass.columns.startPrefix', {
+                            date: formatDateTime(grant.granted_at),
+                        })}
                     </div>
                     <div className="text-[11px] text-muted-foreground">
-                        Kedaluwarsa: {formatDateTime(grant.expires_at)}
+                        {t('breakGlass.columns.expiryPrefix', {
+                            date: formatDateTime(grant.expires_at),
+                        })}
                     </div>
                 </div>
             ),
         },
         {
             key: 'status',
-            header: 'Status',
+            header: t('breakGlass.columns.status'),
             render: (grant) => <BreakGlassStatusBadge grant={grant} />,
         },
         {
@@ -91,7 +100,9 @@ export function getBreakGlassColumns({
                                     className="size-8 p-0"
                                 >
                                     <MoreHorizontal className="size-4" />
-                                    <span className="sr-only">Buka menu</span>
+                                    <span className="sr-only">
+                                        {t('breakGlass.columns.openMenu')}
+                                    </span>
                                 </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end" className="w-36">
@@ -99,7 +110,7 @@ export function getBreakGlassColumns({
                                     onClick={() => onReview(grant)}
                                 >
                                     <Eye className="mr-2 size-3.5" />
-                                    Tinjau Akses
+                                    {t('breakGlass.columns.reviewAction')}
                                 </DropdownMenuItem>
                                 {!isRevoked && !isExpired && (
                                     <DropdownMenuItem
@@ -107,7 +118,9 @@ export function getBreakGlassColumns({
                                         onClick={() => {
                                             if (
                                                 confirm(
-                                                    'Cabut akses break-glass darurat ini sekarang?',
+                                                    t(
+                                                        'breakGlass.columns.confirmRevoke',
+                                                    ),
                                                 )
                                             ) {
                                                 router.post(
@@ -120,7 +133,7 @@ export function getBreakGlassColumns({
                                         }}
                                     >
                                         <XCircle className="mr-2 size-3.5" />
-                                        Cabut Akses
+                                        {t('breakGlass.columns.revokeAction')}
                                     </DropdownMenuItem>
                                 )}
                             </DropdownMenuContent>
