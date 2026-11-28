@@ -2,6 +2,7 @@ import { useForm } from '@inertiajs/react';
 import { CheckCircle2, Wallet } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { formatCurrency } from '@/shared/lib/format';
 import { route } from '@/shared/lib/route';
@@ -33,6 +34,7 @@ type Props = {
 };
 
 export function PaymentDialog({ invoice, open, onOpenChange }: Props) {
+    const { t } = useTranslation('cashier');
     const remainingBalance = invoice
         ? Math.max(0, invoice.total_amount - invoice.paid_amount)
         : 0;
@@ -86,11 +88,10 @@ export function PaymentDialog({ invoice, open, onOpenChange }: Props) {
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2">
                         <Wallet className="size-5 text-primary" />
-                        Terima Pembayaran Kasir
+                        {t('payments.dialog.title')}
                     </DialogTitle>
                     <DialogDescription>
-                        Catat penerimaan pembayaran tagihan pasien secara
-                        langsung dan cepat.
+                        {t('payments.dialog.description')}
                     </DialogDescription>
                 </DialogHeader>
 
@@ -98,7 +99,7 @@ export function PaymentDialog({ invoice, open, onOpenChange }: Props) {
                 <div className="space-y-1.5 rounded-lg border border-border bg-muted/40 p-3 text-xs">
                     <div className="flex justify-between">
                         <span className="text-muted-foreground">
-                            No. Invoice:
+                            {t('payments.dialog.invoiceNumber')}
                         </span>
                         <span className="font-mono font-semibold">
                             {invoice.invoice_number}
@@ -106,7 +107,7 @@ export function PaymentDialog({ invoice, open, onOpenChange }: Props) {
                     </div>
                     <div className="flex justify-between">
                         <span className="text-muted-foreground">
-                            Nama Pasien:
+                            {t('payments.dialog.patientName')}
                         </span>
                         <span className="font-medium text-foreground">
                             {invoice.patient?.name}
@@ -114,7 +115,7 @@ export function PaymentDialog({ invoice, open, onOpenChange }: Props) {
                     </div>
                     <div className="flex justify-between border-t border-border pt-1">
                         <span className="font-medium text-muted-foreground">
-                            Sisa Tagihan:
+                            {t('payments.dialog.remainingBalance')}
                         </span>
                         <span className="text-sm font-bold text-primary">
                             {formatCurrency(remainingBalance)}
@@ -125,7 +126,7 @@ export function PaymentDialog({ invoice, open, onOpenChange }: Props) {
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="space-y-1.5">
                         <Label htmlFor="pay-method">
-                            Metode Pembayaran{' '}
+                            {t('payments.dialog.methodLabel')}{' '}
                             <span className="text-destructive">*</span>
                         </Label>
                         <Select
@@ -136,21 +137,27 @@ export function PaymentDialog({ invoice, open, onOpenChange }: Props) {
                                 id="pay-method"
                                 className="bg-background"
                             >
-                                <SelectValue placeholder="Pilih metode..." />
+                                <SelectValue
+                                    placeholder={t(
+                                        'payments.dialog.methodPlaceholder',
+                                    )}
+                                />
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem value="cash">
-                                    Tunai (Cash)
+                                    {t('methods.cash')}
                                 </SelectItem>
-                                <SelectItem value="qris">QRIS</SelectItem>
+                                <SelectItem value="qris">
+                                    {t('methods.qris')}
+                                </SelectItem>
                                 <SelectItem value="bank_transfer">
-                                    Transfer Bank
+                                    {t('methods.bank_transfer')}
                                 </SelectItem>
                                 <SelectItem value="debit_card">
-                                    Kartu Debit
+                                    {t('methods.debit_card')}
                                 </SelectItem>
                                 <SelectItem value="credit_card">
-                                    Kartu Kredit
+                                    {t('methods.credit_card')}
                                 </SelectItem>
                             </SelectContent>
                         </Select>
@@ -164,7 +171,7 @@ export function PaymentDialog({ invoice, open, onOpenChange }: Props) {
                     <div className="space-y-1.5">
                         <div className="flex items-center justify-between">
                             <Label htmlFor="pay-amount">
-                                Jumlah Dibayar{' '}
+                                {t('payments.dialog.amountLabel')}{' '}
                                 <span className="text-destructive">*</span>
                             </Label>
                             <button
@@ -172,7 +179,9 @@ export function PaymentDialog({ invoice, open, onOpenChange }: Props) {
                                 onClick={handlePayExact}
                                 className="text-[11px] font-medium text-primary hover:underline"
                             >
-                                Bayar Pas ({formatCurrency(remainingBalance)})
+                                {t('payments.dialog.payExact', {
+                                    amount: formatCurrency(remainingBalance),
+                                })}
                             </button>
                         </div>
                         <Input
@@ -196,7 +205,7 @@ export function PaymentDialog({ invoice, open, onOpenChange }: Props) {
                     {data.method === 'cash' && enteredAmount > 0 && (
                         <div className="flex items-center justify-between rounded-md border border-border bg-card p-2.5 text-xs">
                             <span className="font-medium text-muted-foreground">
-                                Kembalian:
+                                {t('payments.dialog.changeLabel')}
                             </span>
                             <span className="font-mono text-sm font-bold text-foreground">
                                 {formatCurrency(changeAmount)}
@@ -207,7 +216,7 @@ export function PaymentDialog({ invoice, open, onOpenChange }: Props) {
                     {data.method !== 'cash' && (
                         <div className="space-y-1.5">
                             <Label htmlFor="pay-ref">
-                                Nomor Referensi / No. Transaksi (Opsional)
+                                {t('payments.dialog.referenceLabel')}
                             </Label>
                             <Input
                                 id="pay-ref"
@@ -215,7 +224,9 @@ export function PaymentDialog({ invoice, open, onOpenChange }: Props) {
                                 onChange={(e) =>
                                     setData('reference_number', e.target.value)
                                 }
-                                placeholder="Contoh: RRN-998812, Approval Code..."
+                                placeholder={t(
+                                    'payments.dialog.referencePlaceholder',
+                                )}
                                 className="bg-background text-xs"
                             />
                         </div>
@@ -227,7 +238,7 @@ export function PaymentDialog({ invoice, open, onOpenChange }: Props) {
                             variant="outline"
                             onClick={() => onOpenChange(false)}
                         >
-                            Batal
+                            {t('payments.dialog.cancel')}
                         </Button>
                         <Button
                             type="submit"
@@ -236,8 +247,8 @@ export function PaymentDialog({ invoice, open, onOpenChange }: Props) {
                         >
                             <CheckCircle2 className="mr-1.5 size-4" />
                             {processing
-                                ? 'Memproses...'
-                                : 'Konfirmasi & Selesaikan'}
+                                ? t('payments.dialog.submitting')
+                                : t('payments.dialog.submit')}
                         </Button>
                     </DialogFooter>
                 </form>

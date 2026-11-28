@@ -39,7 +39,7 @@ class BillingCalculationService
                     'tax_amount' => 0,
                     'total_amount' => 0,
                     'paid_amount' => 0,
-                    'notes' => 'Tagihan pelayanan kunjungan '.$encounter->encounter_number,
+                    'notes' => __('cashier.invoices.notes.encounter_billing', ['number' => $encounter->encounter_number]),
                 ]);
             }
 
@@ -127,13 +127,13 @@ class BillingCalculationService
                 'invoice_id' => $invoice->id,
                 'item_type' => 'tariff',
                 'reference_id' => $procedure->id,
-                'name' => "Tindakan: {$procedure->name}".($procedure->icd9_code ? " ({$procedure->icd9_code})" : ''),
+                'name' => __('cashier.invoices.items.procedure_prefix', ['name' => $procedure->name]).($procedure->icd9_code ? " ({$procedure->icd9_code})" : ''),
                 'unit_price' => $unitPrice,
                 'quantity' => 1,
                 'subtotal' => $itemSubtotal,
                 'discount_amount' => 0,
                 'total' => $itemSubtotal,
-                'notes' => $procedure->performedBy ? "Oleh: {$procedure->performedBy->name}" : null,
+                'notes' => $procedure->performedBy ? __('cashier.invoices.items.performed_by', ['name' => $procedure->performedBy->name]) : null,
             ]);
 
             $subtotal += $itemSubtotal;
@@ -161,7 +161,7 @@ class BillingCalculationService
                         'subtotal' => $itemSubtotal,
                         'discount_amount' => 0,
                         'total' => $itemSubtotal,
-                        'notes' => "Resep {$prescription->prescription_number}",
+                        'notes' => __('cashier.invoices.items.prescription_ref', ['number' => $prescription->prescription_number]),
                     ]);
 
                     $subtotal += $itemSubtotal;
@@ -184,7 +184,7 @@ class BillingCalculationService
     {
         if ($invoice->status === 'voided') {
             throw ValidationException::withMessages([
-                'invoice' => 'Invoice yang telah dibatalkan (void) tidak dapat difinalisasi.',
+                'invoice' => __('cashier.validation.voided_cannot_finalize'),
             ]);
         }
 
@@ -212,7 +212,7 @@ class BillingCalculationService
 
         if ($invoice->paid_amount > 0) {
             throw ValidationException::withMessages([
-                'invoice' => 'Invoice dengan pembayaran tercatat harus di-refund terlebih dahulu sebelum di-void.',
+                'invoice' => __('cashier.validation.void_requires_refund'),
             ]);
         }
 

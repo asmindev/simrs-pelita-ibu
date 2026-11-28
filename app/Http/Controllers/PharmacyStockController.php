@@ -333,7 +333,7 @@ class PharmacyStockController extends Controller
             $request->user(),
         );
 
-        return back()->with('success', "Stok produk berhasil ditambahkan sejumlah {$batch->initial_quantity}.");
+        return back()->with('success', __('inventory.batches.created', ['qty' => $batch->initial_quantity]));
     }
 
     public function adjust(AdjustStockRequest $request, ProductBatch $batch): RedirectResponse
@@ -351,7 +351,7 @@ class PharmacyStockController extends Controller
             $location,
         );
 
-        return back()->with('success', 'Penyesuaian stok fisik berhasil disimpan.');
+        return back()->with('success', __('inventory.adjustments.saved'));
     }
 
     public function storeMove(StoreStockMoveRequest $request): RedirectResponse
@@ -366,7 +366,7 @@ class PharmacyStockController extends Controller
         $count = $movements->count();
         $firstRef = $movements->first()?->reference_number ?? 'Stock Move';
 
-        return back()->with('success', "Pergerakan stok {$firstRef} berhasil dicatat ({$count} baris mutasi).");
+        return back()->with('success', __('inventory.moves.created', ['reference' => $firstRef, 'count' => $count]));
     }
 
     /**

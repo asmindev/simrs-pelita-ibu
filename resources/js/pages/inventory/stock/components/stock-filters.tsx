@@ -2,6 +2,7 @@ import { router } from '@inertiajs/react';
 import { ArrowLeftRight, Boxes, Plus, Search } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import { FilterPopover } from '@/shared/components/filter-popover';
@@ -41,6 +42,7 @@ export function StockFilters({
     onAddStockClick,
     onCreateMoveClick,
 }: Props) {
+    const { t } = useTranslation('inventory');
     const [search, setSearch] = useState(filters.search || '');
     const [locationId, setLocationId] = useState(filters.location_id || 'all');
     const [expiry, setExpiry] = useState(filters.expiry || 'all');
@@ -86,8 +88,8 @@ export function StockFilters({
 
     return (
         <TableToolbar
-            title="Stok Produk per Gudang"
-            description="Posisi stok per produk di setiap gudang. Klik baris untuk melihat rincian kedaluwarsa, transfer, atau opname."
+            title={t('stock.filters.title')}
+            description={t('stock.filters.description')}
             icon={Boxes}
             current={current}
             total={total}
@@ -102,7 +104,7 @@ export function StockFilters({
                                 className="h-8 gap-1.5 bg-background text-xs font-medium"
                             >
                                 <ArrowLeftRight className="size-3.5" />
-                                Catat Pergerakan
+                                {t('stock.filters.recordMove')}
                             </Button>
                         )}
                         {onAddStockClick && (
@@ -112,7 +114,7 @@ export function StockFilters({
                                 className="h-8 gap-1.5 text-xs font-medium"
                             >
                                 <Plus className="size-3.5" />
-                                Tambah Stok
+                                {t('stock.filters.addStock')}
                             </Button>
                         )}
                     </div>
@@ -129,9 +131,9 @@ export function StockFilters({
                         id="stock-search"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        placeholder="Nama produk, kode, gudang..."
+                        placeholder={t('stock.filters.searchPlaceholder')}
                         className="h-8 bg-background pl-8 text-xs"
-                        aria-label="Cari stok produk"
+                        aria-label={t('stock.filters.searchAria')}
                     />
                 </div>
 
@@ -140,11 +142,11 @@ export function StockFilters({
                     size="sm"
                     className="h-8 shrink-0 text-xs"
                 >
-                    Cari
+                    {t('stock.filters.searchButton')}
                 </Button>
 
                 <FilterPopover
-                    title="Filter Stok"
+                    title={t('stock.filters.popoverTitle')}
                     activeCount={activeFilterCount}
                     onApply={() => executeFilter()}
                     onReset={resetPopoverFilters}
@@ -155,7 +157,7 @@ export function StockFilters({
                                 htmlFor="stock-filter-location"
                                 className="text-xs font-medium"
                             >
-                                Gudang (WH)
+                                {t('stock.filters.warehouseLabel')}
                             </Label>
                             <Select
                                 value={locationId}
@@ -165,11 +167,15 @@ export function StockFilters({
                                     id="stock-filter-location"
                                     className="h-8 bg-background text-xs"
                                 >
-                                    <SelectValue placeholder="Semua Gudang" />
+                                    <SelectValue
+                                        placeholder={t(
+                                            'stock.filters.allWarehouses',
+                                        )}
+                                    />
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value="all">
-                                        Semua Gudang
+                                        {t('stock.filters.allWarehouses')}
                                     </SelectItem>
                                     {internalLocations.map((loc) => (
                                         <SelectItem
@@ -188,24 +194,28 @@ export function StockFilters({
                                 htmlFor="stock-filter-expiry"
                                 className="text-xs font-medium"
                             >
-                                Status Kedaluwarsa
+                                {t('stock.filters.expiryLabel')}
                             </Label>
                             <Select value={expiry} onValueChange={setExpiry}>
                                 <SelectTrigger
                                     id="stock-filter-expiry"
                                     className="h-8 bg-background text-xs"
                                 >
-                                    <SelectValue placeholder="Semua Status" />
+                                    <SelectValue
+                                        placeholder={t(
+                                            'stock.filters.allStatuses',
+                                        )}
+                                    />
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value="all">
-                                        Semua Status
+                                        {t('stock.filters.allStatuses')}
                                     </SelectItem>
                                     <SelectItem value="expiring_soon">
-                                        Mendekati ED (&le; 30 hari)
+                                        {t('stock.filters.expiringSoon')}
                                     </SelectItem>
                                     <SelectItem value="expired">
-                                        Sudah Kedaluwarsa
+                                        {t('stock.filters.expired')}
                                     </SelectItem>
                                 </SelectContent>
                             </Select>

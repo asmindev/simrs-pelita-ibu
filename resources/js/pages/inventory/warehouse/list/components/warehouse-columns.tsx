@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Edit2, MoreHorizontal, PowerOff, Star } from 'lucide-react';
 
 import { Can } from '@/shared/components/can';
@@ -12,16 +13,19 @@ import {
     DropdownMenuTrigger,
 } from '@/shared/ui/dropdown-menu';
 
-import { USAGE_LABELS, type WarehouseLocation } from '../../types/warehouse';
+import type { WarehouseLocation } from '../../types/warehouse';
 
 export function createWarehouseColumns(options: {
     onEdit: (warehouse: WarehouseLocation) => void;
     onDeactivate: (warehouse: WarehouseLocation) => void;
+    t: TFunction<'inventory'>;
 }): DataTableColumn<WarehouseLocation>[] {
+    const { t } = options;
+
     return [
         {
             key: 'code',
-            header: 'Kode Lokasi',
+            header: t('warehouses.columns.code'),
             render: (warehouse) => (
                 <div className="flex items-center gap-1.5">
                     <span className="font-mono text-xs font-semibold text-foreground">
@@ -33,7 +37,7 @@ export function createWarehouseColumns(options: {
                             className="gap-1 px-1.5 py-0 text-[10px]"
                         >
                             <Star className="size-2.5 fill-current" />
-                            Default
+                            {t('warehouses.defaultBadge')}
                         </Badge>
                     )}
                 </div>
@@ -41,7 +45,7 @@ export function createWarehouseColumns(options: {
         },
         {
             key: 'name',
-            header: 'Nama Gudang / Lokasi',
+            header: t('warehouses.columns.name'),
             render: (warehouse) => (
                 <div className="space-y-0.5">
                     <div className="text-xs font-semibold text-foreground">
@@ -57,7 +61,7 @@ export function createWarehouseColumns(options: {
         },
         {
             key: 'usage',
-            header: 'Tipe',
+            header: t('warehouses.columns.usage'),
             render: (warehouse) => (
                 <Badge
                     variant={
@@ -65,13 +69,13 @@ export function createWarehouseColumns(options: {
                     }
                     className="text-[11px]"
                 >
-                    {USAGE_LABELS[warehouse.usage] ?? warehouse.usage}
+                    {t(`warehouses.usageLabels.${warehouse.usage}`)}
                 </Badge>
             ),
         },
         {
             key: 'stock',
-            header: 'Stok On-Hand',
+            header: t('warehouses.columns.onHand'),
             className: 'text-right',
             render: (warehouse) => (
                 <div className="space-y-0.5">
@@ -81,14 +85,16 @@ export function createWarehouseColumns(options: {
                         )}
                     </div>
                     <div className="text-[11px] text-muted-foreground tabular-nums">
-                        {warehouse.active_items_count ?? 0} batch aktif
+                        {t('warehouses.columns.activeBatches', {
+                            count: warehouse.active_items_count ?? 0,
+                        })}
                     </div>
                 </div>
             ),
         },
         {
             key: 'valuation',
-            header: 'Nilai Persediaan',
+            header: t('warehouses.columns.valuation'),
             className: 'text-right',
             render: (warehouse) => (
                 <span className="font-mono text-xs font-semibold text-primary tabular-nums">
@@ -98,13 +104,15 @@ export function createWarehouseColumns(options: {
         },
         {
             key: 'is_active',
-            header: 'Status',
+            header: t('warehouses.columns.status'),
             render: (warehouse) => (
                 <Badge
                     variant={warehouse.is_active ? 'default' : 'outline'}
                     className="text-[10px]"
                 >
-                    {warehouse.is_active ? 'Aktif' : 'Nonaktif'}
+                    {warehouse.is_active
+                        ? t('warehouses.active')
+                        : t('warehouses.inactive')}
                 </Badge>
             ),
         },
@@ -127,7 +135,7 @@ export function createWarehouseColumns(options: {
                                 >
                                     <MoreHorizontal className="size-4" />
                                     <span className="sr-only">
-                                        Buka menu aksi
+                                        {t('warehouses.columns.openActions')}
                                     </span>
                                 </Button>
                             </DropdownMenuTrigger>
@@ -136,7 +144,7 @@ export function createWarehouseColumns(options: {
                                     onClick={() => options.onEdit(warehouse)}
                                 >
                                     <Edit2 className="mr-2 size-3.5" />
-                                    Edit Gudang
+                                    {t('warehouses.editWarehouse')}
                                 </DropdownMenuItem>
                                 {warehouse.is_active &&
                                     !warehouse.is_default_warehouse && (
@@ -147,7 +155,7 @@ export function createWarehouseColumns(options: {
                                             }
                                         >
                                             <PowerOff className="mr-2 size-3.5" />
-                                            Nonaktifkan
+                                            {t('warehouses.deactivate')}
                                         </DropdownMenuItem>
                                     )}
                             </DropdownMenuContent>

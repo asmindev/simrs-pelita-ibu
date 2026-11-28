@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import type { TFunction } from 'i18next';
 import { Eye, MoreHorizontal, Wallet } from 'lucide-react';
 
 import type { DataTableColumn } from '@/shared/components/data-table';
@@ -17,15 +18,17 @@ import { InvoiceStatusBadge } from '../../components/invoice-status-badge';
 
 type ColumnOptions = {
     onPay: (invoice: Invoice) => void;
+    t: TFunction<'cashier'>;
 };
 
 export function getInvoiceColumns({
     onPay,
+    t,
 }: ColumnOptions): DataTableColumn<Invoice>[] {
     return [
         {
             key: 'invoice_patient',
-            header: 'No. Invoice & Pasien',
+            header: t('invoices.columns.invoicePatient'),
             render: (invoice) => (
                 <div className="space-y-0.5">
                     <Link
@@ -38,29 +41,33 @@ export function getInvoiceColumns({
                         {invoice.patient?.name}
                     </div>
                     <div className="font-mono text-[11px] text-muted-foreground">
-                        RM: {invoice.patient?.medical_record_number} &bull;{' '}
-                        {formatDate(invoice.created_at)}
+                        {t('invoices.columns.mrnPrefix', {
+                            mrn: invoice.patient?.medical_record_number ?? '-',
+                        })}{' '}
+                        &bull; {formatDate(invoice.created_at)}
                     </div>
                 </div>
             ),
         },
         {
             key: 'service_guarantor',
-            header: 'Layanan & Penjamin',
+            header: t('invoices.columns.serviceGuarantor'),
             render: (invoice) => (
                 <div className="space-y-0.5">
                     <div className="text-xs font-medium text-foreground">
-                        {invoice.encounter?.unit?.name ?? 'Pelayanan Medis'}
+                        {invoice.encounter?.unit?.name ??
+                            t('invoices.columns.fallbackService')}
                     </div>
                     <div className="text-[11px] text-muted-foreground">
-                        {invoice.guarantor?.name ?? 'Umum / Mandiri'}
+                        {invoice.guarantor?.name ??
+                            t('invoices.columns.fallbackGuarantor')}
                     </div>
                 </div>
             ),
         },
         {
             key: 'amount_info',
-            header: 'Total Tagihan',
+            header: t('invoices.columns.totalBill'),
             render: (invoice) => {
                 const remaining = Math.max(
                     0,
@@ -73,12 +80,16 @@ export function getInvoiceColumns({
                         </div>
                         {invoice.paid_amount > 0 && (
                             <div className="font-mono text-[11px] text-muted-foreground">
-                                Dibayar: {formatCurrency(invoice.paid_amount)}
+                                {t('invoices.columns.paidPrefix', {
+                                    amount: formatCurrency(invoice.paid_amount),
+                                })}
                             </div>
                         )}
                         {remaining > 0 && invoice.status !== 'voided' && (
                             <div className="font-mono text-[11px] font-semibold text-destructive">
-                                Sisa: {formatCurrency(remaining)}
+                                {t('invoices.columns.remainingPrefix', {
+                                    amount: formatCurrency(remaining),
+                                })}
                             </div>
                         )}
                     </div>
@@ -87,7 +98,7 @@ export function getInvoiceColumns({
         },
         {
             key: 'status',
-            header: 'Status',
+            header: t('invoices.columns.status'),
             render: (invoice) => <InvoiceStatusBadge status={invoice.status} />,
         },
         {
@@ -104,7 +115,9 @@ export function getInvoiceColumns({
                                 className="size-8 p-0"
                             >
                                 <MoreHorizontal className="size-4" />
-                                <span className="sr-only">Buka menu aksi</span>
+                                <span className="sr-only">
+                                    {t('invoices.columns.openActions')}
+                                </span>
                             </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="w-40">
@@ -114,7 +127,7 @@ export function getInvoiceColumns({
                                         onClick={() => onPay(invoice)}
                                     >
                                         <Wallet className="mr-2 size-3.5" />
-                                        Bayar Tagihan
+                                        {t('invoices.columns.payInvoice')}
                                     </DropdownMenuItem>
                                 )}
                             <DropdownMenuItem asChild>
@@ -125,7 +138,7 @@ export function getInvoiceColumns({
                                     )}
                                 >
                                     <Eye className="mr-2 size-3.5" />
-                                    Lihat Detail
+                                    {t('invoices.columns.viewDetail')}
                                 </Link>
                             </DropdownMenuItem>
                         </DropdownMenuContent>

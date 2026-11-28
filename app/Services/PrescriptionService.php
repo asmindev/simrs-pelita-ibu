@@ -47,7 +47,7 @@ class PrescriptionService
 
             if ($encounter->status !== EncounterStatus::InConsultation) {
                 throw ValidationException::withMessages([
-                    'encounter_id' => 'E-resep hanya dapat dibuat untuk kunjungan pasien yang sedang dilayani.',
+                    'encounter_id' => __('pharmacy.prescriptions.validation.encounter_not_active'),
                 ]);
             }
 
@@ -91,13 +91,13 @@ class PrescriptionService
     {
         if ($prescription->status === 'cancelled') {
             throw ValidationException::withMessages([
-                'status' => 'Resep yang telah dibatalkan tidak dapat diverifikasi.',
+                'status' => __('pharmacy.prescriptions.validation.verify_cancelled'),
             ]);
         }
 
         if ($prescription->status === 'dispensed') {
             throw ValidationException::withMessages([
-                'status' => 'Resep sudah selesai diserahkan (dispensed).',
+                'status' => __('pharmacy.prescriptions.validation.verify_dispensed'),
             ]);
         }
 
@@ -105,7 +105,7 @@ class PrescriptionService
             'status' => 'verified',
             'pharmacist_id' => $pharmacist->id,
             'verified_at' => now(),
-            'verification_notes' => $notes ?? 'Resep telah ditelaah apoteker.',
+            'verification_notes' => $notes ?? __('pharmacy.prescriptions.default_verification_notes'),
         ]);
 
         return $prescription->fresh(['items.product', 'patient', 'doctor', 'pharmacist']);
@@ -120,13 +120,13 @@ class PrescriptionService
     {
         if ($prescription->status === 'cancelled') {
             throw ValidationException::withMessages([
-                'status' => 'Resep yang dibatalkan tidak dapat diproses dispensing.',
+                'status' => __('pharmacy.prescriptions.validation.dispense_cancelled'),
             ]);
         }
 
         if ($prescription->status === 'dispensed') {
             throw ValidationException::withMessages([
-                'status' => 'Resep ini sudah selesai di-dispense sebelumnya.',
+                'status' => __('pharmacy.prescriptions.validation.dispense_dispensed'),
             ]);
         }
 
@@ -167,13 +167,13 @@ class PrescriptionService
     {
         if ($prescription->status === 'dispensed') {
             throw ValidationException::withMessages([
-                'status' => 'Resep yang telah diserahkan (dispensed) tidak dapat dibatalkan langsung. Gunakan alur retur obat.',
+                'status' => __('pharmacy.prescriptions.validation.cancel_dispensed'),
             ]);
         }
 
         if (trim($reason) === '') {
             throw ValidationException::withMessages([
-                'cancel_reason' => 'Alasan pembatalan resep wajib disertakan.',
+                'cancel_reason' => __('pharmacy.prescriptions.validation.cancel_reason_required'),
             ]);
         }
 

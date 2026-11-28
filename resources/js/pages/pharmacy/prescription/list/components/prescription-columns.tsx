@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import type { TFunction } from 'i18next';
 import { Eye, MoreHorizontal } from 'lucide-react';
 
 import type { DataTableColumn } from '@/shared/components/data-table';
@@ -15,11 +16,13 @@ import {
 import type { Prescription } from '../../../types/pharmacy';
 import { PrescriptionStatusBadge } from '../../components/prescription-status-badge';
 
-export function getPrescriptionColumns(): DataTableColumn<Prescription>[] {
+export function getPrescriptionColumns(
+    t: TFunction<'pharmacy'>,
+): DataTableColumn<Prescription>[] {
     return [
         {
             key: 'prescription_number',
-            header: 'No. Resep',
+            header: t('prescriptions.columns.prescriptionNumber'),
             className: 'w-36',
             render: (rx) => (
                 <div className="space-y-0.5">
@@ -28,7 +31,9 @@ export function getPrescriptionColumns(): DataTableColumn<Prescription>[] {
                     </span>
                     {rx.encounter?.queue?.queue_code && (
                         <div className="text-[11px] text-muted-foreground">
-                            Antrean: {rx.encounter.queue.queue_code}
+                            {t('prescriptions.columns.queuePrefix', {
+                                code: rx.encounter.queue.queue_code,
+                            })}
                         </div>
                     )}
                 </div>
@@ -36,22 +41,27 @@ export function getPrescriptionColumns(): DataTableColumn<Prescription>[] {
         },
         {
             key: 'patient',
-            header: 'Pasien',
+            header: t('prescriptions.columns.patient'),
             render: (rx) => (
                 <div>
                     <div className="font-medium text-foreground">
                         {rx.patient?.name}
                     </div>
                     <div className="text-xs text-muted-foreground">
-                        RM: {rx.patient?.medical_record_number} •{' '}
-                        {rx.patient?.gender === 'male' ? 'L' : 'P'}
+                        {t('prescriptions.columns.mrnPrefix', {
+                            mrn: rx.patient?.medical_record_number ?? '-',
+                        })}{' '}
+                        •{' '}
+                        {rx.patient?.gender === 'male'
+                            ? t('prescriptions.columns.genderMaleShort')
+                            : t('prescriptions.columns.genderFemaleShort')}
                     </div>
                 </div>
             ),
         },
         {
             key: 'doctor_unit',
-            header: 'Dokter & Unit',
+            header: t('prescriptions.columns.doctorUnit'),
             render: (rx) => (
                 <div>
                     <div className="text-sm font-medium text-foreground">
@@ -65,7 +75,7 @@ export function getPrescriptionColumns(): DataTableColumn<Prescription>[] {
         },
         {
             key: 'items',
-            header: 'Daftar Obat',
+            header: t('prescriptions.columns.items'),
             render: (rx) => {
                 const items = rx.items || [];
                 return (
@@ -84,7 +94,9 @@ export function getPrescriptionColumns(): DataTableColumn<Prescription>[] {
                                 variant="secondary"
                                 className="text-[11px] font-normal"
                             >
-                                +{items.length - 3} obat lainnya
+                                {t('prescriptions.columns.moreItems', {
+                                    count: items.length - 3,
+                                })}
                             </Badge>
                         )}
                     </div>
@@ -93,7 +105,7 @@ export function getPrescriptionColumns(): DataTableColumn<Prescription>[] {
         },
         {
             key: 'status',
-            header: 'Status',
+            header: t('prescriptions.columns.status'),
             render: (rx) => <PrescriptionStatusBadge status={rx.status} />,
         },
         {
@@ -110,7 +122,9 @@ export function getPrescriptionColumns(): DataTableColumn<Prescription>[] {
                                 className="size-8 p-0"
                             >
                                 <MoreHorizontal className="size-4" />
-                                <span className="sr-only">Buka menu aksi</span>
+                                <span className="sr-only">
+                                    {t('prescriptions.columns.openActions')}
+                                </span>
                             </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="w-40">
@@ -122,7 +136,7 @@ export function getPrescriptionColumns(): DataTableColumn<Prescription>[] {
                                     )}
                                 >
                                     <Eye className="mr-2 size-3.5" />
-                                    Buka Resep & Telaah
+                                    {t('prescriptions.columns.openDetail')}
                                 </Link>
                             </DropdownMenuItem>
                         </DropdownMenuContent>

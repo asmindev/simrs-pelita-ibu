@@ -65,7 +65,7 @@ class InvoiceController extends Controller
 
         return redirect()
             ->route('cashier.invoices.show', $invoice->id)
-            ->with('success', "Invoice {$invoice->invoice_number} berhasil dibuat.");
+            ->with('success', __('cashier.invoices.created', ['number' => $invoice->invoice_number]));
     }
 
     public function show(Invoice $invoice): Response
@@ -95,7 +95,7 @@ class InvoiceController extends Controller
 
         $this->billingService->finalize($invoice, $request->user());
 
-        return back()->with('success', "Invoice {$invoice->invoice_number} berhasil difinalisasi.");
+        return back()->with('success', __('cashier.invoices.finalized', ['number' => $invoice->invoice_number]));
     }
 
     public function void(VoidInvoiceRequest $request, Invoice $invoice): RedirectResponse
@@ -108,6 +108,6 @@ class InvoiceController extends Controller
             $request->user()
         );
 
-        return back()->with('success', "Invoice {$invoice->invoice_number} berhasil dibatalkan (void).");
+        return back()->with('success', __('cashier.invoices.voided', ['number' => $invoice->invoice_number]));
     }
 }

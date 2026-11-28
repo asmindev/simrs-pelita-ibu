@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { Boxes, Plus } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import { DataTable } from '@/shared/components/data-table';
@@ -45,12 +46,13 @@ export default function PrescriptionList({
     filters,
     statistics,
 }: Props) {
+    const { t } = useTranslation('pharmacy');
     const [isCreateOpen, setIsCreateOpen] = useState(false);
-    const columns = useMemo(() => getPrescriptionColumns(), []);
+    const columns = useMemo(() => getPrescriptionColumns(t), [t]);
 
     return (
         <div className="space-y-4">
-            <Head title="Pelayanan Resep Farmasi — SIMRS" />
+            <Head title={t('prescriptions.listPageTitle')} />
 
             <PrescriptionStatistics statistics={statistics} />
 
@@ -58,7 +60,7 @@ export default function PrescriptionList({
                 columns={columns}
                 rows={prescriptions.data}
                 rowKey={(rx) => rx.id}
-                empty="Belum ada data resep yang sesuai dengan kriteria."
+                empty={t('prescriptions.empty')}
                 toolbar={
                     <PrescriptionFilters
                         filters={filters}
@@ -74,7 +76,7 @@ export default function PrescriptionList({
                                         className="h-8 gap-1.5 text-xs font-medium"
                                     >
                                         <Plus className="size-3.5" />
-                                        Buat E-Resep
+                                        {t('prescriptions.createButton')}
                                     </Button>
                                 </Can>
                                 <Button
@@ -85,7 +87,7 @@ export default function PrescriptionList({
                                 >
                                     <Link href={route('inventory.stock.index')}>
                                         <Boxes className="size-3.5" />
-                                        Stok & Batch Obat
+                                        {t('prescriptions.stockLink')}
                                     </Link>
                                 </Button>
                             </div>

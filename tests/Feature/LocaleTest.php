@@ -8,16 +8,22 @@ use App\Enums\PatientGender;
 use App\Enums\ProductType;
 use App\Enums\QueueStatus;
 use App\Enums\RoleName;
+use App\Enums\StockLocationUsage;
+use App\Enums\StockMoveType;
 use App\Enums\TariffCategory;
 use App\Enums\UnitType;
 use App\Models\Bed;
 use App\Models\Encounter;
 use App\Models\Guarantor;
+use App\Models\Invoice;
 use App\Models\Patient;
+use App\Models\Prescription;
+use App\Models\StockLocation;
 use App\Models\Unit;
 use App\Models\User;
 use Database\Seeders\PermissionSeeder;
 use Database\Seeders\RoleSeeder;
+use Database\Seeders\StockLocationSeeder;
 use Illuminate\Support\Facades\App;
 use Inertia\Testing\AssertableInertia as Assert;
 
@@ -119,6 +125,8 @@ test('domain enums return localized labels for id and en', function () {
         ->and(PatientGender::Male->label())->toBe('Laki-laki')
         ->and(ProductType::Drug->label())->toBe('Obat')
         ->and(QueueStatus::Waiting->label())->toBe('Menunggu')
+        ->and(StockLocationUsage::Internal->label())->toBe('Lokasi Internal')
+        ->and(StockMoveType::Transfer->label())->toBe('Transfer Lokasi')
         ->and(TariffCategory::Procedure->label())->toBe('Tindakan Medis');
 
     App::setLocale('en');
@@ -129,6 +137,8 @@ test('domain enums return localized labels for id and en', function () {
         ->and(PatientGender::Male->label())->toBe('Male')
         ->and(ProductType::Drug->label())->toBe('Medication')
         ->and(QueueStatus::Waiting->label())->toBe('Waiting')
+        ->and(StockLocationUsage::Internal->label())->toBe('Internal Location')
+        ->and(StockMoveType::Transfer->label())->toBe('Location Transfer')
         ->and(TariffCategory::Procedure->label())->toBe('Medical Procedure');
 });
 
@@ -307,4 +317,127 @@ test('medical record, inpatient, and diagnostics messages follow active locale',
 
     $bed = Bed::factory()->create(['status' => 'occupied']);
     expect($bed->status)->toBe('occupied');
+});
+
+test('pharmacy, inventory, and cashier messages follow active locale', function () {
+    $this->seed([StockLocationSeeder::class]);
+
+    $pharmacist = User::factory()->create();
+    $pharmacist->assignRole(RoleName::Pharmacist->value);
+
+    $cashier = User::factory()->create();
+    $cashier->assignRole(RoleName::Cashier->value);
+
+    $superAdmin = User::factory()->create();
+    $superAdmin->assignRole(RoleName::SuperAdmin->value);
+
+    $rxId = Prescription::factory()->create(['status' => 'submitted']);
+    $rxEn = Prescription::factory()->create(['status' => 'submitted']);
+    $finishedEncounter = Encounter::factory()->create(['status' => EncounterStatus::Finished]);
+
+    // Indonesian requests first
+    $this->actingAs($pharmacist)
+        ->post(route('pharmacy.prescriptions.verify', $rxId->id))
+        ->assertRedirect()
+        ->assertSessionHas('success', __('pharmacy.prescriptions.verified', [], 'id'));
+
+    $this->actingAs($superAdmin)
+        ->post(route('pharmacy.prescriptions.store'), [
+            'encounter_id' => $finishedEncounter->id,
+            'items' => [['product_id' => 999999, 'dosage' => '500mg', 'frequency' => '3x1', 'quantity' => 1]],
+        ])
+        ->assertSessionHasErrors([
+            'encounter_id' => __('pharmacy.prescriptions.validation.encounter_not_active', [], 'id'),
+        ]);
+
+    $this->actingAs($pharmacist)
+        ->post(route('inventory.warehouses.store'), [
+            'code' => 'WH/TEST-ID',
+            'name' => 'Depo Uji ID',
+            'usage' => StockLocationUsage::Internal->value,
+            'is_active' => true,
+        ])
+        ->assertRedirect()
+        ->assertSessionHas('success', __('inventory.warehouses.created', [], 'id'));
+
+    $defaultWarehouse = StockLocation::where('code', StockLocation::CODE_DEFAULT_WAREHOUSE)->firstOrFail();
+    $this->actingAs($pharmacist)
+        ->delete(route('inventory.warehouses.destroy', $defaultWarehouse->id))
+        ->assertRedirect()
+        ->assertSessionHas('error', __('inventory.warehouses.errors.default_cannot_deactivate', [], 'id'));
+
+    $invoiceId = Invoice::factory()->create(['status' => 'draft', 'paid_amount' => 0]);
+    $this->actingAs($cashier)
+        ->post(route('cashier.invoices.finalize', $invoiceId->id))
+        ->assertRedirect()
+        ->assertSessionHas('success', __('cashier.invoices.finalized', [
+            'number' => $invoiceId->invoice_number,
+        ], 'id'));
+
+    $partialInvoice = Invoice::factory()->create([
+        'status' => 'finalized',
+        'total_amount' => 100000,
+        'paid_amount' => 0,
+    ]);
+    $this->actingAs($cashier)
+        ->post(route('cashier.invoices.payments.store', $partialInvoice->id), [
+            'method' => 'qris',
+            'amount' => 150000,
+        ])
+        ->assertSessionHasErrors([
+            'amount' => __('cashier.validation.non_cash_exceeds_balance', ['balance' => '100.000'], 'id'),
+        ]);
+
+    // English requests with locale=en cookie
+    $this->actingAs($pharmacist)
+        ->withUnencryptedCookie('locale', 'en')
+        ->post(route('pharmacy.prescriptions.verify', $rxEn->id))
+        ->assertRedirect()
+        ->assertSessionHas('success', __('pharmacy.prescriptions.verified', [], 'en'));
+
+    $this->actingAs($superAdmin)
+        ->withUnencryptedCookie('locale', 'en')
+        ->post(route('pharmacy.prescriptions.store'), [
+            'encounter_id' => $finishedEncounter->id,
+            'items' => [['product_id' => 999999, 'dosage' => '500mg', 'frequency' => '3x1', 'quantity' => 1]],
+        ])
+        ->assertSessionHasErrors([
+            'encounter_id' => __('pharmacy.prescriptions.validation.encounter_not_active', [], 'en'),
+        ]);
+
+    $this->actingAs($pharmacist)
+        ->withUnencryptedCookie('locale', 'en')
+        ->post(route('inventory.warehouses.store'), [
+            'code' => 'WH/TEST-EN',
+            'name' => 'Test Depot EN',
+            'usage' => StockLocationUsage::Internal->value,
+            'is_active' => true,
+        ])
+        ->assertRedirect()
+        ->assertSessionHas('success', __('inventory.warehouses.created', [], 'en'));
+
+    $this->actingAs($pharmacist)
+        ->withUnencryptedCookie('locale', 'en')
+        ->delete(route('inventory.warehouses.destroy', $defaultWarehouse->id))
+        ->assertRedirect()
+        ->assertSessionHas('error', __('inventory.warehouses.errors.default_cannot_deactivate', [], 'en'));
+
+    $invoiceEn = Invoice::factory()->create(['status' => 'draft', 'paid_amount' => 0]);
+    $this->actingAs($cashier)
+        ->withUnencryptedCookie('locale', 'en')
+        ->post(route('cashier.invoices.finalize', $invoiceEn->id))
+        ->assertRedirect()
+        ->assertSessionHas('success', __('cashier.invoices.finalized', [
+            'number' => $invoiceEn->invoice_number,
+        ], 'en'));
+
+    $this->actingAs($cashier)
+        ->withUnencryptedCookie('locale', 'en')
+        ->post(route('cashier.invoices.payments.store', $partialInvoice->id), [
+            'method' => 'qris',
+            'amount' => 150000,
+        ])
+        ->assertSessionHasErrors([
+            'amount' => __('cashier.validation.non_cash_exceeds_balance', ['balance' => '100.000'], 'en'),
+        ]);
 });

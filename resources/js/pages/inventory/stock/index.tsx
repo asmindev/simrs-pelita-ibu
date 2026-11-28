@@ -1,5 +1,6 @@
 import { Head, router } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { DataTable } from '@/shared/components/data-table';
 import { Pagination } from '@/shared/components/pagination';
@@ -46,11 +47,12 @@ export default function InventoryStockIndex({
     filters,
     statistics,
 }: Props) {
+    const { t } = useTranslation('inventory');
     const [isAddStockOpen, setIsAddStockOpen] = useState(false);
     const [isMoveOpen, setIsMoveOpen] = useState(false);
     const [movePreset, setMovePreset] = useState<StockMovePreset | null>(null);
 
-    const columns = useMemo(() => createStockItemColumns(), []);
+    const columns = useMemo(() => createStockItemColumns(t), [t]);
 
     function openNewMoveDialog(preset: StockMovePreset | null = null) {
         setMovePreset(preset);
@@ -59,7 +61,7 @@ export default function InventoryStockIndex({
 
     return (
         <div className="space-y-3">
-            <Head title="Stok Produk per Gudang — SIMRS" />
+            <Head title={t('stock.pageTitle')} />
 
             <StockStatistics statistics={statistics} />
 
@@ -77,7 +79,7 @@ export default function InventoryStockIndex({
                         }),
                     )
                 }
-                empty="Belum ada stok produk yang sesuai dengan filter."
+                empty={t('stock.empty')}
                 toolbar={
                     <StockFilters
                         filters={filters}

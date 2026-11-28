@@ -133,7 +133,7 @@ class PrescriptionController extends Controller
             $request->user()
         );
 
-        return back()->with('success', "Resep {$prescription->prescription_number} berhasil diterbitkan.");
+        return back()->with('success', __('pharmacy.prescriptions.created', ['number' => $prescription->prescription_number]));
     }
 
     public function verify(VerifyPrescriptionRequest $request, Prescription $prescription): RedirectResponse
@@ -146,7 +146,7 @@ class PrescriptionController extends Controller
             $request->validated('verification_notes')
         );
 
-        return back()->with('success', 'Resep berhasil ditelaah dan diverifikasi.');
+        return back()->with('success', __('pharmacy.prescriptions.verified'));
     }
 
     public function dispense(DispensePrescriptionRequest $request, Prescription $prescription): RedirectResponse
@@ -159,7 +159,7 @@ class PrescriptionController extends Controller
             $request->validated('notes')
         );
 
-        return back()->with('success', 'Obat berhasil di-dispense dan stok otomatis terpotong (FEFO).');
+        return back()->with('success', __('pharmacy.prescriptions.dispensed'));
     }
 
     public function cancel(CancelPrescriptionRequest $request, Prescription $prescription): RedirectResponse
@@ -172,7 +172,7 @@ class PrescriptionController extends Controller
             $request->user()
         );
 
-        return back()->with('success', 'Resep berhasil dibatalkan.');
+        return back()->with('success', __('pharmacy.prescriptions.cancelled'));
     }
 
     public function returnItem(ReturnDispensedRequest $request, Prescription $prescription): RedirectResponse
@@ -189,6 +189,6 @@ class PrescriptionController extends Controller
             $request->user()
         );
 
-        return back()->with('success', 'Retur obat berhasil dicatat dan stok batch telah dikembalikan.');
+        return back()->with('success', __('pharmacy.prescriptions.returned'));
     }
 }

@@ -2,6 +2,7 @@ import { router } from '@inertiajs/react';
 import { Layers, Search } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
     DataTable,
@@ -34,6 +35,7 @@ type Props = {
 };
 
 export function StockValuationTable({ layers, filters }: Props) {
+    const { t } = useTranslation('inventory');
     const [search, setSearch] = useState(filters.search || '');
     const [direction, setDirection] = useState(filters.direction || 'all');
 
@@ -66,7 +68,7 @@ export function StockValuationTable({ layers, filters }: Props) {
     const columns: DataTableColumn<StockValuationLayer>[] = [
         {
             key: 'reference',
-            header: 'Referensi',
+            header: t('valuation.table.columns.reference'),
             className: 'py-1.5',
             render: (layer) => (
                 <span className="font-mono text-xs font-semibold text-foreground">
@@ -78,7 +80,7 @@ export function StockValuationTable({ layers, filters }: Props) {
         },
         {
             key: 'created_at',
-            header: 'Waktu',
+            header: t('valuation.table.columns.time'),
             className: 'py-1.5',
             render: (layer) => (
                 <span className="text-xs text-muted-foreground">
@@ -88,7 +90,7 @@ export function StockValuationTable({ layers, filters }: Props) {
         },
         {
             key: 'product',
-            header: 'Produk',
+            header: t('valuation.table.columns.product'),
             className: 'max-w-52 py-1.5',
             render: (layer) => (
                 <span
@@ -101,7 +103,7 @@ export function StockValuationTable({ layers, filters }: Props) {
         },
         {
             key: 'location',
-            header: 'Lokasi',
+            header: t('valuation.table.columns.location'),
             className: 'py-1.5',
             render: (layer) =>
                 layer.location ? (
@@ -114,7 +116,7 @@ export function StockValuationTable({ layers, filters }: Props) {
         },
         {
             key: 'quantity',
-            header: 'Qty Layer',
+            header: t('valuation.table.columns.layerQty'),
             className: 'py-1.5 text-right',
             render: (layer) => {
                 const isPositive = layer.quantity > 0;
@@ -132,7 +134,7 @@ export function StockValuationTable({ layers, filters }: Props) {
         },
         {
             key: 'remaining_qty',
-            header: 'Sisa Layer',
+            header: t('valuation.table.columns.remainingQty'),
             className: 'py-1.5 text-right',
             render: (layer) => (
                 <span className="font-mono text-xs font-medium text-foreground tabular-nums">
@@ -143,7 +145,7 @@ export function StockValuationTable({ layers, filters }: Props) {
         },
         {
             key: 'unit_cost',
-            header: 'Unit Cost',
+            header: t('valuation.table.columns.unitCost'),
             className: 'py-1.5 text-right',
             render: (layer) => (
                 <span className="font-mono text-xs text-muted-foreground tabular-nums">
@@ -153,7 +155,7 @@ export function StockValuationTable({ layers, filters }: Props) {
         },
         {
             key: 'value',
-            header: 'Nilai Layer',
+            header: t('valuation.table.columns.layerValue'),
             className: 'py-1.5 text-right',
             render: (layer) => {
                 const isPositive = layer.value >= 0;
@@ -170,7 +172,7 @@ export function StockValuationTable({ layers, filters }: Props) {
         },
         {
             key: 'remaining_value',
-            header: 'Nilai Tersisa',
+            header: t('valuation.table.columns.remainingValue'),
             className: 'py-1.5 text-right',
             render: (layer) => (
                 <span className="font-mono text-xs font-semibold text-primary tabular-nums">
@@ -180,17 +182,17 @@ export function StockValuationTable({ layers, filters }: Props) {
         },
         {
             key: 'pic',
-            header: 'Petugas',
+            header: t('valuation.table.columns.officer'),
             className: 'py-1.5',
             render: (layer) => (
                 <span className="text-xs text-foreground">
-                    {layer.user?.name ?? 'Sistem'}
+                    {layer.user?.name ?? t('valuation.table.systemUser')}
                 </span>
             ),
         },
         {
             key: 'description',
-            header: 'Keterangan',
+            header: t('valuation.table.columns.notes'),
             className: 'max-w-44 py-1.5',
             render: (layer) => (
                 <span
@@ -208,11 +210,11 @@ export function StockValuationTable({ layers, filters }: Props) {
             columns={columns}
             rows={layers.data}
             rowKey={(layer) => layer.id}
-            empty="Belum ada catatan Inventory Valuation Layer."
+            empty={t('valuation.table.empty')}
             toolbar={
                 <TableToolbar
-                    title="Inventory Valuation Layers"
-                    description="Jejak lapisan nilai persediaan masuk, konsumsi layer keluar, dan sisa nilai stok."
+                    title={t('valuation.table.title')}
+                    description={t('valuation.table.description')}
                     icon={Layers}
                     current={layers.data.length}
                     total={layers.total}
@@ -227,9 +229,11 @@ export function StockValuationTable({ layers, filters }: Props) {
                                 id="layer-search"
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
-                                placeholder="Referensi, Produk..."
+                                placeholder={t(
+                                    'valuation.table.searchPlaceholder',
+                                )}
                                 className="h-8 bg-background pl-8 text-xs"
-                                aria-label="Cari valuation layer"
+                                aria-label={t('valuation.table.searchAria')}
                             />
                         </div>
 
@@ -238,18 +242,18 @@ export function StockValuationTable({ layers, filters }: Props) {
                             size="sm"
                             className="h-8 shrink-0 text-xs"
                         >
-                            Cari
+                            {t('valuation.table.searchButton')}
                         </Button>
 
                         <FilterPopover
-                            title="Filter Valuation Layer"
+                            title={t('valuation.table.filterTitle')}
                             activeCount={activeFilterCount}
                             onApply={() => executeFilter()}
                             onReset={resetFilters}
                         >
                             <div className="space-y-1.5">
                                 <Label className="text-xs font-medium">
-                                    Tipe Layer
+                                    {t('valuation.table.layerType')}
                                 </Label>
                                 <Select
                                     value={direction}
@@ -260,17 +264,16 @@ export function StockValuationTable({ layers, filters }: Props) {
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="all">
-                                            Semua Layer
+                                            {t('valuation.table.allLayers')}
                                         </SelectItem>
                                         <SelectItem value="remaining">
-                                            Masih Memiliki Sisa (Remaining &gt;
-                                            0)
+                                            {t('valuation.table.remainingOnly')}
                                         </SelectItem>
                                         <SelectItem value="in">
-                                            Layer Masuk (+)
+                                            {t('valuation.table.layerIn')}
                                         </SelectItem>
                                         <SelectItem value="out">
-                                            Layer Keluar (-)
+                                            {t('valuation.table.layerOut')}
                                         </SelectItem>
                                     </SelectContent>
                                 </Select>

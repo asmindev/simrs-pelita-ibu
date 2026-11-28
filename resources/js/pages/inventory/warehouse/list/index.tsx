@@ -1,6 +1,7 @@
 import { Head, router } from '@inertiajs/react';
 import { Plus } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import { DataTable } from '@/shared/components/data-table';
@@ -33,6 +34,7 @@ export default function WarehouseIndex({
     filters,
     statistics,
 }: Props) {
+    const { t } = useTranslation('inventory');
     const [formOpen, setFormOpen] = useState(false);
     const [selectedWarehouse, setSelectedWarehouse] =
         useState<WarehouseLocation | null>(null);
@@ -47,32 +49,39 @@ export default function WarehouseIndex({
         setFormOpen(true);
     }, []);
 
-    const handleDeactivate = useCallback((warehouse: WarehouseLocation) => {
-        if (
-            !window.confirm(
-                `Nonaktifkan lokasi ${warehouse.code} (${warehouse.name})?`,
-            )
-        ) {
-            return;
-        }
+    const handleDeactivate = useCallback(
+        (warehouse: WarehouseLocation) => {
+            if (
+                !window.confirm(
+                    t('warehouses.confirmDeactivate', {
+                        code: warehouse.code,
+                        name: warehouse.name,
+                    }),
+                )
+            ) {
+                return;
+            }
 
-        router.delete(route('inventory.warehouses.destroy', warehouse.id), {
-            preserveScroll: true,
-        });
-    }, []);
+            router.delete(route('inventory.warehouses.destroy', warehouse.id), {
+                preserveScroll: true,
+            });
+        },
+        [t],
+    );
 
     const columns = useMemo(
         () =>
             createWarehouseColumns({
                 onEdit: handleEdit,
                 onDeactivate: handleDeactivate,
+                t,
             }),
-        [handleEdit, handleDeactivate],
+        [handleEdit, handleDeactivate, t],
     );
 
     return (
         <div className="space-y-4">
-            <Head title="Gudang & Lokasi Stok — SIMRS" />
+            <Head title={t('warehouses.pageTitle')} />
 
             <WarehouseStatistics statistics={statistics} />
 
@@ -85,7 +94,7 @@ export default function WarehouseIndex({
                         route('inventory.warehouses.show', warehouse.id),
                     )
                 }
-                empty="Belum ada data gudang / lokasi stok yang sesuai."
+                empty={t('warehouses.empty')}
                 toolbar={
                     <WarehouseFilters
                         filters={filters}
@@ -101,7 +110,7 @@ export default function WarehouseIndex({
                                     className="h-8 gap-1.5 text-xs"
                                 >
                                     <Plus className="size-3.5" />
-                                    Tambah Gudang
+                                    {t('warehouses.addWarehouse')}
                                 </Button>
                             </Can>
                         }

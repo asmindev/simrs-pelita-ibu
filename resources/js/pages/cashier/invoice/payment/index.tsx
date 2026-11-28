@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { ArrowLeft, Plus } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { route } from '@/shared/lib/route';
 import { Button } from '@/shared/ui/button';
@@ -15,12 +16,15 @@ interface Props {
 }
 
 export default function InvoicePaymentIndex({ invoice }: Props) {
+    const { t } = useTranslation('cashier');
     const [isPaymentOpen, setIsPaymentOpen] = useState(false);
 
     return (
         <div className="space-y-6">
             <Head
-                title={`Riwayat Pembayaran #${invoice.invoice_number} — SIMRS`}
+                title={t('payments.pageTitle', {
+                    number: invoice.invoice_number,
+                })}
             />
 
             {/* Header & Back Action */}
@@ -33,7 +37,7 @@ export default function InvoicePaymentIndex({ invoice }: Props) {
                 >
                     <Link href={route('cashier.invoices.show', invoice.id)}>
                         <ArrowLeft className="mr-1.5 size-3.5" />
-                        Kembali ke Detail Faktur
+                        {t('payments.backToInvoice')}
                     </Link>
                 </Button>
 
@@ -46,7 +50,7 @@ export default function InvoicePaymentIndex({ invoice }: Props) {
                                 onClick={() => setIsPaymentOpen(true)}
                             >
                                 <Plus className="mr-1.5 size-3.5" />
-                                Tambah Pembayaran
+                                {t('payments.addPayment')}
                             </Button>
                         )}
                 </div>

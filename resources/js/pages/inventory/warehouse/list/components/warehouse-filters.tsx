@@ -2,6 +2,7 @@ import { router } from '@inertiajs/react';
 import { Search, Warehouse } from 'lucide-react';
 import type { FormEvent, ReactNode } from 'react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { FilterPopover } from '@/shared/components/filter-popover';
 import { TableToolbar } from '@/shared/components/table-toolbar';
@@ -37,6 +38,7 @@ export function WarehouseFilters({
     total,
     actions,
 }: Props) {
+    const { t } = useTranslation('inventory');
     const [search, setSearch] = useState(filters.search ?? '');
     const [usage, setUsage] = useState(filters.usage || 'all');
     const [status, setStatus] = useState(filters.status || 'all');
@@ -77,8 +79,8 @@ export function WarehouseFilters({
 
     return (
         <TableToolbar
-            title="Gudang & Lokasi Stok"
-            description="Master gudang pusat, depo layanan, karantina, dan lokasi virtual Odoo."
+            title={t('warehouses.filters.title')}
+            description={t('warehouses.filters.description')}
             icon={Warehouse}
             current={current}
             total={total}
@@ -94,9 +96,9 @@ export function WarehouseFilters({
                         id="warehouse-search"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        placeholder="Cari kode atau nama gudang..."
+                        placeholder={t('warehouses.filters.searchPlaceholder')}
                         className="h-8 bg-background pl-8 text-xs"
-                        aria-label="Cari gudang"
+                        aria-label={t('warehouses.filters.searchAria')}
                     />
                 </div>
 
@@ -105,11 +107,11 @@ export function WarehouseFilters({
                     size="sm"
                     className="h-8 shrink-0 text-xs"
                 >
-                    Cari
+                    {t('warehouses.filters.searchButton')}
                 </Button>
 
                 <FilterPopover
-                    title="Filter Gudang & Lokasi"
+                    title={t('warehouses.filters.popoverTitle')}
                     activeCount={activeFilterCount}
                     onApply={() => executeFilter()}
                     onReset={resetFilters}
@@ -117,7 +119,7 @@ export function WarehouseFilters({
                     <div className="space-y-3">
                         <div className="space-y-1.5">
                             <Label className="text-xs font-medium">
-                                Tipe Lokasi
+                                {t('warehouses.filters.typeLabel')}
                             </Label>
                             <Select value={usage} onValueChange={setUsage}>
                                 <SelectTrigger className="h-8 bg-background text-xs">
@@ -125,7 +127,7 @@ export function WarehouseFilters({
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value="all">
-                                        Semua Tipe
+                                        {t('warehouses.filters.allTypes')}
                                     </SelectItem>
                                     {usageOptions.map((opt) => (
                                         <SelectItem
@@ -141,7 +143,7 @@ export function WarehouseFilters({
 
                         <div className="space-y-1.5">
                             <Label className="text-xs font-medium">
-                                Status Lokasi
+                                {t('warehouses.filters.statusLabel')}
                             </Label>
                             <Select value={status} onValueChange={setStatus}>
                                 <SelectTrigger className="h-8 bg-background text-xs">
@@ -149,13 +151,13 @@ export function WarehouseFilters({
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value="all">
-                                        Semua Status
+                                        {t('warehouses.filters.allStatuses')}
                                     </SelectItem>
                                     <SelectItem value="active">
-                                        Aktif
+                                        {t('warehouses.filters.active')}
                                     </SelectItem>
                                     <SelectItem value="inactive">
-                                        Nonaktif
+                                        {t('warehouses.filters.inactive')}
                                     </SelectItem>
                                 </SelectContent>
                             </Select>

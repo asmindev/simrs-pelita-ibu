@@ -1,5 +1,6 @@
 import { Head } from '@inertiajs/react';
 import { Boxes, Coins, Layers, Wallet } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { formatCurrency } from '@/shared/lib/format';
 import { Card, CardContent } from '@/shared/ui/card';
@@ -26,16 +27,18 @@ export default function InventoryValuationIndex({
     filters,
     statistics,
 }: Props) {
+    const { t } = useTranslation('inventory');
+
     return (
         <div className="space-y-3">
-            <Head title="Valuasi Stok — Inventaris SIMRS" />
+            <Head title={t('valuation.pageTitle')} />
 
             <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
                 <Card size="sm" className="[--card-spacing:--spacing(2.5)]">
                     <CardContent className="space-y-1 px-3">
                         <div className="flex items-center justify-between gap-1.5">
                             <p className="truncate text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
-                                Total Layer
+                                {t('valuation.statistics.totalLayers')}
                             </p>
                             <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
                                 <Layers className="size-3.5" />
@@ -45,7 +48,7 @@ export default function InventoryValuationIndex({
                             {statistics.total_layers.toLocaleString('id-ID')}
                         </p>
                         <p className="truncate text-[11px] text-muted-foreground">
-                            Catatan lapisan nilai
+                            {t('valuation.statistics.totalLayersDesc')}
                         </p>
                     </CardContent>
                 </Card>
@@ -54,7 +57,7 @@ export default function InventoryValuationIndex({
                     <CardContent className="space-y-1 px-3">
                         <div className="flex items-center justify-between gap-1.5">
                             <p className="truncate text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
-                                Total Nilai Valuasi
+                                {t('valuation.statistics.totalValuation')}
                             </p>
                             <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
                                 <Wallet className="size-3.5" />
@@ -67,7 +70,7 @@ export default function InventoryValuationIndex({
                             {formatCurrency(statistics.total_valuation)}
                         </p>
                         <p className="truncate text-[11px] text-muted-foreground">
-                            Akumulasi nilai persediaan
+                            {t('valuation.statistics.totalValuationDesc')}
                         </p>
                     </CardContent>
                 </Card>
@@ -76,7 +79,7 @@ export default function InventoryValuationIndex({
                     <CardContent className="space-y-1 px-3">
                         <div className="flex items-center justify-between gap-1.5">
                             <p className="truncate text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
-                                Sisa Qty Layer
+                                {t('valuation.statistics.remainingQty')}
                             </p>
                             <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-secondary text-secondary-foreground">
                                 <Boxes className="size-3.5" />
@@ -86,7 +89,7 @@ export default function InventoryValuationIndex({
                             {statistics.remaining_qty.toLocaleString('id-ID')}
                         </p>
                         <p className="truncate text-[11px] text-muted-foreground">
-                            Unit belum terkonsumsi
+                            {t('valuation.statistics.remainingQtyDesc')}
                         </p>
                     </CardContent>
                 </Card>
@@ -95,7 +98,7 @@ export default function InventoryValuationIndex({
                     <CardContent className="space-y-1 px-3">
                         <div className="flex items-center justify-between gap-1.5">
                             <p className="truncate text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
-                                Sisa Nilai Layer
+                                {t('valuation.statistics.remainingValue')}
                             </p>
                             <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
                                 <Coins className="size-3.5" />
@@ -108,7 +111,7 @@ export default function InventoryValuationIndex({
                             {formatCurrency(statistics.remaining_value)}
                         </p>
                         <p className="truncate text-[11px] text-muted-foreground">
-                            Nilai layer tersisa
+                            {t('valuation.statistics.remainingValueDesc')}
                         </p>
                     </CardContent>
                 </Card>

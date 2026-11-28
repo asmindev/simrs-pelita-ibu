@@ -29,7 +29,7 @@ class PaymentService
 
             if ($lockedInvoice->status === 'voided') {
                 throw ValidationException::withMessages([
-                    'payment' => 'Pembayaran tidak dapat diproses untuk invoice yang telah dibatalkan (void).',
+                    'payment' => __('cashier.validation.voided_cannot_pay'),
                 ]);
             }
 
@@ -46,14 +46,14 @@ class PaymentService
 
             if ($remainingBalance <= 0) {
                 throw ValidationException::withMessages([
-                    'payment' => 'Tagihan invoice ini telah lunas sepenuhnya.',
+                    'payment' => __('cashier.validation.already_paid'),
                 ]);
             }
 
             $amountTendered = (float) $data['amount'];
             if ($amountTendered <= 0) {
                 throw ValidationException::withMessages([
-                    'amount' => 'Jumlah pembayaran harus lebih besar dari 0.',
+                    'amount' => __('cashier.validation.amount_positive'),
                 ]);
             }
 
@@ -68,7 +68,9 @@ class PaymentService
             } else {
                 if ($amountTendered > $remainingBalance) {
                     throw ValidationException::withMessages([
-                        'amount' => 'Pembayaran non-tunai tidak boleh melebihi sisa tagihan (Rp '.number_format($remainingBalance, 0, ',', '.').').',
+                        'amount' => __('cashier.validation.non_cash_exceeds_balance', [
+                            'balance' => number_format($remainingBalance, 0, ',', '.'),
+                        ]),
                     ]);
                 }
             }
@@ -112,19 +114,21 @@ class PaymentService
 
             if ($lockedInvoice->status === 'voided') {
                 throw ValidationException::withMessages([
-                    'refund' => 'Pengembalian dana tidak dapat diproses untuk invoice void.',
+                    'refund' => __('cashier.validation.voided_cannot_refund'),
                 ]);
             }
 
             if ($amount <= 0) {
                 throw ValidationException::withMessages([
-                    'amount' => 'Nominal pengembalian dana harus lebih besar dari 0.',
+                    'amount' => __('cashier.validation.refund_amount_positive'),
                 ]);
             }
 
             if ($amount > (float) $lockedInvoice->paid_amount) {
                 throw ValidationException::withMessages([
-                    'amount' => 'Nominal refund melebihi total pembayaran yang telah diterima (Rp '.number_format($lockedInvoice->paid_amount, 0, ',', '.').').',
+                    'amount' => __('cashier.validation.refund_exceeds_paid', [
+                        'paid' => number_format($lockedInvoice->paid_amount, 0, ',', '.'),
+                    ]),
                 ]);
             }
 

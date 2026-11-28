@@ -1,4 +1,5 @@
 import { CheckCircle2, Clock, DollarSign, Receipt } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { formatCurrency } from '@/shared/lib/format';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
@@ -13,12 +14,14 @@ type Props = {
 };
 
 export function InvoiceStatistics({ statistics }: Props) {
+    const { t } = useTranslation('cashier');
+
     return (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                     <CardTitle className="text-xs font-medium text-muted-foreground">
-                        Tagihan Hari Ini
+                        {t('invoices.statistics.totalToday')}
                     </CardTitle>
                     <Receipt className="size-4 text-muted-foreground" />
                 </CardHeader>
@@ -27,7 +30,7 @@ export function InvoiceStatistics({ statistics }: Props) {
                         {statistics.total_today}
                     </div>
                     <p className="text-[11px] text-muted-foreground">
-                        Total invoice dibuat
+                        {t('invoices.statistics.totalTodayDesc')}
                     </p>
                 </CardContent>
             </Card>
@@ -35,14 +38,14 @@ export function InvoiceStatistics({ statistics }: Props) {
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                     <CardTitle className="text-xs font-medium text-muted-foreground">
-                        Menunggu Pembayaran
+                        {t('invoices.statistics.draft')}
                     </CardTitle>
                     <Clock className="size-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
                     <div className="text-2xl font-bold">{statistics.draft}</div>
                     <p className="text-[11px] text-muted-foreground">
-                        Belum lunas / draft
+                        {t('invoices.statistics.draftDesc')}
                     </p>
                 </CardContent>
             </Card>
@@ -50,14 +53,14 @@ export function InvoiceStatistics({ statistics }: Props) {
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                     <CardTitle className="text-xs font-medium text-muted-foreground">
-                        Lunas Hari Ini
+                        {t('invoices.statistics.paidToday')}
                     </CardTitle>
                     <CheckCircle2 className="size-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
                     <div className="text-2xl font-bold">{statistics.paid}</div>
                     <p className="text-[11px] text-muted-foreground">
-                        Invoice berhasil dibayar
+                        {t('invoices.statistics.paidTodayDesc')}
                     </p>
                 </CardContent>
             </Card>
@@ -65,7 +68,7 @@ export function InvoiceStatistics({ statistics }: Props) {
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                     <CardTitle className="text-xs font-medium text-muted-foreground">
-                        Penerimaan Kasir
+                        {t('invoices.statistics.revenueToday')}
                     </CardTitle>
                     <DollarSign className="size-4 text-muted-foreground" />
                 </CardHeader>
@@ -74,7 +77,7 @@ export function InvoiceStatistics({ statistics }: Props) {
                         {formatCurrency(statistics.revenue_today)}
                     </div>
                     <p className="text-[11px] text-muted-foreground">
-                        Total kas masuk hari ini
+                        {t('invoices.statistics.revenueTodayDesc')}
                     </p>
                 </CardContent>
             </Card>

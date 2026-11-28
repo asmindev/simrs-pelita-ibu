@@ -1,10 +1,12 @@
-import type { DataTableColumn } from "@/shared/components/data-table";
-import { formatCurrency, formatDate } from "@/shared/lib/format";
-import { Badge } from "@/shared/ui/badge";
+import type { TFunction } from 'i18next';
 
-import type { WarehouseProductStockItem } from "../../types/inventory";
+import type { DataTableColumn } from '@/shared/components/data-table';
+import { formatCurrency, formatDate } from '@/shared/lib/format';
+import { Badge } from '@/shared/ui/badge';
 
-export function getExpiryBadge(expiryDate: string) {
+import type { WarehouseProductStockItem } from '../../types/inventory';
+
+export function getExpiryBadge(expiryDate: string, t: TFunction<'inventory'>) {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     const exp = new Date(expiryDate);
@@ -20,7 +22,7 @@ export function getExpiryBadge(expiryDate: string) {
                 variant="destructive"
                 className="px-1.5 py-0 text-[11px] leading-5"
             >
-                Kadaluwarsa ({formatDate(expiryDate)})
+                {t('expiry.expired', { date: formatDate(expiryDate) })}
             </Badge>
         );
     }
@@ -31,7 +33,10 @@ export function getExpiryBadge(expiryDate: string) {
                 variant="outline"
                 className="border-destructive/50 px-1.5 py-0 text-[11px] leading-5 text-destructive"
             >
-                ED {diffDays} hr ({formatDate(expiryDate)})
+                {t('expiry.daysLeft', {
+                    days: diffDays,
+                    date: formatDate(expiryDate),
+                })}
             </Badge>
         );
     }
@@ -43,18 +48,20 @@ export function getExpiryBadge(expiryDate: string) {
     );
 }
 
-export function createStockItemColumns(): DataTableColumn<WarehouseProductStockItem>[] {
+export function createStockItemColumns(
+    t: TFunction<'inventory'>,
+): DataTableColumn<WarehouseProductStockItem>[] {
     return [
         {
-            key: "warehouse",
-            header: "Warehouses",
-            className: "py-1.5",
+            key: 'warehouse',
+            header: t('stock.columns.warehouse'),
+            className: 'py-1.5',
             render: (item) => <span>{item.location_name}</span>,
         },
         {
-            key: "product",
-            header: "Produk",
-            className: "max-w-64 py-1.5",
+            key: 'product',
+            header: t('stock.columns.product'),
+            className: 'max-w-64 py-1.5',
             render: (item) => (
                 <span
                     className="block truncate text-xs font-medium text-foreground"
@@ -69,9 +76,9 @@ export function createStockItemColumns(): DataTableColumn<WarehouseProductStockI
             ),
         },
         {
-            key: "avg_buy_price",
-            header: "Harga Beli",
-            className: "py-1.5 text-right",
+            key: 'avg_buy_price',
+            header: t('stock.columns.avgBuyPrice'),
+            className: 'py-1.5 text-right',
             render: (item) => (
                 <span className="font-mono text-xs text-foreground tabular-nums">
                     {formatCurrency(item.avg_buy_price)}
@@ -79,12 +86,12 @@ export function createStockItemColumns(): DataTableColumn<WarehouseProductStockI
             ),
         },
         {
-            key: "total_quantity",
-            header: "Sisa Stok",
-            className: "py-1.5 text-right",
+            key: 'total_quantity',
+            header: t('stock.columns.remainingStock'),
+            className: 'py-1.5 text-right',
             render: (item) => (
                 <span className="font-mono text-xs font-bold text-foreground tabular-nums">
-                    {item.total_quantity.toLocaleString("id-ID")}{" "}
+                    {item.total_quantity.toLocaleString('id-ID')}{' '}
                     <span className="font-normal text-muted-foreground">
                         {item.unit_of_measure}
                     </span>
@@ -92,9 +99,9 @@ export function createStockItemColumns(): DataTableColumn<WarehouseProductStockI
             ),
         },
         {
-            key: "total_value",
-            header: "Nilai Stok",
-            className: "py-1.5 text-right",
+            key: 'total_value',
+            header: t('stock.columns.stockValue'),
+            className: 'py-1.5 text-right',
             render: (item) => (
                 <span className="font-mono text-xs font-medium text-foreground tabular-nums">
                     {formatCurrency(item.total_value)}

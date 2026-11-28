@@ -44,9 +44,9 @@ class PaymentController extends Controller
             $request->user()
         );
 
-        $msg = "Pembayaran {$payment->payment_number} berhasil dicatat.";
+        $msg = __('cashier.payments.recorded', ['number' => $payment->payment_number]);
         if ($payment->change_amount > 0) {
-            $msg .= ' Kembalian: Rp '.number_format($payment->change_amount, 0, ',', '.');
+            $msg .= __('cashier.payments.change_suffix', ['amount' => number_format($payment->change_amount, 0, ',', '.')]);
         }
 
         return back()->with('success', $msg);
@@ -63,6 +63,9 @@ class PaymentController extends Controller
             $request->user()
         );
 
-        return back()->with('success', "Refund {$refund->refund_number} sebesar Rp ".number_format($refund->amount, 0, ',', '.').' berhasil diproses.');
+        return back()->with('success', __('cashier.payments.refund_processed', [
+            'number' => $refund->refund_number,
+            'amount' => number_format($refund->amount, 0, ',', '.'),
+        ]));
     }
 }

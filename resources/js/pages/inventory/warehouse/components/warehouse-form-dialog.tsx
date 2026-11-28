@@ -1,5 +1,6 @@
 import { useForm } from '@inertiajs/react';
 import { type FormEvent, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { FormField } from '@/shared/components/form-field';
 import { route } from '@/shared/lib/route';
@@ -43,6 +44,7 @@ export function WarehouseFormDialog({
     open,
     onOpenChange,
 }: Props) {
+    const { t } = useTranslation('inventory');
     const { data, setData, post, put, processing, errors, reset, clearErrors } =
         useForm({
             code: '',
@@ -106,22 +108,23 @@ export function WarehouseFormDialog({
                 <DialogHeader>
                     <DialogTitle>
                         {warehouse
-                            ? `Edit Gudang / Lokasi: ${warehouse.code}`
-                            : 'Tambah Gudang / Lokasi Stok'}
+                            ? t('warehouses.form.editTitle', {
+                                  code: warehouse.code,
+                              })
+                            : t('warehouses.form.createTitle')}
                     </DialogTitle>
                     <DialogDescription>
-                        Atur kode lokasi (contoh: WH/STOCK, OK/STOCK), tipe
-                        penggunaan, dan status default gudang utama.
+                        {t('warehouses.form.description')}
                     </DialogDescription>
                 </DialogHeader>
 
                 <form onSubmit={handleSubmit} className="space-y-3.5">
                     <div className="grid gap-3 sm:grid-cols-2">
                         <FormField
-                            label="Kode Lokasi"
+                            label={t('warehouses.form.codeLabel')}
                             htmlFor="warehouse-code"
                             error={errors.code}
-                            hint="Contoh: WH/STOCK, OK/STOCK"
+                            hint={t('warehouses.form.codeHint')}
                         >
                             <Input
                                 id="warehouse-code"
@@ -132,7 +135,9 @@ export function WarehouseFormDialog({
                                         e.target.value.toUpperCase(),
                                     )
                                 }
-                                placeholder="WH/OK"
+                                placeholder={t(
+                                    'warehouses.form.codePlaceholder',
+                                )}
                                 className="bg-background font-mono uppercase"
                                 required
                             />
@@ -140,7 +145,7 @@ export function WarehouseFormDialog({
 
                         <div className="space-y-1.5">
                             <Label htmlFor="warehouse-usage">
-                                Tipe Penggunaan{' '}
+                                {t('warehouses.form.usageLabel')}{' '}
                                 <span className="text-destructive">*</span>
                             </Label>
                             <Select
@@ -175,7 +180,7 @@ export function WarehouseFormDialog({
                     </div>
 
                     <FormField
-                        label="Nama Gudang / Lokasi"
+                        label={t('warehouses.form.nameLabel')}
                         htmlFor="warehouse-name"
                         error={errors.name}
                     >
@@ -183,14 +188,14 @@ export function WarehouseFormDialog({
                             id="warehouse-name"
                             value={data.name}
                             onChange={(e) => setData('name', e.target.value)}
-                            placeholder="cth: Depo Farmasi Kamar Operasi"
+                            placeholder={t('warehouses.form.namePlaceholder')}
                             className="bg-background"
                             required
                         />
                     </FormField>
 
                     <FormField
-                        label="Keterangan (Opsional)"
+                        label={t('warehouses.form.descriptionLabel')}
                         htmlFor="warehouse-description"
                         error={errors.description}
                     >
@@ -200,7 +205,9 @@ export function WarehouseFormDialog({
                             onChange={(e) =>
                                 setData('description', e.target.value)
                             }
-                            placeholder="Fungsi penyimpanan atau ruang layanan..."
+                            placeholder={t(
+                                'warehouses.form.descriptionPlaceholder',
+                            )}
                             rows={2}
                             className="resize-none bg-background text-xs"
                         />
@@ -224,12 +231,10 @@ export function WarehouseFormDialog({
                                     htmlFor="warehouse-default"
                                     className="text-xs font-medium"
                                 >
-                                    Jadikan Gudang Utama (Default Warehouse)
+                                    {t('warehouses.form.defaultLabel')}
                                 </Label>
                                 <p className="text-[11px] text-muted-foreground">
-                                    Digunakan sebagai lokasi asal/tujuan standar
-                                    penerimaan dan FEFO. Hanya berlaku untuk
-                                    lokasi internal.
+                                    {t('warehouses.form.defaultHint')}
                                 </p>
                                 {errors.is_default_warehouse && (
                                     <p className="text-xs text-destructive">
@@ -251,8 +256,7 @@ export function WarehouseFormDialog({
                                 htmlFor="warehouse-active"
                                 className="text-xs font-normal"
                             >
-                                Lokasi aktif dan dapat digunakan dalam transaksi
-                                stok
+                                {t('warehouses.form.activeLabel')}
                             </Label>
                         </div>
                         {errors.is_active && (
@@ -268,14 +272,14 @@ export function WarehouseFormDialog({
                             variant="outline"
                             onClick={() => onOpenChange(false)}
                         >
-                            Batal
+                            {t('warehouses.form.cancel')}
                         </Button>
                         <Button type="submit" disabled={processing}>
                             {processing
-                                ? 'Menyimpan...'
+                                ? t('warehouses.form.submitting')
                                 : warehouse
-                                  ? 'Simpan Perubahan'
-                                  : 'Simpan Gudang'}
+                                  ? t('warehouses.form.saveChanges')
+                                  : t('warehouses.form.saveWarehouse')}
                         </Button>
                     </DialogFooter>
                 </form>

@@ -2,6 +2,7 @@ import { Head, Link, useForm } from '@inertiajs/react';
 import { ArrowLeft, Pill, RotateCcw, ShieldCheck, XCircle } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import { route } from '@/shared/lib/route';
@@ -36,6 +37,7 @@ type Props = {
 };
 
 export default function PrescriptionShow({ prescription }: Props) {
+    const { t } = useTranslation('pharmacy');
     const [cancelDialogOpen, setCancelDialogOpen] = useState(false);
     const [returnDialogOpen, setReturnDialogOpen] = useState(false);
     const [selectedDispensing, setSelectedDispensing] =
@@ -45,7 +47,7 @@ export default function PrescriptionShow({ prescription }: Props) {
     const verifyForm = useForm({
         verification_notes:
             prescription.verification_notes ||
-            'Resep telah diperiksa kelayakan dosis, alergi, dan interaksi obat.',
+            t('prescriptions.show.defaultVerificationNotes'),
     });
 
     // Form Dispensing
@@ -115,17 +117,20 @@ export default function PrescriptionShow({ prescription }: Props) {
     return (
         <div className="space-y-4">
             <Head
-                title={`Resep ${prescription.prescription_number} — Farmasi`}
+                title={t('prescriptions.showPageTitle', {
+                    number: prescription.prescription_number,
+                })}
             />
 
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h2 className="text-base font-bold text-foreground">
-                        Resep: {prescription.prescription_number}
+                        {t('prescriptions.show.headerTitle', {
+                            number: prescription.prescription_number,
+                        })}
                     </h2>
                     <p className="text-xs text-muted-foreground">
-                        Rincian e-resep dokter, ketersediaan batch obat FEFO,
-                        dan dispensing.
+                        {t('prescriptions.show.headerSubtitle')}
                     </p>
                 </div>
 
@@ -138,7 +143,7 @@ export default function PrescriptionShow({ prescription }: Props) {
                     >
                         <Link href={route('pharmacy.prescriptions.index')}>
                             <ArrowLeft className="size-3.5" />
-                            Kembali ke Daftar Resep
+                            {t('prescriptions.show.backToList')}
                         </Link>
                     </Button>
                 </div>
@@ -150,7 +155,7 @@ export default function PrescriptionShow({ prescription }: Props) {
                     <CardHeader className="border-b border-border pb-3">
                         <div className="flex items-center justify-between">
                             <CardTitle className="text-base font-semibold text-foreground">
-                                Informasi Pasien & Kunjungan
+                                {t('prescriptions.show.patientCardTitle')}
                             </CardTitle>
                             <PrescriptionStatusBadge
                                 status={prescription.status}
@@ -161,7 +166,7 @@ export default function PrescriptionShow({ prescription }: Props) {
                         <div className="grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
                             <div>
                                 <span className="text-xs text-muted-foreground">
-                                    Nama Pasien
+                                    {t('prescriptions.show.patientName')}
                                 </span>
                                 <div className="font-semibold text-foreground">
                                     {prescription.patient?.name}
@@ -169,7 +174,7 @@ export default function PrescriptionShow({ prescription }: Props) {
                             </div>
                             <div>
                                 <span className="text-xs text-muted-foreground">
-                                    No. Rekam Medis
+                                    {t('prescriptions.show.mrn')}
                                 </span>
                                 <div className="font-mono text-sm font-medium text-foreground">
                                     {
@@ -180,7 +185,7 @@ export default function PrescriptionShow({ prescription }: Props) {
                             </div>
                             <div>
                                 <span className="text-xs text-muted-foreground">
-                                    Dokter Penulis Resep
+                                    {t('prescriptions.show.prescriber')}
                                 </span>
                                 <div className="font-medium text-foreground">
                                     {prescription.doctor?.name || '-'}
@@ -188,7 +193,7 @@ export default function PrescriptionShow({ prescription }: Props) {
                             </div>
                             <div>
                                 <span className="text-xs text-muted-foreground">
-                                    Unit / Poliklinik
+                                    {t('prescriptions.show.unit')}
                                 </span>
                                 <div className="font-medium text-foreground">
                                     {prescription.unit?.name || '-'}
@@ -199,7 +204,7 @@ export default function PrescriptionShow({ prescription }: Props) {
                         {prescription.notes && (
                             <div className="mt-4 rounded-md border border-border bg-muted/30 p-3 text-xs text-muted-foreground">
                                 <span className="font-semibold text-foreground">
-                                    Catatan Dokter:{' '}
+                                    {t('prescriptions.show.doctorNotes')}{' '}
                                 </span>
                                 {prescription.notes}
                             </div>
@@ -210,13 +215,13 @@ export default function PrescriptionShow({ prescription }: Props) {
                 <Card className="border-border bg-card">
                     <CardHeader className="border-b border-border pb-3">
                         <CardTitle className="text-base font-semibold text-foreground">
-                            Riwayat Alur Farmasi
+                            {t('prescriptions.show.workflowCardTitle')}
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-3 pt-4 text-xs">
                         <div className="flex justify-between">
                             <span className="text-muted-foreground">
-                                Diterbitkan:
+                                {t('prescriptions.show.issuedAt')}
                             </span>
                             <span className="font-medium text-foreground">
                                 {new Date(
@@ -227,7 +232,7 @@ export default function PrescriptionShow({ prescription }: Props) {
                         {prescription.verified_at && (
                             <div className="flex justify-between">
                                 <span className="text-muted-foreground">
-                                    Diverifikasi:
+                                    {t('prescriptions.show.verifiedAt')}
                                 </span>
                                 <span className="font-medium text-foreground">
                                     {new Date(
@@ -239,7 +244,7 @@ export default function PrescriptionShow({ prescription }: Props) {
                         {prescription.pharmacist && (
                             <div className="flex justify-between">
                                 <span className="text-muted-foreground">
-                                    Apoteker:
+                                    {t('prescriptions.show.pharmacist')}
                                 </span>
                                 <span className="font-medium text-foreground">
                                     {prescription.pharmacist.name}
@@ -249,7 +254,7 @@ export default function PrescriptionShow({ prescription }: Props) {
                         {prescription.dispensed_at && (
                             <div className="flex justify-between">
                                 <span className="text-muted-foreground">
-                                    Diserahkan:
+                                    {t('prescriptions.show.dispensedAt')}
                                 </span>
                                 <span className="font-medium text-foreground">
                                     {new Date(
@@ -261,7 +266,9 @@ export default function PrescriptionShow({ prescription }: Props) {
                         {prescription.cancel_reason && (
                             <div className="rounded border border-destructive/30 bg-destructive/10 p-2 text-destructive">
                                 <span className="font-semibold">
-                                    Dibatalkan:{' '}
+                                    {t(
+                                        'prescriptions.show.cancelledPrefix',
+                                    )}{' '}
                                 </span>
                                 {prescription.cancel_reason}
                             </div>
@@ -274,26 +281,40 @@ export default function PrescriptionShow({ prescription }: Props) {
             <Card className="border-border bg-card">
                 <CardHeader className="border-b border-border pb-3">
                     <CardTitle className="text-base font-semibold text-foreground">
-                        Daftar Item Resep & Alokasi Stok Batch (FEFO)
+                        {t('prescriptions.show.itemsCardTitle')}
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
                     <Table>
                         <TableHeader>
                             <TableRow className="border-b border-border bg-muted/40 hover:bg-muted/40">
-                                <TableHead className="w-12">No</TableHead>
-                                <TableHead>Nama Obat</TableHead>
-                                <TableHead>Signa & Dosis</TableHead>
-                                <TableHead>Aturan Pakai</TableHead>
-                                <TableHead className="text-center">
-                                    Jumlah Resep
+                                <TableHead className="w-12">
+                                    {t('prescriptions.show.table.no')}
+                                </TableHead>
+                                <TableHead>
+                                    {t('prescriptions.show.table.drugName')}
+                                </TableHead>
+                                <TableHead>
+                                    {t('prescriptions.show.table.signaDosage')}
+                                </TableHead>
+                                <TableHead>
+                                    {t('prescriptions.show.table.instructions')}
                                 </TableHead>
                                 <TableHead className="text-center">
-                                    Jumlah Diserahkan
+                                    {t(
+                                        'prescriptions.show.table.prescribedQty',
+                                    )}
                                 </TableHead>
-                                <TableHead>Batch Tersedia (FEFO)</TableHead>
+                                <TableHead className="text-center">
+                                    {t('prescriptions.show.table.dispensedQty')}
+                                </TableHead>
+                                <TableHead>
+                                    {t(
+                                        'prescriptions.show.table.availableBatches',
+                                    )}
+                                </TableHead>
                                 <TableHead className="text-right">
-                                    Status
+                                    {t('prescriptions.show.table.status')}
                                 </TableHead>
                             </TableRow>
                         </TableHeader>
@@ -327,7 +348,10 @@ export default function PrescriptionShow({ prescription }: Props) {
                                                 {item.frequency} ({item.dosage})
                                             </div>
                                             <div className="text-xs text-muted-foreground">
-                                                Jalur: {item.route}
+                                                {t(
+                                                    'prescriptions.show.table.routePrefix',
+                                                    { route: item.route },
+                                                )}
                                             </div>
                                         </TableCell>
                                         <TableCell className="text-xs">
@@ -347,7 +371,9 @@ export default function PrescriptionShow({ prescription }: Props) {
                                                     variant="outline"
                                                     className="border-destructive text-[11px] text-destructive"
                                                 >
-                                                    Stok Kosong
+                                                    {t(
+                                                        'prescriptions.show.table.outOfStock',
+                                                    )}
                                                 </Badge>
                                             ) : (
                                                 <div className="space-y-1">
@@ -358,18 +384,21 @@ export default function PrescriptionShow({ prescription }: Props) {
                                                                 variant="outline"
                                                                 className="text-[11px] font-normal"
                                                             >
-                                                                {b.batch_number}{' '}
-                                                                (
-                                                                {
-                                                                    b.current_quantity
-                                                                }{' '}
-                                                                tersedia, EXP:{' '}
-                                                                {b.expiry_date})
+                                                                {t(
+                                                                    'prescriptions.show.table.batchAvailable',
+                                                                    {
+                                                                        batch: b.batch_number,
+                                                                        qty: b.current_quantity,
+                                                                        exp: b.expiry_date,
+                                                                    },
+                                                                )}
                                                             </Badge>
                                                         ))}
                                                     </div>
                                                     <div className="text-[11px] text-muted-foreground">
-                                                        Total:{' '}
+                                                        {t(
+                                                            'prescriptions.show.table.totalPrefix',
+                                                        )}{' '}
                                                         <span
                                                             className={
                                                                 totalAvailable >=
@@ -390,14 +419,18 @@ export default function PrescriptionShow({ prescription }: Props) {
                                                     variant="default"
                                                     className="text-xs"
                                                 >
-                                                    Terserah
+                                                    {t(
+                                                        'prescriptions.show.table.statusDispensed',
+                                                    )}
                                                 </Badge>
                                             ) : (
                                                 <Badge
                                                     variant="secondary"
                                                     className="text-xs"
                                                 >
-                                                    Menunggu
+                                                    {t(
+                                                        'prescriptions.show.table.statusWaiting',
+                                                    )}
                                                 </Badge>
                                             )}
                                         </TableCell>
@@ -414,19 +447,37 @@ export default function PrescriptionShow({ prescription }: Props) {
                 <Card className="border-border bg-card">
                     <CardHeader className="border-b border-border pb-3">
                         <CardTitle className="text-base font-semibold text-foreground">
-                            Riwayat Penyerahan Batch & Retur Obat
+                            {t('prescriptions.show.dispensingCardTitle')}
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="p-0">
                         <Table>
                             <TableHeader>
                                 <TableRow className="border-b border-border bg-muted/40 hover:bg-muted/40">
-                                    <TableHead>Nama Obat</TableHead>
-                                    <TableHead>Batch Terpakai</TableHead>
-                                    <TableHead>Jumlah Diserahkan</TableHead>
-                                    <TableHead>Waktu & Petugas</TableHead>
+                                    <TableHead>
+                                        {t(
+                                            'prescriptions.show.dispensingTable.drugName',
+                                        )}
+                                    </TableHead>
+                                    <TableHead>
+                                        {t(
+                                            'prescriptions.show.dispensingTable.usedBatch',
+                                        )}
+                                    </TableHead>
+                                    <TableHead>
+                                        {t(
+                                            'prescriptions.show.dispensingTable.dispensedQty',
+                                        )}
+                                    </TableHead>
+                                    <TableHead>
+                                        {t(
+                                            'prescriptions.show.dispensingTable.timeAndOfficer',
+                                        )}
+                                    </TableHead>
                                     <TableHead className="text-right">
-                                        Aksi
+                                        {t(
+                                            'prescriptions.show.dispensingTable.action',
+                                        )}
                                     </TableHead>
                                 </TableRow>
                             </TableHeader>
@@ -460,8 +511,14 @@ export default function PrescriptionShow({ prescription }: Props) {
                                                 {new Date(
                                                     disp.dispensed_at,
                                                 ).toLocaleString('id-ID')}{' '}
-                                                oleh{' '}
-                                                {disp.dispenser?.name || '-'}
+                                                {t(
+                                                    'prescriptions.show.dispensingTable.byOfficer',
+                                                    {
+                                                        name:
+                                                            disp.dispenser
+                                                                ?.name || '-',
+                                                    },
+                                                )}
                                             </TableCell>
                                             <TableCell className="text-right">
                                                 <Can permission="pharmacy.return.create">
@@ -476,7 +533,9 @@ export default function PrescriptionShow({ prescription }: Props) {
                                                         }
                                                     >
                                                         <RotateCcw className="mr-1.5 size-3.5" />
-                                                        Retur Obat
+                                                        {t(
+                                                            'prescriptions.show.dispensingTable.returnButton',
+                                                        )}
                                                     </Button>
                                                 </Can>
                                             </TableCell>
@@ -494,17 +553,33 @@ export default function PrescriptionShow({ prescription }: Props) {
                 <Card className="border-border bg-card">
                     <CardHeader className="border-b border-border pb-3">
                         <CardTitle className="text-base font-semibold text-foreground">
-                            Riwayat Pengembalian Obat (Retur)
+                            {t('prescriptions.show.returnCardTitle')}
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="p-0">
                         <Table>
                             <TableHeader>
                                 <TableRow className="border-b border-border bg-muted/40 hover:bg-muted/40">
-                                    <TableHead>Batch</TableHead>
-                                    <TableHead>Jumlah Dikembalikan</TableHead>
-                                    <TableHead>Alasan Retur</TableHead>
-                                    <TableHead>Waktu & Petugas</TableHead>
+                                    <TableHead>
+                                        {t(
+                                            'prescriptions.show.returnTable.batch',
+                                        )}
+                                    </TableHead>
+                                    <TableHead>
+                                        {t(
+                                            'prescriptions.show.returnTable.returnedQty',
+                                        )}
+                                    </TableHead>
+                                    <TableHead>
+                                        {t(
+                                            'prescriptions.show.returnTable.reason',
+                                        )}
+                                    </TableHead>
+                                    <TableHead>
+                                        {t(
+                                            'prescriptions.show.returnTable.timeAndOfficer',
+                                        )}
+                                    </TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -514,7 +589,10 @@ export default function PrescriptionShow({ prescription }: Props) {
                                             {ret.product_batch?.batch_number}
                                         </TableCell>
                                         <TableCell className="font-semibold text-foreground">
-                                            {ret.quantity} unit
+                                            {t(
+                                                'prescriptions.show.returnTable.unitSuffix',
+                                                { qty: ret.quantity },
+                                            )}
                                         </TableCell>
                                         <TableCell className="text-xs text-muted-foreground">
                                             {ret.return_reason}
@@ -523,7 +601,14 @@ export default function PrescriptionShow({ prescription }: Props) {
                                             {new Date(
                                                 ret.returned_at,
                                             ).toLocaleString('id-ID')}{' '}
-                                            oleh {ret.returned_by_user?.name}
+                                            {t(
+                                                'prescriptions.show.returnTable.byOfficer',
+                                                {
+                                                    name:
+                                                        ret.returned_by_user
+                                                            ?.name || '-',
+                                                },
+                                            )}
                                         </TableCell>
                                     </TableRow>
                                 ))}
@@ -539,7 +624,7 @@ export default function PrescriptionShow({ prescription }: Props) {
                     <Card className="border-border bg-card">
                         <CardHeader className="border-b border-border pb-3">
                             <CardTitle className="text-base font-semibold text-foreground">
-                                Telaah & Verifikasi Apoteker
+                                {t('prescriptions.show.verifyCardTitle')}
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="pt-4">
@@ -549,8 +634,9 @@ export default function PrescriptionShow({ prescription }: Props) {
                                         htmlFor="verify-notes"
                                         className="text-xs font-medium"
                                     >
-                                        Catatan Telaah Klinis / Instruksi
-                                        Farmasi
+                                        {t(
+                                            'prescriptions.show.verifyNotesLabel',
+                                        )}
                                     </Label>
                                     <Textarea
                                         id="verify-notes"
@@ -565,7 +651,9 @@ export default function PrescriptionShow({ prescription }: Props) {
                                         }
                                         rows={3}
                                         className="bg-background text-sm"
-                                        placeholder="Tuliskan telaah resep (kejelasan dosis, alergi, duplikasi)..."
+                                        placeholder={t(
+                                            'prescriptions.show.verifyNotesPlaceholder',
+                                        )}
                                     />
                                 </div>
 
@@ -579,7 +667,9 @@ export default function PrescriptionShow({ prescription }: Props) {
                                             }
                                         >
                                             <XCircle className="mr-1.5 size-4" />
-                                            Batalkan Resep
+                                            {t(
+                                                'prescriptions.show.cancelButton',
+                                            )}
                                         </Button>
                                     </Can>
 
@@ -589,7 +679,9 @@ export default function PrescriptionShow({ prescription }: Props) {
                                             disabled={verifyForm.processing}
                                         >
                                             <ShieldCheck className="mr-1.5 size-4" />
-                                            Verifikasi & Setujui Resep
+                                            {t(
+                                                'prescriptions.show.verifySubmit',
+                                            )}
                                         </Button>
                                     </Can>
                                 </div>
@@ -602,20 +694,23 @@ export default function PrescriptionShow({ prescription }: Props) {
                     <Card className="border-border bg-card">
                         <CardHeader className="border-b border-border pb-3">
                             <CardTitle className="text-base font-semibold text-foreground">
-                                Penyerahan Obat & Pengurangan Stok (Dispensing)
+                                {t('prescriptions.show.dispenseCardTitle')}
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4 pt-4">
                             <div className="rounded-md border border-border bg-muted/20 p-3 text-xs text-muted-foreground">
                                 <p>
-                                    Menekan tombol di bawah akan secara otomatis
-                                    mengalokasikan obat dari{' '}
+                                    {t(
+                                        'prescriptions.show.dispenseNoticeBefore',
+                                    )}{' '}
                                     <span className="font-semibold text-foreground">
-                                        Batch dengan tanggal kedaluwarsa
-                                        terdekat (FEFO)
+                                        {t(
+                                            'prescriptions.show.dispenseNoticeHighlight',
+                                        )}
                                     </span>
-                                    , mengurangi stok batch obat, dan mencatat
-                                    mutasi log farmasi.
+                                    {t(
+                                        'prescriptions.show.dispenseNoticeAfter',
+                                    )}
                                 </p>
                             </div>
 
@@ -628,7 +723,9 @@ export default function PrescriptionShow({ prescription }: Props) {
                                         htmlFor="dispense-notes"
                                         className="text-xs font-medium"
                                     >
-                                        Catatan Penyerahan (Opsional)
+                                        {t(
+                                            'prescriptions.show.dispenseNotesLabel',
+                                        )}
                                     </Label>
                                     <Input
                                         id="dispense-notes"
@@ -639,7 +736,9 @@ export default function PrescriptionShow({ prescription }: Props) {
                                                 e.target.value,
                                             )
                                         }
-                                        placeholder="Catatan tambahan saat penyerahan obat ke pasien..."
+                                        placeholder={t(
+                                            'prescriptions.show.dispenseNotesPlaceholder',
+                                        )}
                                         className="h-9 bg-background text-xs"
                                     />
                                 </div>
@@ -654,7 +753,9 @@ export default function PrescriptionShow({ prescription }: Props) {
                                             }
                                         >
                                             <XCircle className="mr-1.5 size-4" />
-                                            Batalkan Resep
+                                            {t(
+                                                'prescriptions.show.cancelButton',
+                                            )}
                                         </Button>
                                     </Can>
 
@@ -664,7 +765,9 @@ export default function PrescriptionShow({ prescription }: Props) {
                                             disabled={dispenseForm.processing}
                                         >
                                             <Pill className="mr-1.5 size-4" />
-                                            Proses Dispensing Obat (FEFO)
+                                            {t(
+                                                'prescriptions.show.dispenseSubmit',
+                                            )}
                                         </Button>
                                     </Can>
                                 </div>
@@ -678,11 +781,13 @@ export default function PrescriptionShow({ prescription }: Props) {
             <Dialog open={cancelDialogOpen} onOpenChange={setCancelDialogOpen}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Batalkan Resep Medis</DialogTitle>
+                        <DialogTitle>
+                            {t('prescriptions.show.cancelModal.title')}
+                        </DialogTitle>
                         <DialogDescription>
-                            Tindakan ini akan membatalkan resep{' '}
-                            {prescription.prescription_number}. Alasan
-                            pembatalan wajib disertakan untuk audit trail.
+                            {t('prescriptions.show.cancelModal.description', {
+                                number: prescription.prescription_number,
+                            })}
                         </DialogDescription>
                     </DialogHeader>
 
@@ -692,7 +797,9 @@ export default function PrescriptionShow({ prescription }: Props) {
                                 htmlFor="cancel-reason"
                                 className="text-xs font-medium"
                             >
-                                Alasan Pembatalan
+                                {t(
+                                    'prescriptions.show.cancelModal.reasonLabel',
+                                )}
                             </Label>
                             <Textarea
                                 id="cancel-reason"
@@ -703,7 +810,9 @@ export default function PrescriptionShow({ prescription }: Props) {
                                         e.target.value,
                                     )
                                 }
-                                placeholder="Tuliskan alasan pembatalan resep..."
+                                placeholder={t(
+                                    'prescriptions.show.cancelModal.reasonPlaceholder',
+                                )}
                                 rows={3}
                                 className="bg-background text-sm"
                                 required
@@ -716,14 +825,14 @@ export default function PrescriptionShow({ prescription }: Props) {
                                 variant="outline"
                                 onClick={() => setCancelDialogOpen(false)}
                             >
-                                Tutup
+                                {t('prescriptions.show.cancelModal.close')}
                             </Button>
                             <Button
                                 type="submit"
                                 variant="destructive"
                                 disabled={cancelForm.processing}
                             >
-                                Ya, Batalkan Resep
+                                {t('prescriptions.show.cancelModal.submit')}
                             </Button>
                         </DialogFooter>
                     </form>
@@ -734,10 +843,11 @@ export default function PrescriptionShow({ prescription }: Props) {
             <Dialog open={returnDialogOpen} onOpenChange={setReturnDialogOpen}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Retur Obat ke Stok Batch</DialogTitle>
+                        <DialogTitle>
+                            {t('prescriptions.show.returnModal.title')}
+                        </DialogTitle>
                         <DialogDescription>
-                            Mengembalikan obat yang telah diserahkan kembali ke
-                            stok batch obat farmasi.
+                            {t('prescriptions.show.returnModal.description')}
                         </DialogDescription>
                     </DialogHeader>
 
@@ -748,8 +858,10 @@ export default function PrescriptionShow({ prescription }: Props) {
                         >
                             <div className="space-y-1.5">
                                 <Label className="text-xs font-medium">
-                                    Jumlah Retur (Maksimal:{' '}
-                                    {selectedDispensing.quantity})
+                                    {t(
+                                        'prescriptions.show.returnModal.quantityLabel',
+                                        { max: selectedDispensing.quantity },
+                                    )}
                                 </Label>
                                 <Input
                                     type="number"
@@ -772,7 +884,9 @@ export default function PrescriptionShow({ prescription }: Props) {
                                     htmlFor="return-reason"
                                     className="text-xs font-medium"
                                 >
-                                    Alasan Retur
+                                    {t(
+                                        'prescriptions.show.returnModal.reasonLabel',
+                                    )}
                                 </Label>
                                 <Textarea
                                     id="return-reason"
@@ -783,7 +897,9 @@ export default function PrescriptionShow({ prescription }: Props) {
                                             e.target.value,
                                         )
                                     }
-                                    placeholder="Contoh: Pasien mengalami efek samping alergi, instruksi penghentian..."
+                                    placeholder={t(
+                                        'prescriptions.show.returnModal.reasonPlaceholder',
+                                    )}
                                     rows={3}
                                     className="bg-background text-sm"
                                     required
@@ -796,13 +912,13 @@ export default function PrescriptionShow({ prescription }: Props) {
                                     variant="outline"
                                     onClick={() => setReturnDialogOpen(false)}
                                 >
-                                    Batal
+                                    {t('prescriptions.show.returnModal.cancel')}
                                 </Button>
                                 <Button
                                     type="submit"
                                     disabled={returnForm.processing}
                                 >
-                                    Proses Retur Obat
+                                    {t('prescriptions.show.returnModal.submit')}
                                 </Button>
                             </DialogFooter>
                         </form>

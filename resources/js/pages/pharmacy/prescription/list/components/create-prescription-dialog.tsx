@@ -2,6 +2,7 @@ import { useForm } from '@inertiajs/react';
 import { Loader2, Send } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Combobox, type ComboboxOption } from '@/shared/components/combobox';
 import {
@@ -57,13 +58,18 @@ export function CreatePrescriptionDialog({
     drugs,
     activeEncounters,
 }: Props) {
+    const { t } = useTranslation('pharmacy');
     const encounterOptions: ComboboxOption[] = useMemo(
         () =>
             activeEncounters.map((enc) => {
-                const patientName = enc.patient?.name ?? 'Pasien';
+                const patientName =
+                    enc.patient?.name ??
+                    t('prescriptions.createDialog.fallbackPatient');
                 const mrn = enc.patient?.medical_record_number ?? '-';
                 const unitName = enc.unit?.name ?? '-';
-                const doctorName = enc.doctor?.name ?? 'Dokter Jaga';
+                const doctorName =
+                    enc.doctor?.name ??
+                    t('prescriptions.createDialog.fallbackDoctor');
 
                 return {
                     value: String(enc.id),
@@ -72,7 +78,7 @@ export function CreatePrescriptionDialog({
                     description: `${unitName} · ${doctorName}${enc.arrived_at ? ` · ${formatDateTime(enc.arrived_at)}` : ''}`,
                 };
             }),
-        [activeEncounters],
+        [activeEncounters, t],
     );
 
     const { data, setData, post, processing, errors, reset } = useForm<{
@@ -102,17 +108,18 @@ export function CreatePrescriptionDialog({
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-3xl">
                 <DialogHeader>
-                    <DialogTitle>Buat E-Resep Baru</DialogTitle>
+                    <DialogTitle>
+                        {t('prescriptions.createDialog.title')}
+                    </DialogTitle>
                     <DialogDescription>
-                        Pilih kunjungan pasien yang sedang dilayani dan susun
-                        daftar obat untuk masuk ke antrean telaah farmasi.
+                        {t('prescriptions.createDialog.description')}
                     </DialogDescription>
                 </DialogHeader>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="space-y-1.5">
                         <Label htmlFor="rx-encounter-select">
-                            Pasien Sedang Dilayani{' '}
+                            {t('prescriptions.createDialog.encounterLabel')}{' '}
                             <span className="text-destructive">*</span>
                         </Label>
                         <Combobox
@@ -123,9 +130,15 @@ export function CreatePrescriptionDialog({
                             onValueChange={(val) =>
                                 setData('encounter_id', val)
                             }
-                            placeholder="Pilih pasien yang sedang dilayani..."
-                            searchPlaceholder="Cari nama pasien, No. RM, atau No. Kunjungan..."
-                            emptyText="Tidak ada kunjungan yang sedang dilayani saat ini."
+                            placeholder={t(
+                                'prescriptions.createDialog.encounterPlaceholder',
+                            )}
+                            searchPlaceholder={t(
+                                'prescriptions.createDialog.encounterSearchPlaceholder',
+                            )}
+                            emptyText={t(
+                                'prescriptions.createDialog.encounterEmpty',
+                            )}
                         />
                         {errors.encounter_id && (
                             <p className="text-xs text-destructive">
@@ -144,14 +157,16 @@ export function CreatePrescriptionDialog({
 
                     <div className="space-y-1.5">
                         <Label htmlFor="pharmacy-rx-notes">
-                            Catatan Resep (Opsional)
+                            {t('prescriptions.createDialog.notesLabel')}
                         </Label>
                         <Textarea
                             id="pharmacy-rx-notes"
                             rows={2}
                             value={data.notes}
                             onChange={(e) => setData('notes', e.target.value)}
-                            placeholder="Catatan instruksi klinis atau alergi pasien..."
+                            placeholder={t(
+                                'prescriptions.createDialog.notesPlaceholder',
+                            )}
                             className="bg-background text-xs"
                         />
                         {errors.notes && (
@@ -167,7 +182,7 @@ export function CreatePrescriptionDialog({
                             variant="outline"
                             onClick={() => onOpenChange(false)}
                         >
-                            Batal
+                            {t('prescriptions.createDialog.cancel')}
                         </Button>
                         <Button
                             type="submit"
@@ -179,7 +194,9 @@ export function CreatePrescriptionDialog({
                             ) : (
                                 <Send className="size-3.5" />
                             )}
-                            {processing ? 'Menyimpan...' : 'Terbitkan E-Resep'}
+                            {processing
+                                ? t('prescriptions.createDialog.submitting')
+                                : t('prescriptions.createDialog.submit')}
                         </Button>
                     </DialogFooter>
                 </form>

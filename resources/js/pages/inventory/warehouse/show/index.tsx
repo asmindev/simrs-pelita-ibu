@@ -11,6 +11,7 @@ import {
     Warehouse,
 } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import { formatCurrency } from '@/shared/lib/format';
@@ -21,12 +22,11 @@ import { Card, CardContent } from '@/shared/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/tabs';
 
 import { WarehouseFormDialog } from '../components/warehouse-form-dialog';
-import {
-    USAGE_LABELS,
-    type UsageOption,
-    type WarehouseLocation,
-    type WarehouseMovement,
-    type WarehouseQuant,
+import type {
+    UsageOption,
+    WarehouseLocation,
+    WarehouseMovement,
+    WarehouseQuant,
 } from '../types/warehouse';
 import { WarehouseMovementTable } from './components/warehouse-movement-table';
 import { WarehouseQuantTable } from './components/warehouse-quant-table';
@@ -52,12 +52,16 @@ export default function WarehouseShow({
     usageOptions,
     statistics,
 }: Props) {
+    const { t } = useTranslation('inventory');
     const [editOpen, setEditOpen] = useState(false);
 
     function handleDeactivate() {
         if (
             !window.confirm(
-                `Nonaktifkan lokasi ${warehouse.code} (${warehouse.name})?`,
+                t('warehouses.confirmDeactivate', {
+                    code: warehouse.code,
+                    name: warehouse.name,
+                }),
             )
         ) {
             return;
@@ -68,7 +72,9 @@ export default function WarehouseShow({
 
     return (
         <div className="space-y-3">
-            <Head title={`${warehouse.name} — Gudang SIMRS`} />
+            <Head
+                title={t('warehouses.showPageTitle', { name: warehouse.name })}
+            />
 
             {/* Control Panel */}
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -80,7 +86,7 @@ export default function WarehouseShow({
                 >
                     <Link href={route('inventory.warehouses.index')}>
                         <ArrowLeft className="mr-1.5 size-3.5" />
-                        Kembali ke Daftar Gudang
+                        {t('warehouses.backToList')}
                     </Link>
                 </Button>
 
@@ -94,7 +100,7 @@ export default function WarehouseShow({
                             className="h-8 gap-1.5 text-xs font-medium"
                         >
                             <Edit2 className="size-3.5" />
-                            Edit Gudang
+                            {t('warehouses.editWarehouse')}
                         </Button>
                         {warehouse.is_active &&
                             !warehouse.is_default_warehouse && (
@@ -106,7 +112,7 @@ export default function WarehouseShow({
                                     className="h-8 gap-1.5 text-xs font-medium"
                                 >
                                     <PowerOff className="size-3.5" />
-                                    Nonaktifkan
+                                    {t('warehouses.deactivate')}
                                 </Button>
                             )}
                     </Can>
@@ -127,7 +133,7 @@ export default function WarehouseShow({
                                     )}
                                 </div>
                                 <div className="text-[10px] text-muted-foreground">
-                                    Stok On-Hand
+                                    {t('warehouses.show.onHand')}
                                 </div>
                             </div>
                         </div>
@@ -136,11 +142,13 @@ export default function WarehouseShow({
                             <Package className="size-3.5 text-primary" />
                             <div>
                                 <div className="font-mono font-bold text-foreground tabular-nums">
-                                    {statistics.sku_count} SKU /{' '}
-                                    {statistics.batch_count} Batch
+                                    {t('warehouses.show.skuBatchCount', {
+                                        sku: statistics.sku_count,
+                                        batch: statistics.batch_count,
+                                    })}
                                 </div>
                                 <div className="text-[10px] text-muted-foreground">
-                                    Item Tersimpan
+                                    {t('warehouses.show.storedItems')}
                                 </div>
                             </div>
                         </div>
@@ -152,7 +160,7 @@ export default function WarehouseShow({
                                     {formatCurrency(statistics.total_valuation)}
                                 </div>
                                 <div className="text-[10px] text-muted-foreground">
-                                    Nilai Persediaan
+                                    {t('warehouses.show.valuation')}
                                 </div>
                             </div>
                         </div>
@@ -173,8 +181,9 @@ export default function WarehouseShow({
                                     variant="secondary"
                                     className="text-[11px]"
                                 >
-                                    {USAGE_LABELS[warehouse.usage] ??
-                                        warehouse.usage}
+                                    {t(
+                                        `warehouses.usageLabels.${warehouse.usage}`,
+                                    )}
                                 </Badge>
                                 {warehouse.is_default_warehouse && (
                                     <Badge
@@ -182,7 +191,7 @@ export default function WarehouseShow({
                                         className="gap-1 text-[11px]"
                                     >
                                         <Star className="size-3 fill-current" />
-                                        Gudang Utama
+                                        {t('warehouses.mainWarehouseBadge')}
                                     </Badge>
                                 )}
                                 <Badge
@@ -193,7 +202,9 @@ export default function WarehouseShow({
                                     }
                                     className="text-[11px]"
                                 >
-                                    {warehouse.is_active ? 'Aktif' : 'Nonaktif'}
+                                    {warehouse.is_active
+                                        ? t('warehouses.active')
+                                        : t('warehouses.inactive')}
                                 </Badge>
                             </div>
 
@@ -219,7 +230,7 @@ export default function WarehouseShow({
                                 className="gap-1.5 text-xs"
                             >
                                 <Package className="size-3.5" />
-                                <span>Stok di Lokasi</span>
+                                <span>{t('warehouses.show.tabs.quants')}</span>
                                 <Badge
                                     variant="secondary"
                                     className="ml-0.5 px-1.5 py-0 font-mono text-[10px]"
@@ -233,7 +244,9 @@ export default function WarehouseShow({
                                 className="gap-1.5 text-xs"
                             >
                                 <ArrowLeftRight className="size-3.5" />
-                                <span>Riwayat Stock Moves</span>
+                                <span>
+                                    {t('warehouses.show.tabs.movements')}
+                                </span>
                                 <Badge
                                     variant="secondary"
                                     className="ml-0.5 px-1.5 py-0 font-mono text-[10px]"

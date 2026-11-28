@@ -1,4 +1,5 @@
 import { router } from '@inertiajs/react';
+import type { TFunction } from 'i18next';
 import {
     ArrowDownRight,
     ArrowLeftRight,
@@ -11,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import {
@@ -52,7 +54,10 @@ type Props = {
     onCreateMoveClick: () => void;
 };
 
-function getMovementTypeBadge(type: StockMovementType) {
+function getMovementTypeBadge(
+    type: StockMovementType,
+    t: TFunction<'inventory'>,
+) {
     switch (type) {
         case 'in':
             return (
@@ -61,7 +66,7 @@ function getMovementTypeBadge(type: StockMovementType) {
                     className="gap-1 px-1.5 py-0 text-[11px] leading-5"
                 >
                     <ArrowDownRight className="size-3" />
-                    Masuk (In)
+                    {t('moveTypes.in')}
                 </Badge>
             );
         case 'out':
@@ -72,7 +77,9 @@ function getMovementTypeBadge(type: StockMovementType) {
                     className="gap-1 px-1.5 py-0 text-[11px] leading-5"
                 >
                     <ArrowUpRight className="size-3" />
-                    {type === 'dispensing' ? 'Dispensing' : 'Keluar (Out)'}
+                    {type === 'dispensing'
+                        ? t('moveTypes.dispensing')
+                        : t('moveTypes.out')}
                 </Badge>
             );
         case 'transfer':
@@ -82,7 +89,7 @@ function getMovementTypeBadge(type: StockMovementType) {
                     className="gap-1 px-1.5 py-0 text-[11px] leading-5"
                 >
                     <ArrowLeftRight className="size-3" />
-                    Transfer
+                    {t('moveTypes.transfer')}
                 </Badge>
             );
         case 'adjustment':
@@ -93,7 +100,7 @@ function getMovementTypeBadge(type: StockMovementType) {
                     className="gap-1 px-1.5 py-0 text-[11px] leading-5"
                 >
                     <SlidersHorizontal className="size-3" />
-                    Opname
+                    {t('moveTypes.opname')}
                 </Badge>
             );
         case 'return':
@@ -103,7 +110,7 @@ function getMovementTypeBadge(type: StockMovementType) {
                     className="gap-1 px-1.5 py-0 text-[11px] leading-5"
                 >
                     <RotateCcw className="size-3" />
-                    Retur
+                    {t('moveTypes.return')}
                 </Badge>
             );
     }
@@ -115,6 +122,7 @@ export function StockMoveTable({
     filters,
     onCreateMoveClick,
 }: Props) {
+    const { t } = useTranslation('inventory');
     const [search, setSearch] = useState(filters.search || '');
     const [moveType, setMoveType] = useState(filters.type || 'all');
     const [locationId, setLocationId] = useState(filters.location_id || 'all');
@@ -157,7 +165,7 @@ export function StockMoveTable({
     const columns: DataTableColumn<StockMovement>[] = [
         {
             key: 'reference',
-            header: 'Referensi',
+            header: t('moves.table.columns.reference'),
             className: 'py-1.5',
             render: (move) => (
                 <span className="font-mono text-xs font-semibold text-foreground">
@@ -167,7 +175,7 @@ export function StockMoveTable({
         },
         {
             key: 'origin',
-            header: 'Dokumen',
+            header: t('moves.table.columns.origin'),
             className: 'py-1.5',
             render: (move) =>
                 move.origin ? (
@@ -180,7 +188,7 @@ export function StockMoveTable({
         },
         {
             key: 'created_at',
-            header: 'Waktu',
+            header: t('moves.table.columns.time'),
             className: 'py-1.5',
             render: (move) => (
                 <span className="text-xs text-muted-foreground">
@@ -190,13 +198,13 @@ export function StockMoveTable({
         },
         {
             key: 'type',
-            header: 'Operasi',
+            header: t('moves.table.columns.operation'),
             className: 'py-1.5',
-            render: (move) => getMovementTypeBadge(move.type),
+            render: (move) => getMovementTypeBadge(move.type, t),
         },
         {
             key: 'product',
-            header: 'Produk',
+            header: t('moves.table.columns.product'),
             className: 'max-w-52 py-1.5',
             render: (move) => (
                 <span
@@ -209,7 +217,7 @@ export function StockMoveTable({
         },
         {
             key: 'locations',
-            header: 'Lokasi',
+            header: t('moves.table.columns.location'),
             className: 'py-1.5',
             render: (move) => (
                 <div className="flex items-center gap-1 text-xs">
@@ -217,21 +225,23 @@ export function StockMoveTable({
                         variant="outline"
                         className="px-1.5 py-0 text-[10px] font-normal"
                     >
-                        {move.source_location?.name ?? 'Eksternal'}
+                        {move.source_location?.name ??
+                            t('moves.table.externalLocation')}
                     </Badge>
                     <ArrowRight className="size-3 shrink-0 text-muted-foreground" />
                     <Badge
                         variant="outline"
                         className="px-1.5 py-0 text-[10px] font-normal"
                     >
-                        {move.destination_location?.name ?? 'Eksternal'}
+                        {move.destination_location?.name ??
+                            t('moves.table.externalLocation')}
                     </Badge>
                 </div>
             ),
         },
         {
             key: 'quantity',
-            header: 'Kuantitas',
+            header: t('moves.table.columns.quantity'),
             className: 'py-1.5 text-right',
             render: (move) => {
                 const isPositive = move.quantity > 0;
@@ -259,7 +269,7 @@ export function StockMoveTable({
         },
         {
             key: 'balance',
-            header: 'Saldo',
+            header: t('moves.table.columns.balance'),
             className: 'py-1.5 text-right',
             render: (move) => (
                 <span className="font-mono text-xs text-muted-foreground tabular-nums">
@@ -269,7 +279,7 @@ export function StockMoveTable({
         },
         {
             key: 'unit_cost',
-            header: 'Biaya/Unit',
+            header: t('moves.table.columns.unitCost'),
             className: 'py-1.5 text-right',
             render: (move) => (
                 <span className="font-mono text-xs text-muted-foreground tabular-nums">
@@ -279,7 +289,7 @@ export function StockMoveTable({
         },
         {
             key: 'value',
-            header: 'Nilai',
+            header: t('moves.table.columns.value'),
             className: 'py-1.5 text-right',
             render: (move) => (
                 <span className="font-mono text-xs font-semibold text-foreground tabular-nums">
@@ -289,17 +299,17 @@ export function StockMoveTable({
         },
         {
             key: 'user',
-            header: 'Petugas',
+            header: t('moves.table.columns.officer'),
             className: 'py-1.5',
             render: (move) => (
                 <span className="text-xs font-medium text-foreground">
-                    {move.user?.name ?? 'Sistem'}
+                    {move.user?.name ?? t('moves.table.systemUser')}
                 </span>
             ),
         },
         {
             key: 'reason',
-            header: 'Keterangan',
+            header: t('moves.table.columns.notes'),
             className: 'max-w-44 py-1.5',
             render: (move) => (
                 <span
@@ -317,11 +327,11 @@ export function StockMoveTable({
             columns={columns}
             rows={movements.data}
             rowKey={(move) => move.id}
-            empty="Belum ada riwayat pergerakan stok yang sesuai filter."
+            empty={t('moves.table.empty')}
             toolbar={
                 <TableToolbar
-                    title="Riwayat Pergerakan Stok (Stock Moves)"
-                    description="Pelacakan pergerakan produk antar lokasi sumber dan tujuan beserta nilai per unit."
+                    title={t('moves.table.title')}
+                    description={t('moves.table.description')}
                     icon={ArrowLeftRight}
                     current={movements.data.length}
                     total={movements.total}
@@ -333,7 +343,7 @@ export function StockMoveTable({
                                 className="h-8 gap-1.5 text-xs font-medium"
                             >
                                 <Plus className="size-3.5" />
-                                Catat Pergerakan
+                                {t('moves.table.recordMove')}
                             </Button>
                         </Can>
                     }
@@ -348,9 +358,9 @@ export function StockMoveTable({
                                 id="move-search"
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
-                                placeholder="Ref, Produk, Origin..."
+                                placeholder={t('moves.table.searchPlaceholder')}
                                 className="h-8 bg-background pl-8 text-xs"
-                                aria-label="Cari riwayat pergerakan stok"
+                                aria-label={t('moves.table.searchAria')}
                             />
                         </div>
 
@@ -359,11 +369,11 @@ export function StockMoveTable({
                             size="sm"
                             className="h-8 shrink-0 text-xs"
                         >
-                            Cari
+                            {t('moves.table.searchButton')}
                         </Button>
 
                         <FilterPopover
-                            title="Filter Pergerakan Stok"
+                            title={t('moves.table.filterTitle')}
                             activeCount={activeFilterCount}
                             onApply={() => executeFilter()}
                             onReset={resetFilters}
@@ -371,7 +381,7 @@ export function StockMoveTable({
                             <div className="space-y-3">
                                 <div className="space-y-1.5">
                                     <Label className="text-xs font-medium">
-                                        Jenis Operasi
+                                        {t('moves.table.operationType')}
                                     </Label>
                                     <Select
                                         value={moveType}
@@ -382,25 +392,29 @@ export function StockMoveTable({
                                         </SelectTrigger>
                                         <SelectContent>
                                             <SelectItem value="all">
-                                                Semua Operasi
+                                                {t('moves.table.allOperations')}
                                             </SelectItem>
                                             <SelectItem value="in">
-                                                Penerimaan (In)
+                                                {t('moves.table.typeIn')}
                                             </SelectItem>
                                             <SelectItem value="out">
-                                                Pengeluaran (Out)
+                                                {t('moves.table.typeOut')}
                                             </SelectItem>
                                             <SelectItem value="transfer">
-                                                Transfer Lokasi
+                                                {t('moves.table.typeTransfer')}
                                             </SelectItem>
                                             <SelectItem value="dispensing">
-                                                Dispensing Resep
+                                                {t(
+                                                    'moves.table.typeDispensing',
+                                                )}
                                             </SelectItem>
                                             <SelectItem value="adjustment">
-                                                Penyesuaian / Opname
+                                                {t(
+                                                    'moves.table.typeAdjustment',
+                                                )}
                                             </SelectItem>
                                             <SelectItem value="return">
-                                                Retur Pasien
+                                                {t('moves.table.typeReturn')}
                                             </SelectItem>
                                         </SelectContent>
                                     </Select>
@@ -408,7 +422,7 @@ export function StockMoveTable({
 
                                 <div className="space-y-1.5">
                                     <Label className="text-xs font-medium">
-                                        Lokasi Terlibat
+                                        {t('moves.table.locationFilter')}
                                     </Label>
                                     <Select
                                         value={locationId}
@@ -419,7 +433,7 @@ export function StockMoveTable({
                                         </SelectTrigger>
                                         <SelectContent>
                                             <SelectItem value="all">
-                                                Semua Lokasi
+                                                {t('moves.table.allLocations')}
                                             </SelectItem>
                                             {locations.map((loc) => (
                                                 <SelectItem

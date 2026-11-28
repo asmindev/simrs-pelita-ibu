@@ -1,5 +1,6 @@
 import { useForm } from '@inertiajs/react';
 import type { FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { route } from '@/shared/lib/route';
 import { Button } from '@/shared/ui/button';
@@ -23,6 +24,7 @@ type Props = {
 };
 
 export function VoidInvoiceDialog({ invoice, open, onOpenChange }: Props) {
+    const { t } = useTranslation('cashier');
     const { data, setData, post, processing, errors, reset } = useForm({
         void_reason: '',
     });
@@ -41,17 +43,16 @@ export function VoidInvoiceDialog({ invoice, open, onOpenChange }: Props) {
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="sm:max-w-md">
                 <DialogHeader>
-                    <DialogTitle>Batalkan Tagihan (Void)</DialogTitle>
+                    <DialogTitle>{t('invoices.voidDialog.title')}</DialogTitle>
                     <DialogDescription>
-                        Pembatalan tagihan akan mengunci invoice ini dan tidak
-                        dapat digunakan lagi.
+                        {t('invoices.voidDialog.description')}
                     </DialogDescription>
                 </DialogHeader>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="space-y-1.5">
                         <Label htmlFor="void-reason">
-                            Alasan Pembatalan{' '}
+                            {t('invoices.voidDialog.reasonLabel')}{' '}
                             <span className="text-destructive">*</span>
                         </Label>
                         <Textarea
@@ -60,7 +61,9 @@ export function VoidInvoiceDialog({ invoice, open, onOpenChange }: Props) {
                             onChange={(e) =>
                                 setData('void_reason', e.target.value)
                             }
-                            placeholder="Jelaskan alasan pembatalan invoice..."
+                            placeholder={t(
+                                'invoices.voidDialog.reasonPlaceholder',
+                            )}
                             className="resize-none bg-background text-xs"
                             rows={3}
                             required
@@ -78,14 +81,16 @@ export function VoidInvoiceDialog({ invoice, open, onOpenChange }: Props) {
                             variant="outline"
                             onClick={() => onOpenChange(false)}
                         >
-                            Kembali
+                            {t('invoices.voidDialog.back')}
                         </Button>
                         <Button
                             type="submit"
                             variant="destructive"
                             disabled={processing}
                         >
-                            {processing ? 'Membatalkan...' : 'Konfirmasi Batal'}
+                            {processing
+                                ? t('invoices.voidDialog.submitting')
+                                : t('invoices.voidDialog.submit')}
                         </Button>
                     </DialogFooter>
                 </form>

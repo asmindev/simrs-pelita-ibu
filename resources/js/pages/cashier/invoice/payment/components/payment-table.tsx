@@ -1,5 +1,7 @@
+import type { TFunction } from 'i18next';
 import { Receipt, Search } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
     DataTable,
@@ -15,25 +17,31 @@ interface PaymentTableProps {
     payments?: Payment[];
 }
 
-function getPaymentMethodLabel(method: string) {
+function getPaymentMethodLabel(method: string, t: TFunction<'cashier'>) {
     switch (method) {
         case 'cash':
-            return 'Tunai (Cash)';
+            return t('methods.cash');
         case 'qris':
-            return 'QRIS';
+            return t('methods.qris');
         case 'bank_transfer':
-            return 'Transfer Bank';
+            return t('methods.bank_transfer');
         case 'debit_card':
-            return 'Kartu Debit';
+            return t('methods.debit_card');
         case 'credit_card':
-            return 'Kartu Kredit';
+            return t('methods.credit_card');
         default:
             return method;
     }
 }
 
 export function PaymentTable({ payments = [] }: PaymentTableProps) {
+    const { t } = useTranslation('cashier');
     const [search, setSearch] = useState('');
+
+    const resolveMethodLabel = useCallback(
+        (method: string) => getPaymentMethodLabel(method, t),
+        [t],
+    );
 
     const filteredPayments = useMemo(() => {
         if (!search.trim()) return payments;
@@ -46,15 +54,15 @@ export function PaymentTable({ payments = [] }: PaymentTableProps) {
                 (p.notes && p.notes.toLowerCase().includes(q)) ||
                 (p.received_by?.name &&
                     p.received_by.name.toLowerCase().includes(q)) ||
-                getPaymentMethodLabel(p.method).toLowerCase().includes(q),
+                resolveMethodLabel(p.method).toLowerCase().includes(q),
         );
-    }, [payments, search]);
+    }, [payments, search, resolveMethodLabel]);
 
     const columns = useMemo<DataTableColumn<Payment>[]>(
         () => [
             {
                 key: 'index',
-                header: 'No.',
+                header: t('payments.table.columns.no'),
                 className: 'w-12 text-center',
                 render: (_, index) => (
                     <span className="font-mono text-xs text-muted-foreground">
@@ -64,7 +72,7 @@ export function PaymentTable({ payments = [] }: PaymentTableProps) {
             },
             {
                 key: 'payment_number',
-                header: 'No. Transaksi / Kuitansi',
+                header: t('payments.table.columns.paymentNumber'),
                 render: (pay) => (
                     <span className="font-mono text-xs font-semibold text-foreground">
                         {pay.payment_number}
@@ -73,7 +81,7 @@ export function PaymentTable({ payments = [] }: PaymentTableProps) {
             },
             {
                 key: 'paid_at',
-                header: 'Tanggal & Waktu',
+                header: t('payments.table.columns.paidAt'),
                 render: (pay) => (
                     <span className="text-xs text-muted-foreground">
                         {formatDateTime(pay.paid_at)}
@@ -82,16 +90,16 @@ export function PaymentTable({ payments = [] }: PaymentTableProps) {
             },
             {
                 key: 'method',
-                header: 'Metode',
+                header: t('payments.table.columns.method'),
                 render: (pay) => (
                     <span className="text-xs font-medium">
-                        {getPaymentMethodLabel(pay.method)}
+                        {resolveMethodLabel(pay.method)}
                     </span>
                 ),
             },
             {
                 key: 'reference_number',
-                header: 'No. Referensi',
+                header: t('payments.table.columns.reference'),
                 render: (pay) => (
                     <span className="font-mono text-xs text-muted-foreground">
                         {pay.reference_number || '-'}
@@ -100,7 +108,7 @@ export function PaymentTable({ payments = [] }: PaymentTableProps) {
             },
             {
                 key: 'amount',
-                header: 'Jumlah Bayar',
+                header: t('payments.table.columns.amount'),
                 className: 'text-right',
                 render: (pay) => (
                     <span className="font-mono text-xs font-bold text-foreground tabular-nums">
@@ -110,7 +118,7 @@ export function PaymentTable({ payments = [] }: PaymentTableProps) {
             },
             {
                 key: 'change_amount',
-                header: 'Kembalian',
+                header: t('payments.table.columns.changeAmount'),
                 className: 'text-right',
                 render: (pay) => (
                     <span className="font-mono text-xs text-muted-foreground tabular-nums">
@@ -120,7 +128,7 @@ export function PaymentTable({ payments = [] }: PaymentTableProps) {
             },
             {
                 key: 'received_by',
-                header: 'Kasir / Petugas',
+                header: t('payments.table.columns.cashier'),
                 render: (pay) => (
                     <span className="text-xs text-foreground">
                         {pay.received_by?.name ?? '-'}
@@ -129,7 +137,7 @@ export function PaymentTable({ payments = [] }: PaymentTableProps) {
             },
             {
                 key: 'notes',
-                header: 'Catatan',
+                header: t('payments.table.columns.notes'),
                 render: (pay) => (
                     <span className="max-w-[180px] truncate text-xs text-muted-foreground">
                         {pay.notes || '-'}
@@ -137,7 +145,7 @@ export function PaymentTable({ payments = [] }: PaymentTableProps) {
                 ),
             },
         ],
-        [],
+        [t, resolveMethodLabel],
     );
 
     return (
@@ -145,11 +153,11 @@ export function PaymentTable({ payments = [] }: PaymentTableProps) {
             columns={columns}
             rows={filteredPayments}
             rowKey={(pay) => pay.id}
-            empty="Belum ada riwayat pembayaran yang tercatat untuk faktur ini."
+            empty={t('payments.table.empty')}
             toolbar={
                 <TableToolbar
-                    title="Riwayat Transaksi Pembayaran"
-                    description="Rincian seluruh setoran pembayaran dan pelunasan faktur ini."
+                    title={t('payments.table.title')}
+                    description={t('payments.table.description')}
                     icon={Receipt}
                     current={filteredPayments.length}
                     total={payments.length}
@@ -157,7 +165,7 @@ export function PaymentTable({ payments = [] }: PaymentTableProps) {
                     <div className="relative min-w-48 sm:w-64">
                         <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
                         <Input
-                            placeholder="Cari nomor kwitansi, kasir, metode..."
+                            placeholder={t('payments.table.searchPlaceholder')}
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             className="h-8 bg-background pl-8 text-xs"

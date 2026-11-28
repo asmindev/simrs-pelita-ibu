@@ -1,6 +1,7 @@
 import { useForm } from '@inertiajs/react';
 import type { FormEvent } from 'react';
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { formatDate } from '@/shared/lib/format';
 import { route } from '@/shared/lib/route';
@@ -39,6 +40,7 @@ export function StockAdjustDialog({
     open,
     onOpenChange,
 }: Props) {
+    const { t } = useTranslation('inventory');
     const internalLocations = locations.filter((l) => l.usage === 'internal');
     const defaultLocation =
         internalLocations.find((l) => l.is_default_warehouse) ??
@@ -118,23 +120,24 @@ export function StockAdjustDialog({
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="sm:max-w-md">
                 <DialogHeader>
-                    <DialogTitle>Penyesuaian Stok (Stock Opname)</DialogTitle>
+                    <DialogTitle>{t('stock.adjustDialog.title')}</DialogTitle>
                     <DialogDescription>
-                        Koreksi stok fisik di gudang tertentu beserta alasan dan
-                        pencatatan nilai persediaan.
+                        {t('stock.adjustDialog.description')}
                     </DialogDescription>
                 </DialogHeader>
 
                 <div className="space-y-1 rounded-md border border-border bg-muted/40 p-3 text-xs">
                     <div className="flex justify-between">
-                        <span className="text-muted-foreground">Produk:</span>
+                        <span className="text-muted-foreground">
+                            {t('stock.adjustDialog.productLabel')}
+                        </span>
                         <span className="font-semibold">
                             {batch.product?.name}
                         </span>
                     </div>
                     <div className="flex justify-between">
                         <span className="text-muted-foreground">
-                            Kedaluwarsa (ED):
+                            {t('stock.adjustDialog.expiryLabel')}
                         </span>
                         <span className="font-mono font-medium">
                             {formatDate(batch.expiry_date)}
@@ -142,7 +145,7 @@ export function StockAdjustDialog({
                     </div>
                     <div className="flex justify-between">
                         <span className="text-muted-foreground">
-                            Stok Gudang Saat Ini:
+                            {t('stock.adjustDialog.currentStockLabel')}
                         </span>
                         <span className="font-bold text-foreground">
                             {currentQty} {batch.product?.unit_of_measure}
@@ -154,7 +157,7 @@ export function StockAdjustDialog({
                     {internalLocations.length > 0 && (
                         <div className="space-y-1.5">
                             <Label htmlFor="adjust-location">
-                                Lokasi Opname
+                                {t('stock.adjustDialog.locationLabel')}
                             </Label>
                             <Select
                                 value={data.stock_location_id}
@@ -182,7 +185,7 @@ export function StockAdjustDialog({
 
                     <div className="space-y-1.5">
                         <Label htmlFor="adjust-new-quantity">
-                            Stok Fisik Sebenarnya{' '}
+                            {t('stock.adjustDialog.actualStockLabel')}{' '}
                             <span className="text-destructive">*</span>
                         </Label>
                         <Input
@@ -199,7 +202,7 @@ export function StockAdjustDialog({
                         />
                         {data.new_quantity !== '' && (
                             <p className="text-xs text-muted-foreground">
-                                Selisih:{' '}
+                                {t('stock.adjustDialog.diffLabel')}{' '}
                                 <span
                                     className={
                                         diff > 0
@@ -223,14 +226,16 @@ export function StockAdjustDialog({
 
                     <div className="space-y-1.5">
                         <Label htmlFor="adjust-reason">
-                            Alasan Penyesuaian{' '}
+                            {t('stock.adjustDialog.reasonLabel')}{' '}
                             <span className="text-destructive">*</span>
                         </Label>
                         <Textarea
                             id="adjust-reason"
                             value={data.reason}
                             onChange={(e) => setData('reason', e.target.value)}
-                            placeholder="Contoh: Selisih fisik stok opname akhir bulan, kemasan rusak, dll..."
+                            placeholder={t(
+                                'stock.adjustDialog.reasonPlaceholder',
+                            )}
                             className="resize-none bg-background text-xs"
                             rows={3}
                             required
@@ -248,10 +253,12 @@ export function StockAdjustDialog({
                             variant="outline"
                             onClick={() => onOpenChange(false)}
                         >
-                            Batal
+                            {t('stock.adjustDialog.cancel')}
                         </Button>
                         <Button type="submit" disabled={processing}>
-                            {processing ? 'Menyimpan...' : 'Simpan Penyesuaian'}
+                            {processing
+                                ? t('stock.adjustDialog.submitting')
+                                : t('stock.adjustDialog.submit')}
                         </Button>
                     </DialogFooter>
                 </form>

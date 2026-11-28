@@ -55,6 +55,9 @@ function buildInitOptions(locale: Locale) {
             'medicalRecord',
             'inpatient',
             'diagnostics',
+            'pharmacy',
+            'inventory',
+            'cashier',
         ],
         interpolation: {
             escapeValue: false,

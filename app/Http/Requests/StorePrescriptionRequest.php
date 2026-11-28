@@ -46,7 +46,7 @@ class StorePrescriptionRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'encounter_id.exists' => 'E-resep hanya dapat dibuat untuk kunjungan pasien yang sedang dilayani.',
+            'encounter_id.exists' => __('pharmacy.prescriptions.validation.encounter_not_active'),
         ];
     }
 }

@@ -10,6 +10,7 @@ import {
     SlidersHorizontal,
 } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import { formatCurrency } from '@/shared/lib/format';
@@ -59,6 +60,7 @@ export default function InventoryStockShow({
     products,
     locations,
 }: Props) {
+    const { t } = useTranslation('inventory');
     const [isMoveOpen, setIsMoveOpen] = useState(false);
     const [movePreset, setMovePreset] = useState<StockMovePreset | null>(null);
     const [adjustingBatch, setAdjustingBatch] = useState<ProductBatch | null>(
@@ -80,7 +82,10 @@ export default function InventoryStockShow({
     return (
         <div className="space-y-3">
             <Head
-                title={`${product.name} (${warehouse.name}) — Inventaris SIMRS`}
+                title={t('stock.show.pageTitle', {
+                    product: product.name,
+                    warehouse: warehouse.name,
+                })}
             />
 
             {/* Control Panel */}
@@ -93,7 +98,7 @@ export default function InventoryStockShow({
                 >
                     <Link href={route('inventory.stock.index')}>
                         <ArrowLeft className="mr-1.5 size-3.5" />
-                        Kembali ke Stok Produk
+                        {t('stock.show.backToStock')}
                     </Link>
                 </Button>
 
@@ -108,7 +113,7 @@ export default function InventoryStockShow({
                             className="h-8 gap-1.5 bg-card text-xs font-medium"
                         >
                             <ArrowLeftRight className="size-3.5" />
-                            Transfer Stok
+                            {t('stock.show.transferStock')}
                         </Button>
 
                         <Button
@@ -122,7 +127,7 @@ export default function InventoryStockShow({
                             className="h-8 gap-1.5 text-xs font-medium"
                         >
                             <SlidersHorizontal className="size-3.5" />
-                            Penyesuaian Stok (Opname)
+                            {t('stock.show.adjustStock')}
                         </Button>
                     </Can>
                 </div>
@@ -140,7 +145,7 @@ export default function InventoryStockShow({
                                     {formatCurrency(summary.avg_buy_price)}
                                 </div>
                                 <div className="text-[10px] text-muted-foreground">
-                                    Harga Beli
+                                    {t('stock.show.buyPrice')}
                                 </div>
                             </div>
                         </div>
@@ -155,7 +160,7 @@ export default function InventoryStockShow({
                                     {product.unit_of_measure}
                                 </div>
                                 <div className="text-[10px] text-muted-foreground">
-                                    Sisa Stok di Gudang
+                                    {t('stock.show.remainingInWarehouse')}
                                 </div>
                             </div>
                         </div>
@@ -167,7 +172,7 @@ export default function InventoryStockShow({
                                     {formatCurrency(summary.total_value)}
                                 </div>
                                 <div className="text-[10px] text-muted-foreground">
-                                    Nilai Stok
+                                    {t('stock.show.stockValue')}
                                 </div>
                             </div>
                         </div>
@@ -191,7 +196,7 @@ export default function InventoryStockShow({
                                     {product.code}
                                 </span>
                                 {summary.nearest_expiry &&
-                                    getExpiryBadge(summary.nearest_expiry)}
+                                    getExpiryBadge(summary.nearest_expiry, t)}
                             </div>
 
                             <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
@@ -199,9 +204,10 @@ export default function InventoryStockShow({
                             </h1>
 
                             <p className="text-xs text-muted-foreground">
-                                {product.category?.name ?? 'Produk Inventaris'}
+                                {product.category?.name ??
+                                    t('stock.show.fallbackCategory')}
                                 {product.form ? ` • ${product.form}` : ''}
-                                {` • Satuan: ${product.unit_of_measure}`}
+                                {` • ${t('stock.show.unitPrefix', { unit: product.unit_of_measure })}`}
                             </p>
                         </div>
                     </div>
@@ -216,7 +222,7 @@ export default function InventoryStockShow({
                                 className="gap-1.5 text-xs"
                             >
                                 <CalendarClock className="size-3.5" />
-                                <span>Kedaluwarsa &amp; Opname</span>
+                                <span>{t('stock.show.tabs.expiry')}</span>
                                 <Badge
                                     variant="secondary"
                                     className="ml-0.5 px-1.5 py-0 font-mono text-[10px]"
@@ -230,7 +236,7 @@ export default function InventoryStockShow({
                                 className="gap-1.5 text-xs"
                             >
                                 <ArrowLeftRight className="size-3.5" />
-                                <span>Riwayat Pergerakan</span>
+                                <span>{t('stock.show.tabs.movements')}</span>
                                 <Badge
                                     variant="secondary"
                                     className="ml-0.5 px-1.5 py-0 font-mono text-[10px]"

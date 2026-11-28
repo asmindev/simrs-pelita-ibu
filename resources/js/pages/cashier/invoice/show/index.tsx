@@ -1,4 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
+import type { TFunction } from 'i18next';
 import {
     ArrowLeft,
     FileText,
@@ -8,6 +9,7 @@ import {
     XCircle,
 } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { formatCurrency, formatDateTime } from '@/shared/lib/format';
 import { route } from '@/shared/lib/route';
@@ -32,42 +34,46 @@ type Props = {
     invoice: Invoice;
 };
 
-function getItemTypeBadge(type: InvoiceItem['item_type']) {
+function getItemTypeBadge(
+    type: InvoiceItem['item_type'],
+    t: TFunction<'cashier'>,
+) {
     switch (type) {
         case 'registration':
             return (
                 <Badge variant="outline" className="text-[11px]">
-                    Registrasi
+                    {t('itemTypes.registration')}
                 </Badge>
             );
         case 'consultation':
             return (
                 <Badge variant="secondary" className="text-[11px]">
-                    Konsultasi
+                    {t('itemTypes.consultation')}
                 </Badge>
             );
         case 'tariff':
             return (
                 <Badge variant="secondary" className="text-[11px]">
-                    Tindakan
+                    {t('itemTypes.tariff')}
                 </Badge>
             );
         case 'drug':
             return (
                 <Badge variant="default" className="text-[11px]">
-                    Farmasi / Obat
+                    {t('itemTypes.drug')}
                 </Badge>
             );
         default:
             return (
                 <Badge variant="outline" className="text-[11px]">
-                    Lainnya
+                    {t('itemTypes.other')}
                 </Badge>
             );
     }
 }
 
 export default function InvoiceShowIndex({ invoice }: Props) {
+    const { t } = useTranslation('cashier');
     const [isPaymentOpen, setIsPaymentOpen] = useState(false);
     const [isVoidOpen, setIsVoidOpen] = useState(false);
 
@@ -82,7 +88,11 @@ export default function InvoiceShowIndex({ invoice }: Props) {
 
     return (
         <div className="space-y-6">
-            <Head title={`Invoice #${invoice.invoice_number} — SIMRS`} />
+            <Head
+                title={t('invoices.showPageTitle', {
+                    number: invoice.invoice_number,
+                })}
+            />
 
             {/* Back Button & Header */}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -94,7 +104,7 @@ export default function InvoiceShowIndex({ invoice }: Props) {
                 >
                     <Link href={route('cashier.invoices.index')}>
                         <ArrowLeft className="mr-1.5 size-3.5" />
-                        Kembali ke Daftar Tagihan
+                        {t('invoices.show.backToList')}
                     </Link>
                 </Button>
 
@@ -112,7 +122,7 @@ export default function InvoiceShowIndex({ invoice }: Props) {
                             )}
                         >
                             <Receipt className="size-3.5" />
-                            <span>Riwayat Pembayaran</span>
+                            <span>{t('invoices.show.paymentHistory')}</span>
                             {(invoice.payments?.length ?? 0) > 0 && (
                                 <Badge
                                     variant="secondary"
@@ -131,7 +141,7 @@ export default function InvoiceShowIndex({ invoice }: Props) {
                         onClick={handlePrint}
                     >
                         <Printer className="mr-1.5 size-3.5" />
-                        Cetak Kuitansi
+                        {t('invoices.show.printReceipt')}
                     </Button>
 
                     {invoice.status !== 'paid' &&
@@ -142,7 +152,7 @@ export default function InvoiceShowIndex({ invoice }: Props) {
                                 onClick={() => setIsPaymentOpen(true)}
                             >
                                 <Wallet className="mr-1.5 size-3.5" />
-                                Payment
+                                {t('invoices.show.payButton')}
                             </Button>
                         )}
 
@@ -155,7 +165,7 @@ export default function InvoiceShowIndex({ invoice }: Props) {
                                 onClick={() => setIsVoidOpen(true)}
                             >
                                 <XCircle className="mr-1.5 size-3.5" />
-                                Batalkan (Void)
+                                {t('invoices.show.voidButton')}
                             </Button>
                         )}
                 </div>
@@ -172,17 +182,20 @@ export default function InvoiceShowIndex({ invoice }: Props) {
                             <InvoiceStatusBadge status={invoice.status} />
                         </div>
                         <p className="text-xs text-muted-foreground">
-                            Kunjungan:{' '}
+                            {t('invoices.show.encounterPrefix')}{' '}
                             <span className="font-mono font-medium">
                                 {invoice.encounter?.encounter_number}
                             </span>{' '}
-                            &bull; Dibuat: {formatDateTime(invoice.created_at)}
+                            &bull;{' '}
+                            {t('invoices.show.createdAt', {
+                                date: formatDateTime(invoice.created_at),
+                            })}
                         </p>
                     </div>
 
                     <div className="text-right">
                         <div className="text-xs text-muted-foreground">
-                            Total Tagihan:
+                            {t('invoices.show.totalBillLabel')}
                         </div>
                         <div className="text-xl font-bold text-foreground">
                             {formatCurrency(invoice.total_amount)}
@@ -193,41 +206,53 @@ export default function InvoiceShowIndex({ invoice }: Props) {
                 <CardContent className="grid grid-cols-1 gap-4 border-t border-border pt-4 text-xs sm:grid-cols-3">
                     <div className="space-y-1">
                         <span className="text-muted-foreground">
-                            Data Pasien
+                            {t('invoices.show.patientData')}
                         </span>
                         <div className="font-semibold text-foreground">
                             {invoice.patient?.name}
                         </div>
                         <div className="font-mono text-muted-foreground">
-                            RM: {invoice.patient?.medical_record_number} &bull;{' '}
-                            {invoice.patient?.gender === 'M'
-                                ? 'Laki-laki'
-                                : 'Perempuan'}
+                            {t('invoices.show.mrnGender', {
+                                mrn:
+                                    invoice.patient?.medical_record_number ??
+                                    '-',
+                                gender:
+                                    invoice.patient?.gender === 'M'
+                                        ? t('invoices.show.genderMale')
+                                        : t('invoices.show.genderFemale'),
+                            })}
                         </div>
                     </div>
 
                     <div className="space-y-1">
                         <span className="text-muted-foreground">
-                            Pelayanan Medis
+                            {t('invoices.show.medicalService')}
                         </span>
                         <div className="font-semibold text-foreground">
-                            {invoice.encounter?.unit?.name ?? 'Poliklinik'}
+                            {invoice.encounter?.unit?.name ??
+                                t('invoices.show.fallbackUnit')}
                         </div>
                         <div className="text-muted-foreground">
-                            Dokter: {invoice.encounter?.doctor?.name ?? '-'}
+                            {t('invoices.show.doctorPrefix', {
+                                name: invoice.encounter?.doctor?.name ?? '-',
+                            })}
                         </div>
                     </div>
 
                     <div className="space-y-1">
                         <span className="text-muted-foreground">
-                            Penjamin Pembayaran
+                            {t('invoices.show.guarantorLabel')}
                         </span>
                         <div className="font-semibold text-foreground">
                             {invoice.guarantor?.name ??
-                                'Umum / Pembayaran Pribadi'}
+                                t('invoices.show.fallbackGuarantor')}
                         </div>
                         <div className="text-muted-foreground">
-                            Tipe: {invoice.guarantor?.type ?? 'Umum'}
+                            {t('invoices.show.typePrefix', {
+                                type:
+                                    invoice.guarantor?.type ??
+                                    t('invoices.show.fallbackType'),
+                            })}
                         </div>
                     </div>
                 </CardContent>
@@ -238,28 +263,30 @@ export default function InvoiceShowIndex({ invoice }: Props) {
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2 text-sm font-semibold">
                         <FileText className="size-4 text-muted-foreground" />
-                        Rincian Tagihan & Biaya Pelayanan
+                        {t('invoices.show.itemsTitle')}
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead className="text-xs">No.</TableHead>
                                 <TableHead className="text-xs">
-                                    Kategori
+                                    {t('invoices.show.table.no')}
                                 </TableHead>
                                 <TableHead className="text-xs">
-                                    Deskripsi Layanan / Item
+                                    {t('invoices.show.table.category')}
+                                </TableHead>
+                                <TableHead className="text-xs">
+                                    {t('invoices.show.table.description')}
                                 </TableHead>
                                 <TableHead className="text-right text-xs">
-                                    Harga Satuan
+                                    {t('invoices.show.table.unitPrice')}
                                 </TableHead>
                                 <TableHead className="text-center text-xs">
-                                    Jumlah
+                                    {t('invoices.show.table.quantity')}
                                 </TableHead>
                                 <TableHead className="text-right text-xs">
-                                    Total
+                                    {t('invoices.show.table.total')}
                                 </TableHead>
                             </TableRow>
                         </TableHeader>
@@ -270,7 +297,7 @@ export default function InvoiceShowIndex({ invoice }: Props) {
                                         colSpan={6}
                                         className="h-24 text-center text-xs text-muted-foreground"
                                     >
-                                        Tidak ada item tagihan tercatat.
+                                        {t('invoices.show.emptyItems')}
                                     </TableCell>
                                 </TableRow>
                             ) : (
@@ -280,7 +307,10 @@ export default function InvoiceShowIndex({ invoice }: Props) {
                                             {idx + 1}
                                         </TableCell>
                                         <TableCell>
-                                            {getItemTypeBadge(item.item_type)}
+                                            {getItemTypeBadge(
+                                                item.item_type,
+                                                t,
+                                            )}
                                         </TableCell>
                                         <TableCell className="text-xs">
                                             <div className="font-medium text-foreground">
@@ -312,7 +342,7 @@ export default function InvoiceShowIndex({ invoice }: Props) {
                         <div className="w-full max-w-xs space-y-2 text-xs">
                             <div className="flex justify-between">
                                 <span className="text-muted-foreground">
-                                    Subtotal Biaya:
+                                    {t('invoices.show.summary.subtotal')}
                                 </span>
                                 <span className="font-mono">
                                     {formatCurrency(invoice.subtotal)}
@@ -320,7 +350,9 @@ export default function InvoiceShowIndex({ invoice }: Props) {
                             </div>
                             {invoice.discount_amount > 0 && (
                                 <div className="flex justify-between text-destructive">
-                                    <span>Diskon:</span>
+                                    <span>
+                                        {t('invoices.show.summary.discount')}
+                                    </span>
                                     <span className="font-mono">
                                         -
                                         {formatCurrency(
@@ -330,19 +362,21 @@ export default function InvoiceShowIndex({ invoice }: Props) {
                                 </div>
                             )}
                             <div className="flex justify-between border-t border-border pt-2 text-sm font-bold">
-                                <span>Total Tagihan:</span>
+                                <span>{t('invoices.show.summary.total')}</span>
                                 <span>
                                     {formatCurrency(invoice.total_amount)}
                                 </span>
                             </div>
                             <div className="flex justify-between text-muted-foreground">
-                                <span>Total Telah Dibayar:</span>
+                                <span>{t('invoices.show.summary.paid')}</span>
                                 <span className="font-mono font-medium">
                                     {formatCurrency(invoice.paid_amount)}
                                 </span>
                             </div>
                             <div className="flex justify-between border-t border-border pt-2 text-base font-bold text-primary">
-                                <span>Sisa Tagihan:</span>
+                                <span>
+                                    {t('invoices.show.summary.remaining')}
+                                </span>
                                 <span>{formatCurrency(remainingBalance)}</span>
                             </div>
                         </div>

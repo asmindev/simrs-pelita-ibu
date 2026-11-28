@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { Package, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
     DataTable,
@@ -19,6 +20,7 @@ type Props = {
 };
 
 export function WarehouseQuantTable({ quants }: Props) {
+    const { t } = useTranslation('inventory');
     const [search, setSearch] = useState('');
 
     const filtered = useMemo(() => {
@@ -39,7 +41,7 @@ export function WarehouseQuantTable({ quants }: Props) {
         () => [
             {
                 key: 'product',
-                header: 'Produk',
+                header: t('warehouses.show.quantTable.columns.product'),
                 render: (quant) => (
                     <div className="space-y-0.5">
                         {quant.product ? (
@@ -65,7 +67,7 @@ export function WarehouseQuantTable({ quants }: Props) {
             },
             {
                 key: 'batch',
-                header: 'No. Batch / Lot',
+                header: t('warehouses.show.quantTable.columns.batch'),
                 render: (quant) => (
                     <Badge
                         variant="outline"
@@ -77,7 +79,7 @@ export function WarehouseQuantTable({ quants }: Props) {
             },
             {
                 key: 'expiry',
-                header: 'Kedaluwarsa',
+                header: t('warehouses.show.quantTable.columns.expiry'),
                 render: (quant) => (
                     <span className="font-mono text-xs text-muted-foreground">
                         {quant.product_batch?.expiry_date
@@ -88,7 +90,7 @@ export function WarehouseQuantTable({ quants }: Props) {
             },
             {
                 key: 'quantity',
-                header: 'Stok On-Hand',
+                header: t('warehouses.show.quantTable.columns.onHand'),
                 className: 'text-right',
                 render: (quant) => (
                     <span className="font-mono text-xs font-bold text-foreground tabular-nums">
@@ -101,7 +103,7 @@ export function WarehouseQuantTable({ quants }: Props) {
             },
             {
                 key: 'value',
-                header: 'Nilai Valuasi',
+                header: t('warehouses.show.quantTable.columns.valuation'),
                 className: 'text-right',
                 render: (quant) => {
                     const price = Number(quant.product_batch?.buy_price ?? 0);
@@ -113,7 +115,7 @@ export function WarehouseQuantTable({ quants }: Props) {
                 },
             },
         ],
-        [],
+        [t],
     );
 
     return (
@@ -121,11 +123,11 @@ export function WarehouseQuantTable({ quants }: Props) {
             columns={columns}
             rows={filtered}
             rowKey={(quant) => quant.id}
-            empty="Belum ada stok produk tersimpan di lokasi ini."
+            empty={t('warehouses.show.quantTable.empty')}
             toolbar={
                 <TableToolbar
-                    title="Stok Produk di Lokasi (Stock Quants)"
-                    description="Daftar produk dan batch yang saat ini berada di lokasi ini."
+                    title={t('warehouses.show.quantTable.title')}
+                    description={t('warehouses.show.quantTable.description')}
                     icon={Package}
                     current={filtered.length}
                     total={quants.length}
@@ -133,7 +135,9 @@ export function WarehouseQuantTable({ quants }: Props) {
                     <div className="relative min-w-48 sm:w-64">
                         <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
                         <Input
-                            placeholder="Cari produk, SKU, batch..."
+                            placeholder={t(
+                                'warehouses.show.quantTable.searchPlaceholder',
+                            )}
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             className="h-8 bg-background pl-8 text-xs"

@@ -145,7 +145,7 @@ class StockLocationController extends Controller
 
         return redirect()
             ->route('inventory.warehouses.index')
-            ->with('success', 'Gudang / lokasi stok berhasil ditambahkan.');
+            ->with('success', __('inventory.warehouses.created'));
     }
 
     public function update(UpdateStockLocationRequest $request, StockLocation $warehouse): RedirectResponse
@@ -164,7 +164,7 @@ class StockLocationController extends Controller
             $warehouse->update($validated);
         });
 
-        return back()->with('success', 'Data gudang / lokasi stok berhasil diperbarui.');
+        return back()->with('success', __('inventory.warehouses.updated'));
     }
 
     public function destroy(StockLocation $warehouse): RedirectResponse
@@ -172,16 +172,16 @@ class StockLocationController extends Controller
         Gate::authorize('delete', $warehouse);
 
         if ($warehouse->is_default_warehouse) {
-            return back()->with('error', 'Gudang default tidak dapat dinonaktifkan. Tetapkan gudang default lain terlebih dahulu.');
+            return back()->with('error', __('inventory.warehouses.errors.default_cannot_deactivate'));
         }
 
         if ($warehouse->quants()->where('quantity', '>', 0)->exists()) {
-            return back()->with('error', 'Lokasi tidak dapat dinonaktifkan karena masih memiliki stok aktif.');
+            return back()->with('error', __('inventory.warehouses.errors.has_active_stock'));
         }
 
         $warehouse->update(['is_active' => false]);
 
-        return back()->with('success', 'Gudang / lokasi stok berhasil dinonaktifkan.');
+        return back()->with('success', __('inventory.warehouses.deactivated'));
     }
 
     /**

@@ -1,4 +1,5 @@
 import { Boxes, CheckCircle2, MapPin, Warehouse } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { Card, CardContent } from '@/shared/ui/card';
 
@@ -9,29 +10,31 @@ type Props = {
 };
 
 export function WarehouseStatistics({ statistics }: Props) {
+    const { t } = useTranslation('inventory');
+
     const cards = [
         {
-            title: 'Total Lokasi',
+            title: t('warehouses.statistics.totalLocations'),
             value: statistics.total_locations,
-            suffix: 'lokasi terdaftar',
+            suffix: t('warehouses.statistics.totalLocationsDesc'),
             icon: MapPin,
         },
         {
-            title: 'Gudang & Depo Internal',
+            title: t('warehouses.statistics.internalCount'),
             value: statistics.internal_count,
-            suffix: 'lokasi penyimpanan',
+            suffix: t('warehouses.statistics.internalCountDesc'),
             icon: Warehouse,
         },
         {
-            title: 'Lokasi Aktif',
+            title: t('warehouses.statistics.activeCount'),
             value: statistics.active_count,
-            suffix: 'siap transaksi',
+            suffix: t('warehouses.statistics.activeCountDesc'),
             icon: CheckCircle2,
         },
         {
-            title: 'Total Stok On-Hand',
+            title: t('warehouses.statistics.totalOnHand'),
             value: statistics.total_on_hand.toLocaleString('id-ID'),
-            suffix: 'unit tersimpan',
+            suffix: t('warehouses.statistics.totalOnHandDesc'),
             icon: Boxes,
         },
     ];

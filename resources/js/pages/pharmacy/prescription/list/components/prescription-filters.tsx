@@ -2,6 +2,7 @@ import { router } from '@inertiajs/react';
 import { Pill, Search } from 'lucide-react';
 import type { FormEvent, ReactNode } from 'react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { FilterPopover } from '@/shared/components/filter-popover';
 import { TableToolbar } from '@/shared/components/table-toolbar';
@@ -37,6 +38,7 @@ export function PrescriptionFilters({
     total,
     actions,
 }: Props) {
+    const { t } = useTranslation('pharmacy');
     const [search, setSearch] = useState(filters.search || '');
     const [status, setStatus] = useState(filters.status || 'all');
     const [unitId, setUnitId] = useState(
@@ -104,8 +106,8 @@ export function PrescriptionFilters({
 
     return (
         <TableToolbar
-            title="Daftar Resep Farmasi"
-            description="Pengelolaan e-resep dokter, telaah apoteker, dan penyerahan obat (dispensing)."
+            title={t('prescriptions.filters.title')}
+            description={t('prescriptions.filters.description')}
             icon={Pill}
             current={current}
             total={total}
@@ -121,9 +123,11 @@ export function PrescriptionFilters({
                         id="rx-search"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        placeholder="No. Resep, Pasien, No. RM..."
+                        placeholder={t(
+                            'prescriptions.filters.searchPlaceholder',
+                        )}
                         className="h-8 bg-background pl-8 text-xs"
-                        aria-label="Cari resep"
+                        aria-label={t('prescriptions.filters.searchAria')}
                     />
                 </div>
 
@@ -132,11 +136,11 @@ export function PrescriptionFilters({
                     size="sm"
                     className="h-8 shrink-0 text-xs"
                 >
-                    Cari
+                    {t('prescriptions.filters.searchButton')}
                 </Button>
 
                 <FilterPopover
-                    title="Filter Resep"
+                    title={t('prescriptions.filters.popoverTitle')}
                     activeCount={activeFilterCount}
                     onApply={applyPopoverFilter}
                     onReset={resetPopoverFilters}
@@ -146,7 +150,7 @@ export function PrescriptionFilters({
                             htmlFor="rx-filter-date"
                             className="text-xs font-medium"
                         >
-                            Tanggal Resep
+                            {t('prescriptions.filters.dateLabel')}
                         </Label>
                         <Input
                             id="rx-filter-date"
@@ -154,7 +158,7 @@ export function PrescriptionFilters({
                             value={date}
                             onChange={(e) => setDate(e.target.value)}
                             className="h-8 bg-background text-xs"
-                            aria-label="Filter tanggal"
+                            aria-label={t('prescriptions.filters.dateAria')}
                         />
                     </div>
 
@@ -163,18 +167,24 @@ export function PrescriptionFilters({
                             htmlFor="rx-filter-unit"
                             className="text-xs font-medium"
                         >
-                            Unit / Poliklinik
+                            {t('prescriptions.filters.unitLabel')}
                         </Label>
                         <Select value={unitId} onValueChange={setUnitId}>
                             <SelectTrigger
                                 id="rx-filter-unit"
                                 className="h-8 bg-background text-xs"
-                                aria-label="Filter unit"
+                                aria-label={t('prescriptions.filters.unitAria')}
                             >
-                                <SelectValue placeholder="Semua Unit" />
+                                <SelectValue
+                                    placeholder={t(
+                                        'prescriptions.filters.allUnits',
+                                    )}
+                                />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="all">Semua Unit</SelectItem>
+                                <SelectItem value="all">
+                                    {t('prescriptions.filters.allUnits')}
+                                </SelectItem>
                                 {units.map((u) => (
                                     <SelectItem key={u.id} value={String(u.id)}>
                                         {u.name}
@@ -189,31 +199,37 @@ export function PrescriptionFilters({
                             htmlFor="rx-filter-status"
                             className="text-xs font-medium"
                         >
-                            Status Resep
+                            {t('prescriptions.filters.statusLabel')}
                         </Label>
                         <Select value={status} onValueChange={setStatus}>
                             <SelectTrigger
                                 id="rx-filter-status"
                                 className="h-8 bg-background text-xs"
-                                aria-label="Filter status"
+                                aria-label={t(
+                                    'prescriptions.filters.statusAria',
+                                )}
                             >
-                                <SelectValue placeholder="Semua Status" />
+                                <SelectValue
+                                    placeholder={t(
+                                        'prescriptions.filters.allStatuses',
+                                    )}
+                                />
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem value="all">
-                                    Semua Status
+                                    {t('prescriptions.filters.allStatuses')}
                                 </SelectItem>
                                 <SelectItem value="submitted">
-                                    Menunggu Verifikasi
+                                    {t('prescriptions.filters.statusSubmitted')}
                                 </SelectItem>
                                 <SelectItem value="verified">
-                                    Sudah Diverifikasi
+                                    {t('prescriptions.filters.statusVerified')}
                                 </SelectItem>
                                 <SelectItem value="dispensed">
-                                    Selesai Dispensing
+                                    {t('prescriptions.filters.statusDispensed')}
                                 </SelectItem>
                                 <SelectItem value="cancelled">
-                                    Dibatalkan
+                                    {t('prescriptions.filters.statusCancelled')}
                                 </SelectItem>
                             </SelectContent>
                         </Select>
@@ -228,7 +244,7 @@ export function PrescriptionFilters({
                         className="h-8 shrink-0 text-xs text-muted-foreground hover:text-foreground"
                         onClick={resetAll}
                     >
-                        Reset
+                        {t('prescriptions.filters.reset')}
                     </Button>
                 )}
             </form>

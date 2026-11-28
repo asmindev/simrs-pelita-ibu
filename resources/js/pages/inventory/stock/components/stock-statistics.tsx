@@ -6,6 +6,7 @@ import {
     Layers,
     PackageCheck,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { formatCurrency } from '@/shared/lib/format';
 import { Card, CardContent } from '@/shared/ui/card';
@@ -22,13 +23,15 @@ type Props = {
 };
 
 export function StockStatistics({ statistics }: Props) {
+    const { t } = useTranslation('inventory');
+
     return (
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-6">
             <Card size="sm" className="[--card-spacing:--spacing(2.5)]">
                 <CardContent className="space-y-1 px-3">
                     <div className="flex items-center justify-between gap-1.5">
                         <p className="truncate text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
-                            Item di Gudang
+                            {t('stock.statistics.totalItems')}
                         </p>
                         <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
                             <Boxes className="size-3.5" />
@@ -38,7 +41,7 @@ export function StockStatistics({ statistics }: Props) {
                         {statistics.total_items.toLocaleString('id-ID')}
                     </p>
                     <p className="truncate text-[11px] text-muted-foreground">
-                        Produk aktif tersimpan
+                        {t('stock.statistics.totalItemsDesc')}
                     </p>
                 </CardContent>
             </Card>
@@ -47,7 +50,7 @@ export function StockStatistics({ statistics }: Props) {
                 <CardContent className="space-y-1 px-3">
                     <div className="flex items-center justify-between gap-1.5">
                         <p className="truncate text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
-                            Total Stok Fisik
+                            {t('stock.statistics.activeStock')}
                         </p>
                         <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
                             <PackageCheck className="size-3.5" />
@@ -57,7 +60,7 @@ export function StockStatistics({ statistics }: Props) {
                         {statistics.active_stock.toLocaleString('id-ID')}
                     </p>
                     <p className="truncate text-[11px] text-muted-foreground">
-                        Akumulasi seluruh gudang
+                        {t('stock.statistics.activeStockDesc')}
                     </p>
                 </CardContent>
             </Card>
@@ -66,7 +69,7 @@ export function StockStatistics({ statistics }: Props) {
                 <CardContent className="space-y-1 px-3">
                     <div className="flex items-center justify-between gap-1.5">
                         <p className="truncate text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
-                            Nilai Inventory
+                            {t('stock.statistics.totalValuation')}
                         </p>
                         <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
                             <Layers className="size-3.5" />
@@ -79,7 +82,7 @@ export function StockStatistics({ statistics }: Props) {
                         {formatCurrency(statistics.total_valuation)}
                     </p>
                     <p className="truncate text-[11px] text-muted-foreground">
-                        Valuasi persediaan
+                        {t('stock.statistics.totalValuationDesc')}
                     </p>
                 </CardContent>
             </Card>
@@ -88,7 +91,7 @@ export function StockStatistics({ statistics }: Props) {
                 <CardContent className="space-y-1 px-3">
                     <div className="flex items-center justify-between gap-1.5">
                         <p className="truncate text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
-                            Pergerakan Hari Ini
+                            {t('stock.statistics.todayMoves')}
                         </p>
                         <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-secondary text-secondary-foreground">
                             <ArrowLeftRight className="size-3.5" />
@@ -98,7 +101,7 @@ export function StockStatistics({ statistics }: Props) {
                         {statistics.today_moves.toLocaleString('id-ID')}
                     </p>
                     <p className="truncate text-[11px] text-muted-foreground">
-                        Mutasi tercatat hari ini
+                        {t('stock.statistics.todayMovesDesc')}
                     </p>
                 </CardContent>
             </Card>
@@ -107,7 +110,7 @@ export function StockStatistics({ statistics }: Props) {
                 <CardContent className="space-y-1 px-3">
                     <div className="flex items-center justify-between gap-1.5">
                         <p className="truncate text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
-                            Mendekati ED
+                            {t('stock.statistics.expiringSoon')}
                         </p>
                         <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
                             <Clock className="size-3.5" />
@@ -117,7 +120,7 @@ export function StockStatistics({ statistics }: Props) {
                         {statistics.expiring_soon.toLocaleString('id-ID')}
                     </p>
                     <p className="truncate text-[11px] text-muted-foreground">
-                        &le; 30 hari (FEFO)
+                        {t('stock.statistics.expiringSoonDesc')}
                     </p>
                 </CardContent>
             </Card>
@@ -126,7 +129,7 @@ export function StockStatistics({ statistics }: Props) {
                 <CardContent className="space-y-1 px-3">
                     <div className="flex items-center justify-between gap-1.5">
                         <p className="truncate text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
-                            Sudah Kadaluwarsa
+                            {t('stock.statistics.expired')}
                         </p>
                         <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-destructive/10 text-destructive">
                             <AlertTriangle className="size-3.5" />
@@ -136,7 +139,7 @@ export function StockStatistics({ statistics }: Props) {
                         {statistics.expired.toLocaleString('id-ID')}
                     </p>
                     <p className="truncate text-[11px] text-muted-foreground">
-                        Perlu karantina / opname
+                        {t('stock.statistics.expiredDesc')}
                     </p>
                 </CardContent>
             </Card>

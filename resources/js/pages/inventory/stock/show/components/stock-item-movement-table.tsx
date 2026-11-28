@@ -1,5 +1,6 @@
 import { ArrowLeftRight, ArrowRight, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
     DataTable,
@@ -16,18 +17,22 @@ type Props = {
     movements: StockMovement[];
 };
 
-const MOVE_TYPE_LABELS: Record<StockMovement['type'], string> = {
-    in: 'Masuk (In)',
-    out: 'Keluar (Out)',
-    transfer: 'Transfer',
-    dispensing: 'Dispensing',
-    adjustment: 'Penyesuaian',
-    return: 'Retur',
-    opname: 'Opname',
-};
-
 export function StockItemMovementTable({ movements }: Props) {
+    const { t } = useTranslation('inventory');
     const [search, setSearch] = useState('');
+
+    const moveTypeLabels = useMemo<Record<StockMovement['type'], string>>(
+        () => ({
+            in: t('moveTypes.in'),
+            out: t('moveTypes.out'),
+            transfer: t('moveTypes.transfer'),
+            dispensing: t('moveTypes.dispensing'),
+            adjustment: t('moveTypes.adjustmentLabel'),
+            return: t('moveTypes.return'),
+            opname: t('moveTypes.opname'),
+        }),
+        [t],
+    );
 
     const filtered = useMemo(() => {
         if (!search.trim()) return movements;
@@ -49,7 +54,7 @@ export function StockItemMovementTable({ movements }: Props) {
         () => [
             {
                 key: 'reference',
-                header: 'Referensi',
+                header: t('stock.show.movementTable.columns.reference'),
                 className: 'py-1.5',
                 render: (move) => (
                     <span className="font-mono text-xs font-semibold text-foreground">
@@ -59,7 +64,7 @@ export function StockItemMovementTable({ movements }: Props) {
             },
             {
                 key: 'created_at',
-                header: 'Waktu',
+                header: t('stock.show.movementTable.columns.time'),
                 className: 'py-1.5',
                 render: (move) => (
                     <span className="text-xs text-muted-foreground">
@@ -69,20 +74,20 @@ export function StockItemMovementTable({ movements }: Props) {
             },
             {
                 key: 'type',
-                header: 'Operasi',
+                header: t('stock.show.movementTable.columns.operation'),
                 className: 'py-1.5',
                 render: (move) => (
                     <Badge
                         variant="outline"
                         className="px-1.5 py-0 text-[11px]"
                     >
-                        {MOVE_TYPE_LABELS[move.type] ?? move.type}
+                        {moveTypeLabels[move.type] ?? move.type}
                     </Badge>
                 ),
             },
             {
                 key: 'locations',
-                header: 'Lokasi',
+                header: t('stock.show.movementTable.columns.location'),
                 className: 'py-1.5',
                 render: (move) => (
                     <div className="flex items-center gap-1 text-xs">
@@ -90,21 +95,23 @@ export function StockItemMovementTable({ movements }: Props) {
                             variant="outline"
                             className="px-1.5 py-0 font-mono text-[10px] font-normal"
                         >
-                            {move.source_location?.name ?? 'Eksternal'}
+                            {move.source_location?.name ??
+                                t('stock.show.movementTable.externalLocation')}
                         </Badge>
                         <ArrowRight className="size-3 shrink-0 text-muted-foreground" />
                         <Badge
                             variant="outline"
                             className="px-1.5 py-0 font-mono text-[10px] font-normal"
                         >
-                            {move.destination_location?.name ?? 'Eksternal'}
+                            {move.destination_location?.name ??
+                                t('stock.show.movementTable.externalLocation')}
                         </Badge>
                     </div>
                 ),
             },
             {
                 key: 'quantity',
-                header: 'Kuantitas',
+                header: t('stock.show.movementTable.columns.quantity'),
                 className: 'py-1.5 text-right',
                 render: (move) => {
                     const isPositive = move.quantity > 0;
@@ -132,7 +139,7 @@ export function StockItemMovementTable({ movements }: Props) {
             },
             {
                 key: 'balance',
-                header: 'Saldo',
+                header: t('stock.show.movementTable.columns.balance'),
                 className: 'py-1.5 text-right',
                 render: (move) => (
                     <span className="font-mono text-xs text-muted-foreground tabular-nums">
@@ -142,7 +149,7 @@ export function StockItemMovementTable({ movements }: Props) {
             },
             {
                 key: 'value',
-                header: 'Nilai',
+                header: t('stock.show.movementTable.columns.value'),
                 className: 'py-1.5 text-right',
                 render: (move) => (
                     <span className="font-mono text-xs font-semibold text-foreground tabular-nums">
@@ -152,17 +159,18 @@ export function StockItemMovementTable({ movements }: Props) {
             },
             {
                 key: 'user',
-                header: 'Petugas',
+                header: t('stock.show.movementTable.columns.officer'),
                 className: 'py-1.5',
                 render: (move) => (
                     <span className="text-xs text-foreground">
-                        {move.user?.name ?? 'Sistem'}
+                        {move.user?.name ??
+                            t('stock.show.movementTable.systemUser')}
                     </span>
                 ),
             },
             {
                 key: 'reason',
-                header: 'Keterangan',
+                header: t('stock.show.movementTable.columns.notes'),
                 className: 'max-w-44 py-1.5',
                 render: (move) => (
                     <span
@@ -174,7 +182,7 @@ export function StockItemMovementTable({ movements }: Props) {
                 ),
             },
         ],
-        [],
+        [t, moveTypeLabels],
     );
 
     return (
@@ -182,11 +190,11 @@ export function StockItemMovementTable({ movements }: Props) {
             columns={columns}
             rows={filtered}
             rowKey={(move) => move.id}
-            empty="Belum ada riwayat pergerakan stok untuk produk di gudang ini."
+            empty={t('stock.show.movementTable.empty')}
             toolbar={
                 <TableToolbar
-                    title="Riwayat Pergerakan Stok"
-                    description="Catatan masuk, transfer, pengeluaran, dan opname produk pada gudang ini."
+                    title={t('stock.show.movementTable.title')}
+                    description={t('stock.show.movementTable.description')}
                     icon={ArrowLeftRight}
                     current={filtered.length}
                     total={movements.length}
@@ -196,9 +204,13 @@ export function StockItemMovementTable({ movements }: Props) {
                         <Input
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            placeholder="Cari ref, lokasi, alasan..."
+                            placeholder={t(
+                                'stock.show.movementTable.searchPlaceholder',
+                            )}
                             className="h-8 bg-background pl-8 text-xs"
-                            aria-label="Cari riwayat pergerakan"
+                            aria-label={t(
+                                'stock.show.movementTable.searchAria',
+                            )}
                         />
                     </div>
                 </TableToolbar>

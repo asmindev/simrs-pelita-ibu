@@ -1,5 +1,6 @@
 import { Head } from '@inertiajs/react';
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { DataTable } from '@/shared/components/data-table';
 import { Pagination } from '@/shared/components/pagination';
@@ -31,17 +32,18 @@ export default function InvoiceListIndex({
     filters,
     statistics,
 }: Props) {
+    const { t } = useTranslation('cashier');
     const { payingInvoice, handleOpenPayment, handleClosePayment } =
         useInvoiceList();
 
     const columns = useMemo(
-        () => getInvoiceColumns({ onPay: handleOpenPayment }),
-        [handleOpenPayment],
+        () => getInvoiceColumns({ onPay: handleOpenPayment, t }),
+        [handleOpenPayment, t],
     );
 
     return (
         <div className="space-y-4">
-            <Head title="Kasir & Tagihan Pasien — SIMRS" />
+            <Head title={t('invoices.pageTitle')} />
 
             <InvoiceStatistics statistics={statistics} />
 
@@ -49,7 +51,7 @@ export default function InvoiceListIndex({
                 columns={columns}
                 rows={invoices.data}
                 rowKey={(inv) => inv.id}
-                empty="Tidak ada tagihan yang sesuai dengan pencarian."
+                empty={t('invoices.empty')}
                 toolbar={
                     <InvoiceFilters
                         filters={filters}

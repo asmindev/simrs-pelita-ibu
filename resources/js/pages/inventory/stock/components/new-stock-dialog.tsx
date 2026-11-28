@@ -2,6 +2,7 @@ import { useForm } from '@inertiajs/react';
 import { Loader2 } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Combobox, type ComboboxOption } from '@/shared/components/combobox';
 import { DatePicker } from '@/shared/components/date-picker';
@@ -33,6 +34,7 @@ export function NewStockDialog({
     products,
     locations,
 }: Props) {
+    const { t } = useTranslation('inventory');
     const internalLocations = useMemo(
         () => locations.filter((l) => l.usage === 'internal'),
         [locations],
@@ -48,9 +50,11 @@ export function NewStockDialog({
                 value: String(d.id),
                 label: d.form ? `${d.name} (${d.form})` : d.name,
                 badge: d.code,
-                description: `Satuan: ${d.unit_of_measure}`,
+                description: t('stock.newDialog.unitDescription', {
+                    unit: d.unit_of_measure,
+                }),
             })),
-        [products],
+        [products, t],
     );
 
     const locationOptions: ComboboxOption[] = useMemo(
@@ -60,10 +64,10 @@ export function NewStockDialog({
                 label: loc.name,
                 badge: loc.code,
                 description: loc.is_default_warehouse
-                    ? 'Gudang default'
+                    ? t('stock.newDialog.defaultWarehouse')
                     : undefined,
             })),
-        [internalLocations],
+        [internalLocations, t],
     );
 
     const currentYear = new Date().getFullYear();
@@ -106,17 +110,16 @@ export function NewStockDialog({
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="sm:max-w-lg">
                 <DialogHeader>
-                    <DialogTitle>Tambah Stok Masuk</DialogTitle>
+                    <DialogTitle>{t('stock.newDialog.title')}</DialogTitle>
                     <DialogDescription>
-                        Catat penerimaan stok baru ke gudang tujuan beserta
-                        tanggal kedaluwarsa dan harga beli per unit.
+                        {t('stock.newDialog.description')}
                     </DialogDescription>
                 </DialogHeader>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="space-y-1.5">
                         <Label htmlFor="stock-product-select">
-                            Pilih Produk{' '}
+                            {t('stock.newDialog.selectProduct')}{' '}
                             <span className="text-destructive">*</span>
                         </Label>
                         <Combobox
@@ -125,9 +128,13 @@ export function NewStockDialog({
                             options={productOptions}
                             value={data.product_id}
                             onValueChange={(val) => setData('product_id', val)}
-                            placeholder="Pilih produk dari master..."
-                            searchPlaceholder="Cari nama, bentuk, atau kode produk..."
-                            emptyText="Produk tidak ditemukan."
+                            placeholder={t(
+                                'stock.newDialog.productPlaceholder',
+                            )}
+                            searchPlaceholder={t(
+                                'stock.newDialog.productSearchPlaceholder',
+                            )}
+                            emptyText={t('stock.newDialog.productEmpty')}
                         />
                         {errors.product_id && (
                             <p className="text-xs text-destructive">
@@ -139,7 +146,7 @@ export function NewStockDialog({
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div className="space-y-1.5">
                             <Label htmlFor="stock-location">
-                                Gudang Tujuan
+                                {t('stock.newDialog.destinationWarehouse')}
                             </Label>
                             <Combobox
                                 id="stock-location"
@@ -149,9 +156,13 @@ export function NewStockDialog({
                                 onValueChange={(val) =>
                                     setData('stock_location_id', val)
                                 }
-                                placeholder="Pilih gudang tujuan..."
-                                searchPlaceholder="Cari nama atau kode gudang..."
-                                emptyText="Gudang tidak ditemukan."
+                                placeholder={t(
+                                    'stock.newDialog.warehousePlaceholder',
+                                )}
+                                searchPlaceholder={t(
+                                    'stock.newDialog.warehouseSearchPlaceholder',
+                                )}
+                                emptyText={t('stock.newDialog.warehouseEmpty')}
                             />
                             {errors.stock_location_id && (
                                 <p className="text-xs text-destructive">
@@ -162,7 +173,7 @@ export function NewStockDialog({
 
                         <div className="space-y-1.5">
                             <Label htmlFor="stock-origin">
-                                No. Faktur / PO
+                                {t('stock.newDialog.originLabel')}
                             </Label>
                             <Input
                                 id="stock-origin"
@@ -170,7 +181,9 @@ export function NewStockDialog({
                                 onChange={(e) =>
                                     setData('origin', e.target.value)
                                 }
-                                placeholder="PO-2026-001"
+                                placeholder={t(
+                                    'stock.newDialog.originPlaceholder',
+                                )}
                                 className="h-9 bg-background text-xs"
                             />
                             {errors.origin && (
@@ -184,7 +197,7 @@ export function NewStockDialog({
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div className="space-y-1.5">
                             <Label htmlFor="stock-expiry">
-                                Tanggal Kedaluwarsa{' '}
+                                {t('stock.newDialog.expiryDate')}{' '}
                                 <span className="text-destructive">*</span>
                             </Label>
                             <DatePicker
@@ -194,7 +207,9 @@ export function NewStockDialog({
                                 onValueChange={(val) =>
                                     setData('expiry_date', val)
                                 }
-                                placeholder="Pilih tanggal kedaluwarsa..."
+                                placeholder={t(
+                                    'stock.newDialog.expiryPlaceholder',
+                                )}
                                 fromYear={currentYear}
                                 toYear={currentYear + 15}
                                 disabledDate={disablePastAndToday}
@@ -208,7 +223,7 @@ export function NewStockDialog({
 
                         <div className="space-y-1.5">
                             <Label htmlFor="stock-initial-qty">
-                                Jumlah Masuk{' '}
+                                {t('stock.newDialog.initialQty')}{' '}
                                 <span className="text-destructive">*</span>
                             </Label>
                             <div className="relative">
@@ -243,7 +258,7 @@ export function NewStockDialog({
 
                     <div className="space-y-1.5">
                         <Label htmlFor="stock-buy-price">
-                            Harga Beli / Unit
+                            {t('stock.newDialog.buyPrice')}
                         </Label>
                         <Input
                             id="stock-buy-price"
@@ -269,13 +284,15 @@ export function NewStockDialog({
                             variant="outline"
                             onClick={() => onOpenChange(false)}
                         >
-                            Batal
+                            {t('stock.newDialog.cancel')}
                         </Button>
                         <Button type="submit" disabled={processing}>
                             {processing && (
                                 <Loader2 className="mr-1.5 size-3.5 animate-spin" />
                             )}
-                            {processing ? 'Menyimpan...' : 'Simpan Stok'}
+                            {processing
+                                ? t('stock.newDialog.submitting')
+                                : t('stock.newDialog.submit')}
                         </Button>
                     </DialogFooter>
                 </form>

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useEffect, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { route } from '@/shared/lib/route';
 import { cn } from '@/shared/lib/utils';
@@ -53,17 +54,6 @@ type Props = {
     preset?: StockMovePreset | null;
 };
 
-const OPERATION_OPTIONS: Array<{
-    value: MoveOperationType;
-    label: string;
-    icon: typeof ArrowLeftRight;
-}> = [
-    { value: 'transfer', label: 'Transfer Gudang', icon: ArrowLeftRight },
-    { value: 'in', label: 'Stok Masuk', icon: ArrowDownRight },
-    { value: 'out', label: 'Stok Keluar', icon: ArrowUpRight },
-    { value: 'adjustment', label: 'Opname', icon: SlidersHorizontal },
-];
-
 export function StockMoveDialog({
     open,
     onOpenChange,
@@ -71,6 +61,40 @@ export function StockMoveDialog({
     locations,
     preset,
 }: Props) {
+    const { t } = useTranslation('inventory');
+
+    const operationOptions = useMemo<
+        Array<{
+            value: MoveOperationType;
+            label: string;
+            icon: typeof ArrowLeftRight;
+        }>
+    >(
+        () => [
+            {
+                value: 'transfer',
+                label: t('moveDialog.operations.transfer'),
+                icon: ArrowLeftRight,
+            },
+            {
+                value: 'in',
+                label: t('moveDialog.operations.in'),
+                icon: ArrowDownRight,
+            },
+            {
+                value: 'out',
+                label: t('moveDialog.operations.out'),
+                icon: ArrowUpRight,
+            },
+            {
+                value: 'adjustment',
+                label: t('moveDialog.operations.adjustment'),
+                icon: SlidersHorizontal,
+            },
+        ],
+        [t],
+    );
+
     const internalLocations = useMemo(
         () => locations.filter((l) => l.usage === 'internal'),
         [locations],
@@ -354,12 +378,12 @@ export function StockMoveDialog({
 
     const isTransfer = data.type === 'transfer';
     const dialogTitle = isTransfer
-        ? 'Transfer Stok Antar Gudang'
+        ? t('moveDialog.titles.transfer')
         : data.type === 'in'
-          ? 'Catat Stok Masuk'
+          ? t('moveDialog.titles.in')
           : data.type === 'out'
-            ? 'Catat Pengeluaran Stok'
-            : 'Penyesuaian Stok (Opname)';
+            ? t('moveDialog.titles.out')
+            : t('moveDialog.titles.adjustment');
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
@@ -372,16 +396,14 @@ export function StockMoveDialog({
                         <span>{dialogTitle}</span>
                     </DialogTitle>
                     <DialogDescription className="text-xs">
-                        Mutasi tercatat otomatis beserta saldo tiap lokasi.
-                        Pengeluaran &amp; transfer diprioritaskan dari stok
-                        kedaluwarsa terdekat (FEFO).
+                        {t('moveDialog.description')}
                     </DialogDescription>
                 </DialogHeader>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                     {/* Operation Segmented Control */}
                     <div className="grid grid-cols-2 gap-1.5 rounded-lg border border-border bg-muted/40 p-1 sm:grid-cols-4">
-                        {OPERATION_OPTIONS.map((opt) => {
+                        {operationOptions.map((opt) => {
                             const Icon = opt.icon;
                             const active = data.type === opt.value;
                             return (
@@ -412,7 +434,7 @@ export function StockMoveDialog({
                                 htmlFor="move-product"
                                 className="text-xs font-medium"
                             >
-                                Produk{' '}
+                                {t('moveDialog.productLabel')}{' '}
                                 <span className="text-destructive">*</span>
                             </Label>
                             {selectedProduct && (
@@ -433,7 +455,11 @@ export function StockMoveDialog({
                                 id="move-product"
                                 className="bg-background text-xs"
                             >
-                                <SelectValue placeholder="Pilih produk dari katalog..." />
+                                <SelectValue
+                                    placeholder={t(
+                                        'moveDialog.productPlaceholder',
+                                    )}
+                                />
                             </SelectTrigger>
                             <SelectContent className="max-h-60">
                                 {products.map((d) => (
@@ -459,7 +485,7 @@ export function StockMoveDialog({
                                         htmlFor="move-source"
                                         className="text-xs font-medium"
                                     >
-                                        Dari Lokasi{' '}
+                                        {t('moveDialog.fromLocation')}{' '}
                                         <span className="text-destructive">
                                             *
                                         </span>
@@ -468,11 +494,12 @@ export function StockMoveDialog({
                                         (data.type === 'transfer' ||
                                             data.type === 'out') && (
                                             <span className="font-mono text-[11px] font-semibold text-primary tabular-nums">
-                                                Stok:{' '}
-                                                {sourceStockQty.toLocaleString(
-                                                    'id-ID',
-                                                )}{' '}
-                                                {unit}
+                                                {t('moveDialog.sourceStock', {
+                                                    qty: sourceStockQty.toLocaleString(
+                                                        'id-ID',
+                                                    ),
+                                                    unit,
+                                                })}
                                             </span>
                                         )}
                                 </div>
@@ -484,7 +511,11 @@ export function StockMoveDialog({
                                         id="move-source"
                                         className="bg-background text-xs"
                                     >
-                                        <SelectValue placeholder="Pilih lokasi asal" />
+                                        <SelectValue
+                                            placeholder={t(
+                                                'moveDialog.fromPlaceholder',
+                                            )}
+                                        />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {sourceOptions.map((loc) => (
@@ -511,12 +542,12 @@ export function StockMoveDialog({
                                         size="icon-sm"
                                         variant="outline"
                                         onClick={handleSwapLocations}
-                                        title="Tukar gudang asal dan tujuan"
+                                        title={t('moveDialog.swapTitle')}
                                         className="size-8 rounded-full bg-background"
                                     >
                                         <ArrowLeftRight className="size-3.5 text-primary" />
                                         <span className="sr-only">
-                                            Tukar lokasi
+                                            {t('moveDialog.swapSrOnly')}
                                         </span>
                                     </Button>
                                 ) : (
@@ -532,7 +563,7 @@ export function StockMoveDialog({
                                         htmlFor="move-destination"
                                         className="text-xs font-medium"
                                     >
-                                        Ke Lokasi{' '}
+                                        {t('moveDialog.toLocation')}{' '}
                                         <span className="text-destructive">
                                             *
                                         </span>
@@ -542,11 +573,12 @@ export function StockMoveDialog({
                                             data.type === 'in' ||
                                             data.type === 'adjustment') && (
                                             <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
-                                                Saat ini:{' '}
-                                                {destStockQty.toLocaleString(
-                                                    'id-ID',
-                                                )}{' '}
-                                                {unit}
+                                                {t('moveDialog.destStock', {
+                                                    qty: destStockQty.toLocaleString(
+                                                        'id-ID',
+                                                    ),
+                                                    unit,
+                                                })}
                                             </span>
                                         )}
                                 </div>
@@ -560,7 +592,11 @@ export function StockMoveDialog({
                                         id="move-destination"
                                         className="bg-background text-xs"
                                     >
-                                        <SelectValue placeholder="Pilih lokasi tujuan" />
+                                        <SelectValue
+                                            placeholder={t(
+                                                'moveDialog.toPlaceholder',
+                                            )}
+                                        />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {destinationOptions.map((loc) => (
@@ -590,7 +626,7 @@ export function StockMoveDialog({
                                     htmlFor="move-new-qty"
                                     className="text-xs font-medium"
                                 >
-                                    Stok Fisik Baru ({unit}){' '}
+                                    {t('moveDialog.newPhysicalStock', { unit })}{' '}
                                     <span className="text-destructive">*</span>
                                 </Label>
                                 <Input
@@ -618,7 +654,9 @@ export function StockMoveDialog({
                                         htmlFor="move-qty"
                                         className="text-xs font-medium"
                                     >
-                                        Jumlah ({unit}){' '}
+                                        {t('moveDialog.quantityLabel', {
+                                            unit,
+                                        })}{' '}
                                         <span className="text-destructive">
                                             *
                                         </span>
@@ -636,11 +674,11 @@ export function StockMoveDialog({
                                                 }
                                                 className="text-[11px] font-medium text-primary hover:underline"
                                             >
-                                                Isi Maks (
-                                                {sourceStockQty.toLocaleString(
-                                                    'id-ID',
-                                                )}
-                                                )
+                                                {t('moveDialog.fillMax', {
+                                                    qty: sourceStockQty.toLocaleString(
+                                                        'id-ID',
+                                                    ),
+                                                })}
                                             </button>
                                         )}
                                 </div>
@@ -664,10 +702,12 @@ export function StockMoveDialog({
                                 />
                                 {exceedsSourceStock && (
                                     <p className="text-xs text-destructive">
-                                        Melebihi stok tersedia di lokasi asal
-                                        (maks.{' '}
-                                        {sourceStockQty.toLocaleString('id-ID')}{' '}
-                                        {unit}).
+                                        {t('moveDialog.exceedsStock', {
+                                            max: sourceStockQty.toLocaleString(
+                                                'id-ID',
+                                            ),
+                                            unit,
+                                        })}
                                     </p>
                                 )}
                                 {errors.quantity && (
@@ -684,7 +724,7 @@ export function StockMoveDialog({
                                     htmlFor="move-unit-cost"
                                     className="text-xs font-medium"
                                 >
-                                    Harga Beli / Unit (Opsional)
+                                    {t('moveDialog.unitCostLabel')}
                                 </Label>
                                 <Input
                                     id="move-unit-cost"
@@ -694,7 +734,9 @@ export function StockMoveDialog({
                                     onChange={(e) =>
                                         setData('unit_cost', e.target.value)
                                     }
-                                    placeholder="Ikuti harga terakhir"
+                                    placeholder={t(
+                                        'moveDialog.unitCostPlaceholder',
+                                    )}
                                     className="bg-background font-mono text-xs tabular-nums"
                                 />
                                 {errors.unit_cost && (
@@ -709,7 +751,7 @@ export function StockMoveDialog({
                                     htmlFor="move-origin"
                                     className="text-xs font-medium"
                                 >
-                                    No. Dokumen / Referensi (Opsional)
+                                    {t('moveDialog.originOptionalLabel')}
                                 </Label>
                                 <Input
                                     id="move-origin"
@@ -717,7 +759,9 @@ export function StockMoveDialog({
                                     onChange={(e) =>
                                         setData('origin', e.target.value)
                                     }
-                                    placeholder="cth: MEMO-IGD / PO-2026-014"
+                                    placeholder={t(
+                                        'moveDialog.originPlaceholder',
+                                    )}
                                     className="bg-background text-xs"
                                 />
                                 {errors.origin && (
@@ -735,7 +779,7 @@ export function StockMoveDialog({
                                 htmlFor="move-origin"
                                 className="text-xs font-medium"
                             >
-                                No. Dokumen / Faktur PO (Opsional)
+                                {t('moveDialog.originInLabel')}
                             </Label>
                             <Input
                                 id="move-origin"
@@ -743,7 +787,9 @@ export function StockMoveDialog({
                                 onChange={(e) =>
                                     setData('origin', e.target.value)
                                 }
-                                placeholder="cth: PO-2026-014"
+                                placeholder={t(
+                                    'moveDialog.originInPlaceholder',
+                                )}
                                 className="bg-background text-xs"
                             />
                         </div>
@@ -756,11 +802,11 @@ export function StockMoveDialog({
                         !exceedsSourceStock && (
                             <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-secondary/40 px-3 py-2 text-xs">
                                 <span className="text-muted-foreground">
-                                    Perkiraan saldo setelah transfer:
+                                    {t('moveDialog.previewLabel')}
                                 </span>
                                 <div className="flex items-center gap-3 font-mono tabular-nums">
                                     <span>
-                                        Asal:{' '}
+                                        {t('moveDialog.previewSource')}{' '}
                                         <strong className="text-foreground">
                                             {(
                                                 sourceStockQty - numericQty
@@ -769,7 +815,7 @@ export function StockMoveDialog({
                                     </span>
                                     <span>&bull;</span>
                                     <span>
-                                        Tujuan:{' '}
+                                        {t('moveDialog.previewDestination')}{' '}
                                         <strong className="text-primary">
                                             {(
                                                 destStockQty + numericQty
@@ -787,14 +833,14 @@ export function StockMoveDialog({
                             htmlFor="move-reason"
                             className="text-xs font-medium"
                         >
-                            Alasan / Keterangan{' '}
+                            {t('moveDialog.reasonLabel')}{' '}
                             <span className="text-destructive">*</span>
                         </Label>
                         <Textarea
                             id="move-reason"
                             value={data.reason}
                             onChange={(e) => setData('reason', e.target.value)}
-                            placeholder="Contoh: Distribusi stok ke Depo Rawat Jalan, pemakaian unit IGD, atau stok masuk PO..."
+                            placeholder={t('moveDialog.reasonPlaceholder')}
                             className="min-h-16 resize-none bg-background text-xs"
                             rows={2}
                             required
@@ -814,7 +860,7 @@ export function StockMoveDialog({
                             onClick={() => onOpenChange(false)}
                             disabled={processing}
                         >
-                            Batal
+                            {t('moveDialog.cancel')}
                         </Button>
                         <Button
                             type="submit"
@@ -825,10 +871,10 @@ export function StockMoveDialog({
                                 <Loader2 className="mr-1.5 size-3.5 animate-spin" />
                             )}
                             {processing
-                                ? 'Memproses...'
+                                ? t('moveDialog.submitting')
                                 : isTransfer
-                                  ? 'Transfer Sekarang'
-                                  : 'Simpan Pergerakan'}
+                                  ? t('moveDialog.submitTransfer')
+                                  : t('moveDialog.submitDefault')}
                         </Button>
                     </DialogFooter>
                 </form>

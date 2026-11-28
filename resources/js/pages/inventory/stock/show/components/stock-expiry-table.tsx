@@ -5,6 +5,7 @@ import {
     SlidersHorizontal,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import {
@@ -32,6 +33,7 @@ export function StockExpiryTable({
     onTransfer,
     onAdjust,
 }: Props) {
+    const { t } = useTranslation('inventory');
     const [search, setSearch] = useState('');
 
     const filtered = useMemo(() => {
@@ -50,18 +52,18 @@ export function StockExpiryTable({
         () => [
             {
                 key: 'expiry_date',
-                header: 'Kedaluwarsa (ED)',
+                header: t('stock.show.expiryTable.columns.expiryDate'),
                 className: 'py-1.5',
                 render: (quant) =>
                     quant.product_batch?.expiry_date ? (
-                        getExpiryBadge(quant.product_batch.expiry_date)
+                        getExpiryBadge(quant.product_batch.expiry_date, t)
                     ) : (
                         <span className="text-xs text-muted-foreground">-</span>
                     ),
             },
             {
                 key: 'buy_price',
-                header: 'Harga Beli',
+                header: t('stock.show.expiryTable.columns.buyPrice'),
                 className: 'py-1.5 text-right',
                 render: (quant) => (
                     <span className="font-mono text-xs text-foreground tabular-nums">
@@ -71,7 +73,7 @@ export function StockExpiryTable({
             },
             {
                 key: 'quantity',
-                header: 'Sisa Stok',
+                header: t('stock.show.expiryTable.columns.remainingStock'),
                 className: 'py-1.5 text-right',
                 render: (quant) => (
                     <span className="font-mono text-xs font-bold text-foreground tabular-nums">
@@ -84,7 +86,7 @@ export function StockExpiryTable({
             },
             {
                 key: 'value',
-                header: 'Nilai Stok',
+                header: t('stock.show.expiryTable.columns.stockValue'),
                 className: 'py-1.5 text-right',
                 render: (quant) => {
                     const price = quant.product_batch?.buy_price ?? 0;
@@ -110,7 +112,7 @@ export function StockExpiryTable({
                                 className="h-6 gap-1 bg-background px-2 text-[11px]"
                             >
                                 <ArrowLeftRight className="size-3" />
-                                Transfer
+                                {t('stock.show.expiryTable.actions.transfer')}
                             </Button>
                             {quant.product_batch && (
                                 <Button
@@ -124,7 +126,7 @@ export function StockExpiryTable({
                                     className="h-6 gap-1 px-2 text-[11px]"
                                 >
                                     <SlidersHorizontal className="size-3" />
-                                    Opname
+                                    {t('stock.show.expiryTable.actions.opname')}
                                 </Button>
                             )}
                         </div>
@@ -132,7 +134,7 @@ export function StockExpiryTable({
                 ),
             },
         ],
-        [unitOfMeasure, onTransfer, onAdjust],
+        [t, unitOfMeasure, onTransfer, onAdjust],
     );
 
     return (
@@ -140,11 +142,11 @@ export function StockExpiryTable({
             columns={columns}
             rows={filtered}
             rowKey={(quant) => quant.id}
-            empty="Tidak ada stok aktif di gudang ini."
+            empty={t('stock.show.expiryTable.empty')}
             toolbar={
                 <TableToolbar
-                    title="Rincian Kedaluwarsa & Harga Beli"
-                    description="Urutan prioritas pengeluaran FEFO (tanggal kedaluwarsa terdekat lebih dulu)."
+                    title={t('stock.show.expiryTable.title')}
+                    description={t('stock.show.expiryTable.description')}
                     icon={CalendarClock}
                     current={filtered.length}
                     total={quants.length}
@@ -154,9 +156,11 @@ export function StockExpiryTable({
                         <Input
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            placeholder="Cari tanggal ED atau harga..."
+                            placeholder={t(
+                                'stock.show.expiryTable.searchPlaceholder',
+                            )}
                             className="h-8 bg-background pl-8 text-xs"
-                            aria-label="Cari rincian kedaluwarsa"
+                            aria-label={t('stock.show.expiryTable.searchAria')}
                         />
                     </div>
                 </TableToolbar>

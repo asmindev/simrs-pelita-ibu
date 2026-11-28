@@ -1,5 +1,6 @@
 import { ArrowLeftRight, ArrowRight, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
     DataTable,
@@ -16,18 +17,22 @@ type Props = {
     movements: WarehouseMovement[];
 };
 
-const MOVE_TYPE_LABELS: Record<WarehouseMovement['type'], string> = {
-    in: 'Masuk (In)',
-    out: 'Keluar (Out)',
-    transfer: 'Transfer',
-    dispensing: 'Dispensing',
-    adjustment: 'Penyesuaian',
-    return: 'Retur',
-    opname: 'Opname',
-};
-
 export function WarehouseMovementTable({ movements }: Props) {
+    const { t } = useTranslation('inventory');
     const [search, setSearch] = useState('');
+
+    const moveTypeLabels = useMemo<Record<WarehouseMovement['type'], string>>(
+        () => ({
+            in: t('moveTypes.in'),
+            out: t('moveTypes.out'),
+            transfer: t('moveTypes.transfer'),
+            dispensing: t('moveTypes.dispensing'),
+            adjustment: t('moveTypes.adjustmentLabel'),
+            return: t('moveTypes.return'),
+            opname: t('moveTypes.opname'),
+        }),
+        [t],
+    );
 
     const filtered = useMemo(() => {
         if (!search.trim()) return movements;
@@ -47,7 +52,9 @@ export function WarehouseMovementTable({ movements }: Props) {
         () => [
             {
                 key: 'reference',
-                header: 'Referensi & Waktu',
+                header: t(
+                    'warehouses.show.movementTable.columns.referenceTime',
+                ),
                 render: (move) => (
                     <div className="space-y-0.5">
                         <div className="font-mono text-xs font-semibold text-foreground">
@@ -61,16 +68,16 @@ export function WarehouseMovementTable({ movements }: Props) {
             },
             {
                 key: 'type',
-                header: 'Operasi',
+                header: t('warehouses.show.movementTable.columns.operation'),
                 render: (move) => (
                     <Badge variant="outline" className="text-[11px]">
-                        {MOVE_TYPE_LABELS[move.type] ?? move.type}
+                        {moveTypeLabels[move.type] ?? move.type}
                     </Badge>
                 ),
             },
             {
                 key: 'product',
-                header: 'Produk & Batch',
+                header: t('warehouses.show.movementTable.columns.productBatch'),
                 render: (move) => (
                     <div className="space-y-0.5">
                         <div className="text-xs font-medium text-foreground">
@@ -84,7 +91,7 @@ export function WarehouseMovementTable({ movements }: Props) {
             },
             {
                 key: 'locations',
-                header: 'Rute Lokasi',
+                header: t('warehouses.show.movementTable.columns.route'),
                 render: (move) => (
                     <div className="flex flex-wrap items-center gap-1 text-xs">
                         <Badge
@@ -105,7 +112,7 @@ export function WarehouseMovementTable({ movements }: Props) {
             },
             {
                 key: 'quantity',
-                header: 'Kuantitas',
+                header: t('warehouses.show.movementTable.columns.quantity'),
                 className: 'text-right',
                 render: (move) => (
                     <span className="font-mono text-xs font-bold text-foreground tabular-nums">
@@ -118,7 +125,7 @@ export function WarehouseMovementTable({ movements }: Props) {
             },
             {
                 key: 'value',
-                header: 'Nilai Valuasi',
+                header: t('warehouses.show.movementTable.columns.valuation'),
                 className: 'text-right',
                 render: (move) => (
                     <span className="font-mono text-xs text-muted-foreground tabular-nums">
@@ -128,11 +135,12 @@ export function WarehouseMovementTable({ movements }: Props) {
             },
             {
                 key: 'reason',
-                header: 'Petugas & Keterangan',
+                header: t('warehouses.show.movementTable.columns.officerNotes'),
                 render: (move) => (
                     <div className="max-w-52 space-y-0.5">
                         <div className="text-xs font-medium text-foreground">
-                            {move.user?.name ?? 'Sistem'}
+                            {move.user?.name ??
+                                t('warehouses.show.movementTable.systemUser')}
                         </div>
                         {move.reason && (
                             <div className="truncate text-[11px] text-muted-foreground">
@@ -143,7 +151,7 @@ export function WarehouseMovementTable({ movements }: Props) {
                 ),
             },
         ],
-        [],
+        [t, moveTypeLabels],
     );
 
     return (
@@ -151,11 +159,11 @@ export function WarehouseMovementTable({ movements }: Props) {
             columns={columns}
             rows={filtered}
             rowKey={(move) => move.id}
-            empty="Belum ada riwayat perpindahan stok di lokasi ini."
+            empty={t('warehouses.show.movementTable.empty')}
             toolbar={
                 <TableToolbar
-                    title="Riwayat Stock Moves Lokasi"
-                    description="Mutasi masuk, keluar, transfer, dan penyesuaian yang melibatkan lokasi ini."
+                    title={t('warehouses.show.movementTable.title')}
+                    description={t('warehouses.show.movementTable.description')}
                     icon={ArrowLeftRight}
                     current={filtered.length}
                     total={movements.length}
@@ -163,7 +171,9 @@ export function WarehouseMovementTable({ movements }: Props) {
                     <div className="relative min-w-48 sm:w-64">
                         <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
                         <Input
-                            placeholder="Cari referensi, produk, batch..."
+                            placeholder={t(
+                                'warehouses.show.movementTable.searchPlaceholder',
+                            )}
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             className="h-8 bg-background pl-8 text-xs"

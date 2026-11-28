@@ -82,7 +82,7 @@ class PharmacyStockService
             $totalValue = $qty * $buyPrice;
             $reason = isset($data['reason']) && trim($data['reason']) !== ''
                 ? trim($data['reason'])
-                : 'Penerimaan stok awal batch baru.';
+                : __('inventory.batches.default_reason');
 
             $movement = StockMovement::create([
                 'reference_number' => $referenceNumber,
@@ -147,7 +147,7 @@ class PharmacyStockService
 
         if ($reason === '') {
             throw ValidationException::withMessages([
-                'reason' => 'Alasan atau keterangan pergerakan stok wajib diisi.',
+                'reason' => __('inventory.validation.reason_required'),
             ]);
         }
 
@@ -157,7 +157,7 @@ class PharmacyStockService
             StockMoveType::Transfer => $this->executeInternalTransfer($data, $reason, $user),
             StockMoveType::Adjustment, StockMoveType::Opname => $this->executeAdjustmentFromMove($data, $reason, $user),
             default => throw ValidationException::withMessages([
-                'type' => 'Tipe pergerakan stok tidak didukung pada transaksi manual.',
+                'type' => __('inventory.validation.unsupported_move_type'),
             ]),
         };
     }
@@ -176,7 +176,7 @@ class PharmacyStockService
 
             if ($remainingNeeded <= 0) {
                 throw ValidationException::withMessages([
-                    'quantity' => "Item obat {$item->product->name} sudah selesai di-dispense.",
+                    'quantity' => __('inventory.validation.item_already_dispensed', ['name' => $item->product->name]),
                 ]);
             }
 
@@ -208,7 +208,11 @@ class PharmacyStockService
 
             if ($totalAvailable < $remainingNeeded) {
                 throw ValidationException::withMessages([
-                    'stock' => "Stok obat {$item->product->name} tidak mencukupi (tersedia: {$totalAvailable}, dibutuhkan: {$remainingNeeded}).",
+                    'stock' => __('inventory.validation.insufficient_stock', [
+                        'name' => $item->product->name,
+                        'available' => $totalAvailable,
+                        'needed' => $remainingNeeded,
+                    ]),
                 ]);
             }
 
@@ -242,7 +246,7 @@ class PharmacyStockService
                 ]);
 
                 $referenceNumber = $this->generateReferenceNumber(StockMoveType::Dispensing);
-                $reason = "Penyerahan resep #{$prescriptionNumber}";
+                $reason = __('inventory.moves.dispensing_reason', ['number' => $prescriptionNumber]);
 
                 $movement = StockMovement::create([
                     'reference_number' => $referenceNumber,
@@ -302,13 +306,13 @@ class PharmacyStockService
     ): StockMovement {
         if ($newQuantity < 0) {
             throw ValidationException::withMessages([
-                'quantity' => 'Stok produk tidak boleh bernilai negatif.',
+                'quantity' => __('inventory.validation.negative_stock'),
             ]);
         }
 
         if (trim($reason) === '') {
             throw ValidationException::withMessages([
-                'reason' => 'Alasan penyesuaian stok wajib diisi.',
+                'reason' => __('inventory.validation.adjust_reason_required'),
             ]);
         }
 
@@ -408,13 +412,13 @@ class PharmacyStockService
     {
         if ($quantity <= 0 || $quantity > $dispensing->quantity) {
             throw ValidationException::withMessages([
-                'quantity' => "Jumlah retur tidak valid (maksimal {$dispensing->quantity}).",
+                'quantity' => __('inventory.validation.invalid_return_quantity', ['max' => $dispensing->quantity]),
             ]);
         }
 
         if (trim($reason) === '') {
             throw ValidationException::withMessages([
-                'reason' => 'Alasan retur wajib diisi.',
+                'reason' => __('inventory.validation.return_reason_required'),
             ]);
         }
 
@@ -529,7 +533,7 @@ class PharmacyStockService
 
         if ($qty <= 0) {
             throw ValidationException::withMessages([
-                'quantity' => 'Kuantitas penerimaan stok harus lebih dari 0.',
+                'quantity' => __('inventory.validation.inbound_qty_positive'),
             ]);
         }
 
@@ -553,7 +557,7 @@ class PharmacyStockService
 
                 if (! $batch) {
                     throw ValidationException::withMessages([
-                        'product_batch_id' => 'Batch produk tidak ditemukan untuk produk yang dipilih.',
+                        'product_batch_id' => __('inventory.validation.batch_not_found'),
                     ]);
                 }
             } else {
@@ -662,7 +666,7 @@ class PharmacyStockService
 
         if ($qty <= 0) {
             throw ValidationException::withMessages([
-                'quantity' => 'Kuantitas pengeluaran stok harus lebih dari 0.',
+                'quantity' => __('inventory.validation.outbound_qty_positive'),
             ]);
         }
 
@@ -676,7 +680,7 @@ class PharmacyStockService
 
             if ($destination->usage === StockLocationUsage::Internal) {
                 throw ValidationException::withMessages([
-                    'destination_location_id' => 'Pengeluaran stok harus menuju lokasi eksternal/loss. Gunakan Transfer untuk antar lokasi internal.',
+                    'destination_location_id' => __('inventory.validation.outbound_destination_external'),
                 ]);
             }
 
@@ -695,7 +699,11 @@ class PharmacyStockService
 
             if ($totalAvailable < $qty) {
                 throw ValidationException::withMessages([
-                    'quantity' => "Stok di {$source->name} tidak mencukupi (tersedia: {$totalAvailable}, diminta: {$qty}).",
+                    'quantity' => __('inventory.validation.outbound_insufficient_stock', [
+                        'location' => $source->name,
+                        'available' => $totalAvailable,
+                        'requested' => $qty,
+                    ]),
                 ]);
             }
 
@@ -767,7 +775,7 @@ class PharmacyStockService
 
         if ($qty <= 0) {
             throw ValidationException::withMessages([
-                'quantity' => 'Kuantitas transfer stok harus lebih dari 0.',
+                'quantity' => __('inventory.validation.transfer_qty_positive'),
             ]);
         }
 
@@ -780,7 +788,7 @@ class PharmacyStockService
 
             if ($source->id === $destination->id) {
                 throw ValidationException::withMessages([
-                    'destination_location_id' => 'Lokasi tujuan transfer harus berbeda dengan lokasi asal.',
+                    'destination_location_id' => __('inventory.validation.transfer_same_location'),
                 ]);
             }
 
@@ -799,7 +807,11 @@ class PharmacyStockService
 
             if ($totalAvailable < $qty) {
                 throw ValidationException::withMessages([
-                    'quantity' => "Stok di {$source->name} tidak mencukupi untuk transfer (tersedia: {$totalAvailable}, diminta: {$qty}).",
+                    'quantity' => __('inventory.validation.transfer_insufficient_stock', [
+                        'location' => $source->name,
+                        'available' => $totalAvailable,
+                        'requested' => $qty,
+                    ]),
                 ]);
             }
 
@@ -877,7 +889,7 @@ class PharmacyStockService
     {
         if (! isset($data['new_quantity']) || (int) $data['new_quantity'] < 0) {
             throw ValidationException::withMessages([
-                'new_quantity' => 'Stok fisik baru tidak boleh bernilai negatif.',
+                'new_quantity' => __('inventory.validation.new_quantity_non_negative'),
             ]);
         }
 
@@ -912,7 +924,7 @@ class PharmacyStockService
 
             if (! $batch) {
                 throw ValidationException::withMessages([
-                    'product_id' => 'Produk belum memiliki riwayat stok untuk disesuaikan. Gunakan Tambah Stok terlebih dahulu.',
+                    'product_id' => __('inventory.validation.product_no_stock_history'),
                 ]);
             }
         }
@@ -1091,7 +1103,7 @@ class PharmacyStockService
 
         if (! $location) {
             throw ValidationException::withMessages([
-                'stock_location_id' => 'Lokasi internal farmasi tidak valid atau tidak aktif.',
+                'stock_location_id' => __('inventory.validation.invalid_internal_location'),
             ]);
         }
 
