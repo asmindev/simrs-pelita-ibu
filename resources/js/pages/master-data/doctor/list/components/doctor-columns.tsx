@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import type { TFunction } from 'i18next';
 import { Calendar, Edit2, MoreHorizontal, UserX } from 'lucide-react';
 
 import type { DataTableColumn } from '@/shared/components/data-table';
@@ -18,17 +19,19 @@ type CreateDoctorColumnsOptions = {
     canManage: boolean;
     onEdit: (doctor: Doctor) => void;
     onDeactivate: (doctor: Doctor) => void;
+    t: TFunction<['masterData', 'common']>;
 };
 
 export function createDoctorColumns({
     canManage,
     onEdit,
     onDeactivate,
+    t,
 }: CreateDoctorColumnsOptions): DataTableColumn<Doctor>[] {
     return [
         {
             key: 'code',
-            header: 'Kode',
+            header: t('doctors.columns.code', { ns: 'masterData' }),
             className: 'py-1',
             render: (doctor) => (
                 <span className="font-mono text-xs font-semibold text-foreground">
@@ -38,7 +41,7 @@ export function createDoctorColumns({
         },
         {
             key: 'name',
-            header: 'Nama Dokter',
+            header: t('doctors.columns.name', { ns: 'masterData' }),
             className: 'py-1',
             render: (doctor) => (
                 <button
@@ -52,17 +55,20 @@ export function createDoctorColumns({
         },
         {
             key: 'specialization',
-            header: 'Spesialisasi',
+            header: t('doctors.columns.specialization', { ns: 'masterData' }),
             className: 'py-1',
             render: (doctor) => (
                 <Badge variant="secondary" className="text-[10px]">
-                    {doctor.specialization ?? 'Dokter Umum'}
+                    {doctor.specialization ??
+                        t('doctors.generalDoctorFallback', {
+                            ns: 'masterData',
+                        })}
                 </Badge>
             ),
         },
         {
             key: 'license_number',
-            header: 'SIP / Izin Praktik',
+            header: t('doctors.columns.licenseNumber', { ns: 'masterData' }),
             className: 'py-1',
             render: (doctor) => (
                 <span className="font-mono text-xs text-muted-foreground">
@@ -72,7 +78,7 @@ export function createDoctorColumns({
         },
         {
             key: 'phone',
-            header: 'Telepon',
+            header: t('doctors.columns.phone', { ns: 'masterData' }),
             className: 'py-1',
             render: (doctor) => (
                 <span className="text-xs text-muted-foreground">
@@ -82,14 +88,16 @@ export function createDoctorColumns({
         },
         {
             key: 'is_active',
-            header: 'Status',
+            header: t('doctors.columns.status', { ns: 'masterData' }),
             className: 'py-1',
             render: (doctor) => (
                 <Badge
                     variant={doctor.is_active ? 'default' : 'outline'}
                     className="text-[10px]"
                 >
-                    {doctor.is_active ? 'Aktif' : 'Nonaktif'}
+                    {doctor.is_active
+                        ? t('status.active', { ns: 'common' })
+                        : t('status.inactive', { ns: 'common' })}
                 </Badge>
             ),
         },
@@ -113,7 +121,9 @@ export function createDoctorColumns({
                                 >
                                     <MoreHorizontal className="size-3.5" />
                                     <span className="sr-only">
-                                        Buka menu aksi
+                                        {t('actions.openMenu', {
+                                            ns: 'common',
+                                        })}
                                     </span>
                                 </Button>
                             </DropdownMenuTrigger>
@@ -122,7 +132,9 @@ export function createDoctorColumns({
                                     onClick={() => onEdit(doctor)}
                                 >
                                     <Edit2 className="mr-2 size-3.5" />
-                                    Ubah Profil
+                                    {t('doctors.actions.editProfile', {
+                                        ns: 'masterData',
+                                    })}
                                 </DropdownMenuItem>
                                 <DropdownMenuItem asChild>
                                     <Link
@@ -132,7 +144,9 @@ export function createDoctorColumns({
                                         )}
                                     >
                                         <Calendar className="mr-2 size-3.5" />
-                                        Jadwal Praktik
+                                        {t('doctors.actions.schedules', {
+                                            ns: 'masterData',
+                                        })}
                                     </Link>
                                 </DropdownMenuItem>
                                 {doctor.is_active && (
@@ -141,7 +155,9 @@ export function createDoctorColumns({
                                         onClick={() => onDeactivate(doctor)}
                                     >
                                         <UserX className="mr-2 size-3.5" />
-                                        Nonaktifkan
+                                        {t('actions.deactivate', {
+                                            ns: 'common',
+                                        })}
                                     </DropdownMenuItem>
                                 )}
                             </DropdownMenuContent>

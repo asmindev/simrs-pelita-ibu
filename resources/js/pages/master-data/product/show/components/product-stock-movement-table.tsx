@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import {
     ArrowDownRight,
     ArrowLeftRight,
@@ -8,6 +9,7 @@ import {
     SlidersHorizontal,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
     DataTable,
@@ -27,13 +29,16 @@ interface ProductStockMovementTableProps {
     unitOfMeasure: string;
 }
 
-function getMovementTypeBadge(type: string) {
+function getMovementTypeBadge(
+    type: string,
+    t: TFunction<['masterData', 'common']>,
+) {
     switch (type) {
         case 'in':
             return (
                 <Badge variant="default" className="gap-1 text-[10px]">
                     <ArrowDownRight className="size-3" />
-                    Penerimaan Masuk
+                    {t('products.show.movements.badges.in')}
                 </Badge>
             );
         case 'dispensing':
@@ -44,14 +49,14 @@ function getMovementTypeBadge(type: string) {
                     className="gap-1 border-destructive/40 text-[10px] text-destructive"
                 >
                     <ArrowUpRight className="size-3" />
-                    Keluar / Resep
+                    {t('products.show.movements.badges.out')}
                 </Badge>
             );
         case 'transfer':
             return (
                 <Badge variant="secondary" className="gap-1 text-[10px]">
                     <ArrowLeftRight className="size-3" />
-                    Transfer Lokasi
+                    {t('products.show.movements.badges.transfer')}
                 </Badge>
             );
         case 'adjustment':
@@ -59,14 +64,14 @@ function getMovementTypeBadge(type: string) {
             return (
                 <Badge variant="secondary" className="gap-1 text-[10px]">
                     <SlidersHorizontal className="size-3" />
-                    Penyesuaian (Opname)
+                    {t('products.show.movements.badges.adjustment')}
                 </Badge>
             );
         case 'return':
             return (
                 <Badge variant="outline" className="gap-1 text-[10px]">
                     <RotateCcw className="size-3" />
-                    Retur
+                    {t('products.show.movements.badges.return')}
                 </Badge>
             );
         default:
@@ -82,6 +87,7 @@ export function ProductStockMovementTable({
     movements = [],
     unitOfMeasure,
 }: ProductStockMovementTableProps) {
+    const { t } = useTranslation(['masterData', 'common']);
     const [search, setSearch] = useState('');
 
     const filteredMovements = useMemo(() => {
@@ -103,7 +109,7 @@ export function ProductStockMovementTable({
         () => [
             {
                 key: 'index',
-                header: 'No.',
+                header: t('table.no', { ns: 'common' }),
                 className: 'w-12 text-center',
                 render: (_, index) => (
                     <span className="font-mono text-xs text-muted-foreground">
@@ -113,7 +119,7 @@ export function ProductStockMovementTable({
             },
             {
                 key: 'created_at',
-                header: 'Tanggal & Waktu',
+                header: t('products.show.movements.columns.dateTime'),
                 render: (move) => (
                     <span className="text-xs text-muted-foreground">
                         {formatDateTime(move.created_at)}
@@ -122,12 +128,12 @@ export function ProductStockMovementTable({
             },
             {
                 key: 'type',
-                header: 'Jenis Mutasi',
-                render: (move) => getMovementTypeBadge(move.type),
+                header: t('products.show.movements.columns.type'),
+                render: (move) => getMovementTypeBadge(move.type, t),
             },
             {
                 key: 'batch',
-                header: 'Batch & Lokasi',
+                header: t('products.show.movements.columns.batchLocation'),
                 render: (move) => (
                     <div className="space-y-0.5">
                         <span className="font-mono text-xs text-foreground">
@@ -150,7 +156,7 @@ export function ProductStockMovementTable({
             },
             {
                 key: 'quantity',
-                header: 'Kuantitas',
+                header: t('products.show.movements.columns.quantity'),
                 className: 'text-right',
                 render: (move) => {
                     const isPositive = move.quantity > 0;
@@ -168,7 +174,7 @@ export function ProductStockMovementTable({
             },
             {
                 key: 'balance_before',
-                header: 'Stok Sebelum',
+                header: t('products.show.movements.columns.balanceBefore'),
                 className: 'text-right',
                 render: (move) => (
                     <span className="font-mono text-xs text-muted-foreground tabular-nums">
@@ -179,7 +185,7 @@ export function ProductStockMovementTable({
             },
             {
                 key: 'balance_after',
-                header: 'Stok Sesudah',
+                header: t('products.show.movements.columns.balanceAfter'),
                 className: 'text-right',
                 render: (move) => (
                     <span className="font-mono text-xs font-bold text-foreground tabular-nums">
@@ -190,7 +196,7 @@ export function ProductStockMovementTable({
             },
             {
                 key: 'user',
-                header: 'Petugas / PIC',
+                header: t('products.show.movements.columns.pic'),
                 render: (move) => (
                     <span className="text-xs text-foreground">
                         {move.user?.name ?? '-'}
@@ -199,7 +205,7 @@ export function ProductStockMovementTable({
             },
             {
                 key: 'reason',
-                header: 'Keterangan',
+                header: t('products.show.movements.columns.reason'),
                 render: (move) => (
                     <span className="max-w-[200px] truncate text-xs text-muted-foreground">
                         {move.reason || '-'}
@@ -207,7 +213,7 @@ export function ProductStockMovementTable({
                 ),
             },
         ],
-        [unitOfMeasure],
+        [unitOfMeasure, t],
     );
 
     return (
@@ -215,11 +221,11 @@ export function ProductStockMovementTable({
             columns={columns}
             rows={filteredMovements}
             rowKey={(move) => move.id}
-            empty="Belum ada riwayat mutasi / stock move untuk produk ini."
+            empty={t('products.show.movements.empty')}
             toolbar={
                 <TableToolbar
-                    title="Riwayat Mutasi & Pergerakan Stok"
-                    description="Catatan audit penerimaan, pengeluaran, transfer lokasi, penyesuaian opname, dan retur."
+                    title={t('products.show.movements.title')}
+                    description={t('products.show.movements.description')}
                     icon={History}
                     current={filteredMovements.length}
                     total={movements.length}
@@ -227,7 +233,9 @@ export function ProductStockMovementTable({
                     <div className="relative min-w-48 sm:w-64">
                         <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
                         <Input
-                            placeholder="Cari batch, ref, atau petugas..."
+                            placeholder={t(
+                                'products.show.movements.searchPlaceholder',
+                            )}
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             className="h-8 bg-background pl-8 text-xs"

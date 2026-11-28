@@ -1,4 +1,5 @@
 import { Calendar, Stethoscope } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { Badge } from '@/shared/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
@@ -10,19 +11,21 @@ interface Props {
 }
 
 export function DashboardDoctorScheduleCard({ doctors }: Props) {
+    const { t } = useTranslation('dashboard');
+
     return (
         <Card size="sm" className="gap-0 py-0 [--card-spacing:--spacing(2.5)]">
             <CardHeader className="border-b border-border/60 px-3.5 pt-2.5">
                 <div className="flex items-center justify-between gap-2">
                     <CardTitle className="flex items-center gap-2 text-sm font-semibold">
                         <Calendar className="size-4 text-primary" />
-                        Dokter Praktik Hari Ini
+                        {t('doctors.title')}
                     </CardTitle>
                     <Badge
                         variant="outline"
                         className="font-mono text-[11px] text-muted-foreground"
                     >
-                        {doctors.length} jadwal
+                        {t('doctors.scheduleCount', { count: doctors.length })}
                     </Badge>
                 </div>
             </CardHeader>
@@ -30,7 +33,7 @@ export function DashboardDoctorScheduleCard({ doctors }: Props) {
             <CardContent className="p-0">
                 {doctors.length === 0 ? (
                     <div className="px-3.5 py-5 text-center text-xs text-muted-foreground">
-                        Tidak ada jadwal dokter untuk hari ini.
+                        {t('doctors.empty')}
                     </div>
                 ) : (
                     <div className="divide-y divide-border/60">

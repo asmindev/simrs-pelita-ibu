@@ -1,5 +1,6 @@
 import { useForm } from '@inertiajs/react';
 import { AlertCircle, Lock, Plus, ShieldAlert } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { route } from '@/shared/lib/route';
 import { Badge } from '@/shared/ui/badge';
@@ -25,6 +26,7 @@ type Props = {
 };
 
 export function SensitiveNoteBox({ encounter }: Props) {
+    const { t } = useTranslation('medicalRecord');
     const canView = encounter.can_view_sensitive;
     const sensitiveNotes = encounter.sensitive_notes || [];
 
@@ -52,15 +54,19 @@ export function SensitiveNoteBox({ encounter }: Props) {
     const getCategoryLabel = (category: string) => {
         switch (category) {
             case 'psychiatry':
-                return 'Psikiatri & Kejiwaan';
+                return t('encounter.sensitiveNotes.categories.psychiatry');
             case 'hiv':
-                return 'Status HIV / Menular Seksual';
+                return t('encounter.sensitiveNotes.categories.hiv');
             case 'substance_use':
-                return 'Penyalahgunaan Zat / NAPZA';
+                return t('encounter.sensitiveNotes.categories.substance_use');
             case 'domestic_violence':
-                return 'Kekerasan Dalam Rumah Tangga';
+                return t(
+                    'encounter.sensitiveNotes.categories.domestic_violence',
+                );
+            case 'other':
+                return t('encounter.sensitiveNotes.categories.other');
             default:
-                return 'Catatan Sensitif Khusus';
+                return t('encounter.sensitiveNotes.categories.default');
         }
     };
 
@@ -72,14 +78,10 @@ export function SensitiveNoteBox({ encounter }: Props) {
                         <Lock className="size-6" />
                     </div>
                     <h3 className="text-base font-semibold text-foreground">
-                        Catatan Medis Khusus / Sensitif Terlindungi
+                        {t('encounter.sensitiveNotes.restrictedTitle')}
                     </h3>
                     <p className="mt-1 max-w-md text-xs text-muted-foreground">
-                        Catatan medis kategori psikiatri, HIV, NAPZA, atau
-                        kerahasiaan tinggi lainnya dienkripsi dan dibatasi. Anda
-                        memerlukan izin akses klinis khusus atau pengaktifan
-                        protokol darurat Break-Glass untuk melihat dan
-                        menambahkan catatan ini.
+                        {t('encounter.sensitiveNotes.restrictedDesc')}
                     </p>
                 </CardContent>
             </Card>
@@ -93,10 +95,9 @@ export function SensitiveNoteBox({ encounter }: Props) {
                 <ShieldAlert className="size-5 shrink-0 text-primary" />
                 <div className="text-xs text-muted-foreground">
                     <strong className="text-foreground">
-                        Kerahasiaan Medis Khusus:
+                        {t('encounter.sensitiveNotes.confidentialityTitle')}
                     </strong>{' '}
-                    Setiap akses ke lembar catatan sensitif ini dicatat dalam
-                    log audit kepatuhan hukum dan medis rumah sakit.
+                    {t('encounter.sensitiveNotes.confidentialityDesc')}
                 </div>
             </div>
 
@@ -104,14 +105,14 @@ export function SensitiveNoteBox({ encounter }: Props) {
             <Card className="border-border bg-card">
                 <CardHeader className="pb-3">
                     <CardTitle className="text-base font-semibold text-foreground">
-                        Tambah Catatan Medis Sensitif
+                        {t('encounter.sensitiveNotes.addCardTitle')}
                     </CardTitle>
                 </CardHeader>
                 <CardContent>
                     <form onSubmit={handleAdd} className="space-y-4">
                         <div className="space-y-1">
                             <Label htmlFor="category">
-                                Kategori Kerahasiaan
+                                {t('encounter.sensitiveNotes.categoryLabel')}
                             </Label>
                             <Select
                                 value={data.category}
@@ -123,23 +124,37 @@ export function SensitiveNoteBox({ encounter }: Props) {
                                 }
                             >
                                 <SelectTrigger id="category">
-                                    <SelectValue placeholder="Pilih Kategori" />
+                                    <SelectValue
+                                        placeholder={t(
+                                            'encounter.sensitiveNotes.categoryPlaceholder',
+                                        )}
+                                    />
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value="psychiatry">
-                                        Psikiatri & Masalah Kejiwaan
+                                        {t(
+                                            'encounter.sensitiveNotes.categoryOptions.psychiatry',
+                                        )}
                                     </SelectItem>
                                     <SelectItem value="hiv">
-                                        Status HIV / IMS
+                                        {t(
+                                            'encounter.sensitiveNotes.categoryOptions.hiv',
+                                        )}
                                     </SelectItem>
                                     <SelectItem value="substance_use">
-                                        Penyalahgunaan Napza & Zat Terlarang
+                                        {t(
+                                            'encounter.sensitiveNotes.categoryOptions.substance_use',
+                                        )}
                                     </SelectItem>
                                     <SelectItem value="domestic_violence">
-                                        Kekerasan Fisik / KDRT
+                                        {t(
+                                            'encounter.sensitiveNotes.categoryOptions.domestic_violence',
+                                        )}
                                     </SelectItem>
                                     <SelectItem value="other">
-                                        Kerahasiaan Khusus Lainnya
+                                        {t(
+                                            'encounter.sensitiveNotes.categoryOptions.other',
+                                        )}
                                     </SelectItem>
                                 </SelectContent>
                             </Select>
@@ -152,12 +167,14 @@ export function SensitiveNoteBox({ encounter }: Props) {
 
                         <div className="space-y-1">
                             <Label htmlFor="sens_content">
-                                Isi Catatan Klinis Khusus
+                                {t('encounter.sensitiveNotes.contentLabel')}
                             </Label>
                             <Textarea
                                 id="sens_content"
                                 rows={4}
-                                placeholder="Tuliskan catatan medis sensitif..."
+                                placeholder={t(
+                                    'encounter.sensitiveNotes.contentPlaceholder',
+                                )}
                                 value={data.content}
                                 onChange={(e) =>
                                     setData('content', e.target.value)
@@ -174,8 +191,8 @@ export function SensitiveNoteBox({ encounter }: Props) {
                             <Button type="submit" disabled={processing}>
                                 <Plus className="mr-1.5 size-4" />
                                 {processing
-                                    ? 'Menyimpan...'
-                                    : 'Simpan Catatan Khusus'}
+                                    ? t('encounter.sensitiveNotes.submitting')
+                                    : t('encounter.sensitiveNotes.submit')}
                             </Button>
                         </div>
                     </form>
@@ -186,15 +203,16 @@ export function SensitiveNoteBox({ encounter }: Props) {
             <Card className="border-border bg-card">
                 <CardHeader className="pb-3">
                     <CardTitle className="text-base font-semibold text-foreground">
-                        Catatan Khusus Kunjungan Ini ({sensitiveNotes.length})
+                        {t('encounter.sensitiveNotes.listTitle', {
+                            count: sensitiveNotes.length,
+                        })}
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
                     {sensitiveNotes.length === 0 ? (
                         <div className="py-6 text-center text-xs text-muted-foreground">
                             <AlertCircle className="mx-auto mb-1 size-5 text-muted-foreground" />
-                            Tidak ada catatan medis sensitif untuk kunjungan
-                            ini.
+                            {t('encounter.sensitiveNotes.empty')}
                         </div>
                     ) : (
                         sensitiveNotes.map((note) => (
@@ -220,8 +238,12 @@ export function SensitiveNoteBox({ encounter }: Props) {
                                 </p>
                                 {note.created_by_user && (
                                     <div className="text-xs text-muted-foreground">
-                                        Dicatat oleh:{' '}
-                                        {note.created_by_user.name}
+                                        {t(
+                                            'encounter.sensitiveNotes.recordedBy',
+                                            {
+                                                name: note.created_by_user.name,
+                                            },
+                                        )}
                                     </div>
                                 )}
                             </div>

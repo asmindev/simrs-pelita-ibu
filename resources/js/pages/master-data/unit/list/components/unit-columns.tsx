@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Edit2, MoreHorizontal, PowerOff } from 'lucide-react';
 
 import type { DataTableColumn } from '@/shared/components/data-table';
@@ -10,23 +11,25 @@ import {
     DropdownMenuTrigger,
 } from '@/shared/ui/dropdown-menu';
 
-import { type Unit, unitTypeLabels } from '../../types/unit';
+import type { Unit } from '../../types/unit';
 
 type CreateUnitColumnsOptions = {
     canManage: boolean;
     onEdit: (unit: Unit) => void;
     onDeactivate: (unit: Unit) => void;
+    t: TFunction<['masterData', 'common']>;
 };
 
 export function createUnitColumns({
     canManage,
     onEdit,
     onDeactivate,
+    t,
 }: CreateUnitColumnsOptions): DataTableColumn<Unit>[] {
     return [
         {
             key: 'code',
-            header: 'Kode',
+            header: t('units.columns.code', { ns: 'masterData' }),
             className: 'py-1',
             render: (unit) => (
                 <span className="font-mono text-xs font-semibold text-foreground">
@@ -36,7 +39,7 @@ export function createUnitColumns({
         },
         {
             key: 'name',
-            header: 'Nama',
+            header: t('units.columns.name', { ns: 'masterData' }),
             className: 'py-1',
             render: (unit) => (
                 <button
@@ -50,20 +53,20 @@ export function createUnitColumns({
         },
         {
             key: 'type',
-            header: 'Tipe',
+            header: t('units.columns.type', { ns: 'masterData' }),
             className: 'py-1',
             render: (unit) => (
                 <Badge
                     variant="secondary"
                     className="font-mono text-[10px] uppercase"
                 >
-                    {unitTypeLabels[unit.type]}
+                    {t(`enums.unitType.${unit.type}`, { ns: 'common' })}
                 </Badge>
             ),
         },
         {
             key: 'description',
-            header: 'Deskripsi',
+            header: t('units.columns.description', { ns: 'masterData' }),
             className: 'py-1',
             render: (unit) => (
                 <span className="text-xs text-muted-foreground">
@@ -73,14 +76,16 @@ export function createUnitColumns({
         },
         {
             key: 'is_active',
-            header: 'Status',
+            header: t('units.columns.status', { ns: 'masterData' }),
             className: 'py-1',
             render: (unit) => (
                 <Badge
                     variant={unit.is_active ? 'default' : 'outline'}
                     className="text-[10px]"
                 >
-                    {unit.is_active ? 'Aktif' : 'Nonaktif'}
+                    {unit.is_active
+                        ? t('status.active', { ns: 'common' })
+                        : t('status.inactive', { ns: 'common' })}
                 </Badge>
             ),
         },
@@ -104,14 +109,16 @@ export function createUnitColumns({
                                 >
                                     <MoreHorizontal className="size-3.5" />
                                     <span className="sr-only">
-                                        Buka menu aksi
+                                        {t('actions.openMenu', {
+                                            ns: 'common',
+                                        })}
                                     </span>
                                 </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end" className="w-36">
                                 <DropdownMenuItem onClick={() => onEdit(unit)}>
                                     <Edit2 className="mr-2 size-3.5" />
-                                    Ubah
+                                    {t('actions.edit', { ns: 'common' })}
                                 </DropdownMenuItem>
                                 {unit.is_active && (
                                     <DropdownMenuItem
@@ -119,7 +126,9 @@ export function createUnitColumns({
                                         onClick={() => onDeactivate(unit)}
                                     >
                                         <PowerOff className="mr-2 size-3.5" />
-                                        Nonaktifkan
+                                        {t('actions.deactivate', {
+                                            ns: 'common',
+                                        })}
                                     </DropdownMenuItem>
                                 )}
                             </DropdownMenuContent>

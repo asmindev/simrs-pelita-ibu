@@ -31,9 +31,9 @@ class CancelEncounterRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'cancellation_reason.required' => 'Alasan pembatalan kunjungan wajib diisi.',
-            'cancellation_reason.min' => 'Alasan pembatalan minimal 5 karakter.',
-            'cancellation_reason.max' => 'Alasan pembatalan maksimal 500 karakter.',
+            'cancellation_reason.required' => __('registration.encounters.validation.cancel_reason_required'),
+            'cancellation_reason.min' => __('registration.encounters.validation.cancel_reason_min'),
+            'cancellation_reason.max' => __('registration.encounters.validation.cancel_reason_max'),
         ];
     }
 }

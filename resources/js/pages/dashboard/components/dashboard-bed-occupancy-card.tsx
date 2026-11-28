@@ -1,4 +1,5 @@
 import { BedDouble } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/shared/lib/utils';
 import { Badge } from '@/shared/ui/badge';
@@ -18,9 +19,11 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 function BorRing({
     percentage,
     critical,
+    borLabel,
 }: {
     percentage: number;
     critical: boolean;
+    borLabel: string;
 }) {
     const clamped = Math.min(Math.max(percentage, 0), 100);
     const dashOffset =
@@ -62,7 +65,7 @@ function BorRing({
                     {percentage}%
                 </span>
                 <span className="mt-0.5 text-[8px] font-medium tracking-wide text-muted-foreground uppercase">
-                    BOR
+                    {borLabel}
                 </span>
             </div>
         </div>
@@ -83,6 +86,7 @@ function BedStat({ label, value }: { label: string; value: number }) {
 }
 
 export function DashboardBedOccupancyCard({ beds }: Props) {
+    const { t } = useTranslation('dashboard');
     const isCritical = beds.bor_percentage >= 90;
 
     return (
@@ -91,13 +95,13 @@ export function DashboardBedOccupancyCard({ beds }: Props) {
                 <div className="flex items-center justify-between gap-2">
                     <CardTitle className="flex items-center gap-2 text-sm font-semibold">
                         <BedDouble className="size-4 text-primary" />
-                        Okupansi Rawat Inap
+                        {t('beds.title')}
                     </CardTitle>
                     <Badge
                         variant="outline"
                         className="font-mono text-[11px] text-muted-foreground"
                     >
-                        {beds.available} kosong
+                        {t('beds.availableBadge', { count: beds.available })}
                     </Badge>
                 </div>
             </CardHeader>
@@ -107,12 +111,19 @@ export function DashboardBedOccupancyCard({ beds }: Props) {
                     <BorRing
                         percentage={beds.bor_percentage}
                         critical={isCritical}
+                        borLabel={t('beds.borLabel')}
                     />
 
                     <div className="grid flex-1 grid-cols-3 gap-1.5">
-                        <BedStat label="Total" value={beds.total} />
-                        <BedStat label="Terisi" value={beds.occupied} />
-                        <BedStat label="Kosong" value={beds.available} />
+                        <BedStat label={t('beds.total')} value={beds.total} />
+                        <BedStat
+                            label={t('beds.occupied')}
+                            value={beds.occupied}
+                        />
+                        <BedStat
+                            label={t('beds.available')}
+                            value={beds.available}
+                        />
                     </div>
                 </div>
 

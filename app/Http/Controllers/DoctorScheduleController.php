@@ -14,7 +14,7 @@ class DoctorScheduleController extends Controller
     {
         $doctor->schedules()->create($request->validated());
 
-        return back()->with('success', 'Jadwal praktik berhasil ditambahkan.');
+        return back()->with('success', __('master_data.doctors.schedule_created'));
     }
 
     public function destroy(Doctor $doctor, DoctorSchedule $schedule): RedirectResponse
@@ -25,6 +25,6 @@ class DoctorScheduleController extends Controller
 
         $schedule->delete();
 
-        return back()->with('success', 'Jadwal praktik dihapus.');
+        return back()->with('success', __('master_data.doctors.schedule_deleted'));
     }
 }

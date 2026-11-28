@@ -2,6 +2,7 @@ import { router } from '@inertiajs/react';
 import { FileText, Search } from 'lucide-react';
 import type { FormEvent, ReactNode } from 'react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { TableToolbar } from '@/shared/components/table-toolbar';
 import { route } from '@/shared/lib/route';
@@ -31,6 +32,7 @@ export function ClinicalReportFilters({
     total,
     actions,
 }: Props) {
+    const { t } = useTranslation(['medicalRecord', 'common']);
     const [search, setSearch] = useState(filters.search || '');
     const [reportType, setReportType] = useState(filters.report_type || 'all');
 
@@ -60,8 +62,8 @@ export function ClinicalReportFilters({
 
     return (
         <TableToolbar
-            title="Daftar Dokumen Laporan Klinis"
-            description="Pusat arsip laporan operasi, kelahiran, dan kematian."
+            title={t('reports.list.toolbarTitle')}
+            description={t('reports.list.toolbarDescription')}
             icon={FileText}
             current={current}
             total={total}
@@ -77,9 +79,9 @@ export function ClinicalReportFilters({
                         id="report-search"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        placeholder="Judul, nama pasien, No. RM..."
+                        placeholder={t('reports.list.searchPlaceholder')}
                         className="h-8 bg-background pl-8 text-xs"
-                        aria-label="Cari laporan"
+                        aria-label={t('reports.list.searchAria')}
                     />
                 </div>
 
@@ -87,18 +89,24 @@ export function ClinicalReportFilters({
                     <SelectTrigger
                         id="report-type"
                         className="h-8 w-44 bg-background text-xs"
-                        aria-label="Kategori laporan"
+                        aria-label={t('reports.list.categoryAria')}
                     >
-                        <SelectValue placeholder="Semua Kategori" />
+                        <SelectValue
+                            placeholder={t('reports.list.allCategories')}
+                        />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="all">Semua Kategori</SelectItem>
-                        <SelectItem value="surgery">Laporan Operasi</SelectItem>
+                        <SelectItem value="all">
+                            {t('reports.list.allCategories')}
+                        </SelectItem>
+                        <SelectItem value="surgery">
+                            {t('reports.types.surgery')}
+                        </SelectItem>
                         <SelectItem value="birth">
-                            Keterangan Kelahiran
+                            {t('reports.types.birth')}
                         </SelectItem>
                         <SelectItem value="death">
-                            Keterangan Kematian
+                            {t('reports.types.death')}
                         </SelectItem>
                     </SelectContent>
                 </Select>
@@ -108,7 +116,7 @@ export function ClinicalReportFilters({
                     size="sm"
                     className="h-8 shrink-0 text-xs"
                 >
-                    Cari
+                    {t('common:actions.search')}
                 </Button>
                 <Button
                     type="button"
@@ -117,7 +125,7 @@ export function ClinicalReportFilters({
                     className="h-8 shrink-0 text-xs"
                     onClick={reset}
                 >
-                    Reset
+                    {t('common:actions.reset')}
                 </Button>
             </form>
         </TableToolbar>

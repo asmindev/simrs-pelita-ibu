@@ -12,10 +12,10 @@ enum ProductType: string
     public function label(): string
     {
         return match ($this) {
-            self::Drug => 'Obat',
-            self::MedicalSupply => 'Alkes & BMHP',
-            self::Reagent => 'Reagen & Penunjang',
-            self::General => 'Produk Umum',
+            self::Drug => __('enums.product_type.drug'),
+            self::MedicalSupply => __('enums.product_type.medical_supply'),
+            self::Reagent => __('enums.product_type.reagent'),
+            self::General => __('enums.product_type.general'),
         };
     }
 }

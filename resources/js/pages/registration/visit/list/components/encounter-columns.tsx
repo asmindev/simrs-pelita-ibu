@@ -1,13 +1,17 @@
+import type { TFunction } from 'i18next';
+
 import type { DataTableColumn } from '@/shared/components/data-table';
 
 import type { Encounter } from '../../../types/registration';
 import { EncounterStatusBadge } from './encounter-status-badge';
 
-export function getEncounterColumns(): DataTableColumn<Encounter>[] {
+export function getEncounterColumns(
+    t: TFunction<['registration', 'common']>,
+): DataTableColumn<Encounter>[] {
     return [
         {
             key: 'queue',
-            header: 'Antrean',
+            header: t('list.columns.queue'),
             className: 'w-24 py-1.5',
             render: (encounter) => (
                 <span className="font-mono text-xs font-bold text-primary tabular-nums">
@@ -17,7 +21,7 @@ export function getEncounterColumns(): DataTableColumn<Encounter>[] {
         },
         {
             key: 'encounter_number',
-            header: 'No. Kunjungan',
+            header: t('list.columns.encounterNumber'),
             className: 'py-1.5',
             render: (encounter) => (
                 <span className="font-mono text-xs text-muted-foreground tabular-nums">
@@ -27,7 +31,7 @@ export function getEncounterColumns(): DataTableColumn<Encounter>[] {
         },
         {
             key: 'patient',
-            header: 'Pasien',
+            header: t('list.columns.patient'),
             className: 'py-1.5',
             render: (encounter) => (
                 <span className="text-xs font-medium text-foreground">
@@ -37,7 +41,7 @@ export function getEncounterColumns(): DataTableColumn<Encounter>[] {
         },
         {
             key: 'unit',
-            header: 'Unit / Poli',
+            header: t('list.columns.unit'),
             className: 'py-1.5',
             render: (encounter) => (
                 <span className="text-xs font-medium">
@@ -47,17 +51,17 @@ export function getEncounterColumns(): DataTableColumn<Encounter>[] {
         },
         {
             key: 'doctor',
-            header: 'Dokter',
+            header: t('list.columns.doctor'),
             className: 'py-1.5',
             render: (encounter) => (
                 <span className="text-xs">
-                    {encounter.doctor?.name ?? 'Dokter Jaga / Umum'}
+                    {encounter.doctor?.name ?? t('list.doctorFallback')}
                 </span>
             ),
         },
         {
             key: 'guarantor',
-            header: 'Penjamin',
+            header: t('list.columns.guarantor'),
             className: 'py-1.5',
             render: (encounter) => (
                 <span className="text-xs">{encounter.guarantor?.name}</span>
@@ -65,7 +69,7 @@ export function getEncounterColumns(): DataTableColumn<Encounter>[] {
         },
         {
             key: 'status',
-            header: 'Status',
+            header: t('list.columns.status'),
             className: 'py-1.5',
             render: (encounter) => (
                 <EncounterStatusBadge status={encounter.status} />

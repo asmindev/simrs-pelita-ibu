@@ -1,6 +1,7 @@
 import { useForm } from '@inertiajs/react';
 import { BedDouble, Loader2 } from 'lucide-react';
 import type { FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { route } from '@/shared/lib/route';
 import { Button } from '@/shared/ui/button';
@@ -29,6 +30,7 @@ type Props = {
 };
 
 export function NewBedDialog({ open, onOpenChange }: Props) {
+    const { t } = useTranslation('inpatient');
     const { data, setData, post, processing, errors, reset } = useForm({
         room_name: '',
         bed_number: '',
@@ -53,11 +55,10 @@ export function NewBedDialog({ open, onOpenChange }: Props) {
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2">
                         <BedDouble className="size-5 text-primary" />
-                        Tambah Tempat Tidur (Bed)
+                        {t('beds.newDialog.title')}
                     </DialogTitle>
                     <DialogDescription>
-                        Daftarkan bed dan ruangan baru ke dalam sistem rawat
-                        inap.
+                        {t('beds.newDialog.description')}
                     </DialogDescription>
                 </DialogHeader>
 
@@ -67,7 +68,7 @@ export function NewBedDialog({ open, onOpenChange }: Props) {
                             htmlFor="room_name"
                             className="text-xs font-medium"
                         >
-                            Nama Ruangan / Bangsal{' '}
+                            {t('beds.newDialog.roomLabel')}{' '}
                             <span className="text-destructive">*</span>
                         </Label>
                         <Input
@@ -76,7 +77,7 @@ export function NewBedDialog({ open, onOpenChange }: Props) {
                             onChange={(e) =>
                                 setData('room_name', e.target.value)
                             }
-                            placeholder="Contoh: Bangsal Mawar, Ruang Melati..."
+                            placeholder={t('beds.newDialog.roomPlaceholder')}
                             className="h-8 text-xs"
                             required
                         />
@@ -93,7 +94,7 @@ export function NewBedDialog({ open, onOpenChange }: Props) {
                                 htmlFor="bed_number"
                                 className="text-xs font-medium"
                             >
-                                Nomor Bed{' '}
+                                {t('beds.newDialog.bedNumberLabel')}{' '}
                                 <span className="text-destructive">*</span>
                             </Label>
                             <Input
@@ -102,7 +103,9 @@ export function NewBedDialog({ open, onOpenChange }: Props) {
                                 onChange={(e) =>
                                     setData('bed_number', e.target.value)
                                 }
-                                placeholder="Contoh: MWR-01, ICU-02..."
+                                placeholder={t(
+                                    'beds.newDialog.bedNumberPlaceholder',
+                                )}
                                 className="h-8 text-xs"
                                 required
                             />
@@ -118,7 +121,7 @@ export function NewBedDialog({ open, onOpenChange }: Props) {
                                 htmlFor="class"
                                 className="text-xs font-medium"
                             >
-                                Kelas Kamar{' '}
+                                {t('beds.newDialog.classLabel')}{' '}
                                 <span className="text-destructive">*</span>
                             </Label>
                             <Select
@@ -129,20 +132,28 @@ export function NewBedDialog({ open, onOpenChange }: Props) {
                                     id="class"
                                     className="h-8 text-xs"
                                 >
-                                    <SelectValue placeholder="Pilih Kelas" />
+                                    <SelectValue
+                                        placeholder={t(
+                                            'beds.newDialog.classPlaceholder',
+                                        )}
+                                    />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="vip">VIP</SelectItem>
+                                    <SelectItem value="vip">
+                                        {t('bedClasses.vip')}
+                                    </SelectItem>
                                     <SelectItem value="class_1">
-                                        Kelas 1
+                                        {t('bedClasses.class_1')}
                                     </SelectItem>
                                     <SelectItem value="class_2">
-                                        Kelas 2
+                                        {t('bedClasses.class_2')}
                                     </SelectItem>
                                     <SelectItem value="class_3">
-                                        Kelas 3
+                                        {t('bedClasses.class_3')}
                                     </SelectItem>
-                                    <SelectItem value="icu">ICU</SelectItem>
+                                    <SelectItem value="icu">
+                                        {t('bedClasses.icu')}
+                                    </SelectItem>
                                 </SelectContent>
                             </Select>
                             {errors.class && (
@@ -158,7 +169,7 @@ export function NewBedDialog({ open, onOpenChange }: Props) {
                             htmlFor="daily_rate"
                             className="text-xs font-medium"
                         >
-                            Tarif Harian (Rp){' '}
+                            {t('beds.newDialog.dailyRateLabel')}{' '}
                             <span className="text-destructive">*</span>
                         </Label>
                         <Input
@@ -182,13 +193,13 @@ export function NewBedDialog({ open, onOpenChange }: Props) {
 
                     <div className="space-y-1.5">
                         <Label htmlFor="notes" className="text-xs font-medium">
-                            Keterangan / Fasilitas Tambahan
+                            {t('beds.newDialog.notesLabel')}
                         </Label>
                         <Textarea
                             id="notes"
                             value={data.notes}
                             onChange={(e) => setData('notes', e.target.value)}
-                            placeholder="Contoh: Dekat jendela, ada oksigen sentral..."
+                            placeholder={t('beds.newDialog.notesPlaceholder')}
                             className="min-h-16 text-xs"
                         />
                         {errors.notes && (
@@ -206,13 +217,13 @@ export function NewBedDialog({ open, onOpenChange }: Props) {
                             onClick={() => onOpenChange(false)}
                             disabled={processing}
                         >
-                            Batal
+                            {t('beds.newDialog.cancel')}
                         </Button>
                         <Button type="submit" size="sm" disabled={processing}>
                             {processing && (
                                 <Loader2 className="mr-1.5 size-3.5 animate-spin" />
                             )}
-                            Simpan Bed
+                            {t('beds.newDialog.submit')}
                         </Button>
                     </DialogFooter>
                 </form>

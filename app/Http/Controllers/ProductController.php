@@ -80,7 +80,7 @@ class ProductController extends Controller
 
         return redirect()
             ->route('master-data.products.index')
-            ->with('success', 'Produk berhasil ditambahkan.');
+            ->with('success', __('master_data.products.created'));
     }
 
     public function show(Product $product): Response
@@ -170,12 +170,12 @@ class ProductController extends Controller
         if ($request->boolean('inline')) {
             return redirect()
                 ->route('master-data.products.show', $product)
-                ->with('success', 'Produk berhasil diperbarui.');
+                ->with('success', __('master_data.products.updated'));
         }
 
         return redirect()
             ->route('master-data.products.index')
-            ->with('success', 'Produk berhasil diperbarui.');
+            ->with('success', __('master_data.products.updated'));
     }
 
     public function destroy(Product $product): RedirectResponse
@@ -187,7 +187,7 @@ class ProductController extends Controller
 
         return redirect()
             ->route('master-data.products.index')
-            ->with('success', 'Produk berhasil dihapus.');
+            ->with('success', __('master_data.products.deleted'));
     }
 
     private function deleteStoredImage(Product $product): void

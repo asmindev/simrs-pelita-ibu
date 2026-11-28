@@ -4,23 +4,24 @@ import {
     ShieldCheck,
     Wallet,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { formatCurrency, formatDate } from '@/shared/lib/format';
 import { Badge } from '@/shared/ui/badge';
 
-const ROLE_LABELS: Record<string, string> = {
-    'super-admin': 'Super Admin',
-    admin: 'Admin',
-    registration: 'Pendaftaran',
-    doctor: 'Dokter',
-    nurse: 'Perawat',
-    pharmacist: 'Farmasi',
-    cashier: 'Kasir',
-    'lab-analyst': 'Analis Laboratorium',
-    radiographer: 'Radiografer',
-    management: 'Manajemen',
-    auditor: 'Auditor',
-};
+const KNOWN_ROLES = new Set([
+    'super-admin',
+    'admin',
+    'registration',
+    'doctor',
+    'nurse',
+    'pharmacist',
+    'cashier',
+    'lab-analyst',
+    'radiographer',
+    'management',
+    'auditor',
+]);
 
 interface Props {
     assignedRoles: string[];
@@ -33,7 +34,26 @@ export function DashboardHeader({
     isSuperAdmin,
     todayRevenue,
 }: Props) {
-    const roleLabels = assignedRoles.map((role) => ROLE_LABELS[role] ?? role);
+    const { t } = useTranslation('dashboard');
+
+    const roleLabels = assignedRoles.map((role) =>
+        KNOWN_ROLES.has(role)
+            ? t(
+                  `roles.${role}` as `roles.${
+                      | 'super-admin'
+                      | 'admin'
+                      | 'registration'
+                      | 'doctor'
+                      | 'nurse'
+                      | 'pharmacist'
+                      | 'cashier'
+                      | 'lab-analyst'
+                      | 'radiographer'
+                      | 'management'
+                      | 'auditor'}`,
+              )
+            : role,
+    );
 
     return (
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
@@ -43,11 +63,10 @@ export function DashboardHeader({
                 </div>
                 <div className="min-w-0">
                     <h1 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
-                        Dashboard Operasional
+                        {t('header.title')}
                     </h1>
                     <p className="text-xs text-muted-foreground">
-                        Pantau alur pelayanan pasien, beban kerja unit, dan
-                        aktivitas billing hari ini.
+                        {t('header.subtitle')}
                     </p>
                 </div>
             </div>
@@ -63,7 +82,9 @@ export function DashboardHeader({
 
                 <div className="flex h-5 items-center gap-1.5 rounded-full border border-border bg-card px-2.5 text-xs font-medium">
                     <Wallet className="size-3.5 text-muted-foreground" />
-                    <span className="text-muted-foreground">Pendapatan</span>
+                    <span className="text-muted-foreground">
+                        {t('header.revenue')}
+                    </span>
                     <span className="font-mono font-semibold text-foreground tabular-nums">
                         {formatCurrency(todayRevenue)}
                     </span>
@@ -72,7 +93,7 @@ export function DashboardHeader({
                 {isSuperAdmin ? (
                     <Badge variant="default" className="gap-1.5">
                         <ShieldCheck className="size-3.5" />
-                        Akses Penuh
+                        {t('header.fullAccess')}
                     </Badge>
                 ) : (
                     roleLabels.map((label) => (

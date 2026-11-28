@@ -1,6 +1,7 @@
 import { Link, useForm } from '@inertiajs/react';
 import { Package, Trash2, Upload } from 'lucide-react';
 import { type ChangeEvent, type FormEvent, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { FormField } from '@/shared/components/form-field';
 import { route } from '@/shared/lib/route';
@@ -35,6 +36,7 @@ type Props = {
 };
 
 export function ProductForm({ product, categories, productTypes }: Props) {
+    const { t } = useTranslation(['masterData', 'common']);
     const fileInputRef = useRef<HTMLInputElement>(null);
     const [imagePreview, setImagePreview] = useState<string | null>(
         product?.image_url ?? null,
@@ -127,7 +129,7 @@ export function ProductForm({ product, categories, productTypes }: Props) {
                     {imagePreview ? (
                         <img
                             src={imagePreview}
-                            alt={data.name || 'Preview Produk'}
+                            alt={data.name || t('products.form.previewAlt')}
                             className="size-full object-cover"
                         />
                     ) : (
@@ -138,10 +140,10 @@ export function ProductForm({ product, categories, productTypes }: Props) {
                 <div className="space-y-2">
                     <div className="space-y-0.5">
                         <Label htmlFor="product-image">
-                            Foto Produk (Opsional)
+                            {t('products.form.imageLabel')}
                         </Label>
                         <p className="text-xs text-muted-foreground">
-                            Format PNG, JPG, atau WEBP maksimal 2 MB.
+                            {t('products.form.imageHint')}
                         </p>
                     </div>
 
@@ -162,7 +164,9 @@ export function ProductForm({ product, categories, productTypes }: Props) {
                             className="h-8 gap-1.5 text-xs"
                         >
                             <Upload className="size-3.5" />
-                            {imagePreview ? 'Ganti Gambar' : 'Pilih Gambar'}
+                            {imagePreview
+                                ? t('products.form.changeImage')
+                                : t('products.form.chooseImage')}
                         </Button>
                         {imagePreview && (
                             <Button
@@ -173,7 +177,7 @@ export function ProductForm({ product, categories, productTypes }: Props) {
                                 className="h-8 gap-1.5 text-xs text-destructive hover:text-destructive"
                             >
                                 <Trash2 className="size-3.5" />
-                                Hapus
+                                {t('actions.delete', { ns: 'common' })}
                             </Button>
                         )}
                     </div>
@@ -187,10 +191,10 @@ export function ProductForm({ product, categories, productTypes }: Props) {
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
                 <FormField
-                    label="Kode Produk / SKU"
+                    label={t('products.form.codeLabel')}
                     htmlFor="code"
                     error={errors.code}
-                    hint="Kode unik identifikasi produk atau barcode"
+                    hint={t('products.form.codeHint')}
                 >
                     <Input
                         id="code"
@@ -198,13 +202,13 @@ export function ProductForm({ product, categories, productTypes }: Props) {
                         onChange={(event) =>
                             setData('code', event.target.value.toUpperCase())
                         }
-                        placeholder="cth: PCT-500 / ALK-001"
+                        placeholder={t('products.form.codePlaceholder')}
                         autoFocus
                     />
                 </FormField>
 
                 <FormField
-                    label="Nama Produk"
+                    label={t('products.form.nameLabel')}
                     htmlFor="name"
                     error={errors.name}
                 >
@@ -214,7 +218,7 @@ export function ProductForm({ product, categories, productTypes }: Props) {
                         onChange={(event) =>
                             setData('name', event.target.value)
                         }
-                        placeholder="cth: Paracetamol 500mg / Spuit 3cc"
+                        placeholder={t('products.form.namePlaceholder')}
                     />
                 </FormField>
             </div>
@@ -222,19 +226,25 @@ export function ProductForm({ product, categories, productTypes }: Props) {
             <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
                     <Label htmlFor="product_type">
-                        Tipe Produk <span className="text-destructive">*</span>
+                        {t('products.form.typeLabel')}{' '}
+                        <span className="text-destructive">*</span>
                     </Label>
                     <Select
                         value={data.product_type}
                         onValueChange={handleTypeChange}
                     >
                         <SelectTrigger id="product_type" className="w-full">
-                            <SelectValue placeholder="Pilih Tipe Produk" />
+                            <SelectValue
+                                placeholder={t('products.form.typePlaceholder')}
+                            />
                         </SelectTrigger>
                         <SelectContent>
                             {productTypes.map((type) => (
                                 <SelectItem key={type.value} value={type.value}>
-                                    {type.label}
+                                    {t(`enums.productType.${type.value}`, {
+                                        ns: 'common',
+                                        defaultValue: type.label,
+                                    })}
                                 </SelectItem>
                             ))}
                         </SelectContent>
@@ -248,7 +258,9 @@ export function ProductForm({ product, categories, productTypes }: Props) {
 
                 <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                        <Label htmlFor="category">Kategori Produk</Label>
+                        <Label htmlFor="category">
+                            {t('products.form.categoryLabel')}
+                        </Label>
                         <ProductCategoryDialog categories={categories} />
                     </div>
                     <Select
@@ -262,7 +274,11 @@ export function ProductForm({ product, categories, productTypes }: Props) {
                         }
                     >
                         <SelectTrigger id="category" className="w-full">
-                            <SelectValue placeholder="Pilih Kategori Produk" />
+                            <SelectValue
+                                placeholder={t(
+                                    'products.form.categoryPlaceholder',
+                                )}
+                            />
                         </SelectTrigger>
                         <SelectContent>
                             {categories.map((category) => (
@@ -286,7 +302,7 @@ export function ProductForm({ product, categories, productTypes }: Props) {
             {isDrug && (
                 <div className="grid gap-4 sm:grid-cols-2">
                     <FormField
-                        label="Bentuk Sediaan"
+                        label={t('products.form.formLabel')}
                         htmlFor="form"
                         error={errors.form}
                     >
@@ -297,7 +313,7 @@ export function ProductForm({ product, categories, productTypes }: Props) {
                             onChange={(event) =>
                                 setData('form', event.target.value)
                             }
-                            placeholder="cth: Tablet, Sirup, Injeksi"
+                            placeholder={t('products.form.formPlaceholder')}
                         />
                         <datalist id="drug-forms">
                             {commonDrugForms.map((item) => (
@@ -307,7 +323,7 @@ export function ProductForm({ product, categories, productTypes }: Props) {
                     </FormField>
 
                     <FormField
-                        label="Kekuatan / Dosis"
+                        label={t('products.form.strengthLabel')}
                         htmlFor="strength"
                         error={errors.strength}
                     >
@@ -317,7 +333,7 @@ export function ProductForm({ product, categories, productTypes }: Props) {
                             onChange={(event) =>
                                 setData('strength', event.target.value)
                             }
-                            placeholder="cth: 500 mg"
+                            placeholder={t('products.form.strengthPlaceholder')}
                         />
                     </FormField>
                 </div>
@@ -325,7 +341,7 @@ export function ProductForm({ product, categories, productTypes }: Props) {
 
             <div className="grid gap-4 sm:grid-cols-3">
                 <FormField
-                    label="Satuan Ukur (UoM)"
+                    label={t('products.form.uomLabel')}
                     htmlFor="unit_of_measure"
                     error={errors.unit_of_measure}
                 >
@@ -336,7 +352,7 @@ export function ProductForm({ product, categories, productTypes }: Props) {
                         onChange={(event) =>
                             setData('unit_of_measure', event.target.value)
                         }
-                        placeholder="cth: Pcs, Tablet, Box"
+                        placeholder={t('products.form.uomPlaceholder')}
                     />
                     <datalist id="product-units">
                         {commonProductUnits.map((item) => (
@@ -346,7 +362,7 @@ export function ProductForm({ product, categories, productTypes }: Props) {
                 </FormField>
 
                 <FormField
-                    label="Harga Satuan Dasar (Rp)"
+                    label={t('products.form.priceLabel')}
                     htmlFor="price"
                     error={errors.price}
                 >
@@ -367,7 +383,7 @@ export function ProductForm({ product, categories, productTypes }: Props) {
                 </FormField>
 
                 <FormField
-                    label="Pabrik / Merk (Opsional)"
+                    label={t('products.form.manufacturerLabel')}
                     htmlFor="manufacturer"
                     error={errors.manufacturer}
                 >
@@ -377,13 +393,13 @@ export function ProductForm({ product, categories, productTypes }: Props) {
                         onChange={(event) =>
                             setData('manufacturer', event.target.value)
                         }
-                        placeholder="cth: Kimia Farma / Terumo"
+                        placeholder={t('products.form.manufacturerPlaceholder')}
                     />
                 </FormField>
             </div>
 
             <FormField
-                label="Spesifikasi / Keterangan (Opsional)"
+                label={t('products.form.descriptionLabel')}
                 htmlFor="description"
                 error={errors.description}
             >
@@ -393,7 +409,7 @@ export function ProductForm({ product, categories, productTypes }: Props) {
                     onChange={(event) =>
                         setData('description', event.target.value)
                     }
-                    placeholder="Catatan spesifikasi produk, ukuran, atau penyimpanan..."
+                    placeholder={t('products.form.descriptionPlaceholder')}
                     rows={2}
                 />
             </FormField>
@@ -407,17 +423,19 @@ export function ProductForm({ product, categories, productTypes }: Props) {
                     }
                 />
                 <Label htmlFor="is_active">
-                    Produk aktif dan tersedia dalam transaksi inventaris
+                    {t('products.form.activeLabel')}
                 </Label>
             </div>
 
             <div className="flex gap-2 pt-2">
                 <Button type="submit" disabled={processing}>
-                    {product ? 'Simpan Perubahan' : 'Simpan Produk'}
+                    {product
+                        ? t('actions.saveChanges', { ns: 'common' })
+                        : t('products.form.submitCreate')}
                 </Button>
                 <Button variant="outline" asChild>
                     <Link href={route('master-data.products.index')}>
-                        Batal
+                        {t('actions.cancel', { ns: 'common' })}
                     </Link>
                 </Button>
             </div>

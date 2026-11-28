@@ -1,5 +1,6 @@
 import { Link, useForm } from '@inertiajs/react';
 import type { FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { FormField } from '@/shared/components/form-field';
 import { route } from '@/shared/lib/route';
@@ -15,6 +16,7 @@ type Props = {
 };
 
 export function DoctorForm({ doctor }: Props) {
+    const { t } = useTranslation(['masterData', 'common']);
     const { data, setData, post, put, processing, errors } =
         useForm<DoctorInput>({
             code: doctor?.code ?? '',
@@ -40,7 +42,7 @@ export function DoctorForm({ doctor }: Props) {
         <form onSubmit={submit} className="max-w-2xl space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
                 <FormField
-                    label="Kode dokter"
+                    label={t('doctors.form.codeLabel', { ns: 'masterData' })}
                     htmlFor="code"
                     error={errors.code}
                 >
@@ -50,23 +52,33 @@ export function DoctorForm({ doctor }: Props) {
                         onChange={(event) =>
                             setData('code', event.target.value)
                         }
-                        placeholder="mis. DOK-001"
+                        placeholder={t('doctors.form.codePlaceholder', {
+                            ns: 'masterData',
+                        })}
                     />
                 </FormField>
 
-                <FormField label="Nama" htmlFor="name" error={errors.name}>
+                <FormField
+                    label={t('doctors.form.nameLabel', { ns: 'masterData' })}
+                    htmlFor="name"
+                    error={errors.name}
+                >
                     <Input
                         id="name"
                         value={data.name}
                         onChange={(event) =>
                             setData('name', event.target.value)
                         }
-                        placeholder="mis. dr. Budi Santoso"
+                        placeholder={t('doctors.form.namePlaceholder', {
+                            ns: 'masterData',
+                        })}
                     />
                 </FormField>
 
                 <FormField
-                    label="Spesialisasi"
+                    label={t('doctors.form.specializationLabel', {
+                        ns: 'masterData',
+                    })}
                     htmlFor="specialization"
                     error={errors.specialization}
                 >
@@ -80,7 +92,7 @@ export function DoctorForm({ doctor }: Props) {
                 </FormField>
 
                 <FormField
-                    label="Nomor SIP"
+                    label={t('doctors.form.licenseLabel', { ns: 'masterData' })}
                     htmlFor="license_number"
                     error={errors.license_number}
                 >
@@ -93,7 +105,11 @@ export function DoctorForm({ doctor }: Props) {
                     />
                 </FormField>
 
-                <FormField label="Telepon" htmlFor="phone" error={errors.phone}>
+                <FormField
+                    label={t('doctors.form.phoneLabel', { ns: 'masterData' })}
+                    htmlFor="phone"
+                    error={errors.phone}
+                >
                     <Input
                         id="phone"
                         value={data.phone}
@@ -103,7 +119,11 @@ export function DoctorForm({ doctor }: Props) {
                     />
                 </FormField>
 
-                <FormField label="Email" htmlFor="email" error={errors.email}>
+                <FormField
+                    label={t('doctors.form.emailLabel', { ns: 'masterData' })}
+                    htmlFor="email"
+                    error={errors.email}
+                >
                     <Input
                         id="email"
                         type="email"
@@ -123,15 +143,21 @@ export function DoctorForm({ doctor }: Props) {
                         setData('is_active', checked === true)
                     }
                 />
-                <Label htmlFor="is_active">Aktif</Label>
+                <Label htmlFor="is_active">
+                    {t('doctors.form.activeLabel', { ns: 'masterData' })}
+                </Label>
             </div>
 
             <div className="flex items-center gap-2">
                 <Button type="submit" disabled={processing}>
-                    {processing ? 'Menyimpan...' : 'Simpan'}
+                    {processing
+                        ? t('actions.saving', { ns: 'common' })
+                        : t('actions.save', { ns: 'common' })}
                 </Button>
                 <Button asChild variant="outline">
-                    <Link href={route('master-data.doctors.index')}>Batal</Link>
+                    <Link href={route('master-data.doctors.index')}>
+                        {t('actions.cancel', { ns: 'common' })}
+                    </Link>
                 </Button>
             </div>
         </form>

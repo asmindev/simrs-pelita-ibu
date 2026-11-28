@@ -1,5 +1,6 @@
 import { Link, useForm } from '@inertiajs/react';
 import type { FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { FormField } from '@/shared/components/form-field';
 import { route } from '@/shared/lib/route';
@@ -17,7 +18,7 @@ import {
 import { Textarea } from '@/shared/ui/textarea';
 
 import {
-    unitTypeOptions,
+    UNIT_TYPE_VALUES,
     type Unit,
     type UnitInput,
     type UnitType,
@@ -28,6 +29,7 @@ type Props = {
 };
 
 export function UnitForm({ unit }: Props) {
+    const { t } = useTranslation(['masterData', 'common']);
     const { data, setData, post, put, processing, errors } = useForm<UnitInput>(
         {
             code: unit?.code ?? '',
@@ -51,18 +53,28 @@ export function UnitForm({ unit }: Props) {
     return (
         <form onSubmit={submit} className="max-w-2xl space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
-                <FormField label="Kode unit" htmlFor="code" error={errors.code}>
+                <FormField
+                    label={t('units.form.codeLabel', { ns: 'masterData' })}
+                    htmlFor="code"
+                    error={errors.code}
+                >
                     <Input
                         id="code"
                         value={data.code}
                         onChange={(event) =>
                             setData('code', event.target.value)
                         }
-                        placeholder="mis. POLI-UMUM"
+                        placeholder={t('units.form.codePlaceholder', {
+                            ns: 'masterData',
+                        })}
                     />
                 </FormField>
 
-                <FormField label="Nama unit" htmlFor="name" error={errors.name}>
+                <FormField
+                    label={t('units.form.nameLabel', { ns: 'masterData' })}
+                    htmlFor="name"
+                    error={errors.name}
+                >
                     <Input
                         id="name"
                         value={data.name}
@@ -72,7 +84,11 @@ export function UnitForm({ unit }: Props) {
                     />
                 </FormField>
 
-                <FormField label="Tipe" htmlFor="type" error={errors.type}>
+                <FormField
+                    label={t('units.form.typeLabel', { ns: 'masterData' })}
+                    htmlFor="type"
+                    error={errors.type}
+                >
                     <Select
                         value={data.type}
                         onValueChange={(value) =>
@@ -80,15 +96,18 @@ export function UnitForm({ unit }: Props) {
                         }
                     >
                         <SelectTrigger id="type">
-                            <SelectValue placeholder="Pilih tipe unit" />
+                            <SelectValue
+                                placeholder={t('units.form.typePlaceholder', {
+                                    ns: 'masterData',
+                                })}
+                            />
                         </SelectTrigger>
                         <SelectContent>
-                            {unitTypeOptions.map((option) => (
-                                <SelectItem
-                                    key={option.value}
-                                    value={option.value}
-                                >
-                                    {option.label}
+                            {UNIT_TYPE_VALUES.map((typeValue) => (
+                                <SelectItem key={typeValue} value={typeValue}>
+                                    {t(`enums.unitType.${typeValue}`, {
+                                        ns: 'common',
+                                    })}
                                 </SelectItem>
                             ))}
                         </SelectContent>
@@ -97,7 +116,7 @@ export function UnitForm({ unit }: Props) {
             </div>
 
             <FormField
-                label="Deskripsi"
+                label={t('units.form.descriptionLabel', { ns: 'masterData' })}
                 htmlFor="description"
                 error={errors.description}
             >
@@ -118,15 +137,21 @@ export function UnitForm({ unit }: Props) {
                         setData('is_active', checked === true)
                     }
                 />
-                <Label htmlFor="is_active">Aktif</Label>
+                <Label htmlFor="is_active">
+                    {t('units.form.activeLabel', { ns: 'masterData' })}
+                </Label>
             </div>
 
             <div className="flex items-center gap-2">
                 <Button type="submit" disabled={processing}>
-                    {processing ? 'Menyimpan...' : 'Simpan'}
+                    {processing
+                        ? t('actions.saving', { ns: 'common' })
+                        : t('actions.save', { ns: 'common' })}
                 </Button>
                 <Button asChild variant="outline">
-                    <Link href={route('master-data.units.index')}>Batal</Link>
+                    <Link href={route('master-data.units.index')}>
+                        {t('actions.cancel', { ns: 'common' })}
+                    </Link>
                 </Button>
             </div>
         </form>

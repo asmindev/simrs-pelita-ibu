@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { AlertCircle, FileText, Plus } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { route } from '@/shared/lib/route';
 import { Badge } from '@/shared/ui/badge';
@@ -21,16 +22,29 @@ type Props = {
 };
 
 export function ReportListTab({ encounter }: Props) {
+    const { t } = useTranslation('medicalRecord');
     const reports = encounter.clinical_reports || [];
 
     const getReportBadge = (type: string) => {
         switch (type) {
             case 'surgery':
-                return <Badge variant="default">Laporan Operasi</Badge>;
+                return (
+                    <Badge variant="default">
+                        {t('encounter.reportsTab.badges.surgery')}
+                    </Badge>
+                );
             case 'birth':
-                return <Badge variant="secondary">Keterangan Kelahiran</Badge>;
+                return (
+                    <Badge variant="secondary">
+                        {t('encounter.reportsTab.badges.birth')}
+                    </Badge>
+                );
             case 'death':
-                return <Badge variant="outline">Keterangan Kematian</Badge>;
+                return (
+                    <Badge variant="outline">
+                        {t('encounter.reportsTab.badges.death')}
+                    </Badge>
+                );
             default:
                 return <Badge variant="outline">{type}</Badge>;
         }
@@ -41,11 +55,10 @@ export function ReportListTab({ encounter }: Props) {
             <div className="flex items-center justify-between">
                 <div>
                     <h3 className="text-base font-semibold text-foreground">
-                        Laporan Klinis Khusus
+                        {t('encounter.reportsTab.title')}
                     </h3>
                     <p className="text-xs text-muted-foreground">
-                        Laporan operasi bedah, surat keterangan kelahiran, dan
-                        surat keterangan kematian.
+                        {t('encounter.reportsTab.description')}
                     </p>
                 </div>
                 <Button asChild size="sm">
@@ -56,7 +69,7 @@ export function ReportListTab({ encounter }: Props) {
                         )}
                     >
                         <Plus className="mr-1.5 size-4" />
-                        Buat Laporan Baru
+                        {t('encounter.reportsTab.createButton')}
                     </Link>
                 </Button>
             </div>
@@ -64,7 +77,9 @@ export function ReportListTab({ encounter }: Props) {
             <Card className="border-border bg-card">
                 <CardHeader className="pb-3">
                     <CardTitle className="text-base font-semibold text-foreground">
-                        Daftar Laporan Terbit ({reports.length})
+                        {t('encounter.reportsTab.listTitle', {
+                            count: reports.length,
+                        })}
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
@@ -72,13 +87,19 @@ export function ReportListTab({ encounter }: Props) {
                         <TableHeader>
                             <TableRow>
                                 <TableHead className="w-36">
-                                    Jenis Laporan
+                                    {t('encounter.reportsTab.columns.type')}
                                 </TableHead>
-                                <TableHead>Judul Laporan</TableHead>
-                                <TableHead>Tanggal Terbit</TableHead>
-                                <TableHead>Dokter Penanggung Jawab</TableHead>
+                                <TableHead>
+                                    {t('encounter.reportsTab.columns.title')}
+                                </TableHead>
+                                <TableHead>
+                                    {t('encounter.reportsTab.columns.date')}
+                                </TableHead>
+                                <TableHead>
+                                    {t('encounter.reportsTab.columns.doctor')}
+                                </TableHead>
                                 <TableHead className="w-24 text-right">
-                                    Aksi
+                                    {t('encounter.reportsTab.columns.action')}
                                 </TableHead>
                             </TableRow>
                         </TableHeader>
@@ -90,8 +111,7 @@ export function ReportListTab({ encounter }: Props) {
                                         className="h-24 text-center text-muted-foreground"
                                     >
                                         <AlertCircle className="mx-auto mb-1 size-5 text-muted-foreground" />
-                                        Belum ada laporan klinis yang dibuat
-                                        untuk kunjungan ini.
+                                        {t('encounter.reportsTab.empty')}
                                     </TableCell>
                                 </TableRow>
                             ) : (
@@ -124,7 +144,9 @@ export function ReportListTab({ encounter }: Props) {
                                                     )}
                                                 >
                                                     <FileText className="mr-1 size-3.5" />
-                                                    Buka
+                                                    {t(
+                                                        'encounter.reportsTab.openButton',
+                                                    )}
                                                 </Link>
                                             </Button>
                                         </TableCell>

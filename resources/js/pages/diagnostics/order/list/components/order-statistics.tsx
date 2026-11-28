@@ -4,6 +4,7 @@ import {
     Microscope,
     Radiation,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 
@@ -17,12 +18,14 @@ type Props = {
 };
 
 export function DiagnosticOrderStatistics({ statistics }: Props) {
+    const { t } = useTranslation('diagnostics');
+
     return (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                     <CardTitle className="text-xs font-medium text-muted-foreground">
-                        Total Order Hari Ini
+                        {t('list.statistics.totalLabel')}
                     </CardTitle>
                     <FileSpreadsheet className="size-4 text-muted-foreground" />
                 </CardHeader>
@@ -31,7 +34,7 @@ export function DiagnosticOrderStatistics({ statistics }: Props) {
                         {statistics.total_today}
                     </div>
                     <p className="text-[11px] text-muted-foreground">
-                        Permintaan penunjang
+                        {t('list.statistics.totalDesc')}
                     </p>
                 </CardContent>
             </Card>
@@ -39,7 +42,7 @@ export function DiagnosticOrderStatistics({ statistics }: Props) {
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                     <CardTitle className="text-xs font-medium text-muted-foreground">
-                        Pemeriksaan Laboratorium
+                        {t('list.statistics.labLabel')}
                     </CardTitle>
                     <Microscope className="size-4 text-primary" />
                 </CardHeader>
@@ -48,7 +51,7 @@ export function DiagnosticOrderStatistics({ statistics }: Props) {
                         {statistics.lab_orders}
                     </div>
                     <p className="text-[11px] text-muted-foreground">
-                        Darah, urine, swab, dll
+                        {t('list.statistics.labDesc')}
                     </p>
                 </CardContent>
             </Card>
@@ -56,7 +59,7 @@ export function DiagnosticOrderStatistics({ statistics }: Props) {
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                     <CardTitle className="text-xs font-medium text-muted-foreground">
-                        Pemeriksaan Radiologi
+                        {t('list.statistics.radiologyLabel')}
                     </CardTitle>
                     <Radiation className="size-4 text-muted-foreground" />
                 </CardHeader>
@@ -65,7 +68,7 @@ export function DiagnosticOrderStatistics({ statistics }: Props) {
                         {statistics.radiology_orders}
                     </div>
                     <p className="text-[11px] text-muted-foreground">
-                        Rontgen, USG, CT-Scan
+                        {t('list.statistics.radiologyDesc')}
                     </p>
                 </CardContent>
             </Card>
@@ -73,7 +76,7 @@ export function DiagnosticOrderStatistics({ statistics }: Props) {
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                     <CardTitle className="text-xs font-medium text-muted-foreground">
-                        Hasil Selesai & Rilis
+                        {t('list.statistics.completedLabel')}
                     </CardTitle>
                     <CheckCircle2 className="size-4 text-primary" />
                 </CardHeader>
@@ -82,7 +85,7 @@ export function DiagnosticOrderStatistics({ statistics }: Props) {
                         {statistics.completed_today}
                     </div>
                     <p className="text-[11px] text-muted-foreground">
-                        Telah diverifikasi
+                        {t('list.statistics.completedDesc')}
                     </p>
                 </CardContent>
             </Card>

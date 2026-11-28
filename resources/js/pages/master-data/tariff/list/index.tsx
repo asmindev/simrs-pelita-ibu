@@ -1,6 +1,7 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { Plus } from 'lucide-react';
 import { useCallback, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import { DataTable } from '@/shared/components/data-table';
@@ -25,37 +26,46 @@ type Props = {
 };
 
 export default function TariffIndex({ tariffs, units, filters }: Props) {
+    const { t } = useTranslation(['masterData', 'common']);
     const { can } = usePermissions();
     const canManage = can('master-data.tariff.manage');
 
-    const handleDeactivate = useCallback((tariff: Tariff) => {
-        if (!window.confirm(`Hapus tarif ${tariff.name}?`)) {
-            return;
-        }
+    const handleDeactivate = useCallback(
+        (tariff: Tariff) => {
+            if (
+                !window.confirm(
+                    t('tariffs.confirmDelete', { name: tariff.name }),
+                )
+            ) {
+                return;
+            }
 
-        router.delete(route('master-data.tariffs.destroy', tariff.id), {
-            preserveScroll: true,
-        });
-    }, []);
+            router.delete(route('master-data.tariffs.destroy', tariff.id), {
+                preserveScroll: true,
+            });
+        },
+        [t],
+    );
 
     const columns = useMemo(
         () =>
             createTariffColumns({
                 canManage,
                 onDeactivate: handleDeactivate,
+                t,
             }),
-        [canManage, handleDeactivate],
+        [canManage, handleDeactivate, t],
     );
 
     return (
         <div className="space-y-4">
-            <Head title="Master Data Tarif & Layanan — SIMRS" />
+            <Head title={t('tariffs.listHeadTitle')} />
 
             <DataTable
                 columns={columns}
                 rows={tariffs.data}
                 rowKey={(tariff) => tariff.id}
-                empty="Tidak ada tarif yang ditemukan."
+                empty={t('tariffs.empty')}
                 toolbar={
                     <TariffFilters
                         filters={filters}
@@ -75,7 +85,7 @@ export default function TariffIndex({ tariffs, units, filters }: Props) {
                                         )}
                                     >
                                         <Plus className="size-3.5" />
-                                        Tambah Tarif
+                                        {t('tariffs.add')}
                                     </Link>
                                 </Button>
                             </Can>

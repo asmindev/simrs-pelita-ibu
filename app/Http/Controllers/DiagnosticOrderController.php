@@ -68,7 +68,7 @@ class DiagnosticOrderController extends Controller
 
         return redirect()
             ->route('diagnostics.orders.show', $order->id)
-            ->with('success', "Order penunjang {$order->order_number} berhasil dibuat.");
+            ->with('success', __('diagnostics.orders.created', ['number' => $order->order_number]));
     }
 
     public function show(DiagnosticOrder $order): Response
@@ -97,7 +97,7 @@ class DiagnosticOrderController extends Controller
         $attachment = $request->file('attachment');
         $this->diagnosticService->recordResult($order, $request->validated(), $attachment, $request->user());
 
-        return back()->with('success', 'Hasil pemeriksaan diagnostik berhasil disimpan.');
+        return back()->with('success', __('diagnostics.orders.result_saved'));
     }
 
     public function complete(Request $request, DiagnosticOrder $order): RedirectResponse
@@ -106,6 +106,6 @@ class DiagnosticOrderController extends Controller
 
         $this->diagnosticService->completeOrder($order, $request->user());
 
-        return back()->with('success', "Order pemeriksaan {$order->order_number} selesai dan hasil diverifikasi.");
+        return back()->with('success', __('diagnostics.orders.completed', ['number' => $order->order_number]));
     }
 }

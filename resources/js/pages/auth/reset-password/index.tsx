@@ -1,7 +1,10 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import { ArrowLeft, LockKeyhole } from 'lucide-react';
 import type { FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 
+import { LocaleSwitcher } from '@/shared/components/locale-switcher';
+import { ThemeSwitcher } from '@/shared/components/theme-switcher';
 import { route } from '@/shared/lib/route';
 import { Button } from '@/shared/ui/button';
 import {
@@ -21,6 +24,7 @@ type Props = {
 };
 
 export default function ResetPassword({ email, token, passwordRules }: Props) {
+    const { t } = useTranslation('auth');
     const { data, setData, post, processing, errors } = useForm({
         token,
         email,
@@ -35,24 +39,30 @@ export default function ResetPassword({ email, token, passwordRules }: Props) {
 
     return (
         <>
-            <Head title="Atur Ulang Password" />
-            <main className="flex min-h-screen items-center justify-center bg-background p-4 sm:p-6">
+            <Head title={t('resetPassword.headTitle')} />
+            <main className="relative flex min-h-screen items-center justify-center bg-background p-4 sm:p-6">
+                <div className="absolute top-4 right-4 flex items-center gap-1">
+                    <LocaleSwitcher />
+                    <ThemeSwitcher />
+                </div>
                 <Card className="w-full max-w-md border-border/80 shadow-xs">
                     <CardHeader className="space-y-1 text-center">
                         <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
                             <LockKeyhole className="size-6" />
                         </div>
                         <CardTitle className="text-xl font-bold tracking-tight">
-                            Atur Ulang Password
+                            {t('resetPassword.title')}
                         </CardTitle>
                         <CardDescription>
-                            Tentukan password baru untuk akun rumah sakit Anda
+                            {t('resetPassword.description')}
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
                         <form onSubmit={submit} className="space-y-4">
                             <div className="space-y-1.5">
-                                <Label htmlFor="email">Email</Label>
+                                <Label htmlFor="email">
+                                    {t('resetPassword.emailLabel')}
+                                </Label>
                                 <Input
                                     id="email"
                                     type="email"
@@ -69,7 +79,9 @@ export default function ResetPassword({ email, token, passwordRules }: Props) {
                             </div>
 
                             <div className="space-y-1.5">
-                                <Label htmlFor="password">Password Baru</Label>
+                                <Label htmlFor="password">
+                                    {t('resetPassword.passwordLabel')}
+                                </Label>
                                 <Input
                                     id="password"
                                     type="password"
@@ -95,7 +107,7 @@ export default function ResetPassword({ email, token, passwordRules }: Props) {
 
                             <div className="space-y-1.5">
                                 <Label htmlFor="password_confirmation">
-                                    Konfirmasi Password Baru
+                                    {t('resetPassword.confirmPasswordLabel')}
                                 </Label>
                                 <Input
                                     id="password_confirmation"
@@ -123,8 +135,8 @@ export default function ResetPassword({ email, token, passwordRules }: Props) {
                                 className="w-full shadow-xs"
                             >
                                 {processing
-                                    ? 'Menyimpan...'
-                                    : 'Simpan Password Baru'}
+                                    ? t('resetPassword.submitting')
+                                    : t('resetPassword.submit')}
                             </Button>
 
                             <div className="text-center">
@@ -133,7 +145,7 @@ export default function ResetPassword({ email, token, passwordRules }: Props) {
                                     className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary hover:underline"
                                 >
                                     <ArrowLeft className="size-3.5" />
-                                    Kembali ke halaman masuk
+                                    {t('resetPassword.backToLogin')}
                                 </Link>
                             </div>
                         </form>

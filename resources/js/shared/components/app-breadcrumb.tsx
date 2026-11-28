@@ -1,9 +1,11 @@
 import { Link, usePage } from '@inertiajs/react';
 import { Home } from 'lucide-react';
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { navigationSections } from '@/shared/config/navigation';
 import { route, useCurrentRoute } from '@/shared/lib/route';
+import type { NavigationSectionKey } from '@/shared/types/navigation';
 import {
     Breadcrumb,
     BreadcrumbItem,
@@ -22,66 +24,73 @@ type BreadcrumbSegment = {
 export function AppBreadcrumb() {
     const currentRoute = useCurrentRoute();
     const { url } = usePage();
+    const { t } = useTranslation('navigation');
 
     const segments = useMemo<BreadcrumbSegment[]>(() => {
+        const dashboardTitle = t('items.dashboard');
+
         if (!currentRoute || currentRoute === 'dashboard') {
-            return [{ title: 'Dashboard' }];
+            return [{ title: dashboardTitle }];
         }
 
         const items: BreadcrumbSegment[] = [
-            { title: 'Dashboard', routeName: 'dashboard' },
+            { title: dashboardTitle, routeName: 'dashboard' },
         ];
 
-        // 1. Coba temukan rute di navigationSections
-        let matchedSectionLabel: string | null = null;
+        let matchedSectionKey: NavigationSectionKey | null = null;
         let matchedParentTitle: string | null = null;
         let matchedParentRoute: string | null = null;
         let matchedItemTitle: string | null = null;
 
         for (const section of navigationSections) {
             for (const navItem of section.items) {
-                // Check direct match
+                const navTitle = t(navItem.titleKey);
+
                 if (navItem.routeName === currentRoute) {
-                    matchedSectionLabel = section.label;
-                    matchedItemTitle = navItem.title;
+                    matchedSectionKey = section.labelKey;
+                    matchedItemTitle = navTitle;
                     break;
                 }
 
-                // Check sub items
                 if (navItem.items) {
                     const subMatch = navItem.items.find(
                         (sub) => sub.routeName === currentRoute,
                     );
                     if (subMatch) {
-                        matchedSectionLabel = section.label;
-                        matchedParentTitle = navItem.title;
+                        matchedSectionKey = section.labelKey;
+                        matchedParentTitle = navTitle;
                         matchedParentRoute = navItem.routeName;
-                        matchedItemTitle = subMatch.title;
+                        matchedItemTitle = t(subMatch.titleKey);
                         break;
                     }
                 }
 
-                // Check prefix match for detail/edit/show pages (e.g. master-data.patients.create matches master-data.patients.index)
                 const baseRoute = navItem.routeName.endsWith('.index')
                     ? navItem.routeName.slice(0, -'.index'.length)
                     : navItem.routeName;
 
                 if (currentRoute.startsWith(`${baseRoute}.`)) {
-                    matchedSectionLabel = section.label;
-                    matchedParentTitle = navItem.title;
+                    matchedSectionKey = section.labelKey;
+                    matchedParentTitle = navTitle;
                     matchedParentRoute = navItem.routeName;
 
                     const actionPart = currentRoute.slice(baseRoute.length + 1);
                     if (actionPart === 'create') {
-                        matchedItemTitle = `Tambah ${navItem.title}`;
+                        matchedItemTitle = t('breadcrumbs.createPrefix', {
+                            title: navTitle,
+                        });
                     } else if (actionPart === 'edit') {
-                        matchedItemTitle = `Ubah ${navItem.title}`;
+                        matchedItemTitle = t('breadcrumbs.editPrefix', {
+                            title: navTitle,
+                        });
                     } else if (actionPart === 'show') {
-                        matchedItemTitle = `Detail ${navItem.title}`;
+                        matchedItemTitle = t('breadcrumbs.showPrefix', {
+                            title: navTitle,
+                        });
                     } else if (actionPart === 'payments.index') {
-                        matchedItemTitle = 'Riwayat Pembayaran';
+                        matchedItemTitle = t('breadcrumbs.paymentHistory');
                     } else {
-                        matchedItemTitle = navItem.title;
+                        matchedItemTitle = navTitle;
                     }
                     break;
                 }
@@ -102,16 +111,18 @@ export function AppBreadcrumb() {
                 title: matchedItemTitle,
             });
         } else if (matchedItemTitle) {
+            const sectionTitle = matchedSectionKey
+                ? t(matchedSectionKey)
+                : null;
             if (
-                matchedSectionLabel &&
-                matchedSectionLabel !== 'Utama' &&
-                matchedSectionLabel !== matchedItemTitle
+                sectionTitle &&
+                matchedSectionKey !== 'sections.main' &&
+                sectionTitle !== matchedItemTitle
             ) {
-                items.push({ title: matchedSectionLabel });
+                items.push({ title: sectionTitle });
             }
             items.push({ title: matchedItemTitle });
         } else {
-            // Fallback parsing dari URL path
             const pathParts = url.split('?')[0].split('/').filter(Boolean);
             pathParts.forEach((part, index) => {
                 const isLast = index === pathParts.length - 1;
@@ -130,7 +141,7 @@ export function AppBreadcrumb() {
         }
 
         return items;
-    }, [currentRoute, url]);
+    }, [currentRoute, t, url]);
 
     return (
         <Breadcrumb className="hidden sm:flex">

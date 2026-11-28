@@ -51,9 +51,9 @@ class StoreDiagnosisRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'icd10_code.required' => 'Kode ICD-10 wajib diisi.',
-            'icd10_name.required' => 'Nama diagnosis ICD-10 wajib diisi.',
-            'type.required' => 'Tipe diagnosis (primer/sekunder) wajib dipilih.',
+            'icd10_code.required' => __('medical_record.diagnoses.validation.icd10_code_required'),
+            'icd10_name.required' => __('medical_record.diagnoses.validation.icd10_name_required'),
+            'type.required' => __('medical_record.diagnoses.validation.type_required'),
         ];
     }
 }

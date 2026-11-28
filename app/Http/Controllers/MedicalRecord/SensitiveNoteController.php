@@ -14,6 +14,6 @@ class SensitiveNoteController extends Controller
     {
         $service->addSensitiveNote($encounter, $request->validated(), $request->user());
 
-        return back()->with('success', 'Catatan medis khusus/sensitif berhasil disimpan.');
+        return back()->with('success', __('medical_record.sensitive_notes.created'));
     }
 }

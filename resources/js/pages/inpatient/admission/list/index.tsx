@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { BedDouble, Plus } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { DataTable } from '@/shared/components/data-table';
 import { Pagination } from '@/shared/components/pagination';
@@ -41,12 +42,13 @@ export default function AdmissionIndexPage({
     filters,
     statistics,
 }: Props) {
+    const { t } = useTranslation('inpatient');
     const [newAdmissionOpen, setNewAdmissionOpen] = useState(false);
-    const columns = useMemo(() => getAdmissionColumns(), []);
+    const columns = useMemo(() => getAdmissionColumns(t), [t]);
 
     return (
         <div className="space-y-4">
-            <Head title="Rawat Inap Pasien — SIMRS" />
+            <Head title={t('head.admissionsTitle')} />
 
             <AdmissionStatistics statistics={statistics} />
 
@@ -54,7 +56,7 @@ export default function AdmissionIndexPage({
                 columns={columns}
                 rows={admissions.data}
                 rowKey={(adm) => adm.id}
-                empty="Belum ada catatan admisi rawat inap."
+                empty={t('admissions.list.empty')}
                 toolbar={
                     <AdmissionFilters
                         filters={filters}
@@ -70,7 +72,7 @@ export default function AdmissionIndexPage({
                                 >
                                     <Link href={route('inpatient.beds.index')}>
                                         <BedDouble className="size-3.5" />
-                                        Katalog Bed
+                                        {t('admissions.list.bedCatalogButton')}
                                     </Link>
                                 </Button>
                                 <Button
@@ -79,7 +81,7 @@ export default function AdmissionIndexPage({
                                     className="h-8 gap-1.5 text-xs font-medium"
                                 >
                                     <Plus className="size-3.5" />
-                                    Admisi Pasien Baru
+                                    {t('admissions.list.newAdmissionButton')}
                                 </Button>
                             </div>
                         }

@@ -63,6 +63,7 @@ class HandleInertiaRequests extends Middleware
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
             'appearance' => $request->cookie('appearance') ?? 'system',
+            'locale' => app()->getLocale(),
         ];
     }
 }

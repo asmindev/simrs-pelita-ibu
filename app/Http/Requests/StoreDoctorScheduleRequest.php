@@ -61,7 +61,7 @@ class StoreDoctorScheduleRequest extends FormRequest
             if ($overlaps) {
                 $validator->errors()->add(
                     'start_time',
-                    'Jadwal bertabrakan dengan jadwal dokter pada hari yang sama.',
+                    __('master_data.doctors.schedule_overlap'),
                 );
             }
         });

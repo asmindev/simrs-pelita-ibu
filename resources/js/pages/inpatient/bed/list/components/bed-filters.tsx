@@ -2,6 +2,7 @@ import { router } from '@inertiajs/react';
 import { BedDouble, Search } from 'lucide-react';
 import type { FormEvent, ReactNode } from 'react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { FilterPopover } from '@/shared/components/filter-popover';
 import { TableToolbar } from '@/shared/components/table-toolbar';
@@ -29,6 +30,7 @@ type Props = {
 };
 
 export function BedFilters({ filters, current, total, actions }: Props) {
+    const { t } = useTranslation(['inpatient', 'common']);
     const [search, setSearch] = useState(filters.search || '');
     const [status, setStatus] = useState(filters.status || 'all');
     const [bedClass, setBedClass] = useState(filters.class || 'all');
@@ -87,8 +89,8 @@ export function BedFilters({ filters, current, total, actions }: Props) {
 
     return (
         <TableToolbar
-            title="Daftar Bed & Kamar"
-            description="Katalog tempat tidur, status ketersediaan, dan alokasi rawat inap."
+            title={t('beds.filters.title')}
+            description={t('beds.filters.description')}
             icon={BedDouble}
             current={current}
             total={total}
@@ -104,9 +106,9 @@ export function BedFilters({ filters, current, total, actions }: Props) {
                         id="bed-search"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        placeholder="Nama Ruangan, No. Bed..."
+                        placeholder={t('beds.filters.searchPlaceholder')}
                         className="h-8 bg-background pl-8 text-xs"
-                        aria-label="Cari tempat tidur"
+                        aria-label={t('beds.filters.searchAria')}
                     />
                 </div>
 
@@ -115,11 +117,11 @@ export function BedFilters({ filters, current, total, actions }: Props) {
                     size="sm"
                     className="h-8 shrink-0 text-xs"
                 >
-                    Cari
+                    {t('common:actions.search')}
                 </Button>
 
                 <FilterPopover
-                    title="Filter Bed"
+                    title={t('beds.filters.filterTitle')}
                     activeCount={activeFilterCount}
                     onApply={applyPopoverFilter}
                     onReset={resetPopoverFilters}
@@ -129,27 +131,31 @@ export function BedFilters({ filters, current, total, actions }: Props) {
                             htmlFor="filter-bed-status"
                             className="text-xs font-medium"
                         >
-                            Status Ketersediaan
+                            {t('beds.filters.statusLabel')}
                         </Label>
                         <Select value={status} onValueChange={setStatus}>
                             <SelectTrigger
                                 id="filter-bed-status"
                                 className="h-8 bg-background text-xs"
                             >
-                                <SelectValue placeholder="Semua Status" />
+                                <SelectValue
+                                    placeholder={t(
+                                        'beds.filters.statusPlaceholder',
+                                    )}
+                                />
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem value="all">
-                                    Semua Status
+                                    {t('beds.filters.allStatuses')}
                                 </SelectItem>
                                 <SelectItem value="available">
-                                    Tersedia (Kosong)
+                                    {t('beds.filters.availableStatus')}
                                 </SelectItem>
                                 <SelectItem value="occupied">
-                                    Terisi (Pasien)
+                                    {t('beds.filters.occupiedStatus')}
                                 </SelectItem>
                                 <SelectItem value="maintenance">
-                                    Perawatan (Maintenance)
+                                    {t('beds.filters.maintenanceStatus')}
                                 </SelectItem>
                             </SelectContent>
                         </Select>
@@ -160,22 +166,38 @@ export function BedFilters({ filters, current, total, actions }: Props) {
                             htmlFor="filter-bed-class"
                             className="text-xs font-medium"
                         >
-                            Kelas Kamar
+                            {t('beds.filters.classLabel')}
                         </Label>
                         <Select value={bedClass} onValueChange={setBedClass}>
                             <SelectTrigger
                                 id="filter-bed-class"
                                 className="h-8 bg-background text-xs"
                             >
-                                <SelectValue placeholder="Semua Kelas" />
+                                <SelectValue
+                                    placeholder={t(
+                                        'beds.filters.classPlaceholder',
+                                    )}
+                                />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="all">Semua Kelas</SelectItem>
-                                <SelectItem value="vip">VIP</SelectItem>
-                                <SelectItem value="class_1">Kelas 1</SelectItem>
-                                <SelectItem value="class_2">Kelas 2</SelectItem>
-                                <SelectItem value="class_3">Kelas 3</SelectItem>
-                                <SelectItem value="icu">ICU</SelectItem>
+                                <SelectItem value="all">
+                                    {t('beds.filters.allClasses')}
+                                </SelectItem>
+                                <SelectItem value="vip">
+                                    {t('bedClasses.vip')}
+                                </SelectItem>
+                                <SelectItem value="class_1">
+                                    {t('bedClasses.class_1')}
+                                </SelectItem>
+                                <SelectItem value="class_2">
+                                    {t('bedClasses.class_2')}
+                                </SelectItem>
+                                <SelectItem value="class_3">
+                                    {t('bedClasses.class_3')}
+                                </SelectItem>
+                                <SelectItem value="icu">
+                                    {t('bedClasses.icu')}
+                                </SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
@@ -189,7 +211,7 @@ export function BedFilters({ filters, current, total, actions }: Props) {
                         className="h-8 shrink-0 text-xs text-muted-foreground hover:text-foreground"
                         onClick={resetAll}
                     >
-                        Reset
+                        {t('common:actions.reset')}
                     </Button>
                 )}
             </form>

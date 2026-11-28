@@ -12,6 +12,7 @@ import {
     Ticket,
     Wallet,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
@@ -51,6 +52,8 @@ function renderIcon(icon: ActionFeedItem['action_icon']) {
 }
 
 export function DashboardActionFeed({ items }: Props) {
+    const { t } = useTranslation('dashboard');
+
     return (
         <Card
             size="sm"
@@ -64,11 +67,10 @@ export function DashboardActionFeed({ items }: Props) {
                         </div>
                         <div>
                             <CardTitle className="text-sm font-semibold">
-                                Tugas & Pasien Perlu Tindakan
+                                {t('actionFeed.title')}
                             </CardTitle>
                             <CardDescription className="text-xs">
-                                Antrean disusun otomatis sesuai waktu datang dan
-                                peran aktif Anda.
+                                {t('actionFeed.subtitle')}
                             </CardDescription>
                         </div>
                     </div>
@@ -78,7 +80,9 @@ export function DashboardActionFeed({ items }: Props) {
                             variant="secondary"
                             className="shrink-0 font-mono text-xs"
                         >
-                            {items.length} aktif
+                            {t('actionFeed.activeCount', {
+                                count: items.length,
+                            })}
                         </Badge>
                     )}
                 </div>
@@ -91,11 +95,10 @@ export function DashboardActionFeed({ items }: Props) {
                             <CheckCircle2 className="size-4.5" />
                         </div>
                         <p className="text-sm font-medium text-foreground">
-                            Semua tugas sudah selesai
+                            {t('actionFeed.emptyTitle')}
                         </p>
                         <p className="max-w-xs text-xs text-muted-foreground">
-                            Tidak ada pasien atau antrean yang sedang menunggu
-                            tindakan Anda saat ini.
+                            {t('actionFeed.emptyDescription')}
                         </p>
                     </div>
                 ) : (

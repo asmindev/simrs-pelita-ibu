@@ -1,6 +1,7 @@
 import { Link, router } from '@inertiajs/react';
 import { ChevronRight, ChevronsUpDown, HeartPulse, LogOut } from 'lucide-react';
 import type { ComponentProps } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { navigationSections } from '@/shared/config/navigation';
 import { usePermissions } from '@/shared/hooks/use-permissions';
@@ -67,6 +68,7 @@ function getInitials(name: string): string {
 
 export function AppSidebar({ name, logoUrl, tagline, user, ...props }: Props) {
     const { can, canAny } = usePermissions();
+    const { t } = useTranslation(['navigation', 'common']);
     const current = useCurrentRoute();
     const { state } = useSidebar();
     const isCollapsed = state === 'collapsed';
@@ -140,14 +142,17 @@ export function AppSidebar({ name, logoUrl, tagline, user, ...props }: Props) {
 
             <SidebarContent>
                 {sections.map((section, index) => (
-                    <div key={section.label}>
+                    <div key={section.labelKey}>
                         <SidebarGroup>
                             <SidebarGroupLabel>
-                                {section.label}
+                                {t(section.labelKey, { ns: 'navigation' })}
                             </SidebarGroupLabel>
                             <SidebarMenu className="space-y-1">
                                 {section.items.map((item) => {
                                     const Icon = item.icon;
+                                    const itemTitle = t(item.titleKey, {
+                                        ns: 'navigation',
+                                    });
                                     const hasSubItems = Boolean(
                                         item.items && item.items.length > 0,
                                     );
@@ -163,7 +168,6 @@ export function AppSidebar({ name, logoUrl, tagline, user, ...props }: Props) {
                                         isNavigationItemActive(item, current) ||
                                         isSubItemActive;
 
-                                    // 1. Collapsible Item with Submenu (When Sidebar Expanded)
                                     if (hasSubItems && !isCollapsed) {
                                         return (
                                             <Collapsible
@@ -175,7 +179,7 @@ export function AppSidebar({ name, logoUrl, tagline, user, ...props }: Props) {
                                                 <SidebarMenuItem>
                                                     <CollapsibleTrigger asChild>
                                                         <SidebarMenuButton
-                                                            tooltip={item.title}
+                                                            tooltip={itemTitle}
                                                             isActive={isActive}
                                                             className={cn(
                                                                 NAV_BUTTON_CLASS,
@@ -184,7 +188,7 @@ export function AppSidebar({ name, logoUrl, tagline, user, ...props }: Props) {
                                                         >
                                                             {Icon && <Icon />}
                                                             <span>
-                                                                {item.title}
+                                                                {itemTitle}
                                                             </span>
                                                             <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
                                                         </SidebarMenuButton>
@@ -222,9 +226,12 @@ export function AppSidebar({ name, logoUrl, tagline, user, ...props }: Props) {
                                                                                     )}
                                                                                 >
                                                                                     <span>
-                                                                                        {
-                                                                                            sub.title
-                                                                                        }
+                                                                                        {t(
+                                                                                            sub.titleKey,
+                                                                                            {
+                                                                                                ns: 'navigation',
+                                                                                            },
+                                                                                        )}
                                                                                     </span>
                                                                                 </Link>
                                                                             </SidebarMenuSubButton>
@@ -239,7 +246,6 @@ export function AppSidebar({ name, logoUrl, tagline, user, ...props }: Props) {
                                         );
                                     }
 
-                                    // 2. Collapsed Sidebar Popover with Submenu
                                     if (hasSubItems && isCollapsed) {
                                         return (
                                             <SidebarMenuItem
@@ -248,7 +254,7 @@ export function AppSidebar({ name, logoUrl, tagline, user, ...props }: Props) {
                                                 <Popover>
                                                     <PopoverTrigger asChild>
                                                         <SidebarMenuButton
-                                                            tooltip={item.title}
+                                                            tooltip={itemTitle}
                                                             isActive={isActive}
                                                             className={cn(
                                                                 NAV_BUTTON_CLASS,
@@ -264,7 +270,7 @@ export function AppSidebar({ name, logoUrl, tagline, user, ...props }: Props) {
                                                         className="w-48 p-1.5"
                                                     >
                                                         <p className="px-2 py-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                                                            {item.title}
+                                                            {itemTitle}
                                                         </p>
                                                         <div className="mt-0.5 flex flex-col gap-0.5">
                                                             {item.items?.map(
@@ -290,9 +296,12 @@ export function AppSidebar({ name, logoUrl, tagline, user, ...props }: Props) {
                                                                                     : 'text-foreground hover:bg-muted',
                                                                             )}
                                                                         >
-                                                                            {
-                                                                                sub.title
-                                                                            }
+                                                                            {t(
+                                                                                sub.titleKey,
+                                                                                {
+                                                                                    ns: 'navigation',
+                                                                                },
+                                                                            )}
                                                                         </Link>
                                                                     );
                                                                 },
@@ -304,12 +313,11 @@ export function AppSidebar({ name, logoUrl, tagline, user, ...props }: Props) {
                                         );
                                     }
 
-                                    // 3. Plain Nav Item
                                     return (
                                         <SidebarMenuItem key={item.routeName}>
                                             <SidebarMenuButton
                                                 asChild
-                                                tooltip={item.title}
+                                                tooltip={itemTitle}
                                                 isActive={isActive}
                                                 className={cn(
                                                     NAV_BUTTON_CLASS,
@@ -320,7 +328,7 @@ export function AppSidebar({ name, logoUrl, tagline, user, ...props }: Props) {
                                                     href={route(item.routeName)}
                                                 >
                                                     {Icon && <Icon />}
-                                                    <span>{item.title}</span>
+                                                    <span>{itemTitle}</span>
                                                 </Link>
                                             </SidebarMenuButton>
                                         </SidebarMenuItem>
@@ -387,7 +395,7 @@ export function AppSidebar({ name, logoUrl, tagline, user, ...props }: Props) {
                                     <DropdownMenuSeparator />
                                     <DropdownMenuItem onClick={logout}>
                                         <LogOut className="mr-2 size-4" />
-                                        Keluar
+                                        {t('actions.logout', { ns: 'common' })}
                                     </DropdownMenuItem>
                                 </DropdownMenuContent>
                             </DropdownMenu>

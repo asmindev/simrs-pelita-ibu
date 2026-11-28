@@ -1,4 +1,5 @@
 import { Calendar, CreditCard, MapPin, Phone, User, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import type { PatientSearchResult } from '@/shared/types/patient';
 import { Badge } from '@/shared/ui/badge';
@@ -14,7 +15,7 @@ export function SelectedPatientCard({
     patient,
     onClear,
 }: SelectedPatientCardProps) {
-    const isMale = patient.gender === 'male';
+    const { t } = useTranslation(['registration', 'common']);
 
     return (
         <Card className="border-primary/20 bg-primary/5 shadow-xs">
@@ -33,24 +34,37 @@ export function SelectedPatientCard({
                                     variant="default"
                                     className="font-mono text-xs font-semibold"
                                 >
-                                    RM: {patient.medical_record_number}
+                                    {t('create.selectedCard.mrBadge', {
+                                        mrn: patient.medical_record_number,
+                                    })}
                                 </Badge>
                                 <Badge
                                     variant="secondary"
                                     className="text-[11px]"
                                 >
-                                    {isMale ? 'Laki-laki' : 'Perempuan'}
+                                    {t(`enums.gender.${patient.gender}`, {
+                                        ns: 'common',
+                                        defaultValue: patient.gender,
+                                    })}
                                 </Badge>
                             </div>
 
                             <div className="grid grid-cols-1 gap-x-4 gap-y-1 pt-1 text-xs text-muted-foreground sm:grid-cols-2">
                                 <div className="flex items-center gap-1.5 font-mono">
                                     <CreditCard className="size-3.5 text-muted-foreground" />
-                                    <span>NIK: {patient.nik || '-'}</span>
+                                    <span>
+                                        {t('create.selectedCard.nikPrefix', {
+                                            nik: patient.nik || '-',
+                                        })}
+                                    </span>
                                 </div>
                                 <div className="flex items-center gap-1.5">
                                     <Calendar className="size-3.5 text-muted-foreground" />
-                                    <span>Lahir: {patient.birth_date}</span>
+                                    <span>
+                                        {t('create.selectedCard.bornPrefix', {
+                                            date: patient.birth_date,
+                                        })}
+                                    </span>
                                 </div>
                                 {patient.phone && (
                                     <div className="flex items-center gap-1.5">
@@ -78,7 +92,7 @@ export function SelectedPatientCard({
                         className="h-8 shrink-0 text-xs text-muted-foreground hover:text-foreground"
                     >
                         <X className="mr-1.5 size-3.5" />
-                        Ganti Pasien
+                        {t('create.selectedCard.changePatient')}
                     </Button>
                 </div>
             </CardContent>

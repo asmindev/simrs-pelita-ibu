@@ -1,5 +1,7 @@
+import type { TFunction } from 'i18next';
 import { Boxes, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
     DataTable,
@@ -19,7 +21,10 @@ interface ProductBatchTableProps {
     unitOfMeasure: string;
 }
 
-function getExpiryBadge(expiryDate: string) {
+function getExpiryBadge(
+    expiryDate: string,
+    t: TFunction<['masterData', 'common']>,
+) {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     const exp = new Date(expiryDate);
@@ -32,7 +37,9 @@ function getExpiryBadge(expiryDate: string) {
     if (diffDays < 0) {
         return (
             <Badge variant="destructive" className="text-xs">
-                Kadaluwarsa ({formatDate(expiryDate)})
+                {t('products.show.batches.expired', {
+                    date: formatDate(expiryDate),
+                })}
             </Badge>
         );
     }
@@ -43,7 +50,10 @@ function getExpiryBadge(expiryDate: string) {
                 variant="outline"
                 className="border-destructive/50 text-xs text-destructive"
             >
-                Mendekati ED: {diffDays} hr ({formatDate(expiryDate)})
+                {t('products.show.batches.nearExpiry', {
+                    days: diffDays,
+                    date: formatDate(expiryDate),
+                })}
             </Badge>
         );
     }
@@ -59,6 +69,7 @@ export function ProductBatchTable({
     batches = [],
     unitOfMeasure,
 }: ProductBatchTableProps) {
+    const { t } = useTranslation(['masterData', 'common']);
     const [search, setSearch] = useState('');
 
     const filteredBatches = useMemo(() => {
@@ -71,7 +82,7 @@ export function ProductBatchTable({
         () => [
             {
                 key: 'index',
-                header: 'No.',
+                header: t('table.no', { ns: 'common' }),
                 className: 'w-12 text-center',
                 render: (_, index) => (
                     <span className="font-mono text-xs text-muted-foreground">
@@ -81,7 +92,7 @@ export function ProductBatchTable({
             },
             {
                 key: 'batch_number',
-                header: 'Nomor Batch',
+                header: t('products.show.batches.columns.batchNumber'),
                 render: (batch) => (
                     <span className="font-mono text-xs font-bold text-foreground">
                         {batch.batch_number}
@@ -90,12 +101,12 @@ export function ProductBatchTable({
             },
             {
                 key: 'expiry_date',
-                header: 'Tanggal Kedaluwarsa',
-                render: (batch) => getExpiryBadge(batch.expiry_date),
+                header: t('products.show.batches.columns.expiryDate'),
+                render: (batch) => getExpiryBadge(batch.expiry_date, t),
             },
             {
                 key: 'buy_price',
-                header: 'Harga Beli',
+                header: t('products.show.batches.columns.buyPrice'),
                 className: 'text-right',
                 render: (batch) => (
                     <span className="font-mono text-xs text-muted-foreground tabular-nums">
@@ -105,7 +116,7 @@ export function ProductBatchTable({
             },
             {
                 key: 'initial_quantity',
-                header: 'Stok Awal',
+                header: t('products.show.batches.columns.initialQty'),
                 className: 'text-right',
                 render: (batch) => (
                     <span className="font-mono text-xs text-muted-foreground tabular-nums">
@@ -116,7 +127,7 @@ export function ProductBatchTable({
             },
             {
                 key: 'current_quantity',
-                header: 'Sisa Stok Fisik',
+                header: t('products.show.batches.columns.currentQty'),
                 className: 'text-right',
                 render: (batch) => (
                     <span className="font-mono text-xs font-bold text-foreground tabular-nums">
@@ -127,7 +138,7 @@ export function ProductBatchTable({
             },
             {
                 key: 'status',
-                header: 'Status',
+                header: t('products.show.batches.columns.status'),
                 render: (batch) => (
                     <Badge
                         variant={
@@ -135,12 +146,14 @@ export function ProductBatchTable({
                         }
                         className="text-[10px]"
                     >
-                        {batch.current_quantity > 0 ? 'Tersedia' : 'Habis'}
+                        {batch.current_quantity > 0
+                            ? t('status.available', { ns: 'common' })
+                            : t('status.empty', { ns: 'common' })}
                     </Badge>
                 ),
             },
         ],
-        [unitOfMeasure],
+        [unitOfMeasure, t],
     );
 
     return (
@@ -148,11 +161,11 @@ export function ProductBatchTable({
             columns={columns}
             rows={filteredBatches}
             rowKey={(batch) => batch.id}
-            empty="Belum ada batch persediaan yang tercatat untuk produk ini."
+            empty={t('products.show.batches.empty')}
             toolbar={
                 <TableToolbar
-                    title="Daftar Batch Persediaan"
-                    description="Rincian lot nomor batch dan kuantitas fisik aktif di gudang dan depo."
+                    title={t('products.show.batches.title')}
+                    description={t('products.show.batches.description')}
                     icon={Boxes}
                     current={filteredBatches.length}
                     total={batches.length}
@@ -160,7 +173,9 @@ export function ProductBatchTable({
                     <div className="relative min-w-48 sm:w-64">
                         <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
                         <Input
-                            placeholder="Cari nomor batch..."
+                            placeholder={t(
+                                'products.show.batches.searchPlaceholder',
+                            )}
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             className="h-8 bg-background pl-8 text-xs"

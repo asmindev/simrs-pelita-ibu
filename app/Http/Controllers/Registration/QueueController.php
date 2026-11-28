@@ -18,7 +18,7 @@ class QueueController extends Controller
 
         $service->callQueue($queue, request()->user());
 
-        return redirect()->back()->with('success', "Nomor antrean {$queue->queue_code} dipanggil.");
+        return redirect()->back()->with('success', __('registration.queues.called', ['queue' => $queue->queue_code]));
     }
 
     public function serve(Queue $queue, RegistrationService $service): RedirectResponse
@@ -27,7 +27,7 @@ class QueueController extends Controller
 
         $service->serveQueue($queue, request()->user());
 
-        return redirect()->back()->with('success', "Pelayanan dimulai untuk antrean {$queue->queue_code}.");
+        return redirect()->back()->with('success', __('registration.queues.served', ['queue' => $queue->queue_code]));
     }
 
     public function complete(Queue $queue, RegistrationService $service): RedirectResponse
@@ -36,7 +36,7 @@ class QueueController extends Controller
 
         $service->completeQueue($queue, request()->user());
 
-        return redirect()->back()->with('success', "Pelayanan antrean {$queue->queue_code} telah selesai.");
+        return redirect()->back()->with('success', __('registration.queues.completed', ['queue' => $queue->queue_code]));
     }
 
     public function skip(Queue $queue, RegistrationService $service): RedirectResponse
@@ -45,7 +45,7 @@ class QueueController extends Controller
 
         $service->skipQueue($queue, request()->user());
 
-        return redirect()->back()->with('success', "Antrean {$queue->queue_code} dilewati.");
+        return redirect()->back()->with('success', __('registration.queues.skipped', ['queue' => $queue->queue_code]));
     }
 
     public function data(Request $request): JsonResponse

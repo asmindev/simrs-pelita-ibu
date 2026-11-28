@@ -2,6 +2,7 @@ import { useForm } from '@inertiajs/react';
 import { Loader2, Stethoscope } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { FormField } from '@/shared/components/form-field';
 import { route } from '@/shared/lib/route';
@@ -27,6 +28,7 @@ type Props = {
 };
 
 export function DoctorFormDialog({ doctor, open, onOpenChange }: Props) {
+    const { t } = useTranslation(['masterData', 'common']);
     const isEdit = Boolean(doctor);
 
     const { data, setData, post, put, processing, errors, reset } =
@@ -80,19 +82,32 @@ export function DoctorFormDialog({ doctor, open, onOpenChange }: Props) {
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2">
                         <Stethoscope className="size-5 text-primary" />
-                        {isEdit ? 'Ubah Profil Dokter' : 'Tambah Dokter Baru'}
+                        {isEdit
+                            ? t('doctors.dialog.editTitle', {
+                                  ns: 'masterData',
+                              })
+                            : t('doctors.dialog.createTitle', {
+                                  ns: 'masterData',
+                              })}
                     </DialogTitle>
                     <DialogDescription>
                         {isEdit
-                            ? `Ubah profil medis dan nomor SIP dokter "${doctor?.name}".`
-                            : 'Daftarkan dokter pemeriksa baru beserta nomor izin praktiknya.'}
+                            ? t('doctors.dialog.editDescription', {
+                                  ns: 'masterData',
+                                  name: doctor?.name ?? '',
+                              })
+                            : t('doctors.dialog.createDescription', {
+                                  ns: 'masterData',
+                              })}
                     </DialogDescription>
                 </DialogHeader>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="grid gap-3 sm:grid-cols-2">
                         <FormField
-                            label="Kode Dokter"
+                            label={t('doctors.dialog.codeLabel', {
+                                ns: 'masterData',
+                            })}
                             htmlFor="doc-code"
                             error={errors.code}
                         >
@@ -102,14 +117,18 @@ export function DoctorFormDialog({ doctor, open, onOpenChange }: Props) {
                                 onChange={(e) =>
                                     setData('code', e.target.value)
                                 }
-                                placeholder="mis. DOK-001"
+                                placeholder={t('doctors.form.codePlaceholder', {
+                                    ns: 'masterData',
+                                })}
                                 className="h-8 bg-background font-mono text-xs uppercase"
                                 required
                             />
                         </FormField>
 
                         <FormField
-                            label="Nomor SIP / Izin Praktik"
+                            label={t('doctors.dialog.licenseLabel', {
+                                ns: 'masterData',
+                            })}
                             htmlFor="doc-sip"
                             error={errors.license_number}
                         >
@@ -119,14 +138,19 @@ export function DoctorFormDialog({ doctor, open, onOpenChange }: Props) {
                                 onChange={(e) =>
                                     setData('license_number', e.target.value)
                                 }
-                                placeholder="mis. SIP-503/001/IDI/2023"
+                                placeholder={t(
+                                    'doctors.dialog.licensePlaceholder',
+                                    { ns: 'masterData' },
+                                )}
                                 className="h-8 bg-background font-mono text-xs"
                             />
                         </FormField>
                     </div>
 
                     <FormField
-                        label="Nama Lengkap & Gelar"
+                        label={t('doctors.dialog.nameLabel', {
+                            ns: 'masterData',
+                        })}
                         htmlFor="doc-name"
                         error={errors.name}
                     >
@@ -134,14 +158,18 @@ export function DoctorFormDialog({ doctor, open, onOpenChange }: Props) {
                             id="doc-name"
                             value={data.name}
                             onChange={(e) => setData('name', e.target.value)}
-                            placeholder="mis. dr. Budi Santoso, Sp.A"
+                            placeholder={t('doctors.dialog.namePlaceholder', {
+                                ns: 'masterData',
+                            })}
                             className="h-8 bg-background text-xs"
                             required
                         />
                     </FormField>
 
                     <FormField
-                        label="Spesialisasi Klinis"
+                        label={t('doctors.dialog.specializationLabel', {
+                            ns: 'masterData',
+                        })}
                         htmlFor="doc-spec"
                         error={errors.specialization}
                     >
@@ -151,14 +179,19 @@ export function DoctorFormDialog({ doctor, open, onOpenChange }: Props) {
                             onChange={(e) =>
                                 setData('specialization', e.target.value)
                             }
-                            placeholder="mis. Spesialis Anak / Dokter Umum"
+                            placeholder={t(
+                                'doctors.dialog.specializationPlaceholder',
+                                { ns: 'masterData' },
+                            )}
                             className="h-8 bg-background text-xs"
                         />
                     </FormField>
 
                     <div className="grid gap-3 sm:grid-cols-2">
                         <FormField
-                            label="Nomor Telepon / WhatsApp"
+                            label={t('doctors.dialog.phoneLabel', {
+                                ns: 'masterData',
+                            })}
                             htmlFor="doc-phone"
                             error={errors.phone}
                         >
@@ -168,13 +201,18 @@ export function DoctorFormDialog({ doctor, open, onOpenChange }: Props) {
                                 onChange={(e) =>
                                     setData('phone', e.target.value)
                                 }
-                                placeholder="mis. 081234567890"
+                                placeholder={t(
+                                    'doctors.dialog.phonePlaceholder',
+                                    { ns: 'masterData' },
+                                )}
                                 className="h-8 bg-background text-xs"
                             />
                         </FormField>
 
                         <FormField
-                            label="Email"
+                            label={t('doctors.dialog.emailLabel', {
+                                ns: 'masterData',
+                            })}
                             htmlFor="doc-email"
                             error={errors.email}
                         >
@@ -185,7 +223,10 @@ export function DoctorFormDialog({ doctor, open, onOpenChange }: Props) {
                                 onChange={(e) =>
                                     setData('email', e.target.value)
                                 }
-                                placeholder="dokter@rs.local"
+                                placeholder={t(
+                                    'doctors.dialog.emailPlaceholder',
+                                    { ns: 'masterData' },
+                                )}
                                 className="h-8 bg-background text-xs"
                             />
                         </FormField>
@@ -203,7 +244,9 @@ export function DoctorFormDialog({ doctor, open, onOpenChange }: Props) {
                             htmlFor="doc-active"
                             className="cursor-pointer text-xs font-normal"
                         >
-                            Status Dokter Aktif
+                            {t('doctors.dialog.activeLabel', {
+                                ns: 'masterData',
+                            })}
                         </Label>
                     </div>
 
@@ -213,18 +256,20 @@ export function DoctorFormDialog({ doctor, open, onOpenChange }: Props) {
                             variant="outline"
                             onClick={() => onOpenChange(false)}
                         >
-                            Batal
+                            {t('actions.cancel', { ns: 'common' })}
                         </Button>
                         <Button type="submit" disabled={processing}>
                             {processing ? (
                                 <>
                                     <Loader2 className="mr-1.5 size-4 animate-spin" />
-                                    Menyimpan...
+                                    {t('actions.saving', { ns: 'common' })}
                                 </>
                             ) : isEdit ? (
-                                'Simpan Perubahan'
+                                t('actions.saveChanges', { ns: 'common' })
                             ) : (
-                                'Buat Dokter'
+                                t('doctors.dialog.submitCreate', {
+                                    ns: 'masterData',
+                                })
                             )}
                         </Button>
                     </DialogFooter>

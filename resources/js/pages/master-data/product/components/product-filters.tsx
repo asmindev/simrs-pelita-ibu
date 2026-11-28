@@ -2,6 +2,7 @@ import { router } from '@inertiajs/react';
 import { Package, Search } from 'lucide-react';
 import type { FormEvent, ReactNode } from 'react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { FilterPopover } from '@/shared/components/filter-popover';
 import { TableToolbar } from '@/shared/components/table-toolbar';
@@ -40,6 +41,7 @@ export function ProductFilters({
     total,
     actions,
 }: Props) {
+    const { t } = useTranslation(['masterData', 'common']);
     const [search, setSearch] = useState(filters.search ?? '');
     const [productType, setProductType] = useState(
         filters.product_type || 'all',
@@ -100,8 +102,8 @@ export function ProductFilters({
 
     return (
         <TableToolbar
-            title="Katalog Produk"
-            description="Manajemen master produk terpadu: obat, alat kesehatan/BMHP, reagen, dan perlengkapan umum."
+            title={t('products.title')}
+            description={t('products.description')}
             icon={Package}
             current={current}
             total={total}
@@ -117,9 +119,9 @@ export function ProductFilters({
                         id="product-search"
                         value={search}
                         onChange={(event) => setSearch(event.target.value)}
-                        placeholder="Nama, kode, atau produsen"
+                        placeholder={t('products.searchPlaceholder')}
                         className="h-8 bg-background pl-8 text-xs"
-                        aria-label="Cari produk"
+                        aria-label={t('products.searchAria')}
                     />
                 </div>
 
@@ -128,11 +130,11 @@ export function ProductFilters({
                     size="sm"
                     className="h-8 shrink-0 text-xs"
                 >
-                    Cari
+                    {t('actions.search', { ns: 'common' })}
                 </Button>
 
                 <FilterPopover
-                    title="Filter Produk"
+                    title={t('products.filterTitle')}
                     activeCount={activeFilterCount}
                     onApply={applyPopoverFilter}
                     onReset={resetPopoverFilters}
@@ -143,7 +145,7 @@ export function ProductFilters({
                                 htmlFor="product-type-filter"
                                 className="text-xs font-medium"
                             >
-                                Tipe Produk
+                                {t('products.typeLabel')}
                             </Label>
                             <Select
                                 value={productType}
@@ -152,20 +154,30 @@ export function ProductFilters({
                                 <SelectTrigger
                                     id="product-type-filter"
                                     className="h-8 bg-background text-xs"
-                                    aria-label="Filter tipe produk"
+                                    aria-label={t('products.typeAria')}
                                 >
-                                    <SelectValue placeholder="Semua tipe" />
+                                    <SelectValue
+                                        placeholder={t('status.allTypes', {
+                                            ns: 'common',
+                                        })}
+                                    />
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value="all">
-                                        Semua Tipe Produk
+                                        {t('products.allProductTypes')}
                                     </SelectItem>
                                     {productTypes.map((type) => (
                                         <SelectItem
                                             key={type.value}
                                             value={type.value}
                                         >
-                                            {type.label}
+                                            {t(
+                                                `enums.productType.${type.value}`,
+                                                {
+                                                    ns: 'common',
+                                                    defaultValue: type.label,
+                                                },
+                                            )}
                                         </SelectItem>
                                     ))}
                                 </SelectContent>
@@ -177,7 +189,7 @@ export function ProductFilters({
                                 htmlFor="product-category"
                                 className="text-xs font-medium"
                             >
-                                Kategori Produk
+                                {t('products.categoryLabel')}
                             </Label>
                             <Select
                                 value={categoryId}
@@ -186,13 +198,19 @@ export function ProductFilters({
                                 <SelectTrigger
                                     id="product-category"
                                     className="h-8 bg-background text-xs"
-                                    aria-label="Kategori produk"
+                                    aria-label={t('products.categoryAria')}
                                 >
-                                    <SelectValue placeholder="Semua kategori" />
+                                    <SelectValue
+                                        placeholder={t('status.allCategories', {
+                                            ns: 'common',
+                                        })}
+                                    />
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value="all">
-                                        Semua kategori
+                                        {t('status.allCategories', {
+                                            ns: 'common',
+                                        })}
                                     </SelectItem>
                                     {categories.map((category) => (
                                         <SelectItem
@@ -211,25 +229,31 @@ export function ProductFilters({
                                 htmlFor="product-status"
                                 className="text-xs font-medium"
                             >
-                                Status
+                                {t('products.statusLabel')}
                             </Label>
                             <Select value={status} onValueChange={setStatus}>
                                 <SelectTrigger
                                     id="product-status"
                                     className="h-8 bg-background text-xs"
-                                    aria-label="Status produk"
+                                    aria-label={t('products.statusAria')}
                                 >
-                                    <SelectValue placeholder="Semua status" />
+                                    <SelectValue
+                                        placeholder={t('status.allStatus', {
+                                            ns: 'common',
+                                        })}
+                                    />
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value="all">
-                                        Semua status
+                                        {t('status.allStatus', {
+                                            ns: 'common',
+                                        })}
                                     </SelectItem>
                                     <SelectItem value="active">
-                                        Aktif
+                                        {t('status.active', { ns: 'common' })}
                                     </SelectItem>
                                     <SelectItem value="inactive">
-                                        Nonaktif
+                                        {t('status.inactive', { ns: 'common' })}
                                     </SelectItem>
                                 </SelectContent>
                             </Select>

@@ -1,5 +1,8 @@
 packages:
     - '.'
 
+minimumReleaseAgeExclude:
+    - i18next@27.2.10
+
 publicHoistPattern:
     - '@inertiajs/core'

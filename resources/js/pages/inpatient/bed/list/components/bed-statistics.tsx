@@ -1,4 +1,5 @@
 import { BedDouble, CheckCircle2, Users, Wrench } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 
@@ -12,12 +13,14 @@ type Props = {
 };
 
 export function BedStatistics({ statistics }: Props) {
+    const { t } = useTranslation('inpatient');
+
     return (
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                     <CardTitle className="text-xs font-medium text-muted-foreground">
-                        Total Tempat Tidur
+                        {t('beds.statistics.totalLabel')}
                     </CardTitle>
                     <BedDouble className="size-4 text-muted-foreground" />
                 </CardHeader>
@@ -26,7 +29,7 @@ export function BedStatistics({ statistics }: Props) {
                         {statistics.total_beds}
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">
-                        Kapasitas seluruh ruangan
+                        {t('beds.statistics.totalDesc')}
                     </p>
                 </CardContent>
             </Card>
@@ -34,7 +37,7 @@ export function BedStatistics({ statistics }: Props) {
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                     <CardTitle className="text-xs font-medium text-muted-foreground">
-                        Bed Tersedia (Kosong)
+                        {t('beds.statistics.availableLabel')}
                     </CardTitle>
                     <CheckCircle2 className="size-4 text-primary" />
                 </CardHeader>
@@ -43,7 +46,7 @@ export function BedStatistics({ statistics }: Props) {
                         {statistics.available_beds}
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">
-                        Siap digunakan admisi baru
+                        {t('beds.statistics.availableDesc')}
                     </p>
                 </CardContent>
             </Card>
@@ -51,7 +54,7 @@ export function BedStatistics({ statistics }: Props) {
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                     <CardTitle className="text-xs font-medium text-muted-foreground">
-                        Bed Terisi Pasien
+                        {t('beds.statistics.occupiedLabel')}
                     </CardTitle>
                     <Users className="size-4 text-muted-foreground" />
                 </CardHeader>
@@ -60,7 +63,7 @@ export function BedStatistics({ statistics }: Props) {
                         {statistics.occupied_beds}
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">
-                        Pasien aktif rawat inap
+                        {t('beds.statistics.occupiedDesc')}
                     </p>
                 </CardContent>
             </Card>
@@ -68,7 +71,7 @@ export function BedStatistics({ statistics }: Props) {
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                     <CardTitle className="text-xs font-medium text-muted-foreground">
-                        Dalam Perawatan / Rusak
+                        {t('beds.statistics.maintenanceLabel')}
                     </CardTitle>
                     <Wrench className="size-4 text-destructive" />
                 </CardHeader>
@@ -77,7 +80,7 @@ export function BedStatistics({ statistics }: Props) {
                         {statistics.maintenance_beds}
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">
-                        Bed sedang diservis / perbaikan
+                        {t('beds.statistics.maintenanceDesc')}
                     </p>
                 </CardContent>
             </Card>

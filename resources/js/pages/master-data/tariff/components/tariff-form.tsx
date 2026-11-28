@@ -1,5 +1,6 @@
 import { Link, useForm } from '@inertiajs/react';
 import type { FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { FormField } from '@/shared/components/form-field';
 import { route } from '@/shared/lib/route';
@@ -17,7 +18,7 @@ import {
 import { Textarea } from '@/shared/ui/textarea';
 
 import {
-    tariffCategoryOptions,
+    TARIFF_CATEGORY_VALUES,
     type Tariff,
     type TariffCategory,
     type TariffInput,
@@ -30,6 +31,7 @@ type Props = {
 };
 
 export function TariffForm({ tariff, units }: Props) {
+    const { t } = useTranslation(['masterData', 'common']);
     const { data, setData, post, put, processing, errors } =
         useForm<TariffInput>({
             code: tariff?.code ?? '',
@@ -55,7 +57,7 @@ export function TariffForm({ tariff, units }: Props) {
         <form onSubmit={submit} className="max-w-2xl space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
                 <FormField
-                    label="Kode Tarif"
+                    label={t('tariffs.form.codeLabel')}
                     htmlFor="code"
                     error={errors.code}
                 >
@@ -65,13 +67,13 @@ export function TariffForm({ tariff, units }: Props) {
                         onChange={(event) =>
                             setData('code', event.target.value.toUpperCase())
                         }
-                        placeholder="Contoh: KONSUL-01, EKG-01"
+                        placeholder={t('tariffs.form.codePlaceholder')}
                         required
                     />
                 </FormField>
 
                 <FormField
-                    label="Kategori"
+                    label={t('tariffs.form.categoryLabel')}
                     htmlFor="category"
                     error={errors.category}
                 >
@@ -82,15 +84,18 @@ export function TariffForm({ tariff, units }: Props) {
                         }
                     >
                         <SelectTrigger id="category">
-                            <SelectValue placeholder="Pilih kategori" />
+                            <SelectValue
+                                placeholder={t(
+                                    'tariffs.form.categoryPlaceholder',
+                                )}
+                            />
                         </SelectTrigger>
                         <SelectContent>
-                            {tariffCategoryOptions.map((option) => (
-                                <SelectItem
-                                    key={option.value}
-                                    value={option.value}
-                                >
-                                    {option.label}
+                            {TARIFF_CATEGORY_VALUES.map((value) => (
+                                <SelectItem key={value} value={value}>
+                                    {t(`enums.tariffCategory.${value}`, {
+                                        ns: 'common',
+                                    })}
                                 </SelectItem>
                             ))}
                         </SelectContent>
@@ -99,7 +104,7 @@ export function TariffForm({ tariff, units }: Props) {
             </div>
 
             <FormField
-                label="Nama Layanan / Tindakan"
+                label={t('tariffs.form.nameLabel')}
                 htmlFor="name"
                 error={errors.name}
             >
@@ -107,14 +112,14 @@ export function TariffForm({ tariff, units }: Props) {
                     id="name"
                     value={data.name}
                     onChange={(event) => setData('name', event.target.value)}
-                    placeholder="Contoh: Konsultasi Dokter Spesialis, USG Abdomen"
+                    placeholder={t('tariffs.form.namePlaceholder')}
                     required
                 />
             </FormField>
 
             <div className="grid gap-4 sm:grid-cols-2">
                 <FormField
-                    label="Nominal Tarif (Rp)"
+                    label={t('tariffs.form.priceLabel')}
                     htmlFor="price"
                     error={errors.price}
                 >
@@ -132,13 +137,13 @@ export function TariffForm({ tariff, units }: Props) {
                                     : Number(event.target.value),
                             )
                         }
-                        placeholder="Contoh: 50000"
+                        placeholder={t('tariffs.form.pricePlaceholder')}
                         required
                     />
                 </FormField>
 
                 <FormField
-                    label="Unit Terkait"
+                    label={t('tariffs.form.unitLabel')}
                     htmlFor="unit_id"
                     error={errors.unit_id}
                 >
@@ -152,11 +157,13 @@ export function TariffForm({ tariff, units }: Props) {
                         }
                     >
                         <SelectTrigger id="unit_id">
-                            <SelectValue placeholder="Semua Unit (Umum)" />
+                            <SelectValue
+                                placeholder={t('tariffs.form.unitPlaceholder')}
+                            />
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem value="none">
-                                Berlaku untuk Semua Unit
+                                {t('tariffs.form.allUnitsOption')}
                             </SelectItem>
                             {units.map((unit) => (
                                 <SelectItem
@@ -172,7 +179,7 @@ export function TariffForm({ tariff, units }: Props) {
             </div>
 
             <FormField
-                label="Keterangan"
+                label={t('tariffs.form.descriptionLabel')}
                 htmlFor="description"
                 error={errors.description}
             >
@@ -182,7 +189,7 @@ export function TariffForm({ tariff, units }: Props) {
                     onChange={(event) =>
                         setData('description', event.target.value)
                     }
-                    placeholder="Catatan tambahan mengenai tarif ini (opsional)"
+                    placeholder={t('tariffs.form.descriptionPlaceholder')}
                     rows={3}
                 />
             </FormField>
@@ -196,16 +203,20 @@ export function TariffForm({ tariff, units }: Props) {
                     }
                 />
                 <Label htmlFor="is_active" className="cursor-pointer">
-                    Tarif aktif (dapat ditagihkan dalam kasir dan billing)
+                    {t('tariffs.form.activeLabel')}
                 </Label>
             </div>
 
             <div className="flex items-center gap-3 pt-2">
                 <Button type="submit" disabled={processing}>
-                    {tariff ? 'Simpan Perubahan' : 'Tambah Tarif'}
+                    {tariff
+                        ? t('actions.saveChanges', { ns: 'common' })
+                        : t('tariffs.form.submitCreate')}
                 </Button>
                 <Button variant="outline" asChild>
-                    <Link href={route('master-data.tariffs.index')}>Batal</Link>
+                    <Link href={route('master-data.tariffs.index')}>
+                        {t('actions.cancel', { ns: 'common' })}
+                    </Link>
                 </Button>
             </div>
         </form>

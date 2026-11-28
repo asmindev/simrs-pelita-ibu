@@ -47,7 +47,7 @@ class MergePatientRequest extends FormRequest
             if ($sourcePatient instanceof Patient && $sourcePatient->merged_to_patient_id !== null) {
                 $validator->errors()->add(
                     'target_patient_id',
-                    'Berkas rekam medis sumber sudah pernah digabungkan ke berkas lain.'
+                    __('master_data.patients.validation.source_already_merged')
                 );
             }
         });
@@ -59,10 +59,10 @@ class MergePatientRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'target_patient_id.not_in' => 'Pasien tujuan tidak boleh sama dengan pasien sumber.',
-            'target_patient_id.exists' => 'Pasien tujuan tidak ditemukan, tidak aktif, atau sudah digabungkan.',
-            'reason.required' => 'Alasan penggabungan wajib diisi.',
-            'reason.max' => 'Alasan penggabungan maksimal 500 karakter.',
+            'target_patient_id.not_in' => __('master_data.patients.validation.target_same_as_source'),
+            'target_patient_id.exists' => __('master_data.patients.validation.target_invalid'),
+            'reason.required' => __('master_data.patients.validation.reason_required'),
+            'reason.max' => __('master_data.patients.validation.reason_max'),
         ];
     }
 
@@ -72,8 +72,8 @@ class MergePatientRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'target_patient_id' => 'pasien tujuan',
-            'reason' => 'alasan penggabungan',
+            'target_patient_id' => __('validation.attributes.target_patient_id'),
+            'reason' => __('validation.attributes.reason'),
         ];
     }
 }

@@ -1,6 +1,7 @@
 import { Link, useForm } from '@inertiajs/react';
 import { ExternalLink, Loader2, Pill, Send } from 'lucide-react';
 import type { FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import {
@@ -33,6 +34,7 @@ type Props = {
 };
 
 export function PrescriptionEditor({ encounter, drugs }: Props) {
+    const { t } = useTranslation(['medicalRecord', 'common']);
     const { data, setData, post, processing, errors, reset } = useForm<{
         encounter_id: number;
         notes: string;
@@ -65,7 +67,7 @@ export function PrescriptionEditor({ encounter, drugs }: Props) {
                         <CardHeader className="pb-3">
                             <CardTitle className="flex items-center gap-2 text-base font-semibold text-foreground">
                                 <Pill className="size-4 text-primary" />
-                                Buat E-Resep Baru
+                                {t('encounter.prescriptions.createTitle')}
                             </CardTitle>
                         </CardHeader>
                         <CardContent>
@@ -81,7 +83,9 @@ export function PrescriptionEditor({ encounter, drugs }: Props) {
 
                                 <div className="space-y-1.5">
                                     <Label htmlFor="emr-rx-notes">
-                                        Catatan Resep (Opsional)
+                                        {t(
+                                            'encounter.prescriptions.notesLabel',
+                                        )}
                                     </Label>
                                     <Textarea
                                         id="emr-rx-notes"
@@ -90,7 +94,9 @@ export function PrescriptionEditor({ encounter, drugs }: Props) {
                                         onChange={(e) =>
                                             setData('notes', e.target.value)
                                         }
-                                        placeholder="Catatan umum untuk apoteker (alergi, instruksi racikan, dll)..."
+                                        placeholder={t(
+                                            'encounter.prescriptions.notesPlaceholder',
+                                        )}
                                         className="bg-background text-xs"
                                     />
                                     {errors.notes && (
@@ -112,8 +118,12 @@ export function PrescriptionEditor({ encounter, drugs }: Props) {
                                             <Send className="size-4" />
                                         )}
                                         {processing
-                                            ? 'Mengirim Resep...'
-                                            : 'Kirim E-Resep ke Farmasi'}
+                                            ? t(
+                                                  'encounter.prescriptions.submitting',
+                                              )
+                                            : t(
+                                                  'encounter.prescriptions.submit',
+                                              )}
                                     </Button>
                                 </div>
                             </form>
@@ -121,8 +131,7 @@ export function PrescriptionEditor({ encounter, drugs }: Props) {
                     </Card>
                 ) : (
                     <div className="rounded-lg border border-border bg-muted/30 px-4 py-3 text-xs text-muted-foreground">
-                        Pembuatan e-resep baru hanya tersedia untuk kunjungan
-                        pasien yang sedang dilayani.
+                        {t('encounter.prescriptions.inactiveNotice')}
                     </div>
                 )}
             </Can>
@@ -130,13 +139,15 @@ export function PrescriptionEditor({ encounter, drugs }: Props) {
             <Card className="border-border bg-card">
                 <CardHeader className="pb-3">
                     <CardTitle className="text-base font-semibold text-foreground">
-                        Riwayat E-Resep Kunjungan Ini ({prescriptions.length})
+                        {t('encounter.prescriptions.historyTitle', {
+                            count: prescriptions.length,
+                        })}
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                     {prescriptions.length === 0 ? (
                         <div className="rounded-lg border border-dashed border-border py-8 text-center text-xs text-muted-foreground">
-                            Belum ada e-resep yang dikirim untuk kunjungan ini.
+                            {t('encounter.prescriptions.empty')}
                         </div>
                     ) : (
                         prescriptions.map((rx) => (
@@ -155,7 +166,7 @@ export function PrescriptionEditor({ encounter, drugs }: Props) {
                                         <span className="text-[11px] text-muted-foreground">
                                             {formatDateTime(rx.created_at)}
                                             {rx.doctor
-                                                ? ` · Dokter: ${rx.doctor.name}`
+                                                ? ` · ${t('encounter.prescriptions.doctorPrefix', { name: rx.doctor.name })}`
                                                 : ''}
                                         </span>
                                     </div>
@@ -173,7 +184,9 @@ export function PrescriptionEditor({ encounter, drugs }: Props) {
                                                     rx.id,
                                                 )}
                                             >
-                                                Buka di Farmasi
+                                                {t(
+                                                    'encounter.prescriptions.openInPharmacy',
+                                                )}
                                                 <ExternalLink className="size-3" />
                                             </Link>
                                         </Button>
@@ -187,7 +200,9 @@ export function PrescriptionEditor({ encounter, drugs }: Props) {
                                         {rx.notes && (
                                             <p>
                                                 <span className="font-medium text-foreground">
-                                                    Catatan Dokter:
+                                                    {t(
+                                                        'encounter.prescriptions.doctorNotesLabel',
+                                                    )}
                                                 </span>{' '}
                                                 {rx.notes}
                                             </p>
@@ -195,7 +210,9 @@ export function PrescriptionEditor({ encounter, drugs }: Props) {
                                         {rx.verification_notes && (
                                             <p>
                                                 <span className="font-medium text-foreground">
-                                                    Telaah Apoteker:
+                                                    {t(
+                                                        'encounter.prescriptions.pharmacistReviewLabel',
+                                                    )}
                                                 </span>{' '}
                                                 {rx.verification_notes}
                                             </p>
@@ -203,7 +220,9 @@ export function PrescriptionEditor({ encounter, drugs }: Props) {
                                         {rx.cancel_reason && (
                                             <p className="text-destructive">
                                                 <span className="font-medium">
-                                                    Alasan Dibatalkan:
+                                                    {t(
+                                                        'encounter.prescriptions.cancelledReasonLabel',
+                                                    )}
                                                 </span>{' '}
                                                 {rx.cancel_reason}
                                             </p>
@@ -215,16 +234,24 @@ export function PrescriptionEditor({ encounter, drugs }: Props) {
                                     <TableHeader>
                                         <TableRow>
                                             <TableHead className="text-xs">
-                                                Obat
+                                                {t(
+                                                    'encounter.prescriptions.tableDrug',
+                                                )}
                                             </TableHead>
                                             <TableHead className="text-xs">
-                                                Dosis & Signa
+                                                {t(
+                                                    'encounter.prescriptions.tableDosage',
+                                                )}
                                             </TableHead>
                                             <TableHead className="text-xs">
-                                                Rute / Durasi
+                                                {t(
+                                                    'encounter.prescriptions.tableRouteDuration',
+                                                )}
                                             </TableHead>
                                             <TableHead className="text-right text-xs">
-                                                Jumlah
+                                                {t(
+                                                    'encounter.prescriptions.tableQuantity',
+                                                )}
                                             </TableHead>
                                         </TableRow>
                                     </TableHeader>
@@ -234,7 +261,12 @@ export function PrescriptionEditor({ encounter, drugs }: Props) {
                                                 <TableCell className="text-xs font-medium">
                                                     <div>
                                                         {item.product?.name ??
-                                                            `Produk #${item.product_id}`}
+                                                            t(
+                                                                'encounter.prescriptions.fallbackProduct',
+                                                                {
+                                                                    id: item.product_id,
+                                                                },
+                                                            )}
                                                     </div>
                                                     {item.instructions && (
                                                         <div className="text-[11px] font-normal text-muted-foreground">
@@ -249,16 +281,33 @@ export function PrescriptionEditor({ encounter, drugs }: Props) {
                                                     · {item.frequency}
                                                 </TableCell>
                                                 <TableCell className="text-xs text-muted-foreground">
-                                                    {item.route ?? 'Oral'}
+                                                    {item.route
+                                                        ? t(
+                                                              `common:prescriptionEditor.routes.${item.route}`,
+                                                              {
+                                                                  defaultValue:
+                                                                      item.route,
+                                                              },
+                                                          )
+                                                        : t(
+                                                              'common:prescriptionEditor.routes.Oral',
+                                                          )}
                                                     {item.duration_days
-                                                        ? ` · ${item.duration_days} hari`
+                                                        ? ` · ${t(
+                                                              'encounter.prescriptions.durationDays',
+                                                              {
+                                                                  days: item.duration_days,
+                                                              },
+                                                          )}`
                                                         : ''}
                                                 </TableCell>
                                                 <TableCell className="text-right font-mono text-xs">
                                                     {item.quantity}{' '}
                                                     {item.product
                                                         ?.unit_of_measure ??
-                                                        'unit'}
+                                                        t(
+                                                            'encounter.prescriptions.defaultUnit',
+                                                        )}
                                                 </TableCell>
                                             </TableRow>
                                         ))}

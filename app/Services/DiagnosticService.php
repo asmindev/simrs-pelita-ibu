@@ -73,7 +73,7 @@ class DiagnosticService
         return DB::transaction(function () use ($order, $data, $attachment, $user) {
             if ($order->status === 'cancelled') {
                 throw ValidationException::withMessages([
-                    'order' => 'Order pemeriksaan yang dibatalkan tidak dapat diisi hasil.',
+                    'order' => __('diagnostics.orders.validation.cancelled_no_result'),
                 ]);
             }
 
@@ -116,7 +116,7 @@ class DiagnosticService
     {
         if ($order->status === 'cancelled') {
             throw ValidationException::withMessages([
-                'order' => 'Order telah dibatalkan.',
+                'order' => __('diagnostics.orders.validation.already_cancelled'),
             ]);
         }
 

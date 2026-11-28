@@ -1,6 +1,7 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { Plus } from 'lucide-react';
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import { DataTable } from '@/shared/components/data-table';
@@ -31,11 +32,12 @@ export default function ProductIndex({
     productTypes,
     filters,
 }: Props) {
-    const columns = useMemo(() => createProductColumns(), []);
+    const { t } = useTranslation(['masterData', 'common']);
+    const columns = useMemo(() => createProductColumns({ t }), [t]);
 
     return (
         <div className="space-y-4">
-            <Head title="Master Produk — SIMRS" />
+            <Head title={t('products.listHeadTitle')} />
 
             <DataTable
                 columns={columns}
@@ -44,7 +46,7 @@ export default function ProductIndex({
                 onRowClick={(product) =>
                     router.visit(route('master-data.products.show', product.id))
                 }
-                empty="Belum ada data produk yang sesuai."
+                empty={t('products.empty')}
                 toolbar={
                     <ProductFilters
                         filters={filters}
@@ -65,7 +67,7 @@ export default function ProductIndex({
                                         )}
                                     >
                                         <Plus className="size-3.5" />
-                                        Tambah Produk
+                                        {t('products.add')}
                                     </Link>
                                 </Button>
                             </Can>

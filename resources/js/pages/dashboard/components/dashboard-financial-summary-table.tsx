@@ -1,5 +1,6 @@
 import { Receipt, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
     DataTable,
@@ -17,6 +18,7 @@ interface Props {
 }
 
 export function DashboardFinancialSummaryTable({ items }: Props) {
+    const { t } = useTranslation('dashboard');
     const [search, setSearch] = useState('');
 
     const filteredItems = useMemo(() => {
@@ -31,7 +33,7 @@ export function DashboardFinancialSummaryTable({ items }: Props) {
         () => [
             {
                 key: 'guarantor',
-                header: 'Penjamin',
+                header: t('financial.columns.guarantor'),
                 className: 'font-medium',
                 render: (item) => (
                     <span className="font-semibold text-foreground">
@@ -41,25 +43,25 @@ export function DashboardFinancialSummaryTable({ items }: Props) {
             },
             {
                 key: 'count',
-                header: 'Invoice',
+                header: t('financial.columns.count'),
                 className: 'text-center font-mono text-muted-foreground',
                 render: (item) => item.invoice_count,
             },
             {
                 key: 'billed',
-                header: 'Total Tagihan',
+                header: t('financial.columns.billed'),
                 className: 'text-right font-mono text-foreground',
                 render: (item) => formatCurrency(item.total_billed),
             },
             {
                 key: 'paid',
-                header: 'Realisasi Terbayar',
+                header: t('financial.columns.paid'),
                 className: 'text-right font-mono font-semibold text-primary',
                 render: (item) => formatCurrency(item.total_paid),
             },
             {
                 key: 'status',
-                header: 'Status',
+                header: t('financial.columns.status'),
                 className: 'text-right',
                 render: (item) => (
                     <Badge
@@ -76,7 +78,7 @@ export function DashboardFinancialSummaryTable({ items }: Props) {
                 ),
             },
         ],
-        [],
+        [t],
     );
 
     return (
@@ -84,11 +86,11 @@ export function DashboardFinancialSummaryTable({ items }: Props) {
             columns={columns}
             rows={filteredItems}
             rowKey={(item) => item.guarantor_id ?? item.guarantor_name}
-            empty="Belum ada transaksi invoice kasir tercatat hari ini."
+            empty={t('financial.empty')}
             toolbar={
                 <TableToolbar
-                    title="Ringkasan Billing & Penjamin Hari Ini"
-                    description="Rekapitulasi tagihan pasien rawat jalan/inap berdasarkan penjamin."
+                    title={t('financial.title')}
+                    description={t('financial.description')}
                     icon={Receipt}
                     current={filteredItems.length}
                     total={items.length}
@@ -96,7 +98,7 @@ export function DashboardFinancialSummaryTable({ items }: Props) {
                     <div className="relative min-w-44 sm:w-60">
                         <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
                         <Input
-                            placeholder="Cari penjamin..."
+                            placeholder={t('financial.searchPlaceholder')}
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             className="h-8 bg-background pl-8 text-xs"

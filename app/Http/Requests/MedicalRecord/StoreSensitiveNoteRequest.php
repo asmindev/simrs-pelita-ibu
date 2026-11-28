@@ -35,8 +35,8 @@ class StoreSensitiveNoteRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'category.required' => 'Kategori catatan khusus wajib dipilih.',
-            'content.required' => 'Isi catatan khusus wajib diisi.',
+            'category.required' => __('medical_record.sensitive_notes.validation.category_required'),
+            'content.required' => __('medical_record.sensitive_notes.validation.content_required'),
         ];
     }
 }

@@ -80,7 +80,7 @@ class AdmissionController extends Controller
 
         return redirect()
             ->route('inpatient.admissions.show', $admission->id)
-            ->with('success', "Pasien berhasil di-admisi ke Bed {$bed->bed_number}.");
+            ->with('success', __('inpatient.admissions.created', ['bed' => $bed->bed_number]));
     }
 
     public function show(Admission $admission): Response
@@ -115,7 +115,10 @@ class AdmissionController extends Controller
         $targetBed = Bed::findOrFail($request->validated('target_bed_id'));
         $this->inpatientService->transferBed($admission, $targetBed, $request->validated('reason'), $request->user());
 
-        return back()->with('success', "Pasien berhasil dipindahkan ke Bed {$targetBed->bed_number} ({$targetBed->room_name}).");
+        return back()->with('success', __('inpatient.admissions.transferred', [
+            'bed' => $targetBed->bed_number,
+            'room' => $targetBed->room_name,
+        ]));
     }
 
     public function discharge(DischargePatientRequest $request, Admission $admission): RedirectResponse
@@ -124,7 +127,9 @@ class AdmissionController extends Controller
 
         $this->inpatientService->dischargePatient($admission, $request->validated(), $request->user());
 
-        return back()->with('success', "Pasien {$admission->patient->name} berhasil dipulangkan.");
+        return back()->with('success', __('inpatient.admissions.discharged', [
+            'name' => $admission->patient->name,
+        ]));
     }
 
     public function addDailyNote(StoreDailyNoteRequest $request, Admission $admission): RedirectResponse
@@ -133,6 +138,6 @@ class AdmissionController extends Controller
 
         $this->inpatientService->addDailyNote($admission, $request->validated(), $request->user());
 
-        return back()->with('success', 'Catatan harian perkembangan pasien berhasil ditambahkan.');
+        return back()->with('success', __('inpatient.admissions.daily_note_created'));
     }
 }

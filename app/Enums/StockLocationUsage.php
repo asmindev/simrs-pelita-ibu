@@ -12,10 +12,10 @@ enum StockLocationUsage: string
     public function label(): string
     {
         return match ($this) {
-            self::Internal => 'Lokasi Internal',
-            self::Supplier => 'Supplier / Vendor',
-            self::Customer => 'Pasien / Konsumen',
-            self::Inventory => 'Penyesuaian / Loss',
+            self::Internal => __('enums.stock_location_usage.internal'),
+            self::Supplier => __('enums.stock_location_usage.supplier'),
+            self::Customer => __('enums.stock_location_usage.customer'),
+            self::Inventory => __('enums.stock_location_usage.inventory'),
         };
     }
 }

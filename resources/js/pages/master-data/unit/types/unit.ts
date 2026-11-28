@@ -7,19 +7,15 @@ export type UnitType =
     | 'pharmacy'
     | 'other';
 
-export const unitTypeOptions: { value: UnitType; label: string }[] = [
-    { value: 'outpatient', label: 'Rawat Jalan' },
-    { value: 'inpatient', label: 'Rawat Inap' },
-    { value: 'emergency', label: 'Gawat Darurat' },
-    { value: 'laboratory', label: 'Laboratorium' },
-    { value: 'radiology', label: 'Radiologi' },
-    { value: 'pharmacy', label: 'Farmasi' },
-    { value: 'other', label: 'Lainnya' },
-];
-
-export const unitTypeLabels = Object.fromEntries(
-    unitTypeOptions.map((option) => [option.value, option.label]),
-) as Record<UnitType, string>;
+export const UNIT_TYPE_VALUES: readonly UnitType[] = [
+    'outpatient',
+    'inpatient',
+    'emergency',
+    'laboratory',
+    'radiology',
+    'pharmacy',
+    'other',
+] as const;
 
 export type Unit = {
     id: number;

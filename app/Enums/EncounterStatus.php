@@ -12,10 +12,10 @@ enum EncounterStatus: string
     public function label(): string
     {
         return match ($this) {
-            self::Arrived => 'Menunggu',
-            self::InConsultation => 'Sedang Dilayani',
-            self::Finished => 'Selesai',
-            self::Cancelled => 'Dibatalkan',
+            self::Arrived => __('enums.encounter_status.arrived'),
+            self::InConsultation => __('enums.encounter_status.in_consultation'),
+            self::Finished => __('enums.encounter_status.finished'),
+            self::Cancelled => __('enums.encounter_status.cancelled'),
         };
     }
 }

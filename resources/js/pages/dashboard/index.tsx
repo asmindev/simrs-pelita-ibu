@@ -1,4 +1,5 @@
 import { Head } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
 
 import { DashboardActionFeed } from './components/dashboard-action-feed';
 import { DashboardFacilitySnapshot } from './components/dashboard-facility-snapshot';
@@ -17,9 +18,11 @@ export default function Dashboard({
     unitQueueSummaries,
     financialSummaries,
 }: DashboardPageProps) {
+    const { t } = useTranslation('dashboard');
+
     return (
         <div className="space-y-3">
-            <Head title="Dashboard Operasional — SIMRS" />
+            <Head title={t('headTitle')} />
 
             <DashboardHeader
                 assignedRoles={assignedRoles}

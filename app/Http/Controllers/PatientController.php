@@ -55,7 +55,7 @@ class PatientController extends Controller
 
         return redirect()
             ->route('master-data.patients.index')
-            ->with('success', 'Pasien berhasil ditambahkan.');
+            ->with('success', __('master_data.patients.created'));
     }
 
     public function edit(Patient $patient): Response
@@ -128,7 +128,10 @@ class PatientController extends Controller
 
         return redirect()
             ->route('master-data.patients.edit', $targetPatient)
-            ->with('success', "Berkas rekam medis {$patient->medical_record_number} berhasil digabungkan ke {$targetPatient->medical_record_number}.");
+            ->with('success', __('master_data.patients.merged', [
+                'source' => $patient->medical_record_number,
+                'target' => $targetPatient->medical_record_number,
+            ]));
     }
 
     public function search(Request $request): JsonResponse
@@ -172,7 +175,7 @@ class PatientController extends Controller
 
         return redirect()
             ->route('master-data.patients.index')
-            ->with('success', 'Pasien berhasil diperbarui.');
+            ->with('success', __('master_data.patients.updated'));
     }
 
     public function destroy(Patient $patient): RedirectResponse
@@ -183,7 +186,7 @@ class PatientController extends Controller
 
         return redirect()
             ->route('master-data.patients.index')
-            ->with('success', 'Pasien dinonaktifkan.');
+            ->with('success', __('master_data.patients.deactivated'));
     }
 
     public function duplicates(Request $request): JsonResponse

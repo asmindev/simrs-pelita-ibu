@@ -1,11 +1,15 @@
+import { useTranslation } from 'react-i18next';
+
 import { ErrorPage } from '@/shared/components/error-page';
 
 export default function NotFound() {
+    const { t } = useTranslation('errors');
+
     return (
         <ErrorPage
             status={404}
-            title="Halaman tidak ditemukan"
-            description="Halaman yang Anda cari tidak tersedia."
+            title={t('notFound.title')}
+            description={t('notFound.description')}
         />
     );
 }

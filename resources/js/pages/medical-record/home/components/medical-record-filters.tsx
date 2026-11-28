@@ -2,6 +2,7 @@ import { router } from '@inertiajs/react';
 import { Activity, Search } from 'lucide-react';
 import type { FormEvent, ReactNode } from 'react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { FilterPopover } from '@/shared/components/filter-popover';
 import { TableToolbar } from '@/shared/components/table-toolbar';
@@ -37,6 +38,7 @@ export function MedicalRecordFilters({
     total,
     actions,
 }: Props) {
+    const { t } = useTranslation(['medicalRecord', 'common']);
     const [search, setSearch] = useState(filters.search || '');
     const [status, setStatus] = useState(filters.status || 'all');
     const [unitId, setUnitId] = useState(
@@ -104,8 +106,8 @@ export function MedicalRecordFilters({
 
     return (
         <TableToolbar
-            title="Pelayanan Rekam Medis"
-            description="Daftar kunjungan pasien untuk asesmen SOAP, diagnosa, dan tindakan medis."
+            title={t('home.toolbar.title')}
+            description={t('home.toolbar.description')}
             icon={Activity}
             current={current}
             total={total}
@@ -121,9 +123,9 @@ export function MedicalRecordFilters({
                         id="mr-search"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        placeholder="Nama, NIK, No. Rawat, No. RM..."
+                        placeholder={t('home.toolbar.searchPlaceholder')}
                         className="h-8 bg-background pl-8 text-xs"
-                        aria-label="Cari pasien"
+                        aria-label={t('home.toolbar.searchAria')}
                     />
                 </div>
 
@@ -132,11 +134,11 @@ export function MedicalRecordFilters({
                     size="sm"
                     className="h-8 shrink-0 text-xs"
                 >
-                    Cari
+                    {t('common:actions.search')}
                 </Button>
 
                 <FilterPopover
-                    title="Filter Kunjungan Medis"
+                    title={t('home.toolbar.filterTitle')}
                     activeCount={activeFilterCount}
                     onApply={applyPopoverFilter}
                     onReset={resetPopoverFilters}
@@ -146,7 +148,7 @@ export function MedicalRecordFilters({
                             htmlFor="filter-date"
                             className="text-xs font-medium"
                         >
-                            Tanggal Kunjungan
+                            {t('home.toolbar.visitDate')}
                         </Label>
                         <Input
                             id="filter-date"
@@ -154,7 +156,7 @@ export function MedicalRecordFilters({
                             value={date}
                             onChange={(e) => setDate(e.target.value)}
                             className="h-8 bg-background text-xs"
-                            aria-label="Filter tanggal"
+                            aria-label={t('home.toolbar.visitDateAria')}
                         />
                     </div>
 
@@ -163,19 +165,21 @@ export function MedicalRecordFilters({
                             htmlFor="filter-unit"
                             className="text-xs font-medium"
                         >
-                            Unit / Poliklinik
+                            {t('home.toolbar.unitLabel')}
                         </Label>
                         <Select value={unitId} onValueChange={setUnitId}>
                             <SelectTrigger
                                 id="filter-unit"
                                 className="h-8 bg-background text-xs"
-                                aria-label="Filter unit"
+                                aria-label={t('home.toolbar.unitAria')}
                             >
-                                <SelectValue placeholder="Semua Unit / Poli" />
+                                <SelectValue
+                                    placeholder={t('home.toolbar.allUnits')}
+                                />
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem value="all">
-                                    Semua Unit / Poli
+                                    {t('home.toolbar.allUnits')}
                                 </SelectItem>
                                 {units.map((u) => (
                                     <SelectItem key={u.id} value={String(u.id)}>
@@ -191,28 +195,30 @@ export function MedicalRecordFilters({
                             htmlFor="filter-status"
                             className="text-xs font-medium"
                         >
-                            Status Pelayanan
+                            {t('home.toolbar.recordStatusLabel')}
                         </Label>
                         <Select value={status} onValueChange={setStatus}>
                             <SelectTrigger
                                 id="filter-status"
                                 className="h-8 bg-background text-xs"
-                                aria-label="Filter status"
+                                aria-label={t('home.toolbar.statusAria')}
                             >
-                                <SelectValue placeholder="Semua Status" />
+                                <SelectValue
+                                    placeholder={t('home.toolbar.allStatuses')}
+                                />
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem value="all">
-                                    Semua Status
+                                    {t('home.toolbar.allStatuses')}
                                 </SelectItem>
                                 <SelectItem value="arrived">
-                                    Menunggu
+                                    {t('home.toolbar.waitingStatus')}
                                 </SelectItem>
                                 <SelectItem value="in_consultation">
-                                    Konsultasi
+                                    {t('home.toolbar.inConsultationStatus')}
                                 </SelectItem>
                                 <SelectItem value="finished">
-                                    Selesai
+                                    {t('home.toolbar.completedStatus')}
                                 </SelectItem>
                             </SelectContent>
                         </Select>
@@ -227,7 +233,7 @@ export function MedicalRecordFilters({
                         className="h-8 shrink-0 text-xs text-muted-foreground hover:text-foreground"
                         onClick={resetAll}
                     >
-                        Reset
+                        {t('common:actions.reset')}
                     </Button>
                 )}
             </form>

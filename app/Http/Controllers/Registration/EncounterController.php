@@ -133,7 +133,9 @@ class EncounterController extends Controller
 
         return redirect()
             ->route('registration.visits.show', $encounter)
-            ->with('success', "Pendaftaran berhasil. Nomor Antrean: {$encounter->queue?->queue_code}.");
+            ->with('success', __('registration.encounters.created', [
+                'queue' => $encounter->queue?->queue_code,
+            ]));
     }
 
     public function show(Request $request, Encounter $encounter): Response
@@ -175,6 +177,6 @@ class EncounterController extends Controller
 
         return redirect()
             ->back()
-            ->with('success', 'Kunjungan berhasil dibatalkan.');
+            ->with('success', __('registration.encounters.cancelled'));
     }
 }

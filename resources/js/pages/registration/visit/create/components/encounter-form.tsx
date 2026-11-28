@@ -10,6 +10,7 @@ import {
     UserCheck,
 } from 'lucide-react';
 import { type FormEvent, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Combobox, type ComboboxOption } from '@/shared/components/combobox';
 import { FormField } from '@/shared/components/form-field';
@@ -74,6 +75,7 @@ export function EncounterForm({
     types: _types,
     preselectedPatient = null,
 }: Props) {
+    const { t } = useTranslation(['registration', 'common']);
     const [selectedPatient, setSelectedPatient] =
         useState<PatientSearchResult | null>(preselectedPatient);
 
@@ -120,9 +122,16 @@ export function EncounterForm({
                 value: String(u.id),
                 label: u.name,
                 badge: u.code,
-                description: u.type ? `Jenis: ${u.type}` : undefined,
+                description: u.type
+                    ? t('create.unitTypePrefix', {
+                          type: t(`enums.unitType.${u.type}`, {
+                              ns: 'common',
+                              defaultValue: u.type,
+                          }),
+                      })
+                    : undefined,
             })),
-        [filteredUnits],
+        [filteredUnits, t],
     );
 
     const doctorOptions: ComboboxOption[] = useMemo(
@@ -131,9 +140,9 @@ export function EncounterForm({
                 value: String(d.id),
                 label: d.name,
                 badge: d.code,
-                description: d.specialization || 'Dokter Spesialis / Umum',
+                description: d.specialization || t('create.doctorSpecFallback'),
             })),
-        [doctors],
+        [doctors, t],
     );
 
     const guarantorOptions: ComboboxOption[] = useMemo(
@@ -142,9 +151,14 @@ export function EncounterForm({
                 value: String(g.id),
                 label: g.name,
                 badge: g.code,
-                description: `Kategori: ${g.type.toUpperCase()}`,
+                description: t('create.guarantorCategoryPrefix', {
+                    type: t(`enums.guarantorType.${g.type}`, {
+                        ns: 'common',
+                        defaultValue: g.type.toUpperCase(),
+                    }),
+                }),
             })),
-        [guarantors],
+        [guarantors, t],
     );
 
     function handlePatientChange(patient: PatientSearchResult | null) {
@@ -182,7 +196,7 @@ export function EncounterForm({
                         <CardHeader className="border-b border-border pb-3">
                             <CardTitle className="flex items-center gap-2 text-sm font-semibold">
                                 <UserCheck className="size-4 text-primary" />
-                                1. Identitas & Berkas Pasien
+                                {t('create.sectionPatient')}
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-3 pt-4">
@@ -196,7 +210,9 @@ export function EncounterForm({
                                     value={selectedPatient}
                                     onChange={handlePatientChange}
                                     error={errors.patient_id}
-                                    placeholder="Ketik nama pasien, NIK, atau nomor rekam medis..."
+                                    placeholder={t(
+                                        'create.patientPickerPlaceholder',
+                                    )}
                                 />
                             )}
 
@@ -222,8 +238,7 @@ export function EncounterForm({
                                             htmlFor="override_duplicate"
                                             className="cursor-pointer text-xs font-semibold text-foreground"
                                         >
-                                            Konfirmasi tetap buat kunjungan
-                                            ganda hari ini
+                                            {t('create.overrideDuplicate')}
                                         </Label>
                                     </div>
                                 </div>
@@ -237,7 +252,7 @@ export function EncounterForm({
                             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                                 <CardTitle className="flex items-center gap-2 text-sm font-semibold">
                                     <Building2 className="size-4 text-primary" />
-                                    2. Unit Tujuan & Penjamin Pelayanan
+                                    {t('create.sectionService')}
                                 </CardTitle>
 
                                 {/* Tabs Jenis Pelayanan */}
@@ -252,14 +267,20 @@ export function EncounterForm({
                                             className="gap-1.5 text-xs font-medium"
                                         >
                                             <Stethoscope className="size-3.5" />
-                                            Rawat Jalan
+                                            {t(
+                                                'enums.encounterType.outpatient',
+                                                { ns: 'common' },
+                                            )}
                                         </TabsTrigger>
                                         <TabsTrigger
                                             value="emergency"
                                             className="gap-1.5 text-xs font-medium"
                                         >
                                             <Activity className="size-3.5" />
-                                            Gawat Darurat (IGD)
+                                            {t(
+                                                'enums.encounterType.emergency',
+                                                { ns: 'common' },
+                                            )}
                                         </TabsTrigger>
                                     </TabsList>
                                 </Tabs>
@@ -271,8 +292,8 @@ export function EncounterForm({
                                 <FormField
                                     label={
                                         data.type === 'emergency'
-                                            ? 'Unit Gawat Darurat'
-                                            : 'Poliklinik Tujuan'
+                                            ? t('create.unitEmergencyLabel')
+                                            : t('create.unitOutpatientLabel')
                                     }
                                     htmlFor="unit_id"
                                     error={errors.unit_id}
@@ -283,17 +304,21 @@ export function EncounterForm({
                                         onValueChange={(val) =>
                                             setData('unit_id', val)
                                         }
-                                        placeholder="Pilih unit atau poliklinik..."
-                                        searchPlaceholder="Cari nama atau kode unit..."
+                                        placeholder={t(
+                                            'create.unitPlaceholder',
+                                        )}
+                                        searchPlaceholder={t(
+                                            'create.unitSearchPlaceholder',
+                                        )}
                                     />
                                 </FormField>
 
                                 {/* Dokter Pemeriksa */}
                                 <FormField
-                                    label="Dokter Pemeriksa (Opsional)"
+                                    label={t('create.doctorLabel')}
                                     htmlFor="doctor_id"
                                     error={errors.doctor_id}
-                                    hint="Bisa dikosongkan untuk dokter jaga"
+                                    hint={t('create.doctorHint')}
                                 >
                                     <Combobox
                                         options={doctorOptions}
@@ -301,8 +326,12 @@ export function EncounterForm({
                                         onValueChange={(val) =>
                                             setData('doctor_id', val)
                                         }
-                                        placeholder="Pilih dokter pemeriksa..."
-                                        searchPlaceholder="Cari nama atau spesialis dokter..."
+                                        placeholder={t(
+                                            'create.doctorPlaceholder',
+                                        )}
+                                        searchPlaceholder={t(
+                                            'create.doctorSearchPlaceholder',
+                                        )}
                                         clearable
                                     />
                                 </FormField>
@@ -310,7 +339,7 @@ export function EncounterForm({
 
                             {/* Penjamin Pembayaran */}
                             <FormField
-                                label="Penjamin Pembayaran Pasien"
+                                label={t('create.guarantorLabel')}
                                 htmlFor="guarantor_id"
                                 error={errors.guarantor_id}
                             >
@@ -320,8 +349,12 @@ export function EncounterForm({
                                     onValueChange={(val) =>
                                         setData('guarantor_id', val)
                                     }
-                                    placeholder="Pilih penjamin pembayaran..."
-                                    searchPlaceholder="Cari penjamin (BPJS, Umum, dll)..."
+                                    placeholder={t(
+                                        'create.guarantorPlaceholder',
+                                    )}
+                                    searchPlaceholder={t(
+                                        'create.guarantorSearchPlaceholder',
+                                    )}
                                 />
                             </FormField>
 
@@ -330,12 +363,13 @@ export function EncounterForm({
                                 <div className="space-y-3 rounded-lg border border-border bg-muted/30 p-3.5">
                                     <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
                                         <CreditCard className="size-4 text-primary" />
-                                        Informasi Kepesertaan{' '}
-                                        {selectedGuarantor?.name}
+                                        {t('create.membershipHeading', {
+                                            name: selectedGuarantor?.name ?? '',
+                                        })}
                                     </div>
                                     <div className="grid gap-3 sm:grid-cols-2">
                                         <FormField
-                                            label="Nomor Kartu Peserta"
+                                            label={t('create.cardNumberLabel')}
                                             htmlFor="card_number"
                                             error={errors.card_number}
                                         >
@@ -348,13 +382,15 @@ export function EncounterForm({
                                                         e.target.value,
                                                     )
                                                 }
-                                                placeholder="Contoh: 0001234567890"
+                                                placeholder={t(
+                                                    'create.cardNumberPlaceholder',
+                                                )}
                                                 className="h-8 bg-background text-xs"
                                             />
                                         </FormField>
 
                                         <FormField
-                                            label="Nomor Rujukan / SEP (Opsional)"
+                                            label={t('create.claimNumberLabel')}
                                             htmlFor="claim_number"
                                             error={errors.claim_number}
                                         >
@@ -367,7 +403,9 @@ export function EncounterForm({
                                                         e.target.value,
                                                     )
                                                 }
-                                                placeholder="Contoh: 0301R001..."
+                                                placeholder={t(
+                                                    'create.claimNumberPlaceholder',
+                                                )}
                                                 className="h-8 bg-background text-xs"
                                             />
                                         </FormField>
@@ -377,7 +415,7 @@ export function EncounterForm({
 
                             {/* Catatan Pendaftaran */}
                             <FormField
-                                label="Catatan Pendaftaran / Keluhan Awal"
+                                label={t('create.notesLabel')}
                                 htmlFor="notes"
                                 error={errors.notes}
                             >
@@ -388,7 +426,7 @@ export function EncounterForm({
                                     onChange={(e) =>
                                         setData('notes', e.target.value)
                                     }
-                                    placeholder="Keterangan keluhan awal atau catatan loket..."
+                                    placeholder={t('create.notesPlaceholder')}
                                     className="bg-background text-xs"
                                 />
                             </FormField>
@@ -406,12 +444,12 @@ export function EncounterForm({
                         >
                             <Calendar className="size-4" />
                             {processing
-                                ? 'Mendaftarkan...'
-                                : 'Terbitkan Antrean Kunjungan'}
+                                ? t('create.submitting')
+                                : t('create.submit')}
                         </Button>
                         <Button asChild variant="outline">
                             <Link href={route('registration.visits.index')}>
-                                Batal
+                                {t('actions.cancel', { ns: 'common' })}
                             </Link>
                         </Button>
                     </div>
@@ -423,13 +461,13 @@ export function EncounterForm({
                         <CardHeader className="border-b border-border pb-3">
                             <CardTitle className="flex items-center gap-2 text-sm font-semibold">
                                 <FileText className="size-4 text-primary" />
-                                Ringkasan Tiket Pendaftaran
+                                {t('create.summary.title')}
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4 pt-4 text-xs">
                             <div className="space-y-1">
                                 <span className="text-[11px] text-muted-foreground uppercase">
-                                    Jenis Pelayanan
+                                    {t('create.summary.serviceType')}
                                 </span>
                                 <div>
                                     <Badge
@@ -441,32 +479,39 @@ export function EncounterForm({
                                         className="text-xs font-semibold uppercase"
                                     >
                                         {data.type === 'emergency'
-                                            ? 'Gawat Darurat (IGD)'
-                                            : 'Rawat Jalan'}
+                                            ? t(
+                                                  'enums.encounterType.emergency',
+                                                  { ns: 'common' },
+                                              )
+                                            : t(
+                                                  'enums.encounterType.outpatient',
+                                                  { ns: 'common' },
+                                              )}
                                     </Badge>
                                 </div>
                             </div>
 
                             <div className="space-y-1 border-t border-border pt-3">
                                 <span className="text-[11px] text-muted-foreground uppercase">
-                                    Pasien Terpilih
+                                    {t('create.summary.selectedPatient')}
                                 </span>
                                 <div className="font-semibold text-foreground">
                                     {selectedPatient
                                         ? selectedPatient.name
-                                        : '(Belum dipilih)'}
+                                        : t('create.summary.notSelected')}
                                 </div>
                                 {selectedPatient && (
                                     <p className="font-mono text-[11px] text-muted-foreground">
-                                        No. RM:{' '}
-                                        {selectedPatient.medical_record_number}
+                                        {t('create.summary.mrnPrefix', {
+                                            mrn: selectedPatient.medical_record_number,
+                                        })}
                                     </p>
                                 )}
                             </div>
 
                             <div className="space-y-1 border-t border-border pt-3">
                                 <span className="text-[11px] text-muted-foreground uppercase">
-                                    Unit Tujuan
+                                    {t('create.summary.targetUnit')}
                                 </span>
                                 <div className="font-semibold text-foreground">
                                     {unitOptions.find(
@@ -477,18 +522,19 @@ export function EncounterForm({
 
                             <div className="space-y-1 border-t border-border pt-3">
                                 <span className="text-[11px] text-muted-foreground uppercase">
-                                    Dokter Pemeriksa
+                                    {t('create.summary.doctor')}
                                 </span>
                                 <div className="font-medium text-foreground">
                                     {doctorOptions.find(
                                         (d) => d.value === data.doctor_id,
-                                    )?.label || 'Dokter Jaga / Umum'}
+                                    )?.label ||
+                                        t('create.summary.doctorFallback')}
                                 </div>
                             </div>
 
                             <div className="space-y-1 border-t border-border pt-3">
                                 <span className="text-[11px] text-muted-foreground uppercase">
-                                    Penjamin Pembayaran
+                                    {t('create.summary.guarantor')}
                                 </span>
                                 <div className="flex items-center gap-1.5">
                                     <Badge
@@ -496,15 +542,15 @@ export function EncounterForm({
                                         className="text-[11px]"
                                     >
                                         {selectedGuarantor?.name ||
-                                            'Umum / Pribadi'}
+                                            t(
+                                                'create.summary.guarantorFallback',
+                                            )}
                                     </Badge>
                                 </div>
                             </div>
 
                             <div className="rounded-lg border border-border bg-muted/40 p-3 text-[11px] text-muted-foreground">
-                                💡 Setelah pendaftaran berhasil disimpan, nomor
-                                antrean otomatis diterbitkan dan langsung siap
-                                diproses di unit pelayanan.
+                                {t('create.summary.tip')}
                             </div>
                         </CardContent>
                     </Card>

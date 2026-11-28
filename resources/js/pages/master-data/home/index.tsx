@@ -1,12 +1,15 @@
 import { Head, Link } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import { route } from '@/shared/lib/route';
 
 export default function MasterDataIndex() {
+    const { t } = useTranslation('masterData');
+
     return (
         <div className="space-y-4">
-            <Head title="Master Data — SIMRS" />
+            <Head title={t('home.headTitle')} />
 
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 <Can permission="master-data.unit.view">
@@ -14,10 +17,9 @@ export default function MasterDataIndex() {
                         href={route('master-data.units.index')}
                         className="rounded-lg border p-4 hover:bg-muted/50"
                     >
-                        <p className="font-medium">Unit</p>
+                        <p className="font-medium">{t('home.unitsTitle')}</p>
                         <p className="text-sm text-muted-foreground">
-                            Poli, ruang rawat, laboratorium, radiologi, dan
-                            farmasi.
+                            {t('home.unitsDescription')}
                         </p>
                     </Link>
                 </Can>
@@ -27,9 +29,9 @@ export default function MasterDataIndex() {
                         href={route('master-data.doctors.index')}
                         className="rounded-lg border p-4 hover:bg-muted/50"
                     >
-                        <p className="font-medium">Dokter</p>
+                        <p className="font-medium">{t('home.doctorsTitle')}</p>
                         <p className="text-sm text-muted-foreground">
-                            Profil dokter dan nomor izin praktik.
+                            {t('home.doctorsDescription')}
                         </p>
                     </Link>
                 </Can>
@@ -38,9 +40,9 @@ export default function MasterDataIndex() {
                     href={route('master-data.patients.index')}
                     className="rounded-lg border p-4 hover:bg-muted/50"
                 >
-                    <p className="font-medium">Pasien</p>
+                    <p className="font-medium">{t('home.patientsTitle')}</p>
                     <p className="text-sm text-muted-foreground">
-                        Data identitas dan nomor rekam medis.
+                        {t('home.patientsDescription')}
                     </p>
                 </Link>
 
@@ -49,10 +51,11 @@ export default function MasterDataIndex() {
                         href={route('master-data.guarantors.index')}
                         className="rounded-lg border p-4 hover:bg-muted/50"
                     >
-                        <p className="font-medium">Penjamin</p>
+                        <p className="font-medium">
+                            {t('home.guarantorsTitle')}
+                        </p>
                         <p className="text-sm text-muted-foreground">
-                            BPJS Kesehatan, asuransi swasta, dan perusahaan
-                            penjamin.
+                            {t('home.guarantorsDescription')}
                         </p>
                     </Link>
                 </Can>
@@ -62,10 +65,9 @@ export default function MasterDataIndex() {
                         href={route('master-data.tariffs.index')}
                         className="rounded-lg border p-4 hover:bg-muted/50"
                     >
-                        <p className="font-medium">Tarif & Layanan</p>
+                        <p className="font-medium">{t('home.tariffsTitle')}</p>
                         <p className="text-sm text-muted-foreground">
-                            Tarif konsultasi, tindakan, laboratorium, dan
-                            penunjang.
+                            {t('home.tariffsDescription')}
                         </p>
                     </Link>
                 </Can>

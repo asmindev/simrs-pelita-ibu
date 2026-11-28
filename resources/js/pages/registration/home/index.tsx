@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { Activity, CheckCircle2, Clock, Plus, Users } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { route } from '@/shared/lib/route';
 import { Badge } from '@/shared/ui/badge';
@@ -14,16 +15,18 @@ type Props = {
 };
 
 export default function RegistrationIndex({ metrics, units }: Props) {
+    const { t } = useTranslation(['registration', 'common']);
+
     return (
         <div className="space-y-4">
-            <Head title="Pendaftaran Pasien & Antrean — SIMRS" />
+            <Head title={t('home.headTitle')} />
 
             {/* Metric Cards */}
             <div className="grid gap-4 sm:grid-cols-3">
                 <Card className="border-border bg-card">
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
                         <CardTitle className="text-sm font-medium text-muted-foreground">
-                            Total Kunjungan Hari Ini
+                            {t('home.totalTodayTitle')}
                         </CardTitle>
                         <Users className="size-4 text-primary" />
                     </CardHeader>
@@ -32,7 +35,7 @@ export default function RegistrationIndex({ metrics, units }: Props) {
                             {metrics.total_encounters_today}
                         </div>
                         <p className="text-xs text-muted-foreground">
-                            Kunjungan terdaftar hari ini
+                            {t('home.totalTodaySub')}
                         </p>
                     </CardContent>
                 </Card>
@@ -40,7 +43,7 @@ export default function RegistrationIndex({ metrics, units }: Props) {
                 <Card className="border-border bg-card">
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
                         <CardTitle className="text-sm font-medium text-muted-foreground">
-                            Kunjungan Aktif
+                            {t('home.activeTodayTitle')}
                         </CardTitle>
                         <Activity className="size-4 text-primary" />
                     </CardHeader>
@@ -49,7 +52,7 @@ export default function RegistrationIndex({ metrics, units }: Props) {
                             {metrics.active_encounters_today}
                         </div>
                         <p className="text-xs text-muted-foreground">
-                            Sedang menunggu atau dalam pelayanan
+                            {t('home.activeTodaySub')}
                         </p>
                     </CardContent>
                 </Card>
@@ -57,7 +60,7 @@ export default function RegistrationIndex({ metrics, units }: Props) {
                 <Card className="border-border bg-card">
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
                         <CardTitle className="text-sm font-medium text-muted-foreground">
-                            Kunjungan Selesai
+                            {t('home.completedTodayTitle')}
                         </CardTitle>
                         <CheckCircle2 className="size-4 text-primary" />
                     </CardHeader>
@@ -66,7 +69,7 @@ export default function RegistrationIndex({ metrics, units }: Props) {
                             {metrics.completed_today}
                         </div>
                         <p className="text-xs text-muted-foreground">
-                            Pelayanan telah selesai hari ini
+                            {t('home.completedTodaySub')}
                         </p>
                     </CardContent>
                 </Card>
@@ -76,11 +79,11 @@ export default function RegistrationIndex({ metrics, units }: Props) {
             <div className="space-y-3">
                 <div className="flex items-center justify-between">
                     <h2 className="text-lg font-semibold tracking-tight text-foreground">
-                        Status Antrean Unit Pelayanan
+                        {t('home.unitQueuesHeading')}
                     </h2>
                     <Button asChild variant="link" className="text-xs">
                         <Link href={route('registration.visits.index')}>
-                            Lihat Semua Riwayat Kunjungan →
+                            {t('home.viewAllVisits')}
                         </Link>
                     </Button>
                 </div>
@@ -102,7 +105,10 @@ export default function RegistrationIndex({ metrics, units }: Props) {
                                         variant="outline"
                                         className="text-xs uppercase"
                                     >
-                                        {unit.type}
+                                        {t(`enums.unitType.${unit.type}`, {
+                                            ns: 'common',
+                                            defaultValue: unit.type,
+                                        })}
                                     </Badge>
                                 </div>
                             </CardHeader>
@@ -113,7 +119,9 @@ export default function RegistrationIndex({ metrics, units }: Props) {
                                             {unit.waiting_count}
                                         </div>
                                         <div className="text-[10px] text-muted-foreground">
-                                            Menunggu
+                                            {t('enums.queueStatus.waiting', {
+                                                ns: 'common',
+                                            })}
                                         </div>
                                     </div>
                                     <div className="rounded border border-primary/20 bg-primary/10 p-2">
@@ -121,7 +129,9 @@ export default function RegistrationIndex({ metrics, units }: Props) {
                                             {unit.calling_count}
                                         </div>
                                         <div className="text-[10px] text-primary">
-                                            Dipanggil
+                                            {t('enums.queueStatus.calling', {
+                                                ns: 'common',
+                                            })}
                                         </div>
                                     </div>
                                     <div className="rounded border border-border bg-muted/60 p-2">
@@ -129,7 +139,9 @@ export default function RegistrationIndex({ metrics, units }: Props) {
                                             {unit.serving_count}
                                         </div>
                                         <div className="text-[10px] text-muted-foreground">
-                                            Dilayani
+                                            {t('enums.queueStatus.serving', {
+                                                ns: 'common',
+                                            })}
                                         </div>
                                     </div>
                                     <div className="rounded border border-border bg-muted/30 p-2">
@@ -137,7 +149,9 @@ export default function RegistrationIndex({ metrics, units }: Props) {
                                             {unit.completed_count}
                                         </div>
                                         <div className="text-[10px] text-muted-foreground">
-                                            Selesai
+                                            {t('enums.queueStatus.completed', {
+                                                ns: 'common',
+                                            })}
                                         </div>
                                     </div>
                                 </div>
@@ -158,7 +172,7 @@ export default function RegistrationIndex({ metrics, units }: Props) {
                                             )}
                                         >
                                             <Clock className="mr-1 size-3.5" />
-                                            Kunjungan
+                                            {t('home.visitsButton')}
                                         </Link>
                                     </Button>
                                     <Button
@@ -175,7 +189,7 @@ export default function RegistrationIndex({ metrics, units }: Props) {
                                             )}
                                         >
                                             <Plus className="mr-1 size-3.5" />
-                                            Daftar
+                                            {t('home.registerButton')}
                                         </Link>
                                     </Button>
                                 </div>

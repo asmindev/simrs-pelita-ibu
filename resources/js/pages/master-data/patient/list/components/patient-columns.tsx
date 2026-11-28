@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Edit2, MoreHorizontal, UserX } from 'lucide-react';
 
 import type { DataTableColumn } from '@/shared/components/data-table';
@@ -18,6 +19,7 @@ type CreatePatientColumnsOptions = {
     canDelete: boolean;
     onEdit: (patient: Patient) => void;
     onDeactivate: (patient: Patient) => void;
+    t: TFunction<['masterData', 'common']>;
 };
 
 export function createPatientColumns({
@@ -25,11 +27,12 @@ export function createPatientColumns({
     canDelete,
     onEdit,
     onDeactivate,
+    t,
 }: CreatePatientColumnsOptions): DataTableColumn<Patient>[] {
     return [
         {
             key: 'medical_record_number',
-            header: 'No. RM',
+            header: t('patients.columns.mrn'),
             className: 'py-1',
             render: (patient) => (
                 <span className="font-mono text-xs font-bold text-primary tabular-nums">
@@ -39,7 +42,7 @@ export function createPatientColumns({
         },
         {
             key: 'nik',
-            header: 'NIK',
+            header: t('patients.columns.nik'),
             className: 'py-1',
             render: (patient) => (
                 <span className="font-mono text-xs text-muted-foreground">
@@ -49,7 +52,7 @@ export function createPatientColumns({
         },
         {
             key: 'name',
-            header: 'Nama Pasien',
+            header: t('patients.columns.name'),
             className: 'py-1',
             render: (patient) => (
                 <button
@@ -63,27 +66,32 @@ export function createPatientColumns({
         },
         {
             key: 'gender',
-            header: 'Jenis Kelamin',
+            header: t('patients.columns.gender'),
             className: 'py-1 text-xs',
             render: (patient) =>
-                patient.gender === 'male' ? 'Laki-laki' : 'Perempuan',
+                t(`enums.gender.${patient.gender}`, {
+                    ns: 'common',
+                    defaultValue: patient.gender,
+                }),
         },
         {
             key: 'birth_date',
-            header: 'Tanggal Lahir',
+            header: t('patients.columns.birthDate'),
             className: 'py-1 text-xs',
             render: (patient) => formatDate(patient.birth_date),
         },
         {
             key: 'is_active',
-            header: 'Status',
+            header: t('patients.columns.status'),
             className: 'py-1',
             render: (patient) => (
                 <Badge
                     variant={patient.is_active ? 'default' : 'outline'}
                     className="text-[10px]"
                 >
-                    {patient.is_active ? 'Aktif' : 'Nonaktif'}
+                    {patient.is_active
+                        ? t('status.active', { ns: 'common' })
+                        : t('status.inactive', { ns: 'common' })}
                 </Badge>
             ),
         },
@@ -107,7 +115,9 @@ export function createPatientColumns({
                                 >
                                     <MoreHorizontal className="size-3.5" />
                                     <span className="sr-only">
-                                        Buka menu aksi
+                                        {t('actions.openMenu', {
+                                            ns: 'common',
+                                        })}
                                     </span>
                                 </Button>
                             </DropdownMenuTrigger>
@@ -117,7 +127,7 @@ export function createPatientColumns({
                                         onClick={() => onEdit(patient)}
                                     >
                                         <Edit2 className="mr-2 size-3.5" />
-                                        Ubah Data
+                                        {t('patients.editData')}
                                     </DropdownMenuItem>
                                 )}
                                 {canDelete && patient.is_active && (
@@ -126,7 +136,9 @@ export function createPatientColumns({
                                         onClick={() => onDeactivate(patient)}
                                     >
                                         <UserX className="mr-2 size-3.5" />
-                                        Nonaktifkan
+                                        {t('actions.deactivate', {
+                                            ns: 'common',
+                                        })}
                                     </DropdownMenuItem>
                                 )}
                             </DropdownMenuContent>

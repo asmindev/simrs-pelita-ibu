@@ -1,6 +1,7 @@
 import { useForm } from '@inertiajs/react';
 import { Hospital, Loader2 } from 'lucide-react';
 import type { FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { route } from '@/shared/lib/route';
 import { Button } from '@/shared/ui/button';
@@ -37,6 +38,7 @@ export function NewAdmissionDialog({
     availableBeds,
     activeEncounters,
 }: Props) {
+    const { t } = useTranslation('inpatient');
     const { data, setData, post, processing, errors, reset } = useForm({
         encounter_id: '',
         bed_id: '',
@@ -59,11 +61,10 @@ export function NewAdmissionDialog({
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2">
                         <Hospital className="size-5 text-primary" />
-                        Admisi Pasien ke Rawat Inap
+                        {t('admissions.list.newDialog.title')}
                     </DialogTitle>
                     <DialogDescription>
-                        Pilih kunjungan aktif pasien dan tentukan tempat tidur
-                        (bed) yang tersedia.
+                        {t('admissions.list.newDialog.description')}
                     </DialogDescription>
                 </DialogHeader>
 
@@ -73,7 +74,7 @@ export function NewAdmissionDialog({
                             htmlFor="encounter_id"
                             className="text-xs font-medium"
                         >
-                            Pilih Kunjungan / Pasien{' '}
+                            {t('admissions.list.newDialog.encounterLabel')}{' '}
                             <span className="text-destructive">*</span>
                         </Label>
                         <Select
@@ -86,12 +87,18 @@ export function NewAdmissionDialog({
                                 id="encounter_id"
                                 className="h-8 text-xs"
                             >
-                                <SelectValue placeholder="Pilih pasien yang akan dirawat inap..." />
+                                <SelectValue
+                                    placeholder={t(
+                                        'admissions.list.newDialog.encounterPlaceholder',
+                                    )}
+                                />
                             </SelectTrigger>
                             <SelectContent className="max-h-60">
                                 {activeEncounters.length === 0 ? (
                                     <div className="p-2 text-center text-xs text-muted-foreground">
-                                        Tidak ada kunjungan aktif yang tersedia.
+                                        {t(
+                                            'admissions.list.newDialog.noActiveEncounters',
+                                        )}
                                     </div>
                                 ) : (
                                     activeEncounters.map((enc) => (
@@ -99,9 +106,20 @@ export function NewAdmissionDialog({
                                             key={enc.id}
                                             value={String(enc.id)}
                                         >
-                                            {enc.patient?.name} (RM:{' '}
-                                            {enc.patient?.medical_record_number}
-                                            ) — {enc.encounter_number}
+                                            {t(
+                                                'admissions.list.newDialog.encounterOption',
+                                                {
+                                                    name:
+                                                        enc.patient?.name ??
+                                                        '-',
+                                                    mrn:
+                                                        enc.patient
+                                                            ?.medical_record_number ??
+                                                        '-',
+                                                    visitNumber:
+                                                        enc.encounter_number,
+                                                },
+                                            )}
                                         </SelectItem>
                                     ))
                                 )}
@@ -116,7 +134,7 @@ export function NewAdmissionDialog({
 
                     <div className="space-y-1.5">
                         <Label htmlFor="bed_id" className="text-xs font-medium">
-                            Pilih Tempat Tidur (Bed Tersedia){' '}
+                            {t('admissions.list.newDialog.bedLabel')}{' '}
                             <span className="text-destructive">*</span>
                         </Label>
                         <Select
@@ -124,12 +142,18 @@ export function NewAdmissionDialog({
                             onValueChange={(val) => setData('bed_id', val)}
                         >
                             <SelectTrigger id="bed_id" className="h-8 text-xs">
-                                <SelectValue placeholder="Pilih bed ruangan yang masih kosong..." />
+                                <SelectValue
+                                    placeholder={t(
+                                        'admissions.list.newDialog.bedPlaceholder',
+                                    )}
+                                />
                             </SelectTrigger>
                             <SelectContent className="max-h-60">
                                 {availableBeds.length === 0 ? (
                                     <div className="p-2 text-center text-xs text-muted-foreground">
-                                        Tidak ada tempat tidur yang tersedia.
+                                        {t(
+                                            'admissions.list.newDialog.noAvailableBeds',
+                                        )}
                                     </div>
                                 ) : (
                                     availableBeds.map((bed) => (
@@ -137,9 +161,14 @@ export function NewAdmissionDialog({
                                             key={bed.id}
                                             value={String(bed.id)}
                                         >
-                                            {bed.room_name} — Bed{' '}
-                                            {bed.bed_number} (
-                                            {bed.class.toUpperCase()})
+                                            {t(
+                                                'admissions.list.newDialog.bedOption',
+                                                {
+                                                    room: bed.room_name,
+                                                    number: bed.bed_number,
+                                                    class: bed.class.toUpperCase(),
+                                                },
+                                            )}
                                         </SelectItem>
                                     ))
                                 )}
@@ -157,7 +186,7 @@ export function NewAdmissionDialog({
                             htmlFor="initial_diagnosis"
                             className="text-xs font-medium"
                         >
-                            Diagnosa Masuk Awal (Initial Diagnosis)
+                            {t('admissions.list.newDialog.diagnosisLabel')}
                         </Label>
                         <Textarea
                             id="initial_diagnosis"
@@ -165,7 +194,9 @@ export function NewAdmissionDialog({
                             onChange={(e) =>
                                 setData('initial_diagnosis', e.target.value)
                             }
-                            placeholder="Tuliskan diagnosa kerja atau keluhan utama saat admisi..."
+                            placeholder={t(
+                                'admissions.list.newDialog.diagnosisPlaceholder',
+                            )}
                             className="min-h-20 text-xs"
                         />
                         {errors.initial_diagnosis && (
@@ -183,7 +214,7 @@ export function NewAdmissionDialog({
                             onClick={() => onOpenChange(false)}
                             disabled={processing}
                         >
-                            Batal
+                            {t('admissions.list.newDialog.cancel')}
                         </Button>
                         <Button
                             type="submit"
@@ -197,7 +228,7 @@ export function NewAdmissionDialog({
                             {processing && (
                                 <Loader2 className="mr-1.5 size-3.5 animate-spin" />
                             )}
-                            Proses Admisi Pasien
+                            {t('admissions.list.newDialog.submit')}
                         </Button>
                     </DialogFooter>
                 </form>

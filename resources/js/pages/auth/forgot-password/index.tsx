@@ -1,7 +1,10 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import { ArrowLeft, KeyRound } from 'lucide-react';
 import type { FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 
+import { LocaleSwitcher } from '@/shared/components/locale-switcher';
+import { ThemeSwitcher } from '@/shared/components/theme-switcher';
 import { route } from '@/shared/lib/route';
 import { Button } from '@/shared/ui/button';
 import {
@@ -19,6 +22,7 @@ type Props = {
 };
 
 export default function ForgotPassword({ status }: Props) {
+    const { t } = useTranslation('auth');
     const { data, setData, post, processing, errors } = useForm({
         email: '',
     });
@@ -30,19 +34,22 @@ export default function ForgotPassword({ status }: Props) {
 
     return (
         <>
-            <Head title="Lupa Password" />
-            <main className="flex min-h-screen items-center justify-center bg-background p-4 sm:p-6">
+            <Head title={t('forgotPassword.headTitle')} />
+            <main className="relative flex min-h-screen items-center justify-center bg-background p-4 sm:p-6">
+                <div className="absolute top-4 right-4 flex items-center gap-1">
+                    <LocaleSwitcher />
+                    <ThemeSwitcher />
+                </div>
                 <Card className="w-full max-w-md border-border/80 shadow-xs">
                     <CardHeader className="space-y-1 text-center">
                         <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
                             <KeyRound className="size-6" />
                         </div>
                         <CardTitle className="text-xl font-bold tracking-tight">
-                            Lupa Password
+                            {t('forgotPassword.title')}
                         </CardTitle>
                         <CardDescription>
-                            Masukkan email akun Anda. Kami akan mengirimkan
-                            tautan untuk mengatur ulang password.
+                            {t('forgotPassword.description')}
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -57,14 +64,18 @@ export default function ForgotPassword({ status }: Props) {
                             )}
 
                             <div className="space-y-1.5">
-                                <Label htmlFor="email">Email</Label>
+                                <Label htmlFor="email">
+                                    {t('forgotPassword.emailLabel')}
+                                </Label>
                                 <Input
                                     id="email"
                                     type="email"
                                     value={data.email}
                                     autoComplete="username"
                                     autoFocus
-                                    placeholder="nama@rumahsakit.id"
+                                    placeholder={t(
+                                        'forgotPassword.emailPlaceholder',
+                                    )}
                                     onChange={(event) =>
                                         setData('email', event.target.value)
                                     }
@@ -82,8 +93,8 @@ export default function ForgotPassword({ status }: Props) {
                                 className="w-full shadow-xs"
                             >
                                 {processing
-                                    ? 'Mengirim...'
-                                    : 'Kirim Tautan Reset'}
+                                    ? t('forgotPassword.submitting')
+                                    : t('forgotPassword.submit')}
                             </Button>
 
                             <div className="text-center">
@@ -92,7 +103,7 @@ export default function ForgotPassword({ status }: Props) {
                                     className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary hover:underline"
                                 >
                                     <ArrowLeft className="size-3.5" />
-                                    Kembali ke halaman masuk
+                                    {t('forgotPassword.backToLogin')}
                                 </Link>
                             </div>
                         </form>

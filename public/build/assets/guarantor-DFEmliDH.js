@@ -1,0 +1,1 @@
+var e=[`bpjs`,`general`,`insurance`,`company`];export{e as t};

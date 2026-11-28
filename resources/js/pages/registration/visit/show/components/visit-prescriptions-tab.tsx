@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { ExternalLink, Pill, Stethoscope } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import { PrescriptionStatusBadge } from '@/shared/components/prescription-status-badge';
@@ -23,6 +24,7 @@ type Props = {
 };
 
 export function VisitPrescriptionsTab({ encounter }: Props) {
+    const { t } = useTranslation('registration');
     const prescriptions = encounter.prescriptions ?? [];
 
     if (prescriptions.length === 0) {
@@ -34,11 +36,10 @@ export function VisitPrescriptionsTab({ encounter }: Props) {
                     </div>
                     <div className="space-y-1">
                         <p className="text-sm font-medium text-foreground">
-                            Belum Ada E-Resep
+                            {t('show.prescriptions.emptyTitle')}
                         </p>
                         <p className="text-xs text-muted-foreground">
-                            Belum ada resep obat yang diterbitkan untuk
-                            kunjungan ini.
+                            {t('show.prescriptions.emptyDescription')}
                         </p>
                     </div>
                     {encounter.status === 'in_consultation' && (
@@ -56,7 +57,7 @@ export function VisitPrescriptionsTab({ encounter }: Props) {
                                     )}
                                 >
                                     <Stethoscope className="size-3.5" />
-                                    Tulis E-Resep di EMR
+                                    {t('show.prescriptions.writeInEmr')}
                                 </Link>
                             </Button>
                         </Can>
@@ -97,7 +98,7 @@ export function VisitPrescriptionsTab({ encounter }: Props) {
                                         rx.id,
                                     )}
                                 >
-                                    Buka di Farmasi
+                                    {t('show.prescriptions.openInPharmacy')}
                                     <ExternalLink className="size-3" />
                                 </Link>
                             </Button>
@@ -108,7 +109,7 @@ export function VisitPrescriptionsTab({ encounter }: Props) {
                         {rx.notes && (
                             <div className="border-b border-border bg-muted/20 px-3.5 py-1.5 text-xs text-muted-foreground">
                                 <span className="font-medium text-foreground">
-                                    Catatan Resep:
+                                    {t('show.prescriptions.notesLabel')}
                                 </span>{' '}
                                 {rx.notes}
                             </div>
@@ -118,13 +119,19 @@ export function VisitPrescriptionsTab({ encounter }: Props) {
                             <TableHeader>
                                 <TableRow>
                                     <TableHead className="h-8 py-1.5 text-xs">
-                                        Obat
+                                        {t(
+                                            'show.prescriptions.columns.medication',
+                                        )}
                                     </TableHead>
                                     <TableHead className="h-8 py-1.5 text-xs">
-                                        Dosis & Aturan Pakai
+                                        {t(
+                                            'show.prescriptions.columns.dosageFrequency',
+                                        )}
                                     </TableHead>
                                     <TableHead className="h-8 py-1.5 text-right text-xs">
-                                        Jumlah
+                                        {t(
+                                            'show.prescriptions.columns.quantity',
+                                        )}
                                     </TableHead>
                                 </TableRow>
                             </TableHeader>
@@ -133,7 +140,10 @@ export function VisitPrescriptionsTab({ encounter }: Props) {
                                     <TableRow key={item.id}>
                                         <TableCell className="py-1.5 text-xs font-medium text-foreground">
                                             {item.product?.name ??
-                                                `Obat #${item.product_id}`}
+                                                t(
+                                                    'show.prescriptions.medicationFallback',
+                                                    { id: item.product_id },
+                                                )}
                                             {item.product?.code && (
                                                 <span className="ml-2 font-mono text-[11px] font-normal text-muted-foreground">
                                                     {item.product.code}
@@ -149,7 +159,9 @@ export function VisitPrescriptionsTab({ encounter }: Props) {
                                         <TableCell className="py-1.5 text-right font-mono text-xs tabular-nums">
                                             {item.quantity}{' '}
                                             {item.product?.unit_of_measure ??
-                                                'unit'}
+                                                t(
+                                                    'show.prescriptions.unitFallback',
+                                                )}
                                         </TableCell>
                                     </TableRow>
                                 ))}

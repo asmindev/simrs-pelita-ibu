@@ -25,12 +25,12 @@ import type { NavItem, NavSection } from '@/shared/types/navigation';
 
 export const navigation: NavItem[] = [
     {
-        title: 'Dashboard',
+        titleKey: 'items.dashboard',
         routeName: 'dashboard',
         icon: LayoutDashboard,
     },
     {
-        title: 'Master Data',
+        titleKey: 'items.masterData',
         routeName: 'master-data.index',
         icon: Database,
         permission: [
@@ -42,25 +42,25 @@ export const navigation: NavItem[] = [
         ] as const,
     },
     {
-        title: 'Pendaftaran',
+        titleKey: 'items.registration',
         routeName: 'registration.index',
         icon: ClipboardList,
         permission: 'registration.visit.view',
     },
     {
-        title: 'Rekam Medis',
+        titleKey: 'items.medicalRecord',
         routeName: 'medical-record.index',
         icon: Stethoscope,
         permission: 'medical-record.encounter.view',
     },
     {
-        title: 'Farmasi',
+        titleKey: 'items.pharmacy',
         routeName: 'pharmacy.index',
         icon: Pill,
         permission: 'pharmacy.prescription.view',
     },
     {
-        title: 'Inventaris',
+        titleKey: 'items.products',
         routeName: 'inventory.warehouses.index',
         icon: Blocks,
         permission: [
@@ -69,25 +69,25 @@ export const navigation: NavItem[] = [
         ] as const,
     },
     {
-        title: 'Kasir',
+        titleKey: 'items.cashier',
         routeName: 'cashier.index',
         icon: Receipt,
         permission: 'cashier.invoice.view',
     },
     {
-        title: 'Penunjang',
+        titleKey: 'items.diagnostics',
         routeName: 'diagnostics.index',
         icon: FlaskConical,
         permission: 'diagnostics.order.view',
     },
     {
-        title: 'Rawat Inap',
+        titleKey: 'items.inpatient',
         routeName: 'inpatient.index',
         icon: BedDouble,
         permission: 'inpatient.admission.view',
     },
     {
-        title: 'RBAC',
+        titleKey: 'items.rolesPermissions',
         routeName: 'rbac.index',
         icon: ShieldCheck,
         permission: 'rbac.user.view',
@@ -96,44 +96,44 @@ export const navigation: NavItem[] = [
 
 export const navigationSections: NavSection[] = [
     {
-        label: 'Utama',
+        labelKey: 'sections.main',
         items: [
             {
-                title: 'Dashboard',
+                titleKey: 'items.dashboard',
                 routeName: 'dashboard',
                 icon: LayoutDashboard,
             },
         ],
     },
     {
-        label: 'Master Data',
+        labelKey: 'sections.masterData',
         items: [
             {
-                title: 'Pasien',
+                titleKey: 'items.patients',
                 routeName: 'master-data.patients.index',
                 icon: Users,
                 permission: 'master-data.patient.view',
             },
             {
-                title: 'Dokter',
+                titleKey: 'items.doctors',
                 routeName: 'master-data.doctors.index',
                 icon: Stethoscope,
                 permission: 'master-data.doctor.view',
             },
             {
-                title: 'Unit',
+                titleKey: 'items.units',
                 routeName: 'master-data.units.index',
                 icon: Building2,
                 permission: 'master-data.unit.view',
             },
             {
-                title: 'Penjamin',
+                titleKey: 'items.guarantors',
                 routeName: 'master-data.guarantors.index',
                 icon: ShieldCheck,
                 permission: 'master-data.guarantor.view',
             },
             {
-                title: 'Tarif & Layanan',
+                titleKey: 'items.tariffs',
                 routeName: 'master-data.tariffs.index',
                 icon: Receipt,
                 permission: 'master-data.tariff.view',
@@ -141,57 +141,57 @@ export const navigationSections: NavSection[] = [
         ],
     },
     {
-        label: 'Pelayanan',
+        labelKey: 'sections.service',
         items: [
             {
-                title: 'Pendaftaran',
+                titleKey: 'items.registration',
                 routeName: 'registration.index',
                 icon: ClipboardList,
                 permission: 'registration.visit.view',
                 items: [
                     {
-                        title: 'Pendaftaran Baru',
+                        titleKey: 'items.newRegistration',
                         routeName: 'registration.visits.create',
                         permission: 'registration.visit.create',
                     },
                     {
-                        title: 'Riwayat Kunjungan',
+                        titleKey: 'items.visitHistory',
                         routeName: 'registration.visits.index',
                         permission: 'registration.visit.view',
                     },
                 ],
             },
             {
-                title: 'Rekam Medis',
+                titleKey: 'items.medicalRecord',
                 routeName: 'medical-record.index',
                 icon: Stethoscope,
                 permission: 'medical-record.encounter.view',
                 items: [
                     {
-                        title: 'Pemeriksaan EMR',
+                        titleKey: 'items.emrExamination',
                         routeName: 'medical-record.index',
                         permission: 'medical-record.encounter.view',
                     },
                     {
-                        title: 'Laporan Khusus',
+                        titleKey: 'items.specialReports',
                         routeName: 'medical-record.reports.index',
                         permission: 'medical-record.report.view',
                     },
                 ],
             },
             {
-                title: 'Rawat Inap',
+                titleKey: 'items.inpatient',
                 routeName: 'inpatient.index',
                 icon: BedDouble,
                 permission: 'inpatient.admission.view',
                 items: [
                     {
-                        title: 'Admisi Pasien',
+                        titleKey: 'items.patientAdmission',
                         routeName: 'inpatient.admissions.index',
                         permission: 'inpatient.admission.view',
                     },
                     {
-                        title: 'Ketersediaan Bed',
+                        titleKey: 'items.bedAvailability',
                         routeName: 'inpatient.beds.index',
                         permission: 'inpatient.bed.view',
                     },
@@ -200,29 +200,29 @@ export const navigationSections: NavSection[] = [
         ],
     },
     {
-        label: 'Operasional',
+        labelKey: 'sections.operations',
         items: [
             {
-                title: 'Farmasi',
+                titleKey: 'items.pharmacy',
                 routeName: 'pharmacy.index',
                 icon: Pill,
                 permission: 'pharmacy.prescription.view',
                 items: [
                     {
-                        title: 'Resep Obat',
+                        titleKey: 'items.prescriptions',
                         routeName: 'pharmacy.prescriptions.index',
                         permission: 'pharmacy.prescription.view',
                     },
                 ],
             },
             {
-                title: 'Kasir',
+                titleKey: 'items.cashier',
                 routeName: 'cashier.index',
                 icon: Receipt,
                 permission: 'cashier.invoice.view',
             },
             {
-                title: 'Penunjang',
+                titleKey: 'items.diagnostics',
                 routeName: 'diagnostics.index',
                 icon: FlaskConical,
                 permission: 'diagnostics.order.view',
@@ -230,34 +230,34 @@ export const navigationSections: NavSection[] = [
         ],
     },
     {
-        label: 'Inventaris',
+        labelKey: 'sections.inventory',
         items: [
             {
-                title: 'Produk',
+                titleKey: 'items.products',
                 routeName: 'master-data.products.index',
                 icon: Package,
                 permission: 'master-data.product.view',
             },
             {
-                title: 'Gudang & Lokasi',
+                titleKey: 'items.warehouses',
                 routeName: 'inventory.warehouses.index',
                 icon: Blocks,
                 permission: 'pharmacy.stock.view',
             },
             {
-                title: 'Stok Produk',
+                titleKey: 'items.productStock',
                 routeName: 'inventory.stock.index',
                 icon: Boxes,
                 permission: 'pharmacy.stock.view',
             },
             {
-                title: 'Pergerakan Stok',
+                titleKey: 'items.stockMoves',
                 routeName: 'inventory.moves.index',
                 icon: ArrowLeftRight,
                 permission: 'pharmacy.stock.view',
             },
             {
-                title: 'Valuasi Stok',
+                titleKey: 'items.stockValuation',
                 routeName: 'inventory.valuation.index',
                 icon: Layers,
                 permission: 'pharmacy.stock.view',
@@ -265,28 +265,28 @@ export const navigationSections: NavSection[] = [
         ],
     },
     {
-        label: 'Administrasi',
+        labelKey: 'sections.administration',
         items: [
             {
-                title: 'Pengguna & Staf',
+                titleKey: 'items.usersStaff',
                 routeName: 'rbac.users.index',
                 icon: Users,
                 permission: 'rbac.user.view',
             },
             {
-                title: 'Peran & Hak Akses',
+                titleKey: 'items.rolesPermissions',
                 routeName: 'rbac.roles.index',
                 icon: Key,
                 permission: 'rbac.role.view',
             },
             {
-                title: 'Break-Glass',
+                titleKey: 'items.breakGlass',
                 routeName: 'rbac.break-glass.index',
                 icon: ShieldAlert,
                 permission: 'rbac.break-glass.review',
             },
             {
-                title: 'Audit Trail',
+                titleKey: 'items.auditTrail',
                 routeName: 'audit.index',
                 icon: FileText,
                 permission: [
@@ -295,19 +295,19 @@ export const navigationSections: NavSection[] = [
                 ] as const,
                 items: [
                     {
-                        title: 'Log Aktivitas',
+                        titleKey: 'items.activityLogs',
                         routeName: 'audit.logs.index',
                         permission: 'audit.log.view',
                     },
                     {
-                        title: 'Akses Rekam Medis',
+                        titleKey: 'items.medicalRecordAccess',
                         routeName: 'audit.patient-access.index',
                         permission: 'audit.patient-access.view',
                     },
                 ],
             },
             {
-                title: 'Pengaturan Sistem',
+                titleKey: 'items.systemSettings',
                 routeName: 'settings.edit',
                 icon: Settings,
                 permission: 'rbac.setting.manage',

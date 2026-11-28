@@ -17,23 +17,23 @@ class ProcedureController extends Controller
     {
         $service->addProcedure($encounter, $request->validated(), $request->user());
 
-        return back()->with('success', 'Tindakan medis berhasil dicatat.');
+        return back()->with('success', __('medical_record.procedures.created'));
     }
 
     public function destroy(Request $request, Procedure $procedure, MedicalRecordService $service): RedirectResponse
     {
         $user = $request->user();
         if (! $user || ! $user->can(MedicalRecordPermission::ProcedureManage->value)) {
-            abort(403, 'Anda tidak berwenang mengelola data tindakan medis.');
+            abort(403, __('medical_record.procedures.unauthorized'));
         }
 
         $assignedUnits = $user->unitIds();
         if (! empty($assignedUnits) && ! in_array($procedure->encounter->unit_id, $assignedUnits, true)) {
-            abort(403, 'Akses unit dibatasi.');
+            abort(403, __('medical_record.unit_restricted'));
         }
 
         $service->deleteProcedure($procedure, $user);
 
-        return back()->with('success', 'Tindakan medis berhasil dihapus.');
+        return back()->with('success', __('medical_record.procedures.deleted'));
     }
 }

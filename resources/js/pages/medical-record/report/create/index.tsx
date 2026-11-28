@@ -1,5 +1,6 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import { ArrowLeft, Save } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { route } from '@/shared/lib/route';
 import { Button } from '@/shared/ui/button';
@@ -26,6 +27,7 @@ type Props = {
 };
 
 export default function ClinicalReportCreate({ encounter, doctors }: Props) {
+    const { t } = useTranslation(['medicalRecord', 'common']);
     const { data, setData, post, processing, errors } = useForm({
         report_type: 'surgery' as ClinicalReportType,
         title: '',
@@ -45,25 +47,27 @@ export default function ClinicalReportCreate({ encounter, doctors }: Props) {
             report_type: type,
             title:
                 type === 'surgery'
-                    ? 'Laporan Operasi Bedah'
+                    ? t('reports.types.surgery')
                     : type === 'birth'
-                      ? 'Surat Keterangan Kelahiran'
-                      : 'Surat Keterangan Kematian',
+                      ? t('reports.types.birth')
+                      : t('reports.types.death'),
         }));
     };
 
     return (
         <div className="space-y-4">
-            <Head title="Penerbitan Laporan Klinis Khusus — SIMRS" />
+            <Head title={t('head.reportCreateTitle')} />
 
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h2 className="text-base font-bold text-foreground">
-                        Penerbitan Dokumen Laporan Klinis
+                        {t('reports.create.title')}
                     </h2>
                     <p className="text-xs text-muted-foreground">
-                        Pasien: {encounter.patient?.name || '-'} (No. Rawat{' '}
-                        {encounter.encounter_number})
+                        {t('reports.create.subtitle', {
+                            name: encounter.patient?.name || '-',
+                            number: encounter.encounter_number,
+                        })}
                     </p>
                 </div>
 
@@ -80,7 +84,7 @@ export default function ClinicalReportCreate({ encounter, doctors }: Props) {
                         )}
                     >
                         <ArrowLeft className="size-3.5" />
-                        Kembali ke EMR
+                        {t('reports.create.backToEmr')}
                     </Link>
                 </Button>
             </div>
@@ -88,7 +92,7 @@ export default function ClinicalReportCreate({ encounter, doctors }: Props) {
             <Card className="border-border bg-card">
                 <CardHeader className="pb-3">
                     <CardTitle className="text-base font-semibold text-foreground">
-                        Formulir Dokumen Klinis
+                        {t('reports.create.cardTitle')}
                     </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -96,7 +100,7 @@ export default function ClinicalReportCreate({ encounter, doctors }: Props) {
                         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                             <div className="space-y-1">
                                 <Label htmlFor="report_type">
-                                    Jenis Laporan
+                                    {t('reports.create.typeLabel')}
                                 </Label>
                                 <Select
                                     value={data.report_type}
@@ -107,17 +111,21 @@ export default function ClinicalReportCreate({ encounter, doctors }: Props) {
                                     }
                                 >
                                     <SelectTrigger id="report_type">
-                                        <SelectValue placeholder="Pilih Jenis Laporan" />
+                                        <SelectValue
+                                            placeholder={t(
+                                                'reports.create.typePlaceholder',
+                                            )}
+                                        />
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="surgery">
-                                            Laporan Operasi Bedah
+                                            {t('reports.types.surgery')}
                                         </SelectItem>
                                         <SelectItem value="birth">
-                                            Surat Keterangan Kelahiran
+                                            {t('reports.types.birth')}
                                         </SelectItem>
                                         <SelectItem value="death">
-                                            Surat Keterangan Kematian
+                                            {t('reports.types.death')}
                                         </SelectItem>
                                     </SelectContent>
                                 </Select>
@@ -130,11 +138,13 @@ export default function ClinicalReportCreate({ encounter, doctors }: Props) {
 
                             <div className="space-y-1 sm:col-span-2">
                                 <Label htmlFor="title">
-                                    Judul Dokumen / Nama Tindakan
+                                    {t('reports.create.documentTitleLabel')}
                                 </Label>
                                 <Input
                                     id="title"
-                                    placeholder="Contoh: Laporan Operasi Laparoskopi Kolesistektomi"
+                                    placeholder={t(
+                                        'reports.create.documentTitlePlaceholder',
+                                    )}
                                     value={data.title}
                                     onChange={(e) =>
                                         setData('title', e.target.value)
@@ -151,7 +161,7 @@ export default function ClinicalReportCreate({ encounter, doctors }: Props) {
                         <div className="grid gap-3 sm:grid-cols-2">
                             <div className="space-y-1">
                                 <Label htmlFor="doctor_id">
-                                    Dokter Penanggung Jawab / Operator
+                                    {t('reports.create.doctorLabel')}
                                 </Label>
                                 <Select
                                     value={data.doctor_id || 'none'}
@@ -163,11 +173,17 @@ export default function ClinicalReportCreate({ encounter, doctors }: Props) {
                                     }
                                 >
                                     <SelectTrigger id="doctor_id">
-                                        <SelectValue placeholder="Pilih Dokter" />
+                                        <SelectValue
+                                            placeholder={t(
+                                                'reports.create.doctorPlaceholder',
+                                            )}
+                                        />
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="none">
-                                            Pilih Dokter
+                                            {t(
+                                                'reports.create.doctorPlaceholder',
+                                            )}
                                         </SelectItem>
                                         {doctors.map((d) => (
                                             <SelectItem
@@ -188,7 +204,7 @@ export default function ClinicalReportCreate({ encounter, doctors }: Props) {
 
                             <div className="space-y-1">
                                 <Label htmlFor="reported_at">
-                                    Waktu Pelaksanaan / Penerbitan
+                                    {t('reports.create.reportedAtLabel')}
                                 </Label>
                                 <Input
                                     id="reported_at"
@@ -208,12 +224,14 @@ export default function ClinicalReportCreate({ encounter, doctors }: Props) {
 
                         <div className="space-y-1">
                             <Label htmlFor="content">
-                                Isi Rincian Laporan Klinis
+                                {t('reports.create.contentLabel')}
                             </Label>
                             <Textarea
                                 id="content"
                                 rows={10}
-                                placeholder="Tuliskan jalannya operasi, temuan intraoperatif, kondisi bayi baru lahir, atau penyebab kematian..."
+                                placeholder={t(
+                                    'reports.create.contentPlaceholder',
+                                )}
                                 value={data.content}
                                 onChange={(e) =>
                                     setData('content', e.target.value)
@@ -234,14 +252,14 @@ export default function ClinicalReportCreate({ encounter, doctors }: Props) {
                                         encounter.id,
                                     )}
                                 >
-                                    Batal
+                                    {t('common:actions.cancel')}
                                 </Link>
                             </Button>
                             <Button type="submit" disabled={processing}>
                                 <Save className="mr-1.5 size-4" />
                                 {processing
-                                    ? 'Menyimpan...'
-                                    : 'Terbitkan Dokumen Laporan'}
+                                    ? t('reports.create.submitting')
+                                    : t('reports.create.submit')}
                             </Button>
                         </div>
                     </form>

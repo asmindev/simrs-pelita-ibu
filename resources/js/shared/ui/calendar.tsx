@@ -1,24 +1,25 @@
 import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/shared/lib/utils';
 import { Button, buttonVariants } from '@/shared/ui/button';
 
-const WEEKDAYS_ID = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'] as const;
+const WEEKDAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
 
-const MONTHS_ID = [
-    'Januari',
-    'Februari',
-    'Maret',
-    'April',
-    'Mei',
-    'Juni',
-    'Juli',
-    'Agustus',
-    'September',
-    'Oktober',
-    'November',
-    'Desember',
+const MONTH_KEYS = [
+    'jan',
+    'feb',
+    'mar',
+    'apr',
+    'may',
+    'jun',
+    'jul',
+    'aug',
+    'sep',
+    'oct',
+    'nov',
+    'dec',
 ] as const;
 
 export interface CalendarProps {
@@ -76,6 +77,7 @@ export function Calendar({
     disabled,
     className,
 }: CalendarProps) {
+    const { t } = useTranslation('common');
     const today = React.useMemo(() => startOfDay(new Date()), []);
     const initialAnchor = selected ?? defaultMonth ?? today;
 
@@ -149,7 +151,7 @@ export function Calendar({
                     size="icon-sm"
                     onClick={handlePrevMonth}
                     disabled={!canGoPrev}
-                    aria-label="Bulan sebelumnya"
+                    aria-label={t('calendar.previousMonth')}
                     className="size-7 shrink-0"
                 >
                     <ChevronLeft className="size-3.5" />
@@ -158,16 +160,16 @@ export function Calendar({
                 <div className="flex items-center gap-1">
                     <div className="relative flex items-center">
                         <select
-                            aria-label="Pilih bulan"
+                            aria-label={t('calendar.selectMonth')}
                             value={viewMonth}
                             onChange={(e) =>
                                 setViewMonth(Number(e.target.value))
                             }
                             className="h-7 cursor-pointer appearance-none rounded-md border border-input bg-background pr-6 pl-2 text-xs font-medium text-foreground outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50"
                         >
-                            {MONTHS_ID.map((monthName, idx) => (
-                                <option key={monthName} value={idx}>
-                                    {monthName}
+                            {MONTH_KEYS.map((monthKey, idx) => (
+                                <option key={monthKey} value={idx}>
+                                    {t(`calendar.months.${monthKey}`)}
                                 </option>
                             ))}
                         </select>
@@ -176,7 +178,7 @@ export function Calendar({
 
                     <div className="relative flex items-center">
                         <select
-                            aria-label="Pilih tahun"
+                            aria-label={t('calendar.selectYear')}
                             value={viewYear}
                             onChange={(e) =>
                                 setViewYear(Number(e.target.value))
@@ -199,7 +201,7 @@ export function Calendar({
                     size="icon-sm"
                     onClick={handleNextMonth}
                     disabled={!canGoNext}
-                    aria-label="Bulan berikutnya"
+                    aria-label={t('calendar.nextMonth')}
                     className="size-7 shrink-0"
                 >
                     <ChevronRight className="size-3.5" />
@@ -207,12 +209,12 @@ export function Calendar({
             </div>
 
             <div className="grid grid-cols-7 gap-0.5 text-center">
-                {WEEKDAYS_ID.map((day) => (
+                {WEEKDAY_KEYS.map((dayKey) => (
                     <div
-                        key={day}
+                        key={dayKey}
                         className="flex size-8 items-center justify-center text-[11px] font-medium text-muted-foreground"
                     >
-                        {day}
+                        {t(`calendar.weekdays.${dayKey}`)}
                     </div>
                 ))}
 

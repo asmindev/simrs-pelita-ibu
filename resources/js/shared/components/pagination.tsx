@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/shared/ui/button';
 
@@ -17,6 +18,8 @@ type Props = {
 };
 
 export function Pagination({ links, from, to, total }: Props) {
+    const { t } = useTranslation('common');
+
     if (total === 0) {
         return null;
     }
@@ -28,11 +31,12 @@ export function Pagination({ links, from, to, total }: Props) {
     return (
         <div className="flex flex-col items-center justify-between gap-2 bg-muted/20 px-3 py-2 sm:flex-row">
             <p className="order-2 text-xs text-muted-foreground sm:order-1">
-                Menampilkan{' '}
+                {t('table.showing')}{' '}
                 <span className="font-medium">
                     {from ?? 0}–{to ?? 0}
                 </span>{' '}
-                dari <span className="font-medium">{total}</span> data
+                {t('table.of')} <span className="font-medium">{total}</span>{' '}
+                {t('table.records')}
             </p>
 
             <div className="order-1 flex items-center gap-1 sm:order-2">
@@ -45,7 +49,9 @@ export function Pagination({ links, from, to, total }: Props) {
                     >
                         <Link href={previous.url} preserveScroll>
                             <ChevronLeft className="size-3.5" />
-                            <span className="hidden sm:inline">Sebelumnya</span>
+                            <span className="hidden sm:inline">
+                                {t('table.previous')}
+                            </span>
                         </Link>
                     </Button>
                 ) : (
@@ -56,7 +62,9 @@ export function Pagination({ links, from, to, total }: Props) {
                         disabled
                     >
                         <ChevronLeft className="size-3.5" />
-                        <span className="hidden sm:inline">Sebelumnya</span>
+                        <span className="hidden sm:inline">
+                            {t('table.previous')}
+                        </span>
                     </Button>
                 )}
 
@@ -114,7 +122,9 @@ export function Pagination({ links, from, to, total }: Props) {
                         className="h-7 px-2 text-xs"
                     >
                         <Link href={next.url} preserveScroll>
-                            <span className="hidden sm:inline">Berikutnya</span>
+                            <span className="hidden sm:inline">
+                                {t('table.next')}
+                            </span>
                             <ChevronRight className="size-3.5" />
                         </Link>
                     </Button>
@@ -125,7 +135,9 @@ export function Pagination({ links, from, to, total }: Props) {
                         className="h-7 px-2 text-xs"
                         disabled
                     >
-                        <span className="hidden sm:inline">Berikutnya</span>
+                        <span className="hidden sm:inline">
+                            {t('table.next')}
+                        </span>
                         <ChevronRight className="size-3.5" />
                     </Button>
                 )}

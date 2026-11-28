@@ -2,6 +2,7 @@ import { useForm } from '@inertiajs/react';
 import { Loader2, UserPlus } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { FormField } from '@/shared/components/form-field';
 import { route } from '@/shared/lib/route';
@@ -63,6 +64,7 @@ export function PatientFormDialog({
     onOpenChange,
     onSuccess,
 }: Props) {
+    const { t } = useTranslation('common');
     const isEdit = Boolean(patient);
 
     const { data, setData, post, put, processing, errors, reset } =
@@ -124,25 +126,29 @@ export function PatientFormDialog({
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2">
                         <UserPlus className="size-5 text-primary" />
-                        {isEdit ? 'Ubah Data Pasien' : 'Tambah Pasien Baru'}
+                        {isEdit
+                            ? t('patientDialog.editTitle')
+                            : t('patientDialog.createTitle')}
                     </DialogTitle>
                     <DialogDescription>
                         {isEdit
-                            ? `Ubah data identitas dan demografi pasien "${patient?.name}".`
-                            : 'Daftarkan berkas rekam medis pasien baru ke sistem.'}
+                            ? t('patientDialog.editDescription', {
+                                  name: patient?.name ?? '',
+                              })
+                            : t('patientDialog.createDescription')}
                     </DialogDescription>
                 </DialogHeader>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="grid gap-3 sm:grid-cols-2">
                         <FormField
-                            label="Nomor Rekam Medis (RM)"
+                            label={t('patientDialog.mrnLabel')}
                             htmlFor="shared-patient-dialog-mrn"
                             error={errors.medical_record_number}
                             hint={
                                 isEdit
-                                    ? 'Nomor RM terkunci'
-                                    : 'Kosongkan untuk otomatisasi'
+                                    ? t('patientDialog.mrnHintEdit')
+                                    : t('patientDialog.mrnHintCreate')
                             }
                         >
                             <Input
@@ -154,14 +160,14 @@ export function PatientFormDialog({
                                         e.target.value,
                                     )
                                 }
-                                placeholder="mis. RM-00000001"
+                                placeholder={t('patientDialog.mrnPlaceholder')}
                                 className="h-8 bg-background font-mono text-xs uppercase"
                                 readOnly={isEdit}
                             />
                         </FormField>
 
                         <FormField
-                            label="NIK (KTP)"
+                            label={t('patientDialog.nikLabel')}
                             htmlFor="shared-patient-dialog-nik"
                             error={errors.nik}
                         >
@@ -169,7 +175,7 @@ export function PatientFormDialog({
                                 id="shared-patient-dialog-nik"
                                 value={data.nik}
                                 onChange={(e) => setData('nik', e.target.value)}
-                                placeholder="16 digit NIK"
+                                placeholder={t('patientDialog.nikPlaceholder')}
                                 maxLength={16}
                                 className="h-8 bg-background font-mono text-xs"
                             />
@@ -177,7 +183,7 @@ export function PatientFormDialog({
                     </div>
 
                     <FormField
-                        label="Nama Lengkap Pasien"
+                        label={t('patientDialog.nameLabel')}
                         htmlFor="shared-patient-dialog-name"
                         error={errors.name}
                     >
@@ -185,7 +191,7 @@ export function PatientFormDialog({
                             id="shared-patient-dialog-name"
                             value={data.name}
                             onChange={(e) => setData('name', e.target.value)}
-                            placeholder="mis. Budi Santoso"
+                            placeholder={t('patientDialog.namePlaceholder')}
                             className="h-8 bg-background text-xs"
                             required
                         />
@@ -193,7 +199,7 @@ export function PatientFormDialog({
 
                     <div className="grid gap-3 sm:grid-cols-2">
                         <FormField
-                            label="Jenis Kelamin"
+                            label={t('patientDialog.genderLabel')}
                             htmlFor="shared-patient-dialog-gender"
                             error={errors.gender}
                         >
@@ -207,21 +213,25 @@ export function PatientFormDialog({
                                     id="shared-patient-dialog-gender"
                                     className="h-8 bg-background text-xs"
                                 >
-                                    <SelectValue placeholder="Pilih jenis kelamin" />
+                                    <SelectValue
+                                        placeholder={t(
+                                            'patientDialog.genderPlaceholder',
+                                        )}
+                                    />
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value="male">
-                                        Laki-laki
+                                        {t('enums.gender.male')}
                                     </SelectItem>
                                     <SelectItem value="female">
-                                        Perempuan
+                                        {t('enums.gender.female')}
                                     </SelectItem>
                                 </SelectContent>
                             </Select>
                         </FormField>
 
                         <FormField
-                            label="Tanggal Lahir"
+                            label={t('patientDialog.birthDateLabel')}
                             htmlFor="shared-patient-dialog-dob"
                             error={errors.birth_date}
                         >
@@ -239,7 +249,7 @@ export function PatientFormDialog({
                     </div>
 
                     <FormField
-                        label="Nomor Telepon / WhatsApp"
+                        label={t('patientDialog.phoneLabel')}
                         htmlFor="shared-patient-dialog-phone"
                         error={errors.phone}
                     >
@@ -247,13 +257,13 @@ export function PatientFormDialog({
                             id="shared-patient-dialog-phone"
                             value={data.phone}
                             onChange={(e) => setData('phone', e.target.value)}
-                            placeholder="mis. 081234567890"
+                            placeholder={t('patientDialog.phonePlaceholder')}
                             className="h-8 bg-background text-xs"
                         />
                     </FormField>
 
                     <FormField
-                        label="Alamat Tempat Tinggal"
+                        label={t('patientDialog.addressLabel')}
                         htmlFor="shared-patient-dialog-address"
                         error={errors.address}
                     >
@@ -262,7 +272,7 @@ export function PatientFormDialog({
                             rows={2}
                             value={data.address}
                             onChange={(e) => setData('address', e.target.value)}
-                            placeholder="Alamat domisili lengkap pasien..."
+                            placeholder={t('patientDialog.addressPlaceholder')}
                             className="bg-background text-xs"
                         />
                     </FormField>
@@ -279,7 +289,7 @@ export function PatientFormDialog({
                             htmlFor="shared-patient-dialog-active"
                             className="cursor-pointer text-xs font-normal"
                         >
-                            Status Pasien Aktif
+                            {t('patientDialog.activeLabel')}
                         </Label>
                     </div>
 
@@ -289,18 +299,18 @@ export function PatientFormDialog({
                             variant="outline"
                             onClick={() => onOpenChange(false)}
                         >
-                            Batal
+                            {t('actions.cancel')}
                         </Button>
                         <Button type="submit" disabled={processing}>
                             {processing ? (
                                 <>
                                     <Loader2 className="mr-1.5 size-4 animate-spin" />
-                                    Menyimpan...
+                                    {t('actions.saving')}
                                 </>
                             ) : isEdit ? (
-                                'Simpan Perubahan'
+                                t('actions.saveChanges')
                             ) : (
-                                'Daftarkan Pasien'
+                                t('patientDialog.submitCreate')
                             )}
                         </Button>
                     </DialogFooter>

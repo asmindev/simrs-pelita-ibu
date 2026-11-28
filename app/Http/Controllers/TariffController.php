@@ -82,7 +82,7 @@ class TariffController extends Controller
 
         return redirect()
             ->route('master-data.tariffs.index')
-            ->with('success', 'Tarif berhasil ditambahkan.');
+            ->with('success', __('master_data.tariffs.created'));
     }
 
     public function edit(Tariff $tariff): Response
@@ -110,7 +110,7 @@ class TariffController extends Controller
 
         return redirect()
             ->route('master-data.tariffs.index')
-            ->with('success', 'Tarif berhasil diperbarui.');
+            ->with('success', __('master_data.tariffs.updated'));
     }
 
     public function destroy(Tariff $tariff): RedirectResponse
@@ -121,6 +121,6 @@ class TariffController extends Controller
 
         return redirect()
             ->route('master-data.tariffs.index')
-            ->with('success', 'Tarif berhasil dihapus.');
+            ->with('success', __('master_data.tariffs.deleted'));
     }
 }

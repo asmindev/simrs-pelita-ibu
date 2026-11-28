@@ -18,27 +18,27 @@ class AssessmentController extends Controller
     {
         $service->createAssessment($encounter, $request->validated(), $request->user());
 
-        return back()->with('success', 'Asesmen klinis berhasil disimpan.');
+        return back()->with('success', __('medical_record.assessments.created'));
     }
 
     public function update(UpdateAssessmentRequest $request, Assessment $assessment, MedicalRecordService $service): RedirectResponse
     {
         $service->updateAssessment($assessment, $request->validated(), $request->user());
 
-        return back()->with('success', 'Asesmen klinis berhasil diperbarui.');
+        return back()->with('success', __('medical_record.assessments.updated'));
     }
 
     public function finalize(FinalizeAssessmentRequest $request, Assessment $assessment, MedicalRecordService $service): RedirectResponse
     {
         $service->finalizeAssessment($assessment, $request->user());
 
-        return back()->with('success', 'Asesmen klinis berhasil difinalisasi (kunci rekam medis aktif).');
+        return back()->with('success', __('medical_record.assessments.finalized'));
     }
 
     public function addendum(StoreAddendumRequest $request, Assessment $assessment, MedicalRecordService $service): RedirectResponse
     {
         $service->createAddendum($assessment, $request->validated(), $request->user());
 
-        return back()->with('success', 'Catatan addendum rekam medis berhasil ditambahkan.');
+        return back()->with('success', __('medical_record.assessments.addendum_created'));
     }
 }

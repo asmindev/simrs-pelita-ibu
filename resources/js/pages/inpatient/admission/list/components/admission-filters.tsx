@@ -2,6 +2,7 @@ import { router } from '@inertiajs/react';
 import { Hospital, Search } from 'lucide-react';
 import type { FormEvent, ReactNode } from 'react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { FilterPopover } from '@/shared/components/filter-popover';
 import { TableToolbar } from '@/shared/components/table-toolbar';
@@ -28,6 +29,7 @@ type Props = {
 };
 
 export function AdmissionFilters({ filters, current, total, actions }: Props) {
+    const { t } = useTranslation(['inpatient', 'common']);
     const [search, setSearch] = useState(filters.search || '');
     const [status, setStatus] = useState(filters.status || 'active');
 
@@ -75,8 +77,8 @@ export function AdmissionFilters({ filters, current, total, actions }: Props) {
 
     return (
         <TableToolbar
-            title="Daftar Pasien Rawat Inap"
-            description="Pantau pasien yang sedang dirawat, histori admisi, dan alokasi tempat tidur."
+            title={t('admissions.list.filters.title')}
+            description={t('admissions.list.filters.description')}
             icon={Hospital}
             current={current}
             total={total}
@@ -92,9 +94,11 @@ export function AdmissionFilters({ filters, current, total, actions }: Props) {
                         id="admission-search"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        placeholder="No. Admisi, Nama Pasien, No. RM..."
+                        placeholder={t(
+                            'admissions.list.filters.searchPlaceholder',
+                        )}
                         className="h-8 bg-background pl-8 text-xs"
-                        aria-label="Cari admisi rawat inap"
+                        aria-label={t('admissions.list.filters.searchAria')}
                     />
                 </div>
 
@@ -103,11 +107,11 @@ export function AdmissionFilters({ filters, current, total, actions }: Props) {
                     size="sm"
                     className="h-8 shrink-0 text-xs"
                 >
-                    Cari
+                    {t('common:actions.search')}
                 </Button>
 
                 <FilterPopover
-                    title="Filter Admisi"
+                    title={t('admissions.list.filters.filterTitle')}
                     activeCount={activeFilterCount}
                     onApply={applyPopoverFilter}
                     onReset={resetPopoverFilters}
@@ -117,24 +121,30 @@ export function AdmissionFilters({ filters, current, total, actions }: Props) {
                             htmlFor="filter-admission-status"
                             className="text-xs font-medium"
                         >
-                            Status Rawat Inap
+                            {t('admissions.list.filters.statusLabel')}
                         </Label>
                         <Select value={status} onValueChange={setStatus}>
                             <SelectTrigger
                                 id="filter-admission-status"
                                 className="h-8 bg-background text-xs"
                             >
-                                <SelectValue placeholder="Pilih Status" />
+                                <SelectValue
+                                    placeholder={t(
+                                        'admissions.list.filters.statusPlaceholder',
+                                    )}
+                                />
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem value="active">
-                                    Sedang Dirawat (Aktif)
+                                    {t('admissions.list.filters.statusActive')}
                                 </SelectItem>
                                 <SelectItem value="discharged">
-                                    Sudah Pulang
+                                    {t(
+                                        'admissions.list.filters.statusDischarged',
+                                    )}
                                 </SelectItem>
                                 <SelectItem value="all">
-                                    Semua Status
+                                    {t('admissions.list.filters.statusAll')}
                                 </SelectItem>
                             </SelectContent>
                         </Select>
@@ -151,7 +161,7 @@ export function AdmissionFilters({ filters, current, total, actions }: Props) {
                         className="h-8 shrink-0 text-xs text-muted-foreground hover:text-foreground"
                         onClick={resetAll}
                     >
-                        Reset
+                        {t('common:actions.reset')}
                     </Button>
                 )}
             </form>

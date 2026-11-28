@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { SlidersHorizontal } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/shared/lib/utils';
 import { Badge } from '@/shared/ui/badge';
@@ -22,7 +23,7 @@ export type FilterPopoverProps = {
 };
 
 export function FilterPopover({
-    title = 'Filter',
+    title,
     description,
     activeCount = 0,
     children,
@@ -30,10 +31,13 @@ export function FilterPopover({
     onReset,
     open: controlledOpen,
     onOpenChange: setControlledOpen,
-    triggerLabel = 'Filter',
+    triggerLabel,
     className,
     contentClassName,
 }: FilterPopoverProps) {
+    const { t } = useTranslation('common');
+    const resolvedTitle = title ?? t('filter.title');
+    const resolvedTriggerLabel = triggerLabel ?? t('filter.triggerLabel');
     const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
     const isControlled = controlledOpen !== undefined;
     const open = isControlled ? controlledOpen : uncontrolledOpen;
@@ -58,7 +62,7 @@ export function FilterPopover({
                     className={cn('h-8 gap-1.5 text-xs', className)}
                 >
                     <SlidersHorizontal className="size-3.5" />
-                    <span>{triggerLabel}</span>
+                    <span>{resolvedTriggerLabel}</span>
                     {activeCount > 0 && (
                         <Badge
                             variant="default"
@@ -79,7 +83,7 @@ export function FilterPopover({
                 <div className="flex items-center justify-between border-b border-border pb-2">
                     <div>
                         <h4 className="text-sm font-semibold text-foreground">
-                            {title}
+                            {resolvedTitle}
                         </h4>
                         {description && (
                             <p className="mt-0.5 text-xs text-muted-foreground">
@@ -95,7 +99,7 @@ export function FilterPopover({
                             onClick={handleReset}
                             className="h-6 px-1.5 text-xs text-muted-foreground hover:text-foreground"
                         >
-                            Reset
+                            {t('actions.reset')}
                         </Button>
                     )}
                 </div>
@@ -110,7 +114,7 @@ export function FilterPopover({
                         className="h-8 text-xs"
                         onClick={() => setOpen(false)}
                     >
-                        Batal
+                        {t('actions.cancel')}
                     </Button>
                     {onApply && (
                         <Button
@@ -119,7 +123,7 @@ export function FilterPopover({
                             className="h-8 text-xs"
                             onClick={handleApply}
                         >
-                            Terapkan Filter
+                            {t('actions.applyFilter')}
                         </Button>
                     )}
                 </div>

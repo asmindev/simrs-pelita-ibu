@@ -13,6 +13,7 @@ import {
     Trash2,
 } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import { usePermissions } from '@/shared/hooks/use-permissions';
@@ -60,6 +61,7 @@ export default function ProductShow({
     productTypes,
     statistics,
 }: Props) {
+    const { t } = useTranslation(['masterData', 'common']);
     const [activeTab, setActiveTab] = useState<ProductShowTab>('general');
     const { can } = usePermissions();
     const canManage = can('master-data.product.manage');
@@ -98,7 +100,11 @@ export default function ProductShow({
     }
 
     function handleDelete() {
-        if (!window.confirm(`Hapus produk ${product.name}?`)) {
+        if (
+            !window.confirm(
+                t('products.show.confirmDelete', { name: product.name }),
+            )
+        ) {
             return;
         }
 
@@ -108,7 +114,9 @@ export default function ProductShow({
     return (
         <div className="space-y-3">
             <Head
-                title={`${isEditable ? data.name || product.name : product.name} — Produk SIMRS`}
+                title={t('products.showHeadTitle', {
+                    name: isEditable ? data.name || product.name : product.name,
+                })}
             />
 
             {/* Odoo-style Control Panel */}
@@ -122,7 +130,7 @@ export default function ProductShow({
                     >
                         <Link href={route('master-data.products.index')}>
                             <ArrowLeft className="mr-1.5 size-3.5" />
-                            Kembali ke Daftar Produk
+                            {t('products.show.backToList')}
                         </Link>
                     </Button>
 
@@ -132,8 +140,8 @@ export default function ProductShow({
                             className="border-primary/40 bg-primary/10 text-[11px] font-medium text-primary"
                         >
                             {isDirty
-                                ? 'Mode Edit • Perubahan belum disimpan'
-                                : 'Mode Edit'}
+                                ? t('products.show.editModeDirty')
+                                : t('products.show.editMode')}
                         </Badge>
                     )}
                 </div>
@@ -151,8 +159,10 @@ export default function ProductShow({
                             >
                                 <Save className="size-3.5" />
                                 {processing
-                                    ? 'Menyimpan...'
-                                    : 'Simpan Perubahan'}
+                                    ? t('actions.saving', { ns: 'common' })
+                                    : t('actions.saveChanges', {
+                                          ns: 'common',
+                                      })}
                             </Button>
                             <Button
                                 type="button"
@@ -163,7 +173,7 @@ export default function ProductShow({
                                 className="h-8 gap-1.5 bg-card text-xs font-medium"
                             >
                                 <RotateCcw className="size-3.5" />
-                                Batalkan
+                                {t('products.show.discard')}
                             </Button>
                         </>
                     ) : (
@@ -181,7 +191,7 @@ export default function ProductShow({
                                         })}
                                     >
                                         <Package className="size-3.5" />
-                                        Kelola di Inventaris
+                                        {t('products.show.manageInventory')}
                                     </Link>
                                 </Button>
                             </Can>
@@ -195,7 +205,7 @@ export default function ProductShow({
                                     className="h-8 gap-1.5 text-xs font-medium"
                                 >
                                     <Edit2 className="size-3.5" />
-                                    Edit Produk
+                                    {t('products.show.editProduct')}
                                 </Button>
                                 <Button
                                     type="button"
@@ -205,7 +215,7 @@ export default function ProductShow({
                                     className="h-8 gap-1.5 text-xs font-medium"
                                 >
                                     <Trash2 className="size-3.5" />
-                                    Hapus
+                                    {t('actions.delete', { ns: 'common' })}
                                 </Button>
                             </Can>
                         </>
@@ -254,7 +264,7 @@ export default function ProductShow({
                                 className="gap-1.5 text-xs"
                             >
                                 <Info className="size-3.5" />
-                                <span>Informasi Umum</span>
+                                <span>{t('products.show.tabs.general')}</span>
                             </TabsTrigger>
 
                             <TabsTrigger
@@ -262,7 +272,7 @@ export default function ProductShow({
                                 className="gap-1.5 text-xs"
                             >
                                 <MapPin className="size-3.5" />
-                                <span>Posisi Lokasi</span>
+                                <span>{t('products.show.tabs.quants')}</span>
                                 <Badge
                                     variant="secondary"
                                     className="ml-0.5 px-1.5 py-0 font-mono text-[10px]"
@@ -276,7 +286,7 @@ export default function ProductShow({
                                 className="gap-1.5 text-xs"
                             >
                                 <Boxes className="size-3.5" />
-                                <span>Lot / Batch</span>
+                                <span>{t('products.show.tabs.batches')}</span>
                                 <Badge
                                     variant="secondary"
                                     className="ml-0.5 px-1.5 py-0 font-mono text-[10px]"
@@ -290,7 +300,7 @@ export default function ProductShow({
                                 className="gap-1.5 text-xs"
                             >
                                 <ArrowLeftRight className="size-3.5" />
-                                <span>Stock Moves</span>
+                                <span>{t('products.show.tabs.movements')}</span>
                                 <Badge
                                     variant="secondary"
                                     className="ml-0.5 px-1.5 py-0 font-mono text-[10px]"
@@ -304,7 +314,7 @@ export default function ProductShow({
                                 className="gap-1.5 text-xs"
                             >
                                 <Layers className="size-3.5" />
-                                <span>Inventory Layer</span>
+                                <span>{t('products.show.tabs.valuation')}</span>
                                 <Badge
                                     variant="secondary"
                                     className="ml-0.5 px-1.5 py-0 font-mono text-[10px]"

@@ -10,6 +10,7 @@ import {
     ShieldCheck,
 } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { formatDateTime } from '@/shared/lib/format';
 import { route } from '@/shared/lib/route';
@@ -40,6 +41,7 @@ type Props = {
 };
 
 export default function DiagnosticOrderShowIndex({ order }: Props) {
+    const { t } = useTranslation(['diagnostics', 'common']);
     const [isInputOpen, setIsInputOpen] = useState(false);
     const [selectedItem, setSelectedItem] =
         useState<DiagnosticOrderItem | null>(null);
@@ -50,7 +52,7 @@ export default function DiagnosticOrderShowIndex({ order }: Props) {
     }
 
     function handleComplete() {
-        if (confirm('Verifikasi dan selesaikan order pemeriksaan ini?')) {
+        if (confirm(t('show.confirmComplete'))) {
             router.post(route('diagnostics.orders.complete', order.id));
         }
     }
@@ -59,7 +61,7 @@ export default function DiagnosticOrderShowIndex({ order }: Props) {
 
     return (
         <div className="space-y-6">
-            <Head title={`Order Penunjang #${order.order_number} — SIMRS`} />
+            <Head title={t('head.showTitle', { number: order.order_number })} />
 
             {/* Back Button & Actions */}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -71,7 +73,7 @@ export default function DiagnosticOrderShowIndex({ order }: Props) {
                 >
                     <Link href={route('diagnostics.orders.index')}>
                         <ArrowLeft className="mr-1.5 size-3.5" />
-                        Kembali ke Daftar Penunjang
+                        {t('show.backToList')}
                     </Link>
                 </Button>
 
@@ -83,7 +85,7 @@ export default function DiagnosticOrderShowIndex({ order }: Props) {
                         onClick={() => window.print()}
                     >
                         <Printer className="mr-1.5 size-3.5" />
-                        Cetak Lembar Hasil
+                        {t('show.printResultSheet')}
                     </Button>
 
                     {order.status !== 'completed' &&
@@ -98,7 +100,7 @@ export default function DiagnosticOrderShowIndex({ order }: Props) {
                                     }}
                                 >
                                     <Plus className="mr-1.5 size-3.5" />
-                                    Input Hasil
+                                    {t('show.inputResultButton')}
                                 </Button>
 
                                 {order.results && order.results.length > 0 && (
@@ -109,7 +111,7 @@ export default function DiagnosticOrderShowIndex({ order }: Props) {
                                         onClick={handleComplete}
                                     >
                                         <ShieldCheck className="mr-1.5 size-3.5" />
-                                        Verifikasi & Rilis
+                                        {t('show.verifyAndRelease')}
                                     </Button>
                                 )}
                             </>
@@ -122,13 +124,10 @@ export default function DiagnosticOrderShowIndex({ order }: Props) {
                 <div className="space-y-1 rounded-lg border border-destructive/50 bg-destructive/10 p-4 text-xs">
                     <div className="flex items-center gap-2 text-sm font-bold text-destructive">
                         <AlertTriangle className="size-4.5" />
-                        Peringatan: Terdapat Hasil Nilai Kritis (Critical Value
-                        Alert)
+                        {t('show.criticalAlertTitle')}
                     </div>
                     <p className="text-muted-foreground">
-                        Hasil pemeriksaan ini memiliki nilai yang melampaui
-                        batas bahaya klinis. Harap segera komunikasikan hasil
-                        kepada dokter penanggung jawab pasien.
+                        {t('show.criticalAlertDesc')}
                     </p>
                 </div>
             )}
@@ -145,18 +144,19 @@ export default function DiagnosticOrderShowIndex({ order }: Props) {
                             <DiagnosticStatusBadge status={order.status} />
                         </div>
                         <p className="text-xs text-muted-foreground">
-                            Kunjungan:{' '}
+                            {t('show.visitPrefix')}{' '}
                             <span className="font-mono font-medium">
                                 {order.encounter?.encounter_number}
                             </span>{' '}
-                            &bull; Dibuat: {formatDateTime(order.created_at)}
+                            &bull; {t('show.createdAtPrefix')}{' '}
+                            {formatDateTime(order.created_at)}
                         </p>
                     </div>
 
                     {order.completed_at && (
                         <div className="text-right text-xs">
                             <div className="text-muted-foreground">
-                                Diverifikasi pada:
+                                {t('show.verifiedAtLabel')}
                             </div>
                             <div className="font-medium text-foreground">
                                 {formatDateTime(order.completed_at)}
@@ -168,38 +168,40 @@ export default function DiagnosticOrderShowIndex({ order }: Props) {
                 <CardContent className="grid grid-cols-1 gap-4 border-t border-border pt-4 text-xs sm:grid-cols-3">
                     <div className="space-y-1">
                         <span className="text-muted-foreground">
-                            Data Pasien
+                            {t('show.patientDataLabel')}
                         </span>
                         <div className="font-semibold text-foreground">
                             {order.patient?.name}
                         </div>
                         <div className="font-mono text-muted-foreground">
-                            RM: {order.patient?.medical_record_number} &bull;{' '}
-                            {order.patient?.gender === 'M'
-                                ? 'Laki-laki'
-                                : 'Perempuan'}
+                            {t('show.mrnPrefix')}{' '}
+                            {order.patient?.medical_record_number} &bull;{' '}
+                            {order.patient?.gender === 'M' ||
+                            order.patient?.gender === 'male'
+                                ? t('common:enums.gender.male')
+                                : t('common:enums.gender.female')}
                         </div>
                     </div>
 
                     <div className="space-y-1">
                         <span className="text-muted-foreground">
-                            Dokter & Unit Pengirim
+                            {t('show.doctorUnitLabel')}
                         </span>
                         <div className="font-semibold text-foreground">
-                            {order.doctor?.name ?? 'Dokter'}
+                            {order.doctor?.name ?? t('show.doctorFallback')}
                         </div>
                         <div className="text-muted-foreground">
-                            {order.unit?.name ?? 'Poliklinik'}
+                            {order.unit?.name ?? t('show.unitFallback')}
                         </div>
                     </div>
 
                     <div className="space-y-1">
                         <span className="text-muted-foreground">
-                            Catatan Klinis / Indikasi
+                            {t('show.clinicalNotesLabel')}
                         </span>
                         <div className="text-foreground">
                             {order.clinical_notes ||
-                                'Tidak ada catatan klinis khusus.'}
+                                t('show.emptyClinicalNotes')}
                         </div>
                     </div>
                 </CardContent>
@@ -210,25 +212,27 @@ export default function DiagnosticOrderShowIndex({ order }: Props) {
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2 text-sm font-semibold">
                         <FileText className="size-4 text-muted-foreground" />
-                        Item Pemeriksaan yang Diminta
+                        {t('show.requestedItemsTitle')}
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead className="text-xs">No.</TableHead>
                                 <TableHead className="text-xs">
-                                    Tindakan / Parameter
+                                    {t('show.itemColumns.number')}
                                 </TableHead>
                                 <TableHead className="text-xs">
-                                    Status Item
+                                    {t('show.itemColumns.testName')}
                                 </TableHead>
                                 <TableHead className="text-xs">
-                                    Keterangan
+                                    {t('show.itemColumns.status')}
+                                </TableHead>
+                                <TableHead className="text-xs">
+                                    {t('show.itemColumns.notes')}
                                 </TableHead>
                                 <TableHead className="text-right text-xs">
-                                    Aksi
+                                    {t('show.itemColumns.action')}
                                 </TableHead>
                             </TableRow>
                         </TableHeader>
@@ -239,7 +243,7 @@ export default function DiagnosticOrderShowIndex({ order }: Props) {
                                         colSpan={5}
                                         className="h-16 text-center text-xs text-muted-foreground"
                                     >
-                                        Tidak ada item pemeriksaan.
+                                        {t('show.emptyItems')}
                                     </TableCell>
                                 </TableRow>
                             ) : (
@@ -261,8 +265,12 @@ export default function DiagnosticOrderShowIndex({ order }: Props) {
                                                 className="text-[11px]"
                                             >
                                                 {item.status === 'completed'
-                                                    ? 'Selesai'
-                                                    : 'Menunggu'}
+                                                    ? t(
+                                                          'show.itemStatusCompleted',
+                                                      )
+                                                    : t(
+                                                          'show.itemStatusPending',
+                                                      )}
                                             </Badge>
                                         </TableCell>
                                         <TableCell className="text-xs text-muted-foreground">
@@ -280,7 +288,9 @@ export default function DiagnosticOrderShowIndex({ order }: Props) {
                                                         )
                                                     }
                                                 >
-                                                    Input Hasil
+                                                    {t(
+                                                        'show.inputResultButton',
+                                                    )}
                                                 </Button>
                                             )}
                                         </TableCell>
@@ -297,7 +307,7 @@ export default function DiagnosticOrderShowIndex({ order }: Props) {
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2 text-sm font-semibold">
                         <CheckCircle2 className="size-4 text-primary" />
-                        Hasil Pemeriksaan & Ekspertise
+                        {t('show.resultsCardTitle')}
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
@@ -305,25 +315,25 @@ export default function DiagnosticOrderShowIndex({ order }: Props) {
                         <TableHeader>
                             <TableRow>
                                 <TableHead className="text-xs">
-                                    Parameter
+                                    {t('show.resultColumns.parameter')}
                                 </TableHead>
                                 <TableHead className="text-xs">
-                                    Hasil Temuan
+                                    {t('show.resultColumns.resultValue')}
                                 </TableHead>
                                 <TableHead className="text-xs">
-                                    Satuan
+                                    {t('show.resultColumns.unit')}
                                 </TableHead>
                                 <TableHead className="text-xs">
-                                    Nilai Rujukan
+                                    {t('show.resultColumns.referenceRange')}
                                 </TableHead>
                                 <TableHead className="text-xs">
-                                    Interpretasi / Ekspertise
+                                    {t('show.resultColumns.interpretation')}
                                 </TableHead>
                                 <TableHead className="text-xs">
-                                    Pemeriksa
+                                    {t('show.resultColumns.examiner')}
                                 </TableHead>
                                 <TableHead className="text-right text-xs">
-                                    Lampiran
+                                    {t('show.resultColumns.attachment')}
                                 </TableHead>
                             </TableRow>
                         </TableHeader>
@@ -334,8 +344,7 @@ export default function DiagnosticOrderShowIndex({ order }: Props) {
                                         colSpan={7}
                                         className="h-24 text-center text-xs text-muted-foreground"
                                     >
-                                        Belum ada hasil pemeriksaan yang
-                                        dicatat.
+                                        {t('show.emptyResults')}
                                     </TableCell>
                                 </TableRow>
                             ) : (
@@ -349,7 +358,9 @@ export default function DiagnosticOrderShowIndex({ order }: Props) {
                                                         variant="destructive"
                                                         className="px-1 py-0 text-[10px]"
                                                     >
-                                                        Kritis
+                                                        {t(
+                                                            'show.criticalBadge',
+                                                        )}
                                                     </Badge>
                                                 )}
                                             </div>
@@ -368,7 +379,7 @@ export default function DiagnosticOrderShowIndex({ order }: Props) {
                                         </TableCell>
                                         <TableCell className="text-xs text-muted-foreground">
                                             {res.performed_by?.name ??
-                                                'Analis/Radiografer'}
+                                                t('show.examinerFallback')}
                                         </TableCell>
                                         <TableCell className="text-right">
                                             {res.attachment_path ? (
@@ -384,7 +395,9 @@ export default function DiagnosticOrderShowIndex({ order }: Props) {
                                                         rel="noopener noreferrer"
                                                     >
                                                         <Download className="mr-1 size-3" />
-                                                        Lihat Berkas
+                                                        {t(
+                                                            'show.viewAttachment',
+                                                        )}
                                                     </a>
                                                 </Button>
                                             ) : (

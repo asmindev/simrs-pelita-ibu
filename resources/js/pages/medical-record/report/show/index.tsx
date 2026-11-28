@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { ArrowLeft, Printer } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { route } from '@/shared/lib/route';
 import { Badge } from '@/shared/ui/badge';
@@ -13,6 +14,8 @@ type Props = {
 };
 
 export default function ClinicalReportShow({ report }: Props) {
+    const { t } = useTranslation(['medicalRecord', 'common']);
+
     const handlePrint = () => {
         window.print();
     };
@@ -20,20 +23,25 @@ export default function ClinicalReportShow({ report }: Props) {
     const getReportTypeName = (type: string) => {
         switch (type) {
             case 'surgery':
-                return 'LAPORAN OPERASI BEDAH';
+                return t('reports.showTypes.surgery');
             case 'birth':
-                return 'SURAT KETERANGAN KELAHIRAN';
+                return t('reports.showTypes.birth');
             case 'death':
-                return 'SURAT KETERANGAN KEMATIAN';
+                return t('reports.showTypes.death');
             default:
-                return 'LAPORAN KLINIS';
+                return t('reports.showTypes.default');
         }
     };
 
     return (
         <div className="space-y-4">
             <Head
-                title={`${report.title} - ${report.patient?.name || 'Pasien'}`}
+                title={t('head.reportShowTitle', {
+                    title: report.title,
+                    patient:
+                        report.patient?.name ||
+                        t('encounter.contextBar.patientFallback'),
+                })}
             />
 
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between print:hidden">
@@ -42,8 +50,11 @@ export default function ClinicalReportShow({ report }: Props) {
                         {report.title}
                     </h2>
                     <p className="text-xs text-muted-foreground">
-                        Diterbitkan pada{' '}
-                        {new Date(report.reported_at).toLocaleString('id-ID')}
+                        {t('reports.show.issuedAt', {
+                            time: new Date(report.reported_at).toLocaleString(
+                                'id-ID',
+                            ),
+                        })}
                     </p>
                 </div>
 
@@ -65,7 +76,7 @@ export default function ClinicalReportShow({ report }: Props) {
                             }
                         >
                             <ArrowLeft className="size-3.5" />
-                            Kembali
+                            {t('reports.show.back')}
                         </Link>
                     </Button>
                     <Button
@@ -74,7 +85,7 @@ export default function ClinicalReportShow({ report }: Props) {
                         className="h-8 gap-1.5 text-xs font-medium"
                     >
                         <Printer className="size-3.5" />
-                        Cetak Dokumen
+                        {t('reports.show.print')}
                     </Button>
                 </div>
             </div>
@@ -85,10 +96,10 @@ export default function ClinicalReportShow({ report }: Props) {
                     {/* Kop Rumah Sakit */}
                     <div className="border-b border-border pb-6 text-center">
                         <h1 className="text-xl font-bold tracking-tight text-foreground uppercase">
-                            RUMAH SAKIT UMUM DAERAH
+                            {t('reports.show.hospitalName')}
                         </h1>
                         <p className="text-xs text-muted-foreground">
-                            Instalasi Rekam Medis & Pelayanan Klinis Terpadu
+                            {t('reports.show.departmentName')}
                         </p>
                         <div className="mt-4">
                             <Badge
@@ -108,7 +119,7 @@ export default function ClinicalReportShow({ report }: Props) {
                         <div className="space-y-1">
                             <div>
                                 <span className="text-muted-foreground">
-                                    Nama Pasien:{' '}
+                                    {t('reports.show.patientNameLabel')}:{' '}
                                 </span>
                                 <strong className="text-foreground">
                                     {report.patient?.name}
@@ -116,7 +127,7 @@ export default function ClinicalReportShow({ report }: Props) {
                             </div>
                             <div>
                                 <span className="text-muted-foreground">
-                                    No. Rekam Medis:{' '}
+                                    {t('reports.show.mrnLabel')}:{' '}
                                 </span>
                                 <span className="font-mono text-foreground">
                                     {report.patient?.medical_record_number}
@@ -124,12 +135,12 @@ export default function ClinicalReportShow({ report }: Props) {
                             </div>
                             <div>
                                 <span className="text-muted-foreground">
-                                    Jenis Kelamin:{' '}
+                                    {t('reports.show.genderLabel')}:{' '}
                                 </span>
                                 <span className="text-foreground">
                                     {report.patient?.gender === 'male'
-                                        ? 'Laki-laki'
-                                        : 'Perempuan'}
+                                        ? t('common:enums.gender.male')
+                                        : t('common:enums.gender.female')}
                                 </span>
                             </div>
                         </div>
@@ -137,7 +148,7 @@ export default function ClinicalReportShow({ report }: Props) {
                         <div className="space-y-1 text-right">
                             <div>
                                 <span className="text-muted-foreground">
-                                    No. Rawat:{' '}
+                                    {t('reports.show.visitNumberLabel')}:{' '}
                                 </span>
                                 <span className="font-mono text-foreground">
                                     {report.encounter?.encounter_number}
@@ -145,7 +156,7 @@ export default function ClinicalReportShow({ report }: Props) {
                             </div>
                             <div>
                                 <span className="text-muted-foreground">
-                                    Unit Pelayanan:{' '}
+                                    {t('reports.show.unitLabel')}:{' '}
                                 </span>
                                 <span className="text-foreground">
                                     {report.encounter?.unit?.name || '-'}
@@ -153,7 +164,7 @@ export default function ClinicalReportShow({ report }: Props) {
                             </div>
                             <div>
                                 <span className="text-muted-foreground">
-                                    Waktu Dokumen:{' '}
+                                    {t('reports.show.reportedAtLabel')}:{' '}
                                 </span>
                                 <span className="text-foreground">
                                     {new Date(
@@ -167,7 +178,7 @@ export default function ClinicalReportShow({ report }: Props) {
                     {/* Isi Laporan */}
                     <div className="min-h-64 space-y-2 py-4">
                         <h3 className="text-sm font-semibold tracking-wide text-foreground uppercase">
-                            Deskripsi & Temuan Klinis
+                            {t('reports.show.contentHeading')}
                         </h3>
                         <div className="font-sans text-sm leading-relaxed whitespace-pre-wrap text-foreground">
                             {report.content}
@@ -178,7 +189,7 @@ export default function ClinicalReportShow({ report }: Props) {
                     <div className="flex justify-end border-t border-border pt-8">
                         <div className="w-64 space-y-12 text-center">
                             <div className="text-xs text-muted-foreground">
-                                Dokter Penanggung Jawab Pelayanan,
+                                {t('reports.show.signatureHeading')}
                             </div>
                             <div className="space-y-1">
                                 <div className="text-sm font-bold text-foreground underline">
@@ -186,7 +197,7 @@ export default function ClinicalReportShow({ report }: Props) {
                                         '(..................................................)'}
                                 </div>
                                 <div className="text-xs text-muted-foreground">
-                                    SIP / NIP Terdaftar
+                                    {t('reports.show.registeredLicense')}
                                 </div>
                             </div>
                         </div>

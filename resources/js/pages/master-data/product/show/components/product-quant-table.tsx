@@ -1,5 +1,6 @@
 import { MapPin, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
     DataTable,
@@ -20,6 +21,7 @@ type Props = {
 };
 
 export function ProductQuantTable({ quants = [], unitOfMeasure }: Props) {
+    const { t } = useTranslation('masterData');
     const [search, setSearch] = useState('');
 
     const filtered = useMemo(() => {
@@ -40,7 +42,7 @@ export function ProductQuantTable({ quants = [], unitOfMeasure }: Props) {
         () => [
             {
                 key: 'location',
-                header: 'Lokasi Simpan',
+                header: t('products.show.quants.columns.location'),
                 render: (quant) => (
                     <div className="space-y-0.5">
                         <Badge
@@ -57,7 +59,7 @@ export function ProductQuantTable({ quants = [], unitOfMeasure }: Props) {
             },
             {
                 key: 'batch',
-                header: 'Nomor Batch / Lot',
+                header: t('products.show.quants.columns.batch'),
                 render: (quant) => (
                     <span className="font-mono text-xs font-semibold text-foreground">
                         {quant.product_batch?.batch_number ?? '-'}
@@ -66,7 +68,7 @@ export function ProductQuantTable({ quants = [], unitOfMeasure }: Props) {
             },
             {
                 key: 'expiry',
-                header: 'Kedaluwarsa',
+                header: t('products.show.quants.columns.expiry'),
                 render: (quant) => (
                     <span className="font-mono text-xs text-muted-foreground">
                         {quant.product_batch?.expiry_date
@@ -77,7 +79,7 @@ export function ProductQuantTable({ quants = [], unitOfMeasure }: Props) {
             },
             {
                 key: 'quantity',
-                header: 'Stok On-Hand',
+                header: t('products.show.quants.columns.quantity'),
                 className: 'text-right',
                 render: (quant) => (
                     <span className="font-mono text-xs font-bold text-foreground tabular-nums">
@@ -90,7 +92,7 @@ export function ProductQuantTable({ quants = [], unitOfMeasure }: Props) {
             },
             {
                 key: 'value',
-                header: 'Nilai Lokasi',
+                header: t('products.show.quants.columns.value'),
                 className: 'text-right',
                 render: (quant) => {
                     const price = Number(quant.product_batch?.buy_price ?? 0);
@@ -103,7 +105,7 @@ export function ProductQuantTable({ quants = [], unitOfMeasure }: Props) {
                 },
             },
         ],
-        [unitOfMeasure],
+        [unitOfMeasure, t],
     );
 
     return (
@@ -111,11 +113,11 @@ export function ProductQuantTable({ quants = [], unitOfMeasure }: Props) {
             columns={columns}
             rows={filtered}
             rowKey={(quant) => quant.id}
-            empty="Belum ada stok tersedia di lokasi penyimpanan manapun."
+            empty={t('products.show.quants.empty')}
             toolbar={
                 <TableToolbar
-                    title="Posisi Stok per Lokasi (Quants)"
-                    description="Distribusi stok fisik produk per gudang dan depo layanan."
+                    title={t('products.show.quants.title')}
+                    description={t('products.show.quants.description')}
                     icon={MapPin}
                     current={filtered.length}
                     total={quants.length}
@@ -123,7 +125,9 @@ export function ProductQuantTable({ quants = [], unitOfMeasure }: Props) {
                     <div className="relative min-w-48 sm:w-64">
                         <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
                         <Input
-                            placeholder="Cari lokasi atau batch..."
+                            placeholder={t(
+                                'products.show.quants.searchPlaceholder',
+                            )}
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             className="h-8 bg-background pl-8 text-xs"

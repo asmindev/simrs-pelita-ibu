@@ -1,6 +1,7 @@
 import { useForm } from '@inertiajs/react';
 import { AlertTriangle, CheckCircle2 } from 'lucide-react';
 import type { FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { route } from '@/shared/lib/route';
 import { Button } from '@/shared/ui/button';
@@ -37,6 +38,7 @@ type Props = {
 };
 
 export function InputResultDialog({ order, item, open, onOpenChange }: Props) {
+    const { t } = useTranslation('diagnostics');
     const { data, setData, post, processing, errors, reset } = useForm({
         diagnostic_order_item_id: item?.id ? String(item.id) : '',
         parameter_name: item?.test_name || '',
@@ -63,10 +65,9 @@ export function InputResultDialog({ order, item, open, onOpenChange }: Props) {
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-md">
                 <DialogHeader>
-                    <DialogTitle>Input Hasil Pemeriksaan</DialogTitle>
+                    <DialogTitle>{t('show.inputDialog.title')}</DialogTitle>
                     <DialogDescription>
-                        Masukkan nilai hasil parameter, nilai rujukan, dan
-                        unggah berkas penunjang jika ada.
+                        {t('show.inputDialog.description')}
                     </DialogDescription>
                 </DialogHeader>
 
@@ -74,7 +75,7 @@ export function InputResultDialog({ order, item, open, onOpenChange }: Props) {
                     {order.items && order.items.length > 0 && !item && (
                         <div className="space-y-1">
                             <Label htmlFor="res-item-select">
-                                Pilih Item Pemeriksaan
+                                {t('show.inputDialog.itemLabel')}
                             </Label>
                             <Select
                                 value={data.diagnostic_order_item_id}
@@ -95,7 +96,11 @@ export function InputResultDialog({ order, item, open, onOpenChange }: Props) {
                                     id="res-item-select"
                                     className="bg-background text-xs"
                                 >
-                                    <SelectValue placeholder="Pilih tindakan..." />
+                                    <SelectValue
+                                        placeholder={t(
+                                            'show.inputDialog.itemPlaceholder',
+                                        )}
+                                    />
                                 </SelectTrigger>
                                 <SelectContent>
                                     {order.items.map((i) => (
@@ -103,7 +108,13 @@ export function InputResultDialog({ order, item, open, onOpenChange }: Props) {
                                             key={i.id}
                                             value={String(i.id)}
                                         >
-                                            {i.test_name} ({i.status})
+                                            {i.test_name} (
+                                            {i.status === 'completed'
+                                                ? t('show.itemStatusCompleted')
+                                                : i.status === 'pending'
+                                                  ? t('show.itemStatusPending')
+                                                  : i.status}
+                                            )
                                         </SelectItem>
                                     ))}
                                 </SelectContent>
@@ -113,7 +124,7 @@ export function InputResultDialog({ order, item, open, onOpenChange }: Props) {
 
                     <div className="space-y-1">
                         <Label htmlFor="param-name">
-                            Nama Parameter / Pemeriksaan{' '}
+                            {t('show.inputDialog.parameterLabel')}{' '}
                             <span className="text-destructive">*</span>
                         </Label>
                         <Input
@@ -122,7 +133,9 @@ export function InputResultDialog({ order, item, open, onOpenChange }: Props) {
                             onChange={(e) =>
                                 setData('parameter_name', e.target.value)
                             }
-                            placeholder="Contoh: Hemoglobin, Foto Thorax PA..."
+                            placeholder={t(
+                                'show.inputDialog.parameterPlaceholder',
+                            )}
                             className="bg-background text-xs"
                             required
                         />
@@ -135,7 +148,7 @@ export function InputResultDialog({ order, item, open, onOpenChange }: Props) {
 
                     <div className="space-y-1">
                         <Label htmlFor="result-val">
-                            Nilai Hasil / Temuan{' '}
+                            {t('show.inputDialog.resultLabel')}{' '}
                             <span className="text-destructive">*</span>
                         </Label>
                         <Input
@@ -144,7 +157,9 @@ export function InputResultDialog({ order, item, open, onOpenChange }: Props) {
                             onChange={(e) =>
                                 setData('result_value', e.target.value)
                             }
-                            placeholder="Contoh: 14.2 atau Tidak tampak infiltrat aktif..."
+                            placeholder={t(
+                                'show.inputDialog.resultPlaceholder',
+                            )}
                             className="bg-background text-xs font-semibold"
                             required
                         />
@@ -157,27 +172,35 @@ export function InputResultDialog({ order, item, open, onOpenChange }: Props) {
 
                     <div className="grid grid-cols-2 gap-2">
                         <div className="space-y-1">
-                            <Label htmlFor="ref-range">Nilai Rujukan</Label>
+                            <Label htmlFor="ref-range">
+                                {t('show.inputDialog.referenceRangeLabel')}
+                            </Label>
                             <Input
                                 id="ref-range"
                                 value={data.reference_range}
                                 onChange={(e) =>
                                     setData('reference_range', e.target.value)
                                 }
-                                placeholder="13.0 - 17.5"
+                                placeholder={t(
+                                    'show.inputDialog.referenceRangePlaceholder',
+                                )}
                                 className="bg-background text-xs"
                             />
                         </div>
 
                         <div className="space-y-1">
-                            <Label htmlFor="res-unit">Satuan</Label>
+                            <Label htmlFor="res-unit">
+                                {t('show.inputDialog.unitLabel')}
+                            </Label>
                             <Input
                                 id="res-unit"
                                 value={data.unit}
                                 onChange={(e) =>
                                     setData('unit', e.target.value)
                                 }
-                                placeholder="g/dL, /uL, mm/jam..."
+                                placeholder={t(
+                                    'show.inputDialog.unitPlaceholder',
+                                )}
                                 className="bg-background text-xs"
                             />
                         </div>
@@ -198,18 +221,17 @@ export function InputResultDialog({ order, item, open, onOpenChange }: Props) {
                                 className="flex cursor-pointer items-center text-xs leading-none font-semibold text-destructive"
                             >
                                 <AlertTriangle className="mr-1 size-3" />
-                                Nilai Kritis (Critical Value)
+                                {t('show.inputDialog.criticalToggleLabel')}
                             </label>
                             <p className="text-[11px] text-muted-foreground">
-                                Centang jika nilai membahayakan jiwa & butuh
-                                penanganan segera.
+                                {t('show.inputDialog.criticalToggleDesc')}
                             </p>
                         </div>
                     </div>
 
                     <div className="space-y-1">
                         <Label htmlFor="res-interp">
-                            Interpretasi / Kesimpulan Ekspertise
+                            {t('show.inputDialog.interpretationLabel')}
                         </Label>
                         <Textarea
                             id="res-interp"
@@ -217,7 +239,9 @@ export function InputResultDialog({ order, item, open, onOpenChange }: Props) {
                             onChange={(e) =>
                                 setData('interpretation', e.target.value)
                             }
-                            placeholder="Catatan interpretasi klinis dokter..."
+                            placeholder={t(
+                                'show.inputDialog.interpretationPlaceholder',
+                            )}
                             className="resize-none bg-background text-xs"
                             rows={2}
                         />
@@ -225,7 +249,7 @@ export function InputResultDialog({ order, item, open, onOpenChange }: Props) {
 
                     <div className="space-y-1">
                         <Label htmlFor="res-file">
-                            Upload Berkas / Foto Hasil (PDF/JPG/PNG max 5MB)
+                            {t('show.inputDialog.attachmentLabel')}
                         </Label>
                         <Input
                             id="res-file"
@@ -252,11 +276,13 @@ export function InputResultDialog({ order, item, open, onOpenChange }: Props) {
                             variant="outline"
                             onClick={() => onOpenChange(false)}
                         >
-                            Batal
+                            {t('show.inputDialog.cancel')}
                         </Button>
                         <Button type="submit" disabled={processing}>
                             <CheckCircle2 className="mr-1.5 size-4" />
-                            {processing ? 'Menyimpan...' : 'Simpan Hasil'}
+                            {processing
+                                ? t('show.inputDialog.submitting')
+                                : t('show.inputDialog.submit')}
                         </Button>
                     </DialogFooter>
                 </form>

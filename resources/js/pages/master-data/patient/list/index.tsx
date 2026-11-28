@@ -1,6 +1,7 @@
 import { Head, router } from '@inertiajs/react';
 import { Plus } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import { DataTable } from '@/shared/components/data-table';
@@ -24,6 +25,7 @@ type Props = {
 };
 
 export default function PatientIndex({ patients, filters }: Props) {
+    const { t } = useTranslation(['masterData', 'common']);
     const { can } = usePermissions();
     const [formOpen, setFormOpen] = useState(false);
     const [selectedPatient, setSelectedPatient] = useState<Patient | null>(
@@ -43,15 +45,22 @@ export default function PatientIndex({ patients, filters }: Props) {
         setFormOpen(true);
     }, []);
 
-    const handleDeactivate = useCallback((patient: Patient) => {
-        if (!window.confirm(`Nonaktifkan pasien ${patient.name}?`)) {
-            return;
-        }
+    const handleDeactivate = useCallback(
+        (patient: Patient) => {
+            if (
+                !window.confirm(
+                    t('patients.confirmDeactivate', { name: patient.name }),
+                )
+            ) {
+                return;
+            }
 
-        router.delete(route('master-data.patients.destroy', patient.id), {
-            preserveScroll: true,
-        });
-    }, []);
+            router.delete(route('master-data.patients.destroy', patient.id), {
+                preserveScroll: true,
+            });
+        },
+        [t],
+    );
 
     const columns = useMemo(
         () =>
@@ -60,19 +69,20 @@ export default function PatientIndex({ patients, filters }: Props) {
                 canDelete,
                 onEdit: handleEdit,
                 onDeactivate: handleDeactivate,
+                t,
             }),
-        [canUpdate, canDelete, handleEdit, handleDeactivate],
+        [canUpdate, canDelete, handleEdit, handleDeactivate, t],
     );
 
     return (
         <div className="space-y-4">
-            <Head title="Master Data Pasien — SIMRS" />
+            <Head title={t('patients.listHeadTitle')} />
 
             <DataTable<Patient>
                 columns={columns}
                 rows={patients.data}
                 rowKey={(patient) => patient.id}
-                empty="Tidak ada pasien yang ditemukan."
+                empty={t('patients.empty')}
                 toolbar={
                     <PatientFilters
                         filters={filters}
@@ -86,7 +96,7 @@ export default function PatientIndex({ patients, filters }: Props) {
                                     className="h-8 gap-1.5 text-xs font-medium"
                                 >
                                     <Plus className="size-3.5" />
-                                    Tambah Pasien
+                                    {t('patients.add')}
                                 </Button>
                             </Can>
                         }

@@ -11,9 +11,9 @@ enum ClinicalReportType: string
     public function label(): string
     {
         return match ($this) {
-            self::Surgery => 'Laporan Operasi / Tindakan',
-            self::Birth => 'Laporan Kelahiran',
-            self::Death => 'Laporan Kematian',
+            self::Surgery => __('enums.clinical_report_type.surgery'),
+            self::Birth => __('enums.clinical_report_type.birth'),
+            self::Death => __('enums.clinical_report_type.death'),
         };
     }
 }

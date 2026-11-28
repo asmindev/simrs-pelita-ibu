@@ -2,6 +2,7 @@ import { router } from '@inertiajs/react';
 import { Building2, Search } from 'lucide-react';
 import type { FormEvent, ReactNode } from 'react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { TableToolbar } from '@/shared/components/table-toolbar';
 import { route } from '@/shared/lib/route';
@@ -15,7 +16,7 @@ import {
     SelectValue,
 } from '@/shared/ui/select';
 
-import { unitTypeOptions, type UnitFilters as Filters } from '../types/unit';
+import { UNIT_TYPE_VALUES, type UnitFilters as Filters } from '../types/unit';
 
 type Props = {
     filters: Filters;
@@ -25,6 +26,7 @@ type Props = {
 };
 
 export function UnitFilters({ filters, current, total, actions }: Props) {
+    const { t } = useTranslation(['masterData', 'common']);
     const [search, setSearch] = useState(filters.search);
     const [type, setType] = useState(filters.type || 'all');
     const [status, setStatus] = useState(filters.status || 'all');
@@ -57,8 +59,8 @@ export function UnitFilters({ filters, current, total, actions }: Props) {
 
     return (
         <TableToolbar
-            title="Daftar Unit"
-            description="Poli, ruang rawat, laboratorium, radiologi, dan farmasi."
+            title={t('units.title', { ns: 'masterData' })}
+            description={t('units.description', { ns: 'masterData' })}
             icon={Building2}
             current={current}
             total={total}
@@ -74,9 +76,11 @@ export function UnitFilters({ filters, current, total, actions }: Props) {
                         id="unit-search"
                         value={search}
                         onChange={(event) => setSearch(event.target.value)}
-                        placeholder="Kode atau nama unit"
+                        placeholder={t('units.searchPlaceholder', {
+                            ns: 'masterData',
+                        })}
                         className="h-8 bg-background pl-8 text-xs"
-                        aria-label="Cari unit"
+                        aria-label={t('units.searchAria', { ns: 'masterData' })}
                     />
                 </div>
 
@@ -84,15 +88,21 @@ export function UnitFilters({ filters, current, total, actions }: Props) {
                     <SelectTrigger
                         id="unit-type"
                         className="h-8 w-36 bg-background text-xs"
-                        aria-label="Tipe unit"
+                        aria-label={t('units.typeAria', { ns: 'masterData' })}
                     >
-                        <SelectValue placeholder="Semua tipe" />
+                        <SelectValue
+                            placeholder={t('status.allTypes', { ns: 'common' })}
+                        />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="all">Semua tipe</SelectItem>
-                        {unitTypeOptions.map((option) => (
-                            <SelectItem key={option.value} value={option.value}>
-                                {option.label}
+                        <SelectItem value="all">
+                            {t('status.allTypes', { ns: 'common' })}
+                        </SelectItem>
+                        {UNIT_TYPE_VALUES.map((typeValue) => (
+                            <SelectItem key={typeValue} value={typeValue}>
+                                {t(`enums.unitType.${typeValue}`, {
+                                    ns: 'common',
+                                })}
                             </SelectItem>
                         ))}
                     </SelectContent>
@@ -102,14 +112,24 @@ export function UnitFilters({ filters, current, total, actions }: Props) {
                     <SelectTrigger
                         id="unit-status"
                         className="h-8 w-36 bg-background text-xs"
-                        aria-label="Status unit"
+                        aria-label={t('units.statusAria', { ns: 'masterData' })}
                     >
-                        <SelectValue placeholder="Semua status" />
+                        <SelectValue
+                            placeholder={t('status.allStatus', {
+                                ns: 'common',
+                            })}
+                        />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="all">Semua status</SelectItem>
-                        <SelectItem value="active">Aktif</SelectItem>
-                        <SelectItem value="inactive">Nonaktif</SelectItem>
+                        <SelectItem value="all">
+                            {t('status.allStatus', { ns: 'common' })}
+                        </SelectItem>
+                        <SelectItem value="active">
+                            {t('status.active', { ns: 'common' })}
+                        </SelectItem>
+                        <SelectItem value="inactive">
+                            {t('status.inactive', { ns: 'common' })}
+                        </SelectItem>
                     </SelectContent>
                 </Select>
 
@@ -118,7 +138,7 @@ export function UnitFilters({ filters, current, total, actions }: Props) {
                     size="sm"
                     className="h-8 shrink-0 text-xs"
                 >
-                    Cari
+                    {t('actions.search', { ns: 'common' })}
                 </Button>
                 <Button
                     type="button"
@@ -127,7 +147,7 @@ export function UnitFilters({ filters, current, total, actions }: Props) {
                     className="h-8 shrink-0 text-xs"
                     onClick={reset}
                 >
-                    Reset
+                    {t('actions.reset', { ns: 'common' })}
                 </Button>
             </form>
         </TableToolbar>

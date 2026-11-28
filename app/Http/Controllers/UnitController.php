@@ -56,7 +56,7 @@ class UnitController extends Controller
 
         return redirect()
             ->route('master-data.units.index')
-            ->with('success', 'Unit berhasil ditambahkan.');
+            ->with('success', __('master_data.units.created'));
     }
 
     public function edit(Unit $unit): Response
@@ -74,7 +74,7 @@ class UnitController extends Controller
 
         return redirect()
             ->route('master-data.units.index')
-            ->with('success', 'Unit berhasil diperbarui.');
+            ->with('success', __('master_data.units.updated'));
     }
 
     public function destroy(Unit $unit): RedirectResponse
@@ -85,6 +85,6 @@ class UnitController extends Controller
 
         return redirect()
             ->route('master-data.units.index')
-            ->with('success', 'Unit dinonaktifkan.');
+            ->with('success', __('master_data.units.deactivated'));
     }
 }

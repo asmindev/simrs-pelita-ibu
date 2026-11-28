@@ -10,8 +10,8 @@ enum EncounterType: string
     public function label(): string
     {
         return match ($this) {
-            self::Outpatient => 'Rawat Jalan',
-            self::Emergency => 'IGD',
+            self::Outpatient => __('enums.encounter_type.outpatient'),
+            self::Emergency => __('enums.encounter_type.emergency'),
         };
     }
 }

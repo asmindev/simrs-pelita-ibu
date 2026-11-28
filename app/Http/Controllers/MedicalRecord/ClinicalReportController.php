@@ -65,12 +65,12 @@ class ClinicalReportController extends Controller
     {
         $user = $request->user();
         if (! $user || ! $user->can(MedicalRecordPermission::ReportManage->value)) {
-            abort(403, 'Anda tidak berwenang membuat laporan klinis.');
+            abort(403, __('medical_record.reports.unauthorized_create'));
         }
 
         $assignedUnits = $user->unitIds();
         if (! empty($assignedUnits) && ! in_array($encounter->unit_id, $assignedUnits, true)) {
-            abort(403, 'Akses unit dibatasi.');
+            abort(403, __('medical_record.unit_restricted'));
         }
 
         $encounter->load(['patient', 'unit', 'doctor']);
@@ -91,7 +91,7 @@ class ClinicalReportController extends Controller
         $report = $service->createClinicalReport($encounter, $request->validated(), $request->user());
 
         return redirect()->route('medical-record.reports.show', $report)
-            ->with('success', 'Laporan klinis berhasil diterbitkan.');
+            ->with('success', __('medical_record.reports.created'));
     }
 
     public function show(Request $request, ClinicalReport $clinicalReport): Response

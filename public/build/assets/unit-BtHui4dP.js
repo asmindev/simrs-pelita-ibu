@@ -1,0 +1,1 @@
+var e=[`outpatient`,`inpatient`,`emergency`,`laboratory`,`radiology`,`pharmacy`,`other`];export{e as t};

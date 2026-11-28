@@ -1,5 +1,6 @@
 import { Link, useForm } from '@inertiajs/react';
 import type { FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { FormField } from '@/shared/components/form-field';
 import { route } from '@/shared/lib/route';
@@ -17,7 +18,7 @@ import {
 import { Textarea } from '@/shared/ui/textarea';
 
 import {
-    guarantorTypeOptions,
+    GUARANTOR_TYPE_VALUES,
     type Guarantor,
     type GuarantorInput,
     type GuarantorType,
@@ -28,6 +29,7 @@ type Props = {
 };
 
 export function GuarantorForm({ guarantor }: Props) {
+    const { t } = useTranslation(['masterData', 'common']);
     const { data, setData, post, put, processing, errors } =
         useForm<GuarantorInput>({
             code: guarantor?.code ?? '',
@@ -51,7 +53,7 @@ export function GuarantorForm({ guarantor }: Props) {
         <form onSubmit={submit} className="max-w-2xl space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
                 <FormField
-                    label="Kode Penjamin"
+                    label={t('guarantors.form.codeLabel')}
                     htmlFor="code"
                     error={errors.code}
                 >
@@ -61,13 +63,13 @@ export function GuarantorForm({ guarantor }: Props) {
                         onChange={(event) =>
                             setData('code', event.target.value.toUpperCase())
                         }
-                        placeholder="Contoh: BPJS, ASR-PRU"
+                        placeholder={t('guarantors.form.codePlaceholder')}
                         required
                     />
                 </FormField>
 
                 <FormField
-                    label="Tipe Penjamin"
+                    label={t('guarantors.form.typeLabel')}
                     htmlFor="type"
                     error={errors.type}
                 >
@@ -78,15 +80,18 @@ export function GuarantorForm({ guarantor }: Props) {
                         }
                     >
                         <SelectTrigger id="type">
-                            <SelectValue placeholder="Pilih tipe" />
+                            <SelectValue
+                                placeholder={t(
+                                    'guarantors.form.typePlaceholder',
+                                )}
+                            />
                         </SelectTrigger>
                         <SelectContent>
-                            {guarantorTypeOptions.map((option) => (
-                                <SelectItem
-                                    key={option.value}
-                                    value={option.value}
-                                >
-                                    {option.label}
+                            {GUARANTOR_TYPE_VALUES.map((value) => (
+                                <SelectItem key={value} value={value}>
+                                    {t(`enums.guarantorType.${value}`, {
+                                        ns: 'common',
+                                    })}
                                 </SelectItem>
                             ))}
                         </SelectContent>
@@ -94,18 +99,22 @@ export function GuarantorForm({ guarantor }: Props) {
                 </FormField>
             </div>
 
-            <FormField label="Nama Penjamin" htmlFor="name" error={errors.name}>
+            <FormField
+                label={t('guarantors.form.nameLabel')}
+                htmlFor="name"
+                error={errors.name}
+            >
                 <Input
                     id="name"
                     value={data.name}
                     onChange={(event) => setData('name', event.target.value)}
-                    placeholder="Contoh: BPJS Kesehatan, Asuransi Prudential"
+                    placeholder={t('guarantors.form.namePlaceholder')}
                     required
                 />
             </FormField>
 
             <FormField
-                label="Keterangan"
+                label={t('guarantors.form.descriptionLabel')}
                 htmlFor="description"
                 error={errors.description}
             >
@@ -115,7 +124,7 @@ export function GuarantorForm({ guarantor }: Props) {
                     onChange={(event) =>
                         setData('description', event.target.value)
                     }
-                    placeholder="Catatan atau informasi tambahan (opsional)"
+                    placeholder={t('guarantors.form.descriptionPlaceholder')}
                     rows={3}
                 />
             </FormField>
@@ -129,17 +138,19 @@ export function GuarantorForm({ guarantor }: Props) {
                     }
                 />
                 <Label htmlFor="is_active" className="cursor-pointer">
-                    Penjamin aktif (dapat dipilih pada saat pendaftaran)
+                    {t('guarantors.form.activeLabel')}
                 </Label>
             </div>
 
             <div className="flex items-center gap-3 pt-2">
                 <Button type="submit" disabled={processing}>
-                    {guarantor ? 'Simpan Perubahan' : 'Tambah Penjamin'}
+                    {guarantor
+                        ? t('actions.saveChanges', { ns: 'common' })
+                        : t('guarantors.form.submitCreate')}
                 </Button>
                 <Button variant="outline" asChild>
                     <Link href={route('master-data.guarantors.index')}>
-                        Batal
+                        {t('actions.cancel', { ns: 'common' })}
                     </Link>
                 </Button>
             </div>

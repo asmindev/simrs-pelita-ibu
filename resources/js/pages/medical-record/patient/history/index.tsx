@@ -11,6 +11,7 @@ import {
     Stethoscope,
     User,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import { Pagination } from '@/shared/components/pagination';
@@ -45,15 +46,19 @@ export default function PatientMedicalRecordHistory({
     encounters,
     can_view_sensitive,
 }: Props) {
+    const { t } = useTranslation('medicalRecord');
+
     const calculateAge = (birthDate: string): string => {
         const diff = Date.now() - new Date(birthDate).getTime();
         const age = new Date(diff);
-        return `${Math.abs(age.getUTCFullYear() - 1970)} tahun`;
+        return t('patientHistory.ageYears', {
+            years: Math.abs(age.getUTCFullYear() - 1970),
+        });
     };
 
     return (
         <div className="space-y-4">
-            <Head title={`Riwayat Rekam Medis - ${patient.name}`} />
+            <Head title={t('patientHistory.title', { name: patient.name })} />
 
             {/* Profil Pasien Singkat */}
             <Card className="border-border bg-card">
@@ -65,7 +70,7 @@ export default function PatientMedicalRecordHistory({
                         <div className="grid flex-1 gap-1 text-xs sm:grid-cols-3 sm:text-sm">
                             <div>
                                 <span className="text-muted-foreground">
-                                    NIK:{' '}
+                                    {t('patientHistory.nikLabel')}:{' '}
                                 </span>
                                 <span className="text-foreground">
                                     {patient.nik || '-'}
@@ -73,7 +78,7 @@ export default function PatientMedicalRecordHistory({
                             </div>
                             <div>
                                 <span className="text-muted-foreground">
-                                    Tanggal Lahir:{' '}
+                                    {t('patientHistory.birthDateLabel')}:{' '}
                                 </span>
                                 <span className="text-foreground">
                                     {new Date(
@@ -83,7 +88,7 @@ export default function PatientMedicalRecordHistory({
                             </div>
                             <div>
                                 <span className="text-muted-foreground">
-                                    Usia:{' '}
+                                    {t('patientHistory.ageLabel')}:{' '}
                                 </span>
                                 <span className="text-foreground">
                                     {calculateAge(patient.birth_date)}
@@ -91,7 +96,7 @@ export default function PatientMedicalRecordHistory({
                             </div>
                             <div>
                                 <span className="text-muted-foreground">
-                                    No. Telepon:{' '}
+                                    {t('patientHistory.phoneLabel')}:{' '}
                                 </span>
                                 <span className="text-foreground">
                                     {patient.phone || '-'}
@@ -99,7 +104,7 @@ export default function PatientMedicalRecordHistory({
                             </div>
                             <div className="sm:col-span-3">
                                 <span className="text-muted-foreground">
-                                    Alamat:{' '}
+                                    {t('patientHistory.addressLabel')}:{' '}
                                 </span>
                                 <span className="text-foreground">
                                     {patient.address || '-'}
@@ -113,15 +118,16 @@ export default function PatientMedicalRecordHistory({
             {/* Garis Waktu Riwayat Rekam Medis */}
             <div className="space-y-4">
                 <h3 className="text-base font-semibold text-foreground">
-                    Kronologi Kunjungan & Pemeriksaan Medis ({encounters.total})
+                    {t('patientHistory.chronologyHeading', {
+                        count: encounters.total,
+                    })}
                 </h3>
 
                 {encounters.data.length === 0 ? (
                     <Card className="border-border bg-card">
                         <CardContent className="py-12 text-center text-muted-foreground">
                             <AlertCircle className="mx-auto mb-2 size-8 text-muted-foreground" />
-                            Belum ada riwayat kunjungan medis yang tercatat
-                            untuk pasien ini.
+                            {t('patientHistory.emptyEncounters')}
                         </CardContent>
                     </Card>
                 ) : (
@@ -174,7 +180,9 @@ export default function PatientMedicalRecordHistory({
                                                     item.id,
                                                 )}
                                             >
-                                                Buka EMR Kunjungan
+                                                {t(
+                                                    'patientHistory.openVisitEmr',
+                                                )}
                                                 <ChevronRight className="ml-1 size-4" />
                                             </Link>
                                         </Button>
@@ -184,15 +192,18 @@ export default function PatientMedicalRecordHistory({
                                     {/* Dokter & Penjamin */}
                                     <div className="flex flex-wrap gap-4 text-xs text-muted-foreground">
                                         <span>
-                                            Dokter:{' '}
+                                            {t('patientHistory.doctor')}{' '}
                                             <strong className="text-foreground">
                                                 {item.doctor?.name || '-'}
                                             </strong>
                                         </span>
                                         <span>
-                                            Penjamin:{' '}
+                                            {t('patientHistory.guarantor')}{' '}
                                             <strong className="text-foreground">
-                                                {item.guarantor?.name || 'Umum'}
+                                                {item.guarantor?.name ||
+                                                    t(
+                                                        'patientHistory.generalGuarantor',
+                                                    )}
                                             </strong>
                                         </span>
                                     </div>
@@ -202,13 +213,17 @@ export default function PatientMedicalRecordHistory({
                                         <div className="space-y-2 rounded-lg border border-border bg-background p-3.5">
                                             <div className="flex items-center gap-1.5 font-semibold text-foreground">
                                                 <Stethoscope className="size-4 text-primary" />
-                                                Asesmen SOAP
+                                                {t(
+                                                    'patientHistory.soapHeading',
+                                                )}
                                                 {assessment.is_final && (
                                                     <Badge
                                                         variant="outline"
                                                         className="ml-2 text-xs"
                                                     >
-                                                        Final
+                                                        {t(
+                                                            'patientHistory.soapFinal',
+                                                        )}
                                                     </Badge>
                                                 )}
                                             </div>
@@ -216,7 +231,9 @@ export default function PatientMedicalRecordHistory({
                                                 {assessment.subjective && (
                                                     <div>
                                                         <strong className="text-muted-foreground">
-                                                            S:{' '}
+                                                            {t(
+                                                                'patientHistory.soapS',
+                                                            )}{' '}
                                                         </strong>
                                                         <span className="text-foreground">
                                                             {
@@ -228,7 +245,9 @@ export default function PatientMedicalRecordHistory({
                                                 {assessment.objective && (
                                                     <div>
                                                         <strong className="text-muted-foreground">
-                                                            O:{' '}
+                                                            {t(
+                                                                'patientHistory.soapO',
+                                                            )}{' '}
                                                         </strong>
                                                         <span className="text-foreground">
                                                             {
@@ -240,7 +259,9 @@ export default function PatientMedicalRecordHistory({
                                                 {assessment.assessment && (
                                                     <div>
                                                         <strong className="text-muted-foreground">
-                                                            A:{' '}
+                                                            {t(
+                                                                'patientHistory.soapA',
+                                                            )}{' '}
                                                         </strong>
                                                         <span className="text-foreground">
                                                             {
@@ -252,7 +273,9 @@ export default function PatientMedicalRecordHistory({
                                                 {assessment.plan && (
                                                     <div>
                                                         <strong className="text-muted-foreground">
-                                                            P:{' '}
+                                                            {t(
+                                                                'patientHistory.soapP',
+                                                            )}{' '}
                                                         </strong>
                                                         <span className="text-foreground">
                                                             {assessment.plan}
@@ -263,8 +286,7 @@ export default function PatientMedicalRecordHistory({
                                         </div>
                                     ) : (
                                         <div className="text-xs text-muted-foreground italic">
-                                            Belum ada catatan SOAP pada
-                                            kunjungan ini.
+                                            {t('patientHistory.noSoap')}
                                         </div>
                                     )}
 
@@ -274,7 +296,10 @@ export default function PatientMedicalRecordHistory({
                                         <div className="space-y-1">
                                             <div className="flex items-center gap-1 font-semibold text-foreground">
                                                 <CheckSquare className="size-3.5 text-primary" />
-                                                Diagnosis ({diagnoses.length})
+                                                {t(
+                                                    'patientHistory.diagnosesHeading',
+                                                    { count: diagnoses.length },
+                                                )}
                                             </div>
                                             {diagnoses.length === 0 ? (
                                                 <div className="text-xs text-muted-foreground">
@@ -290,7 +315,7 @@ export default function PatientMedicalRecordHistory({
                                                             - {d.icd10_name}
                                                             {d.type ===
                                                                 'primary' &&
-                                                                ' (Primer)'}
+                                                                ` ${t('patientHistory.primaryTag')}`}
                                                         </li>
                                                     ))}
                                                 </ul>
@@ -301,8 +326,12 @@ export default function PatientMedicalRecordHistory({
                                         <div className="space-y-1">
                                             <div className="flex items-center gap-1 font-semibold text-foreground">
                                                 <Activity className="size-3.5 text-primary" />
-                                                Tindakan Medis (
-                                                {procedures.length})
+                                                {t(
+                                                    'patientHistory.proceduresHeading',
+                                                    {
+                                                        count: procedures.length,
+                                                    },
+                                                )}
                                             </div>
                                             {procedures.length === 0 ? (
                                                 <div className="text-xs text-muted-foreground">
@@ -329,8 +358,12 @@ export default function PatientMedicalRecordHistory({
                                             <div className="space-y-2 border-t border-border pt-2">
                                                 <div className="flex items-center gap-1 font-semibold text-foreground">
                                                     <Pill className="size-3.5 text-primary" />
-                                                    Resep Obat (
-                                                    {prescriptions.length})
+                                                    {t(
+                                                        'patientHistory.prescriptionsHeading',
+                                                        {
+                                                            count: prescriptions.length,
+                                                        },
+                                                    )}
                                                 </div>
                                                 <div className="space-y-2">
                                                     {prescriptions.map((rx) => (
@@ -377,7 +410,12 @@ export default function PatientMedicalRecordHistory({
                                                                                     {rxItem
                                                                                         .product
                                                                                         ?.name ??
-                                                                                        `Obat #${rxItem.product_id}`}
+                                                                                        t(
+                                                                                            'patientHistory.fallbackDrug',
+                                                                                            {
+                                                                                                id: rxItem.product_id,
+                                                                                            },
+                                                                                        )}
                                                                                 </span>{' '}
                                                                                 ·{' '}
                                                                                 {
@@ -394,7 +432,9 @@ export default function PatientMedicalRecordHistory({
                                                                                 {rxItem
                                                                                     .product
                                                                                     ?.unit_of_measure ??
-                                                                                    'unit'}
+                                                                                    t(
+                                                                                        'patientHistory.defaultUnit',
+                                                                                    )}
                                                                                 )
                                                                             </li>
                                                                         ),
@@ -413,8 +453,10 @@ export default function PatientMedicalRecordHistory({
                                         <div className="space-y-1 border-t border-border pt-2">
                                             <div className="flex items-center gap-1 font-semibold text-foreground">
                                                 <FileText className="size-3.5 text-primary" />
-                                                Laporan Klinis Terbit (
-                                                {reports.length})
+                                                {t(
+                                                    'patientHistory.reportsHeading',
+                                                    { count: reports.length },
+                                                )}
                                             </div>
                                             <div className="flex flex-wrap gap-2 pt-1">
                                                 {reports.map((r) => (
@@ -444,8 +486,12 @@ export default function PatientMedicalRecordHistory({
                                             <div className="space-y-1 rounded border border-border bg-muted/30 p-2.5 text-xs">
                                                 <div className="flex items-center gap-1 font-semibold text-foreground">
                                                     <Lock className="size-3 text-primary" />
-                                                    Catatan Sensitif (
-                                                    {sensitive.length})
+                                                    {t(
+                                                        'patientHistory.sensitiveHeading',
+                                                        {
+                                                            count: sensitive.length,
+                                                        },
+                                                    )}
                                                 </div>
                                                 {sensitive.map((s) => (
                                                     <div

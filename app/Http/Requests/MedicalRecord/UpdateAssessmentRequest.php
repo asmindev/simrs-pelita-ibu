@@ -58,11 +58,11 @@ class UpdateAssessmentRequest extends FormRequest
                     if ($assessment->updated_at->getTimestamp() !== $clientTime->getTimestamp()) {
                         $validator->errors()->add(
                             'last_updated_at',
-                            'Catatan medis telah diperbarui oleh pengguna lain. Harap muat ulang halaman untuk melihat perubahan terbaru.'
+                            __('medical_record.assessments.validation.stale_conflict')
                         );
                     }
                 } catch (\Throwable) {
-                    $validator->errors()->add('last_updated_at', 'Format waktu pembaruan tidak valid.');
+                    $validator->errors()->add('last_updated_at', __('medical_record.assessments.validation.invalid_version_format'));
                 }
             }
         });
@@ -74,8 +74,8 @@ class UpdateAssessmentRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'last_updated_at.required' => 'Waktu versi catatan wajib disertakan untuk pencegahan konflik edit.',
-            'triage_level.in' => 'Kategori triase tidak valid (pilihan: green, yellow, red, black).',
+            'last_updated_at.required' => __('medical_record.assessments.validation.version_required_update'),
+            'triage_level.in' => __('medical_record.assessments.validation.triage_invalid'),
         ];
     }
 }

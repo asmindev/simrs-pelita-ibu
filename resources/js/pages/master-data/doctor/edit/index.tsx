@@ -1,4 +1,5 @@
 import { Head } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
 
 import { DoctorForm } from '../components/doctor-form';
 import { DoctorScheduleManager } from '../components/doctor-schedule-manager';
@@ -11,9 +12,11 @@ type Props = {
 };
 
 export default function DoctorEdit({ doctor, schedules, units }: Props) {
+    const { t } = useTranslation('masterData');
+
     return (
         <div className="space-y-4">
-            <Head title={`Ubah Dokter — ${doctor.name}`} />
+            <Head title={t('doctors.editHeadTitle', { name: doctor.name })} />
             <DoctorForm doctor={doctor} />
             <DoctorScheduleManager
                 doctorId={doctor.id}

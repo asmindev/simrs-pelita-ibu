@@ -7,6 +7,7 @@ import {
     Pill,
     Stethoscope,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import type { PrescribableDrug } from '@/shared/components/prescription-items-editor';
 import { Badge } from '@/shared/ui/badge';
@@ -28,6 +29,7 @@ type Props = {
 };
 
 export default function EncounterEmrShow({ encounter, doctors, drugs }: Props) {
+    const { t } = useTranslation('medicalRecord');
     const diagnosisCount = encounter.diagnoses?.length || 0;
     const procedureCount = encounter.procedures?.length || 0;
     const prescriptionCount = encounter.prescriptions?.length || 0;
@@ -37,7 +39,12 @@ export default function EncounterEmrShow({ encounter, doctors, drugs }: Props) {
     return (
         <div className="space-y-4">
             <Head
-                title={`EMR - ${encounter.patient?.name || 'Pasien'} (${encounter.encounter_number}) — SIMRS`}
+                title={t('head.encounterTitle', {
+                    name:
+                        encounter.patient?.name ||
+                        t('encounter.contextBar.patientFallback'),
+                    number: encounter.encounter_number,
+                })}
             />
 
             {/* Bilah Konteks Pasien Terpilih */}
@@ -52,7 +59,7 @@ export default function EncounterEmrShow({ encounter, doctors, drugs }: Props) {
                             className="gap-2 px-3.5 py-1.5 text-xs font-medium data-[state=active]:bg-background data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-xs"
                         >
                             <Stethoscope className="size-3.5" />
-                            <span>Asesmen SOAP</span>
+                            <span>{t('encounter.tabs.soap')}</span>
                         </TabsTrigger>
 
                         <TabsTrigger
@@ -60,7 +67,7 @@ export default function EncounterEmrShow({ encounter, doctors, drugs }: Props) {
                             className="gap-2 px-3.5 py-1.5 text-xs font-medium data-[state=active]:bg-background data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-xs"
                         >
                             <CheckSquare className="size-3.5" />
-                            <span>Diagnosis ICD-10</span>
+                            <span>{t('encounter.tabs.diagnoses')}</span>
                             {diagnosisCount > 0 && (
                                 <Badge
                                     variant="secondary"
@@ -76,7 +83,7 @@ export default function EncounterEmrShow({ encounter, doctors, drugs }: Props) {
                             className="gap-2 px-3.5 py-1.5 text-xs font-medium data-[state=active]:bg-background data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-xs"
                         >
                             <Activity className="size-3.5" />
-                            <span>Tindakan ICD-9</span>
+                            <span>{t('encounter.tabs.procedures')}</span>
                             {procedureCount > 0 && (
                                 <Badge
                                     variant="secondary"
@@ -92,7 +99,7 @@ export default function EncounterEmrShow({ encounter, doctors, drugs }: Props) {
                             className="gap-2 px-3.5 py-1.5 text-xs font-medium data-[state=active]:bg-background data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-xs"
                         >
                             <Pill className="size-3.5" />
-                            <span>E-Resep</span>
+                            <span>{t('encounter.tabs.prescriptions')}</span>
                             {prescriptionCount > 0 && (
                                 <Badge
                                     variant="secondary"
@@ -108,7 +115,7 @@ export default function EncounterEmrShow({ encounter, doctors, drugs }: Props) {
                             className="gap-2 px-3.5 py-1.5 text-xs font-medium data-[state=active]:bg-background data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-xs"
                         >
                             <Lock className="size-3.5" />
-                            <span>Catatan Sensitif</span>
+                            <span>{t('encounter.tabs.sensitiveNotes')}</span>
                             {sensitiveCount > 0 && (
                                 <Badge
                                     variant="secondary"
@@ -124,7 +131,7 @@ export default function EncounterEmrShow({ encounter, doctors, drugs }: Props) {
                             className="gap-2 px-3.5 py-1.5 text-xs font-medium data-[state=active]:bg-background data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-xs"
                         >
                             <FileText className="size-3.5" />
-                            <span>Laporan Khusus</span>
+                            <span>{t('encounter.tabs.reports')}</span>
                             {reportCount > 0 && (
                                 <Badge
                                     variant="secondary"

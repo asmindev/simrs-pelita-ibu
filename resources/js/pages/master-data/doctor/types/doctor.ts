@@ -51,18 +51,8 @@ export type DoctorScheduleInput = {
     quota: string;
 };
 
-export const dayOptions: { value: number; label: string }[] = [
-    { value: 1, label: 'Senin' },
-    { value: 2, label: 'Selasa' },
-    { value: 3, label: 'Rabu' },
-    { value: 4, label: 'Kamis' },
-    { value: 5, label: 'Jumat' },
-    { value: 6, label: 'Sabtu' },
-    { value: 7, label: 'Minggu' },
-];
+export const DAY_VALUES = [1, 2, 3, 4, 5, 6, 7] as const;
 
-export const dayLabels = Object.fromEntries(
-    dayOptions.map((option) => [option.value, option.label]),
-) as Record<number, string>;
+export type DayValue = (typeof DAY_VALUES)[number];
 
 export type { Paginated, PaginationLink } from '@/shared/types/pagination';

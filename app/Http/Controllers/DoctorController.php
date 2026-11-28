@@ -52,7 +52,7 @@ class DoctorController extends Controller
 
         return redirect()
             ->route('master-data.doctors.index')
-            ->with('success', 'Dokter berhasil ditambahkan.');
+            ->with('success', __('master_data.doctors.created'));
     }
 
     public function edit(Doctor $doctor): Response
@@ -83,7 +83,7 @@ class DoctorController extends Controller
 
         return redirect()
             ->route('master-data.doctors.index')
-            ->with('success', 'Dokter berhasil diperbarui.');
+            ->with('success', __('master_data.doctors.updated'));
     }
 
     public function destroy(Doctor $doctor): RedirectResponse
@@ -94,6 +94,6 @@ class DoctorController extends Controller
 
         return redirect()
             ->route('master-data.doctors.index')
-            ->with('success', 'Dokter dinonaktifkan.');
+            ->with('success', __('master_data.doctors.deactivated'));
     }
 }

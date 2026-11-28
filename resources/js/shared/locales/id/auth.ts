@@ -1,0 +1,36 @@
+export const auth = {
+    login: {
+        headTitle: 'Masuk',
+        title: 'Masuk ke SIMRS',
+        description: 'Gunakan kredensial akun rumah sakit Anda',
+        emailLabel: 'Email',
+        emailPlaceholder: 'nama@rumahsakit.id',
+        passwordLabel: 'Password',
+        forgotPassword: 'Lupa password?',
+        rememberMe: 'Ingat saya di perangkat ini',
+        submit: 'Masuk',
+        submitting: 'Memproses...',
+    },
+    forgotPassword: {
+        headTitle: 'Lupa Password',
+        title: 'Lupa Password',
+        description:
+            'Masukkan email akun Anda. Kami akan mengirimkan tautan untuk mengatur ulang password.',
+        emailLabel: 'Email',
+        emailPlaceholder: 'nama@rumahsakit.id',
+        submit: 'Kirim Tautan Reset',
+        submitting: 'Mengirim...',
+        backToLogin: 'Kembali ke halaman masuk',
+    },
+    resetPassword: {
+        headTitle: 'Atur Ulang Password',
+        title: 'Atur Ulang Password',
+        description: 'Tentukan password baru untuk akun rumah sakit Anda',
+        emailLabel: 'Email',
+        passwordLabel: 'Password Baru',
+        confirmPasswordLabel: 'Konfirmasi Password Baru',
+        submit: 'Simpan Password Baru',
+        submitting: 'Menyimpan...',
+        backToLogin: 'Kembali ke halaman masuk',
+    },
+} as const;

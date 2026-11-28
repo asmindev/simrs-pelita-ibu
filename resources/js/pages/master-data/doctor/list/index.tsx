@@ -1,6 +1,7 @@
 import { Head, router } from '@inertiajs/react';
 import { Plus } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import { DataTable } from '@/shared/components/data-table';
@@ -25,6 +26,7 @@ type Props = {
 
 export default function DoctorIndex({ doctors, filters }: Props) {
     const { can } = usePermissions();
+    const { t } = useTranslation(['masterData', 'common']);
     const [formOpen, setFormOpen] = useState(false);
     const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
 
@@ -40,15 +42,25 @@ export default function DoctorIndex({ doctors, filters }: Props) {
         setFormOpen(true);
     }, []);
 
-    const handleDeactivate = useCallback((doctor: Doctor) => {
-        if (!window.confirm(`Nonaktifkan dokter ${doctor.name}?`)) {
-            return;
-        }
+    const handleDeactivate = useCallback(
+        (doctor: Doctor) => {
+            if (
+                !window.confirm(
+                    t('doctors.confirmDeactivate', {
+                        ns: 'masterData',
+                        name: doctor.name,
+                    }),
+                )
+            ) {
+                return;
+            }
 
-        router.delete(route('master-data.doctors.destroy', doctor.id), {
-            preserveScroll: true,
-        });
-    }, []);
+            router.delete(route('master-data.doctors.destroy', doctor.id), {
+                preserveScroll: true,
+            });
+        },
+        [t],
+    );
 
     const columns = useMemo(
         () =>
@@ -56,19 +68,20 @@ export default function DoctorIndex({ doctors, filters }: Props) {
                 canManage,
                 onEdit: handleEdit,
                 onDeactivate: handleDeactivate,
+                t,
             }),
-        [canManage, handleEdit, handleDeactivate],
+        [canManage, handleEdit, handleDeactivate, t],
     );
 
     return (
         <div className="space-y-4">
-            <Head title="Master Data Dokter — SIMRS" />
+            <Head title={t('doctors.listHeadTitle', { ns: 'masterData' })} />
 
             <DataTable<Doctor>
                 columns={columns}
                 rows={doctors.data}
                 rowKey={(doctor) => doctor.id}
-                empty="Tidak ada dokter yang ditemukan."
+                empty={t('doctors.empty', { ns: 'masterData' })}
                 toolbar={
                     <DoctorFilters
                         filters={filters}
@@ -82,7 +95,7 @@ export default function DoctorIndex({ doctors, filters }: Props) {
                                     className="h-8 gap-1.5 text-xs font-medium"
                                 >
                                     <Plus className="size-3.5" />
-                                    Tambah Dokter
+                                    {t('doctors.add', { ns: 'masterData' })}
                                 </Button>
                             </Can>
                         }

@@ -1,4 +1,5 @@
 import { Head } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
 
 import { Card, CardContent } from '@/shared/ui/card';
 
@@ -20,9 +21,11 @@ export default function ProductEdit({
     categories,
     productTypes,
 }: Props) {
+    const { t } = useTranslation('masterData');
+
     return (
         <div className="space-y-4">
-            <Head title={`Edit Produk — ${product.name}`} />
+            <Head title={t('products.editHeadTitle', { name: product.name })} />
 
             <Card>
                 <CardContent className="pt-6">

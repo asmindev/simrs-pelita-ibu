@@ -1,6 +1,7 @@
 import { useForm } from '@inertiajs/react';
 import { FileText, Loader2 } from 'lucide-react';
 import type { FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { route } from '@/shared/lib/route';
 import { Button } from '@/shared/ui/button';
@@ -32,6 +33,7 @@ type Props = {
 };
 
 export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
+    const { t } = useTranslation('inpatient');
     const { data, setData, post, processing, errors, reset } = useForm<{
         note_type: DailyNoteType;
         vital_signs: {
@@ -76,11 +78,10 @@ export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2">
                         <FileText className="size-5 text-primary" />
-                        Tambah Catatan Harian Pasien (CPPT / SOAP)
+                        {t('admissions.show.dailyNoteDialog.title')}
                     </DialogTitle>
                     <DialogDescription>
-                        Dokumentasikan tanda-tanda vital dan catatan integrasi
-                        perkembangan harian pasien rawat inap.
+                        {t('admissions.show.dailyNoteDialog.description')}
                     </DialogDescription>
                 </DialogHeader>
 
@@ -90,7 +91,7 @@ export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
                             htmlFor="note_type"
                             className="text-xs font-medium"
                         >
-                            Jenis Catatan CPPT{' '}
+                            {t('admissions.show.dailyNoteDialog.noteTypeLabel')}{' '}
                             <span className="text-destructive">*</span>
                         </Label>
                         <Select
@@ -103,14 +104,22 @@ export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
                                 id="note_type"
                                 className="h-8 text-xs"
                             >
-                                <SelectValue placeholder="Pilih Jenis Catatan" />
+                                <SelectValue
+                                    placeholder={t(
+                                        'admissions.show.dailyNoteDialog.noteTypePlaceholder',
+                                    )}
+                                />
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem value="doctor_visit">
-                                    Visite Dokter (Dokter Penanggung Jawab)
+                                    {t(
+                                        'admissions.show.dailyNoteDialog.doctorVisitOption',
+                                    )}
                                 </SelectItem>
                                 <SelectItem value="nurse">
-                                    Catatan Perawat / Bidan (Observasi Ruangan)
+                                    {t(
+                                        'admissions.show.dailyNoteDialog.nurseOption',
+                                    )}
                                 </SelectItem>
                             </SelectContent>
                         </Select>
@@ -124,7 +133,7 @@ export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
                     {/* Vital Signs Grid */}
                     <div className="space-y-1.5 rounded-lg border border-border bg-card/50 p-3">
                         <span className="mb-2 block text-xs font-semibold text-foreground">
-                            Tanda-Tanda Vital (TTV)
+                            {t('admissions.show.dailyNoteDialog.vitalsTitle')}
                         </span>
                         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                             <div className="space-y-1">
@@ -132,7 +141,9 @@ export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
                                     htmlFor="blood_pressure"
                                     className="text-xs text-muted-foreground"
                                 >
-                                    Tekanan Darah (mmHg)
+                                    {t(
+                                        'admissions.show.dailyNoteDialog.bpLabel',
+                                    )}
                                 </Label>
                                 <Input
                                     id="blood_pressure"
@@ -143,7 +154,9 @@ export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
                                             blood_pressure: e.target.value,
                                         })
                                     }
-                                    placeholder="Contoh: 120/80"
+                                    placeholder={t(
+                                        'admissions.show.dailyNoteDialog.bpPlaceholder',
+                                    )}
                                     className="h-8 text-xs"
                                 />
                             </div>
@@ -153,7 +166,9 @@ export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
                                     htmlFor="heart_rate"
                                     className="text-xs text-muted-foreground"
                                 >
-                                    Nadi (x/menit)
+                                    {t(
+                                        'admissions.show.dailyNoteDialog.hrLabel',
+                                    )}
                                 </Label>
                                 <Input
                                     id="heart_rate"
@@ -164,7 +179,9 @@ export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
                                             heart_rate: e.target.value,
                                         })
                                     }
-                                    placeholder="Contoh: 82"
+                                    placeholder={t(
+                                        'admissions.show.dailyNoteDialog.hrPlaceholder',
+                                    )}
                                     className="h-8 text-xs"
                                 />
                             </div>
@@ -174,7 +191,9 @@ export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
                                     htmlFor="respiratory_rate"
                                     className="text-xs text-muted-foreground"
                                 >
-                                    Pernapasan (x/menit)
+                                    {t(
+                                        'admissions.show.dailyNoteDialog.rrLabel',
+                                    )}
                                 </Label>
                                 <Input
                                     id="respiratory_rate"
@@ -185,7 +204,9 @@ export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
                                             respiratory_rate: e.target.value,
                                         })
                                     }
-                                    placeholder="Contoh: 20"
+                                    placeholder={t(
+                                        'admissions.show.dailyNoteDialog.rrPlaceholder',
+                                    )}
                                     className="h-8 text-xs"
                                 />
                             </div>
@@ -195,7 +216,9 @@ export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
                                     htmlFor="temperature"
                                     className="text-xs text-muted-foreground"
                                 >
-                                    Suhu Tubuh (°C)
+                                    {t(
+                                        'admissions.show.dailyNoteDialog.tempLabel',
+                                    )}
                                 </Label>
                                 <Input
                                     id="temperature"
@@ -206,7 +229,9 @@ export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
                                             temperature: e.target.value,
                                         })
                                     }
-                                    placeholder="Contoh: 36.8"
+                                    placeholder={t(
+                                        'admissions.show.dailyNoteDialog.tempPlaceholder',
+                                    )}
                                     className="h-8 text-xs"
                                 />
                             </div>
@@ -216,7 +241,9 @@ export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
                                     htmlFor="oxygen_saturation"
                                     className="text-xs text-muted-foreground"
                                 >
-                                    SpO2 (%)
+                                    {t(
+                                        'admissions.show.dailyNoteDialog.spo2Label',
+                                    )}
                                 </Label>
                                 <Input
                                     id="oxygen_saturation"
@@ -227,7 +254,9 @@ export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
                                             oxygen_saturation: e.target.value,
                                         })
                                     }
-                                    placeholder="Contoh: 98"
+                                    placeholder={t(
+                                        'admissions.show.dailyNoteDialog.spo2Placeholder',
+                                    )}
                                     className="h-8 text-xs"
                                 />
                             </div>
@@ -241,7 +270,9 @@ export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
                                 htmlFor="subjective"
                                 className="text-xs font-medium"
                             >
-                                Subjektif (S - Keluhan Pasien)
+                                {t(
+                                    'admissions.show.dailyNoteDialog.subjectiveLabel',
+                                )}
                             </Label>
                             <Textarea
                                 id="subjective"
@@ -249,7 +280,9 @@ export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
                                 onChange={(e) =>
                                     setData('subjective', e.target.value)
                                 }
-                                placeholder="Keluhan utama saat pemeriksaan..."
+                                placeholder={t(
+                                    'admissions.show.dailyNoteDialog.subjectivePlaceholder',
+                                )}
                                 className="min-h-16 text-xs"
                             />
                         </div>
@@ -259,7 +292,9 @@ export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
                                 htmlFor="objective"
                                 className="text-xs font-medium"
                             >
-                                Objektif (O - Pemeriksaan Fisik)
+                                {t(
+                                    'admissions.show.dailyNoteDialog.objectiveLabel',
+                                )}
                             </Label>
                             <Textarea
                                 id="objective"
@@ -267,7 +302,9 @@ export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
                                 onChange={(e) =>
                                     setData('objective', e.target.value)
                                 }
-                                placeholder="Hasil temuan pemeriksaan fisik / lab..."
+                                placeholder={t(
+                                    'admissions.show.dailyNoteDialog.objectivePlaceholder',
+                                )}
                                 className="min-h-16 text-xs"
                             />
                         </div>
@@ -277,7 +314,9 @@ export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
                                 htmlFor="assessment"
                                 className="text-xs font-medium"
                             >
-                                Assessment (A - Penilaian Klinis)
+                                {t(
+                                    'admissions.show.dailyNoteDialog.assessmentLabel',
+                                )}
                             </Label>
                             <Textarea
                                 id="assessment"
@@ -285,7 +324,9 @@ export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
                                 onChange={(e) =>
                                     setData('assessment', e.target.value)
                                 }
-                                placeholder="Evaluasi kondisi klinis saat ini..."
+                                placeholder={t(
+                                    'admissions.show.dailyNoteDialog.assessmentPlaceholder',
+                                )}
                                 className="min-h-16 text-xs"
                             />
                         </div>
@@ -295,7 +336,7 @@ export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
                                 htmlFor="plan"
                                 className="text-xs font-medium"
                             >
-                                Plan (P - Rencana Terapi & Tindakan)
+                                {t('admissions.show.dailyNoteDialog.planLabel')}
                             </Label>
                             <Textarea
                                 id="plan"
@@ -303,7 +344,9 @@ export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
                                 onChange={(e) =>
                                     setData('plan', e.target.value)
                                 }
-                                placeholder="Instruksi obat, cairan infus, rencana lanjut..."
+                                placeholder={t(
+                                    'admissions.show.dailyNoteDialog.planPlaceholder',
+                                )}
                                 className="min-h-16 text-xs"
                             />
                         </div>
@@ -317,13 +360,13 @@ export function DailyNoteDialog({ open, onOpenChange, admission }: Props) {
                             onClick={() => onOpenChange(false)}
                             disabled={processing}
                         >
-                            Batal
+                            {t('admissions.show.dailyNoteDialog.cancel')}
                         </Button>
                         <Button type="submit" size="sm" disabled={processing}>
                             {processing && (
                                 <Loader2 className="mr-1.5 size-3.5 animate-spin" />
                             )}
-                            Simpan Catatan CPPT
+                            {t('admissions.show.dailyNoteDialog.submit')}
                         </Button>
                     </DialogFooter>
                 </form>

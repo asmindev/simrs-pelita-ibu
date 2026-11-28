@@ -7,6 +7,7 @@ import {
     Users,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/shared/lib/utils';
 import { Card, CardContent } from '@/shared/ui/card';
@@ -26,41 +27,48 @@ interface PipelineStat {
 }
 
 export function DashboardPipelineBar({ pipeline }: Props) {
+    const { t } = useTranslation('dashboard');
+
     const stats: PipelineStat[] = [
         {
-            label: 'Pendaftaran',
+            label: t('pipeline.registration'),
             value: String(pipeline.registration_count),
-            sub: 'kunjungan hari ini',
+            sub: t('pipeline.registrationSub'),
             icon: Users,
         },
         {
-            label: 'Antrean Dokter',
+            label: t('pipeline.doctorQueue'),
             value: String(pipeline.waiting_consultations),
-            sub: `${pipeline.in_consultations} sedang diperiksa`,
+            sub: t('pipeline.doctorQueueSub', {
+                count: pipeline.in_consultations,
+            }),
             icon: Stethoscope,
         },
         {
-            label: 'Penunjang Medis',
+            label: t('pipeline.diagnostics'),
             value: String(pipeline.pending_diagnostics),
-            sub: 'order menunggu hasil',
+            sub: t('pipeline.diagnosticsSub'),
             icon: Microscope,
         },
         {
-            label: 'Farmasi & Resep',
+            label: t('pipeline.pharmacy'),
             value: String(pipeline.pending_prescriptions),
-            sub: 'resep perlu ditelaah',
+            sub: t('pipeline.pharmacySub'),
             icon: Pill,
         },
         {
-            label: 'Kasir & Billing',
+            label: t('pipeline.cashier'),
             value: String(pipeline.pending_invoices),
-            sub: 'tagihan belum lunas',
+            sub: t('pipeline.cashierSub'),
             icon: DollarSign,
         },
         {
-            label: 'Rawat Inap (BOR)',
+            label: t('pipeline.inpatient'),
             value: `${pipeline.bor_percentage}%`,
-            sub: `${pipeline.occupied_beds}/${pipeline.total_beds} bed terisi`,
+            sub: t('pipeline.inpatientSub', {
+                occupied: pipeline.occupied_beds,
+                total: pipeline.total_beds,
+            }),
             icon: BedDouble,
             critical: pipeline.bor_percentage >= 85,
         },
@@ -90,7 +98,7 @@ export function DashboardPipelineBar({ pipeline }: Props) {
                                     {stat.critical && (
                                         <span className="flex items-center gap-1 text-[10px] font-medium text-destructive">
                                             <span className="size-1.5 rounded-full bg-destructive" />
-                                            Kritis
+                                            {t('pipeline.critical')}
                                         </span>
                                     )}
                                     <div

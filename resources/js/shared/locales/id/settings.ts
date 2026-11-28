@@ -1,0 +1,62 @@
+export const settings = {
+    headTitle: 'Pengaturan Sistem & Profil Fasilitas — SIMRS',
+    tabs: {
+        branding: 'Branding & Tampilan',
+        facility: 'Profil Fasilitas',
+        print: 'Kop & Cetak Dokumen',
+    },
+    branding: {
+        cardTitle: 'Identitas Aplikasi & Logo',
+        appNameLabel: 'Nama Aplikasi',
+        appNamePlaceholder: 'Contoh: SIMRS Pelita Ibu',
+        appNameHint: 'Tampil di browser tab, sidebar atas, dan sistem.',
+        appTaglineLabel: 'Tagline / Sub-Nama Aplikasi',
+        appTaglinePlaceholder: 'Contoh: Sistem Informasi Manajemen Rumah Sakit',
+        appTaglineHint: 'Deskripsi singkat di bawah nama aplikasi sidebar.',
+        logoLabel: 'Logo Aplikasi & Dokumen',
+        logoDescription:
+            'Format PNG, JPG, atau SVG (Maks. 2MB). Ditampilkan di sidebar dan cetak kuitansi.',
+        logoAlt: 'Preview Logo',
+        chooseLogo: 'Pilih File Logo',
+        faviconLabel: 'Favicon Browser Tab',
+        faviconDescription:
+            'Format ICO, PNG, atau SVG (Maks. 1MB). Icon tab jendela browser.',
+        faviconAlt: 'Preview Favicon',
+        chooseFavicon: 'Pilih File Favicon',
+    },
+    facility: {
+        cardTitle: 'Data Faskes & Kontak Resmi',
+        hospitalNameLabel: 'Nama Rumah Sakit / Faskes',
+        hospitalNamePlaceholder: 'Contoh: RS Pelita Ibu',
+        hospitalCodeLabel: 'Kode Faskes (Kemenkes / BPJS)',
+        hospitalCodePlaceholder: 'Contoh: 7371001',
+        licenseNumberLabel: 'Nomor Izin Operasional',
+        licenseNumberPlaceholder: 'Contoh: 503/001/IO-RS/DPMPTSP',
+        phoneLabel: 'Nomor Telepon / Hotline',
+        phonePlaceholder: 'Contoh: (0411) 872222',
+        emailLabel: 'Email Resmi',
+        emailPlaceholder: 'Contoh: info@pelita-ibu.ac.id',
+        addressLabel: 'Alamat Lengkap',
+        addressPlaceholder: 'Jalan, nomor, kelurahan, kecamatan...',
+        cityLabel: 'Kota / Kabupaten',
+        cityPlaceholder: 'Contoh: Makassar',
+        provinceLabel: 'Provinsi',
+        provincePlaceholder: 'Contoh: Sulawesi Selatan',
+        postalCodeLabel: 'Kode Pos',
+        postalCodePlaceholder: 'Contoh: 90222',
+    },
+    print: {
+        cardTitle: 'Format Kop Surat & Dokumen Cetak',
+        headerLabel: 'Kop Dokumen Resmi (Header)',
+        headerHint:
+            'Teks baris atas pada cetak kuitansi, resep, dan laporan klinis.',
+        headerPlaceholder:
+            'RUMAH SAKIT UMUM PELITA IBU\nJl. Kemerdekaan KM. 12 No. 8, Telp. (0411) 872222',
+        footerLabel: 'Catatan Kaki Dokumen (Footer)',
+        footerHint: 'Pesan penutup pada struk kasir atau lembar serah obat.',
+        footerPlaceholder:
+            'Semoga lekas sembuh. Simpan kuitansi ini sebagai bukti pembayaran yang sah.',
+    },
+    submit: 'Simpan Perubahan Pengaturan',
+    submitting: 'Menyimpan...',
+} as const;

@@ -1,5 +1,6 @@
 import { Building2, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
     DataTable,
@@ -16,6 +17,7 @@ interface Props {
 }
 
 export function DashboardUnitQueueTable({ items }: Props) {
+    const { t } = useTranslation('dashboard');
     const [search, setSearch] = useState('');
 
     const filteredItems = useMemo(() => {
@@ -33,7 +35,7 @@ export function DashboardUnitQueueTable({ items }: Props) {
         () => [
             {
                 key: 'unit',
-                header: 'Unit / Poliklinik',
+                header: t('unitQueue.columns.unit'),
                 className: 'font-medium',
                 render: (item) => (
                     <div className="flex items-center gap-1.5">
@@ -48,13 +50,13 @@ export function DashboardUnitQueueTable({ items }: Props) {
             },
             {
                 key: 'doctor',
-                header: 'Dokter Bertugas',
+                header: t('unitQueue.columns.doctor'),
                 className: 'text-muted-foreground',
                 render: (item) => item.doctor_name,
             },
             {
                 key: 'waiting',
-                header: 'Menunggu',
+                header: t('unitQueue.columns.waiting'),
                 className: 'text-center',
                 render: (item) =>
                     item.waiting > 0 ? (
@@ -70,7 +72,7 @@ export function DashboardUnitQueueTable({ items }: Props) {
             },
             {
                 key: 'serving',
-                header: 'Dilayani',
+                header: t('unitQueue.columns.serving'),
                 className: 'text-center',
                 render: (item) =>
                     item.serving > 0 ? (
@@ -83,18 +85,18 @@ export function DashboardUnitQueueTable({ items }: Props) {
             },
             {
                 key: 'completed',
-                header: 'Selesai',
+                header: t('unitQueue.columns.completed'),
                 className: 'text-center font-mono text-muted-foreground',
                 render: (item) => item.completed,
             },
             {
                 key: 'total',
-                header: 'Total Kunjungan',
+                header: t('unitQueue.columns.total'),
                 className: 'text-right font-mono font-semibold text-foreground',
                 render: (item) => item.total,
             },
         ],
-        [],
+        [t],
     );
 
     return (
@@ -102,11 +104,11 @@ export function DashboardUnitQueueTable({ items }: Props) {
             columns={columns}
             rows={filteredItems}
             rowKey={(item) => item.id}
-            empty="Belum ada aktivitas antrean poli tercatat hari ini."
+            empty={t('unitQueue.empty')}
             toolbar={
                 <TableToolbar
-                    title="Monitoring Antrean & Beban Kerja Poli"
-                    description="Status antrean pasien rawat jalan dan instalasi gawat darurat hari ini."
+                    title={t('unitQueue.title')}
+                    description={t('unitQueue.description')}
                     icon={Building2}
                     current={filteredItems.length}
                     total={items.length}
@@ -114,7 +116,7 @@ export function DashboardUnitQueueTable({ items }: Props) {
                     <div className="relative min-w-44 sm:w-60">
                         <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
                         <Input
-                            placeholder="Cari poli atau dokter..."
+                            placeholder={t('unitQueue.searchPlaceholder')}
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             className="h-8 bg-background pl-8 text-xs"

@@ -2,6 +2,7 @@ import { router } from '@inertiajs/react';
 import { Microscope, Search } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { FilterPopover } from '@/shared/components/filter-popover';
 import { TableToolbar } from '@/shared/components/table-toolbar';
@@ -29,6 +30,7 @@ type Props = {
 };
 
 export function OrderFilters({ filters, current, total }: Props) {
+    const { t } = useTranslation(['diagnostics', 'common']);
     const [search, setSearch] = useState(filters.search || '');
     const [type, setType] = useState(filters.type || 'all');
     const [status, setStatus] = useState(filters.status || 'all');
@@ -94,8 +96,8 @@ export function OrderFilters({ filters, current, total }: Props) {
 
     return (
         <TableToolbar
-            title="Pemeriksaan Penunjang"
-            description="Pengelolaan permintaan & hasil pemeriksaan Laboratorium dan Radiologi."
+            title={t('list.filters.title')}
+            description={t('list.filters.description')}
             icon={Microscope}
             current={current}
             total={total}
@@ -110,9 +112,9 @@ export function OrderFilters({ filters, current, total }: Props) {
                         id="order-search"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        placeholder="No. Order, Pasien, No. RM..."
+                        placeholder={t('list.filters.searchPlaceholder')}
                         className="h-8 bg-background pl-8 text-xs"
-                        aria-label="Cari order penunjang"
+                        aria-label={t('list.filters.searchAria')}
                     />
                 </div>
 
@@ -121,11 +123,11 @@ export function OrderFilters({ filters, current, total }: Props) {
                     size="sm"
                     className="h-8 shrink-0 text-xs"
                 >
-                    Cari
+                    {t('common:actions.search')}
                 </Button>
 
                 <FilterPopover
-                    title="Filter Penunjang"
+                    title={t('list.filters.filterTitle')}
                     activeCount={activeFilterCount}
                     onApply={applyPopoverFilter}
                     onReset={resetPopoverFilters}
@@ -135,7 +137,7 @@ export function OrderFilters({ filters, current, total }: Props) {
                             htmlFor="filter-diag-date"
                             className="text-xs font-medium"
                         >
-                            Tanggal Order
+                            {t('list.filters.dateLabel')}
                         </Label>
                         <Input
                             id="filter-diag-date"
@@ -151,22 +153,28 @@ export function OrderFilters({ filters, current, total }: Props) {
                             htmlFor="filter-diag-type"
                             className="text-xs font-medium"
                         >
-                            Jenis Layanan
+                            {t('list.filters.typeLabel')}
                         </Label>
                         <Select value={type} onValueChange={setType}>
                             <SelectTrigger
                                 id="filter-diag-type"
                                 className="h-8 bg-background text-xs"
                             >
-                                <SelectValue placeholder="Semua Jenis" />
+                                <SelectValue
+                                    placeholder={t(
+                                        'list.filters.typePlaceholder',
+                                    )}
+                                />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="all">Semua Jenis</SelectItem>
+                                <SelectItem value="all">
+                                    {t('list.filters.allTypes')}
+                                </SelectItem>
                                 <SelectItem value="laboratory">
-                                    Laboratorium
+                                    {t('types.laboratory')}
                                 </SelectItem>
                                 <SelectItem value="radiology">
-                                    Radiologi
+                                    {t('types.radiology')}
                                 </SelectItem>
                             </SelectContent>
                         </Select>
@@ -177,27 +185,31 @@ export function OrderFilters({ filters, current, total }: Props) {
                             htmlFor="filter-diag-status"
                             className="text-xs font-medium"
                         >
-                            Status Pemeriksaan
+                            {t('list.filters.statusLabel')}
                         </Label>
                         <Select value={status} onValueChange={setStatus}>
                             <SelectTrigger
                                 id="filter-diag-status"
                                 className="h-8 bg-background text-xs"
                             >
-                                <SelectValue placeholder="Semua Status" />
+                                <SelectValue
+                                    placeholder={t(
+                                        'list.filters.statusPlaceholder',
+                                    )}
+                                />
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem value="all">
-                                    Semua Status
+                                    {t('list.filters.allStatuses')}
                                 </SelectItem>
                                 <SelectItem value="ordered">
-                                    Menunggu Diproses
+                                    {t('list.filters.orderedOption')}
                                 </SelectItem>
                                 <SelectItem value="in_progress">
-                                    Sedang Diperiksa
+                                    {t('list.filters.inProgressOption')}
                                 </SelectItem>
                                 <SelectItem value="completed">
-                                    Selesai (Hasil Rilis)
+                                    {t('list.filters.completedOption')}
                                 </SelectItem>
                             </SelectContent>
                         </Select>
@@ -212,7 +224,7 @@ export function OrderFilters({ filters, current, total }: Props) {
                         className="h-8 shrink-0 text-xs text-muted-foreground hover:text-foreground"
                         onClick={resetAll}
                     >
-                        Reset
+                        {t('common:actions.reset')}
                     </Button>
                 )}
             </form>

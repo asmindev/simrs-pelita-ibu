@@ -2,6 +2,7 @@ import { useForm } from '@inertiajs/react';
 import { Building2, Loader2 } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { FormField } from '@/shared/components/form-field';
 import { route } from '@/shared/lib/route';
@@ -27,7 +28,7 @@ import {
 import { Textarea } from '@/shared/ui/textarea';
 
 import {
-    unitTypeOptions,
+    UNIT_TYPE_VALUES,
     type Unit,
     type UnitInput,
     type UnitType,
@@ -40,6 +41,7 @@ type Props = {
 };
 
 export function UnitFormDialog({ unit, open, onOpenChange }: Props) {
+    const { t } = useTranslation(['masterData', 'common']);
     const isEdit = Boolean(unit);
 
     const { data, setData, post, put, processing, errors, reset } =
@@ -89,19 +91,30 @@ export function UnitFormDialog({ unit, open, onOpenChange }: Props) {
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2">
                         <Building2 className="size-5 text-primary" />
-                        {isEdit ? 'Ubah Data Unit' : 'Tambah Unit Baru'}
+                        {isEdit
+                            ? t('units.dialog.editTitle', { ns: 'masterData' })
+                            : t('units.dialog.createTitle', {
+                                  ns: 'masterData',
+                              })}
                     </DialogTitle>
                     <DialogDescription>
                         {isEdit
-                            ? `Ubah konfigurasi dan nama unit "${unit?.name}".`
-                            : 'Daftarkan unit pelayanan baru di fasilitas kesehatan.'}
+                            ? t('units.dialog.editDescription', {
+                                  ns: 'masterData',
+                                  name: unit?.name ?? '',
+                              })
+                            : t('units.dialog.createDescription', {
+                                  ns: 'masterData',
+                              })}
                     </DialogDescription>
                 </DialogHeader>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="grid gap-3 sm:grid-cols-2">
                         <FormField
-                            label="Kode Unit"
+                            label={t('units.dialog.codeLabel', {
+                                ns: 'masterData',
+                            })}
                             htmlFor="unit-dialog-code"
                             error={errors.code}
                         >
@@ -111,14 +124,18 @@ export function UnitFormDialog({ unit, open, onOpenChange }: Props) {
                                 onChange={(e) =>
                                     setData('code', e.target.value)
                                 }
-                                placeholder="mis. POLI-UMUM"
+                                placeholder={t('units.form.codePlaceholder', {
+                                    ns: 'masterData',
+                                })}
                                 className="h-8 bg-background font-mono text-xs uppercase"
                                 required
                             />
                         </FormField>
 
                         <FormField
-                            label="Tipe Unit"
+                            label={t('units.dialog.typeLabel', {
+                                ns: 'masterData',
+                            })}
                             htmlFor="unit-dialog-type"
                             error={errors.type}
                         >
@@ -132,15 +149,22 @@ export function UnitFormDialog({ unit, open, onOpenChange }: Props) {
                                     id="unit-dialog-type"
                                     className="h-8 bg-background text-xs"
                                 >
-                                    <SelectValue placeholder="Pilih tipe unit" />
+                                    <SelectValue
+                                        placeholder={t(
+                                            'units.form.typePlaceholder',
+                                            { ns: 'masterData' },
+                                        )}
+                                    />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    {unitTypeOptions.map((opt) => (
+                                    {UNIT_TYPE_VALUES.map((typeValue) => (
                                         <SelectItem
-                                            key={opt.value}
-                                            value={opt.value}
+                                            key={typeValue}
+                                            value={typeValue}
                                         >
-                                            {opt.label}
+                                            {t(`enums.unitType.${typeValue}`, {
+                                                ns: 'common',
+                                            })}
                                         </SelectItem>
                                     ))}
                                 </SelectContent>
@@ -149,7 +173,9 @@ export function UnitFormDialog({ unit, open, onOpenChange }: Props) {
                     </div>
 
                     <FormField
-                        label="Nama Unit Pelayanan"
+                        label={t('units.dialog.nameLabel', {
+                            ns: 'masterData',
+                        })}
                         htmlFor="unit-dialog-name"
                         error={errors.name}
                     >
@@ -157,14 +183,18 @@ export function UnitFormDialog({ unit, open, onOpenChange }: Props) {
                             id="unit-dialog-name"
                             value={data.name}
                             onChange={(e) => setData('name', e.target.value)}
-                            placeholder="mis. Poli Penyakit Dalam"
+                            placeholder={t('units.dialog.namePlaceholder', {
+                                ns: 'masterData',
+                            })}
                             className="h-8 bg-background text-xs"
                             required
                         />
                     </FormField>
 
                     <FormField
-                        label="Keterangan / Lokasi (Opsional)"
+                        label={t('units.dialog.descriptionLabel', {
+                            ns: 'masterData',
+                        })}
                         htmlFor="unit-dialog-desc"
                         error={errors.description}
                     >
@@ -175,7 +205,10 @@ export function UnitFormDialog({ unit, open, onOpenChange }: Props) {
                             onChange={(e) =>
                                 setData('description', e.target.value)
                             }
-                            placeholder="Keterangan fungsi atau letak ruangan..."
+                            placeholder={t(
+                                'units.dialog.descriptionPlaceholder',
+                                { ns: 'masterData' },
+                            )}
                             className="bg-background text-xs"
                         />
                     </FormField>
@@ -192,7 +225,9 @@ export function UnitFormDialog({ unit, open, onOpenChange }: Props) {
                             htmlFor="unit-dialog-active"
                             className="cursor-pointer text-xs font-normal"
                         >
-                            Status Unit Aktif
+                            {t('units.dialog.activeLabel', {
+                                ns: 'masterData',
+                            })}
                         </Label>
                     </div>
 
@@ -202,18 +237,20 @@ export function UnitFormDialog({ unit, open, onOpenChange }: Props) {
                             variant="outline"
                             onClick={() => onOpenChange(false)}
                         >
-                            Batal
+                            {t('actions.cancel', { ns: 'common' })}
                         </Button>
                         <Button type="submit" disabled={processing}>
                             {processing ? (
                                 <>
                                     <Loader2 className="mr-1.5 size-4 animate-spin" />
-                                    Menyimpan...
+                                    {t('actions.saving', { ns: 'common' })}
                                 </>
                             ) : isEdit ? (
-                                'Simpan Perubahan'
+                                t('actions.saveChanges', { ns: 'common' })
                             ) : (
-                                'Buat Unit'
+                                t('units.dialog.submitCreate', {
+                                    ns: 'masterData',
+                                })
                             )}
                         </Button>
                     </DialogFooter>

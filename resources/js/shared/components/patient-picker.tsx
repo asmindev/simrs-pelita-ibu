@@ -7,7 +7,9 @@ import {
     X,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
+import { PatientFormDialog } from '@/shared/components/patient-form-dialog';
 import { route } from '@/shared/lib/route';
 import { cn } from '@/shared/lib/utils';
 import type { PatientSearchResult } from '@/shared/types/patient';
@@ -16,7 +18,6 @@ import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
 import { Input } from '@/shared/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/shared/ui/popover';
-import { PatientFormDialog } from '@/shared/components/patient-form-dialog';
 
 type Props = {
     value?: PatientSearchResult | null;
@@ -34,20 +35,21 @@ export function PatientPicker({
     value = null,
     onChange,
     excludeId,
-    placeholder = 'Pilih atau cari pasien (Nama / NIK / No. RM)...',
+    placeholder,
     disabled = false,
     error,
     label,
     className,
     allowCreate = true,
 }: Props) {
+    const { t } = useTranslation('common');
+    const resolvedPlaceholder = placeholder ?? t('patientPicker.placeholder');
     const [open, setOpen] = useState(false);
     const [createDialogOpen, setCreateDialogOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
     const [results, setResults] = useState<PatientSearchResult[]>([]);
     const [loading, setLoading] = useState(false);
 
-    // Initial load: fetch recent patients when popover is open
     useEffect(() => {
         if (!open) return;
 
@@ -133,14 +135,16 @@ export function PatientPicker({
                                     }
                                     className="text-[10px]"
                                 >
-                                    {value.is_active ? 'Aktif' : 'Nonaktif'}
+                                    {value.is_active
+                                        ? t('status.active')
+                                        : t('status.inactive')}
                                 </Badge>
                                 {value.merged_to_patient_id && (
                                     <Badge
                                         variant="outline"
                                         className="border-destructive text-[10px] text-destructive"
                                     >
-                                        Tergabung
+                                        {t('status.merged')}
                                     </Badge>
                                 )}
                             </div>
@@ -148,12 +152,20 @@ export function PatientPicker({
                                 <span>NIK: {value.nik ?? '-'}</span>
                                 <span>
                                     {value.gender === 'male'
-                                        ? 'Laki-laki'
-                                        : 'Perempuan'}
+                                        ? t('enums.gender.male')
+                                        : t('enums.gender.female')}
                                 </span>
-                                <span>Tgl Lahir: {value.birth_date}</span>
+                                <span>
+                                    {t('patientPicker.birthDatePrefix', {
+                                        date: value.birth_date,
+                                    })}
+                                </span>
                                 {value.phone && (
-                                    <span>Telp: {value.phone}</span>
+                                    <span>
+                                        {t('patientPicker.phonePrefix', {
+                                            phone: value.phone,
+                                        })}
+                                    </span>
                                 )}
                             </div>
                         </div>
@@ -167,7 +179,7 @@ export function PatientPicker({
                             className="h-8 gap-1 text-xs text-muted-foreground hover:text-foreground"
                         >
                             <X className="size-3.5" />
-                            Ganti Pasien
+                            {t('patientPicker.changePatient')}
                         </Button>
                     )}
                 </Card>
@@ -188,7 +200,7 @@ export function PatientPicker({
                             )}
                         >
                             <span className="truncate text-muted-foreground">
-                                {placeholder}
+                                {resolvedPlaceholder}
                             </span>
                             <ChevronsUpDown className="ml-2 size-4 shrink-0 opacity-50" />
                         </Button>
@@ -200,7 +212,9 @@ export function PatientPicker({
                         <div className="relative mb-2 flex items-center">
                             <Search className="absolute left-2.5 size-3.5 text-muted-foreground" />
                             <Input
-                                placeholder="Ketik nama pasien, NIK, atau nomor RM..."
+                                placeholder={t(
+                                    'patientPicker.searchPlaceholder',
+                                )}
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 className="h-8 bg-background pr-8 pl-8 text-xs"
@@ -220,7 +234,6 @@ export function PatientPicker({
                         </div>
 
                         <div className="max-h-72 space-y-1 overflow-y-auto">
-                            {/* OPSI PERTAMA: Tambah Pasien Baru */}
                             {allowCreate && (
                                 <button
                                     type="button"
@@ -231,10 +244,11 @@ export function PatientPicker({
                                         <Plus className="size-4" />
                                     </div>
                                     <div className="flex-1">
-                                        <div>+ Tambah Data Pasien Baru</div>
+                                        <div>
+                                            {t('patientPicker.addNewTitle')}
+                                        </div>
                                         <p className="text-[10px] font-normal text-muted-foreground">
-                                            Buat berkas rekam medis untuk pasien
-                                            baru langsung di sini
+                                            {t('patientPicker.addNewSubtitle')}
                                         </p>
                                     </div>
                                 </button>
@@ -242,13 +256,15 @@ export function PatientPicker({
 
                             {loading && results.length === 0 ? (
                                 <div className="py-6 text-center text-xs text-muted-foreground">
-                                    Memuat daftar pasien...
+                                    {t('patientPicker.loading')}
                                 </div>
                             ) : results.length === 0 ? (
                                 <div className="py-6 text-center text-xs text-muted-foreground">
                                     {searchQuery
-                                        ? `Tidak ada pasien yang cocok dengan "${searchQuery}".`
-                                        : 'Belum ada data pasien terdaftar.'}
+                                        ? t('patientPicker.noMatch', {
+                                              query: searchQuery,
+                                          })
+                                        : t('patientPicker.empty')}
                                 </div>
                             ) : (
                                 results.map((patient) => (
@@ -277,8 +293,8 @@ export function PatientPicker({
                                                     className="h-4 px-1 text-[9px]"
                                                 >
                                                     {patient.is_active
-                                                        ? 'Aktif'
-                                                        : 'Nonaktif'}
+                                                        ? t('status.active')
+                                                        : t('status.inactive')}
                                                 </Badge>
                                             </div>
                                             <div className="flex flex-wrap items-center gap-x-2.5 text-[11px] text-muted-foreground">
@@ -288,12 +304,21 @@ export function PatientPicker({
                                                 <span>•</span>
                                                 <span>
                                                     {patient.gender === 'male'
-                                                        ? 'L'
-                                                        : 'P'}
+                                                        ? t(
+                                                              'enums.gender.maleShort',
+                                                          )
+                                                        : t(
+                                                              'enums.gender.femaleShort',
+                                                          )}
                                                 </span>
                                                 <span>•</span>
                                                 <span>
-                                                    Lahir: {patient.birth_date}
+                                                    {t(
+                                                        'patientPicker.bornPrefix',
+                                                        {
+                                                            date: patient.birth_date,
+                                                        },
+                                                    )}
                                                 </span>
                                             </div>
                                         </div>
@@ -307,13 +332,11 @@ export function PatientPicker({
 
             {error && <p className="text-xs text-destructive">{error}</p>}
 
-            {/* Modal Dialog Tambah Pasien Baru */}
             {allowCreate && (
                 <PatientFormDialog
                     open={createDialogOpen}
                     onOpenChange={setCreateDialogOpen}
                     onSuccess={() => {
-                        // After patient creation, fetch latest patient list and let user pick or auto-select
                         void fetch(
                             route('master-data.patients.search', { limit: 1 }),
                             {

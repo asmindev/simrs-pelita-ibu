@@ -1,5 +1,6 @@
 import { Check, ChevronsUpDown, Search, X } from 'lucide-react';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/button';
@@ -32,16 +33,22 @@ export function Combobox({
     options,
     value,
     onValueChange,
-    placeholder = 'Pilih opsi...',
-    searchPlaceholder = 'Cari...',
-    emptyText = 'Tidak ditemukan hasil yang cocok.',
+    placeholder,
+    searchPlaceholder,
+    emptyText,
     disabled = false,
     className,
     clearable = false,
     modal = false,
 }: ComboboxProps) {
+    const { t } = useTranslation('common');
     const [open, setOpen] = React.useState(false);
     const [searchQuery, setSearchQuery] = React.useState('');
+
+    const resolvedPlaceholder = placeholder ?? t('combobox.placeholder');
+    const resolvedSearchPlaceholder =
+        searchPlaceholder ?? t('combobox.searchPlaceholder');
+    const resolvedEmptyText = emptyText ?? t('combobox.emptyText');
 
     function handleOpenChange(nextOpen: boolean) {
         setOpen(nextOpen);
@@ -84,7 +91,9 @@ export function Combobox({
                     )}
                 >
                     <span className="truncate">
-                        {selectedOption ? selectedOption.label : placeholder}
+                        {selectedOption
+                            ? selectedOption.label
+                            : resolvedPlaceholder}
                     </span>
                     <ChevronsUpDown className="ml-2 size-3.5 shrink-0 opacity-50" />
                 </Button>
@@ -96,7 +105,7 @@ export function Combobox({
                 <div className="relative mb-2 flex items-center">
                     <Search className="absolute left-2.5 size-3.5 text-muted-foreground" />
                     <Input
-                        placeholder={searchPlaceholder}
+                        placeholder={resolvedSearchPlaceholder}
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         className="h-8 bg-background pr-7 pl-8 text-xs"
@@ -126,13 +135,13 @@ export function Combobox({
                             }}
                             className="flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left text-xs text-muted-foreground hover:bg-muted"
                         >
-                            <span>-- Kosongkan Pilihan --</span>
+                            <span>{t('combobox.clearSelection')}</span>
                         </button>
                     )}
 
                     {filteredOptions.length === 0 ? (
                         <div className="py-4 text-center text-xs text-muted-foreground">
-                            {emptyText}
+                            {resolvedEmptyText}
                         </div>
                     ) : (
                         filteredOptions.map((option) => {

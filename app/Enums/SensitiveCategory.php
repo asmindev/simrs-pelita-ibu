@@ -11,9 +11,9 @@ enum SensitiveCategory: string
     public function label(): string
     {
         return match ($this) {
-            self::Psychiatry => 'Kesehatan Jiwa / Psikiatri',
-            self::Hiv => 'HIV / IMS',
-            self::SubstanceUse => 'Penyalahgunaan Napza',
+            self::Psychiatry => __('enums.sensitive_category.psychiatry'),
+            self::Hiv => __('enums.sensitive_category.hiv'),
+            self::SubstanceUse => __('enums.sensitive_category.substance_use'),
         };
     }
 }

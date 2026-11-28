@@ -51,8 +51,8 @@ class StoreProcedureRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'name.required' => 'Nama tindakan medis wajib diisi.',
-            'performed_by.exists' => 'Dokter pelaksana tidak valid.',
+            'name.required' => __('medical_record.procedures.validation.name_required'),
+            'performed_by.exists' => __('medical_record.procedures.validation.performed_by_exists'),
         ];
     }
 }

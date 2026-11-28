@@ -1,5 +1,6 @@
 import { Head } from '@inertiajs/react';
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { DataTable } from '@/shared/components/data-table';
 import { Pagination } from '@/shared/components/pagination';
@@ -30,11 +31,12 @@ export default function DiagnosticOrderListIndex({
     filters,
     statistics,
 }: Props) {
-    const columns = useMemo(() => getDiagnosticOrderColumns(), []);
+    const { t } = useTranslation('diagnostics');
+    const columns = useMemo(() => getDiagnosticOrderColumns(t), [t]);
 
     return (
         <div className="space-y-4">
-            <Head title="Pemeriksaan Penunjang — SIMRS" />
+            <Head title={t('head.listTitle')} />
 
             <DiagnosticOrderStatistics statistics={statistics} />
 
@@ -42,7 +44,7 @@ export default function DiagnosticOrderListIndex({
                 columns={columns}
                 rows={orders.data}
                 rowKey={(o) => o.id}
-                empty="Tidak ada order pemeriksaan penunjang yang sesuai."
+                empty={t('list.empty')}
                 toolbar={
                     <OrderFilters
                         filters={filters}

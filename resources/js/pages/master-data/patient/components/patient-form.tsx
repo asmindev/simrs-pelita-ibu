@@ -1,5 +1,6 @@
 import { Link, useForm } from '@inertiajs/react';
 import { type FormEvent, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import { FormField } from '@/shared/components/form-field';
@@ -32,6 +33,7 @@ type Props = {
 };
 
 export function PatientForm({ patient }: Props) {
+    const { t } = useTranslation(['masterData', 'common']);
     const [mergeTarget, setMergeTarget] = useState<PatientSearchResult | null>(
         null,
     );
@@ -70,7 +72,9 @@ export function PatientForm({ patient }: Props) {
         <form onSubmit={submit} className="max-w-2xl space-y-4">
             {duplicates.length > 0 && (
                 <div className="space-y-2 rounded-lg border border-destructive/20 bg-destructive/10 p-3 text-sm text-destructive">
-                    <p className="font-medium">Kemungkinan duplikat</p>
+                    <p className="font-medium">
+                        {t('patients.form.duplicateTitle')}
+                    </p>
                     <ul className="space-y-1.5">
                         {duplicates.map((duplicate) => (
                             <li
@@ -88,14 +92,19 @@ export function PatientForm({ patient }: Props) {
                                         {duplicate.name}
                                     </Link>{' '}
                                     · {duplicate.medical_record_number} ·{' '}
-                                    {duplicate.nik ?? 'NIK tidak diisi'}{' '}
+                                    {duplicate.nik ??
+                                        t('patients.form.nikEmpty')}{' '}
                                     <Badge
                                         variant="outline"
                                         className="text-[10px]"
                                     >
                                         {duplicate.is_active
-                                            ? 'Aktif'
-                                            : 'Nonaktif'}
+                                            ? t('status.active', {
+                                                  ns: 'common',
+                                              })
+                                            : t('status.inactive', {
+                                                  ns: 'common',
+                                              })}
                                     </Badge>
                                 </div>
                                 {patient &&
@@ -127,7 +136,7 @@ export function PatientForm({ patient }: Props) {
                                                 }}
                                                 className="h-7 text-xs"
                                             >
-                                                Gabungkan
+                                                {t('patients.form.mergeAction')}
                                             </Button>
                                         </Can>
                                     )}
@@ -139,14 +148,10 @@ export function PatientForm({ patient }: Props) {
 
             <div className="grid gap-4 sm:grid-cols-2">
                 <FormField
-                    label="Nomor rekam medis"
+                    label={t('patients.form.mrnLabel')}
                     htmlFor="medical_record_number"
                     error={errors.medical_record_number}
-                    hint={
-                        patient
-                            ? 'Nomor rekam medis tidak dapat diubah.'
-                            : undefined
-                    }
+                    hint={patient ? t('patients.form.mrnHintEdit') : undefined}
                 >
                     <Input
                         id="medical_record_number"
@@ -159,10 +164,14 @@ export function PatientForm({ patient }: Props) {
                 </FormField>
 
                 <FormField
-                    label="NIK"
+                    label={t('patients.form.nikLabel')}
                     htmlFor="nik"
                     error={errors.nik}
-                    hint={loading ? 'Memeriksa duplikat...' : undefined}
+                    hint={
+                        loading
+                            ? t('patients.form.checkingDuplicates')
+                            : undefined
+                    }
                 >
                     <Input
                         id="nik"
@@ -174,7 +183,7 @@ export function PatientForm({ patient }: Props) {
                 </FormField>
 
                 <FormField
-                    label="Nama lengkap"
+                    label={t('patients.form.nameLabel')}
                     htmlFor="name"
                     error={errors.name}
                 >
@@ -188,7 +197,7 @@ export function PatientForm({ patient }: Props) {
                 </FormField>
 
                 <FormField
-                    label="Jenis kelamin"
+                    label={t('patients.form.genderLabel')}
                     htmlFor="gender"
                     error={errors.gender}
                 >
@@ -199,17 +208,25 @@ export function PatientForm({ patient }: Props) {
                         }
                     >
                         <SelectTrigger id="gender">
-                            <SelectValue placeholder="Pilih jenis kelamin" />
+                            <SelectValue
+                                placeholder={t(
+                                    'patients.form.genderPlaceholder',
+                                )}
+                            />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="male">Laki-laki</SelectItem>
-                            <SelectItem value="female">Perempuan</SelectItem>
+                            <SelectItem value="male">
+                                {t('enums.gender.male', { ns: 'common' })}
+                            </SelectItem>
+                            <SelectItem value="female">
+                                {t('enums.gender.female', { ns: 'common' })}
+                            </SelectItem>
                         </SelectContent>
                     </Select>
                 </FormField>
 
                 <FormField
-                    label="Tanggal lahir"
+                    label={t('patients.form.birthDateLabel')}
                     htmlFor="birth_date"
                     error={errors.birth_date}
                 >
@@ -223,7 +240,11 @@ export function PatientForm({ patient }: Props) {
                     />
                 </FormField>
 
-                <FormField label="Telepon" htmlFor="phone" error={errors.phone}>
+                <FormField
+                    label={t('patients.form.phoneLabel')}
+                    htmlFor="phone"
+                    error={errors.phone}
+                >
                     <Input
                         id="phone"
                         value={data.phone}
@@ -234,7 +255,11 @@ export function PatientForm({ patient }: Props) {
                 </FormField>
             </div>
 
-            <FormField label="Alamat" htmlFor="address" error={errors.address}>
+            <FormField
+                label={t('patients.form.addressLabel')}
+                htmlFor="address"
+                error={errors.address}
+            >
                 <Textarea
                     id="address"
                     value={data.address}
@@ -250,16 +275,20 @@ export function PatientForm({ patient }: Props) {
                         setData('is_active', checked === true)
                     }
                 />
-                <Label htmlFor="is_active">Aktif</Label>
+                <Label htmlFor="is_active">
+                    {t('patients.form.activeLabel')}
+                </Label>
             </div>
 
             <div className="flex items-center gap-2">
                 <Button type="submit" disabled={processing}>
-                    {processing ? 'Menyimpan...' : 'Simpan'}
+                    {processing
+                        ? t('actions.saving', { ns: 'common' })
+                        : t('actions.save', { ns: 'common' })}
                 </Button>
                 <Button asChild variant="outline">
                     <Link href={route('master-data.patients.index')}>
-                        Batal
+                        {t('actions.cancel', { ns: 'common' })}
                     </Link>
                 </Button>
             </div>

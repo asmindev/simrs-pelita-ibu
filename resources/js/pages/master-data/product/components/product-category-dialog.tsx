@@ -2,6 +2,7 @@ import { useForm } from '@inertiajs/react';
 import { Plus, Trash2 } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { route } from '@/shared/lib/route';
 import { Button } from '@/shared/ui/button';
@@ -24,6 +25,7 @@ type Props = {
 };
 
 export function ProductCategoryDialog({ categories }: Props) {
+    const { t } = useTranslation(['masterData', 'common']);
     const [open, setOpen] = useState(false);
 
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -47,7 +49,9 @@ export function ProductCategoryDialog({ categories }: Props) {
     function handleDelete(category: ProductCategory) {
         if (
             !confirm(
-                `Hapus kategori "${category.name}"? Pastikan tidak ada produk di bawah kategori ini.`,
+                t('products.categoryDialog.confirmDelete', {
+                    name: category.name,
+                }),
             )
         ) {
             return;
@@ -66,22 +70,23 @@ export function ProductCategoryDialog({ categories }: Props) {
             <DialogTrigger asChild>
                 <Button type="button" variant="outline" size="sm">
                     <Plus className="size-4" />
-                    Kategori Produk
+                    {t('products.categoryDialog.trigger')}
                 </Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-md">
                 <DialogHeader>
-                    <DialogTitle>Kelola Kategori Produk</DialogTitle>
+                    <DialogTitle>
+                        {t('products.categoryDialog.title')}
+                    </DialogTitle>
                     <DialogDescription>
-                        Tambah atau hapus kategori produk (contoh: Obat
-                        Antibiotik, Alkes Habis Pakai, Reagen Laboratorium).
+                        {t('products.categoryDialog.description')}
                     </DialogDescription>
                 </DialogHeader>
 
                 <form onSubmit={submit} className="space-y-3 pt-2">
                     <div className="space-y-1">
                         <Label htmlFor="category-name">
-                            Nama Kategori Baru
+                            {t('products.categoryDialog.nameLabel')}
                         </Label>
                         <Input
                             id="category-name"
@@ -89,7 +94,9 @@ export function ProductCategoryDialog({ categories }: Props) {
                             onChange={(event) =>
                                 setData('name', event.target.value)
                             }
-                            placeholder="cth: BMHP / Alkes"
+                            placeholder={t(
+                                'products.categoryDialog.namePlaceholder',
+                            )}
                             disabled={processing}
                         />
                         {errors.name && (
@@ -101,7 +108,7 @@ export function ProductCategoryDialog({ categories }: Props) {
 
                     <div className="space-y-1">
                         <Label htmlFor="category-description">
-                            Deskripsi (Opsional)
+                            {t('products.categoryDialog.descriptionLabel')}
                         </Label>
                         <Textarea
                             id="category-description"
@@ -109,7 +116,9 @@ export function ProductCategoryDialog({ categories }: Props) {
                             onChange={(event) =>
                                 setData('description', event.target.value)
                             }
-                            placeholder="Keterangan kelompok produk..."
+                            placeholder={t(
+                                'products.categoryDialog.descriptionPlaceholder',
+                            )}
                             rows={2}
                             disabled={processing}
                         />
@@ -126,19 +135,23 @@ export function ProductCategoryDialog({ categories }: Props) {
                             size="sm"
                             disabled={processing || !data.name.trim()}
                         >
-                            {processing ? 'Menyimpan...' : 'Tambah Kategori'}
+                            {processing
+                                ? t('actions.saving', { ns: 'common' })
+                                : t('products.categoryDialog.submit')}
                         </Button>
                     </div>
                 </form>
 
                 <div className="mt-4 border-t border-border pt-3">
                     <p className="text-xs font-semibold text-muted-foreground uppercase">
-                        Daftar Kategori Terdaftar ({categories.length})
+                        {t('products.categoryDialog.listTitle', {
+                            count: categories.length,
+                        })}
                     </p>
                     <div className="mt-2 max-h-48 space-y-1 overflow-y-auto">
                         {categories.length === 0 ? (
                             <p className="py-2 text-center text-xs text-muted-foreground">
-                                Belum ada kategori produk.
+                                {t('products.categoryDialog.empty')}
                             </p>
                         ) : (
                             categories.map((category) => (
@@ -163,7 +176,10 @@ export function ProductCategoryDialog({ categories }: Props) {
                                         onClick={() => handleDelete(category)}
                                         disabled={deleteForm.processing}
                                         className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                                        aria-label={`Hapus kategori ${category.name}`}
+                                        aria-label={t(
+                                            'products.categoryDialog.deleteAria',
+                                            { name: category.name },
+                                        )}
                                     >
                                         <Trash2 className="size-3.5" />
                                     </Button>

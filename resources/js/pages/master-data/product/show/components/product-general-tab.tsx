@@ -1,4 +1,5 @@
 import type { InertiaFormProps } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
 
 import { formatCurrency } from '@/shared/lib/format';
 import { Checkbox } from '@/shared/ui/checkbox';
@@ -17,7 +18,6 @@ import { ProductCategoryDialog } from '../../components/product-category-dialog'
 import {
     commonDrugForms,
     commonProductUnits,
-    PRODUCT_TYPE_LABELS,
     type Product,
     type ProductCategory,
     type ProductInput,
@@ -109,6 +109,7 @@ export function ProductGeneralTab({
     onTypeChange,
     statistics,
 }: Props) {
+    const { t } = useTranslation(['masterData', 'common']);
     const isDrug =
         (canManage ? data.product_type : product.product_type) === 'drug';
     const totalStock = statistics.total_stock ?? 0;
@@ -125,13 +126,13 @@ export function ProductGeneralTab({
         <div className="grid gap-6 md:grid-cols-2">
             <div>
                 <h3 className="mb-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                    Informasi Produk
+                    {t('products.show.general.productInfo')}
                 </h3>
 
                 {canManage ? (
                     <div className="rounded-lg border border-border/70 bg-muted/20 px-3.5 py-1">
                         <EditableRow
-                            label="Tipe Produk"
+                            label={t('products.show.general.type')}
                             htmlFor="inline-product-type"
                             error={errors.product_type}
                         >
@@ -151,7 +152,13 @@ export function ProductGeneralTab({
                                             key={type.value}
                                             value={type.value}
                                         >
-                                            {type.label}
+                                            {t(
+                                                `enums.productType.${type.value}`,
+                                                {
+                                                    ns: 'common',
+                                                    defaultValue: type.label,
+                                                },
+                                            )}
                                         </SelectItem>
                                     ))}
                                 </SelectContent>
@@ -159,7 +166,7 @@ export function ProductGeneralTab({
                         </EditableRow>
 
                         <EditableRow
-                            label="Kode / SKU"
+                            label={t('products.show.general.code')}
                             htmlFor="inline-code"
                             error={errors.code}
                         >
@@ -177,7 +184,7 @@ export function ProductGeneralTab({
                         </EditableRow>
 
                         <EditableRow
-                            label="Kategori"
+                            label={t('products.show.general.category')}
                             htmlFor="inline-category"
                             error={errors.product_category_id}
                             action={
@@ -200,7 +207,11 @@ export function ProductGeneralTab({
                                     id="inline-category"
                                     className="h-8 bg-background text-xs"
                                 >
-                                    <SelectValue placeholder="Pilih kategori" />
+                                    <SelectValue
+                                        placeholder={t(
+                                            'products.show.general.selectCategory',
+                                        )}
+                                    />
                                 </SelectTrigger>
                                 <SelectContent>
                                     {categories.map((category) => (
@@ -216,7 +227,7 @@ export function ProductGeneralTab({
                         </EditableRow>
 
                         <EditableRow
-                            label="Satuan Ukur"
+                            label={t('products.show.general.uom')}
                             htmlFor="inline-uom"
                             error={errors.unit_of_measure}
                         >
@@ -239,7 +250,7 @@ export function ProductGeneralTab({
                         {isDrug && (
                             <>
                                 <EditableRow
-                                    label="Bentuk Sediaan"
+                                    label={t('products.show.general.form')}
                                     htmlFor="inline-form"
                                     error={errors.form}
                                 >
@@ -250,7 +261,9 @@ export function ProductGeneralTab({
                                         onChange={(e) =>
                                             setData('form', e.target.value)
                                         }
-                                        placeholder="Tablet, Kapsul, Sirup..."
+                                        placeholder={t(
+                                            'products.show.general.formPlaceholder',
+                                        )}
                                         className="h-8 bg-background text-xs"
                                     />
                                     <datalist id="inline-drug-forms">
@@ -261,7 +274,7 @@ export function ProductGeneralTab({
                                 </EditableRow>
 
                                 <EditableRow
-                                    label="Kekuatan / Dosis"
+                                    label={t('products.show.general.strength')}
                                     htmlFor="inline-strength"
                                     error={errors.strength}
                                 >
@@ -271,7 +284,9 @@ export function ProductGeneralTab({
                                         onChange={(e) =>
                                             setData('strength', e.target.value)
                                         }
-                                        placeholder="cth: 500 mg"
+                                        placeholder={t(
+                                            'products.show.general.strengthPlaceholder',
+                                        )}
                                         className="h-8 bg-background text-xs"
                                     />
                                 </EditableRow>
@@ -279,7 +294,7 @@ export function ProductGeneralTab({
                         )}
 
                         <EditableRow
-                            label="Pabrik / Merk"
+                            label={t('products.show.general.manufacturer')}
                             htmlFor="inline-manufacturer"
                             error={errors.manufacturer}
                         >
@@ -289,13 +304,15 @@ export function ProductGeneralTab({
                                 onChange={(e) =>
                                     setData('manufacturer', e.target.value)
                                 }
-                                placeholder="Nama pabrikan atau merk..."
+                                placeholder={t(
+                                    'products.show.general.manufacturerPlaceholder',
+                                )}
                                 className="h-8 bg-background text-xs"
                             />
                         </EditableRow>
 
                         <EditableRow
-                            label="Spesifikasi"
+                            label={t('products.show.general.specification')}
                             htmlFor="inline-description"
                             error={errors.description}
                         >
@@ -305,14 +322,16 @@ export function ProductGeneralTab({
                                 onChange={(e) =>
                                     setData('description', e.target.value)
                                 }
-                                placeholder="Catatan spesifikasi atau penyimpanan..."
+                                placeholder={t(
+                                    'products.show.general.specificationPlaceholder',
+                                )}
                                 rows={2}
                                 className="min-h-14 resize-none bg-background text-xs"
                             />
                         </EditableRow>
 
                         <EditableRow
-                            label="Status Produk"
+                            label={t('products.show.general.status')}
                             htmlFor="inline-is-active"
                         >
                             <div className="flex items-center gap-2 pt-1">
@@ -327,7 +346,9 @@ export function ProductGeneralTab({
                                     htmlFor="inline-is-active"
                                     className="text-xs font-normal text-foreground"
                                 >
-                                    Produk aktif dalam transaksi inventaris
+                                    {t(
+                                        'products.show.general.activeTransaction',
+                                    )}
                                 </Label>
                             </div>
                         </EditableRow>
@@ -335,43 +356,46 @@ export function ProductGeneralTab({
                 ) : (
                     <dl className="rounded-lg border border-border/70 bg-muted/20 px-3.5 py-1">
                         <FieldRow
-                            label="Tipe Produk"
-                            value={
-                                PRODUCT_TYPE_LABELS[product.product_type] ??
-                                product.product_type
-                            }
+                            label={t('products.show.general.type')}
+                            value={t(
+                                `enums.productType.${product.product_type}`,
+                                {
+                                    ns: 'common',
+                                    defaultValue: product.product_type,
+                                },
+                            )}
                         />
                         <FieldRow
-                            label="Kode / SKU"
+                            label={t('products.show.general.code')}
                             value={product.code}
                             mono
                         />
                         <FieldRow
-                            label="Kategori"
+                            label={t('products.show.general.category')}
                             value={product.category?.name ?? '-'}
                         />
                         <FieldRow
-                            label="Satuan Ukur"
+                            label={t('products.show.general.uom')}
                             value={product.unit_of_measure}
                         />
                         {isDrug && (
                             <>
                                 <FieldRow
-                                    label="Bentuk Sediaan"
+                                    label={t('products.show.general.form')}
                                     value={product.form || '-'}
                                 />
                                 <FieldRow
-                                    label="Kekuatan / Dosis"
+                                    label={t('products.show.general.strength')}
                                     value={product.strength || '-'}
                                 />
                             </>
                         )}
                         <FieldRow
-                            label="Pabrik / Merk"
+                            label={t('products.show.general.manufacturer')}
                             value={product.manufacturer || '-'}
                         />
                         <FieldRow
-                            label="Spesifikasi"
+                            label={t('products.show.general.specification')}
                             value={product.description || '-'}
                         />
                     </dl>
@@ -380,12 +404,12 @@ export function ProductGeneralTab({
 
             <div>
                 <h3 className="mb-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                    Harga &amp; Valuasi Persediaan
+                    {t('products.show.general.pricingTitle')}
                 </h3>
                 <dl className="rounded-lg border border-border/70 bg-muted/20 px-3.5 py-1">
                     {canManage ? (
                         <EditableRow
-                            label="Harga Jual Dasar"
+                            label={t('products.show.general.basePrice')}
                             htmlFor="inline-price"
                             error={errors.price}
                         >
@@ -412,34 +436,42 @@ export function ProductGeneralTab({
                         </EditableRow>
                     ) : (
                         <FieldRow
-                            label="Harga Jual Dasar"
+                            label={t('products.show.general.basePrice')}
                             value={formatCurrency(product.price)}
                             mono
                         />
                     )}
                     <FieldRow
-                        label="Biaya Rata-Rata"
+                        label={t('products.show.general.averageCost')}
                         value={`${formatCurrency(averageCost)} / ${activeUom}`}
                         mono
                     />
                     <FieldRow
-                        label="Nilai Inventory (SVL)"
+                        label={t('products.show.general.inventoryValue')}
                         value={formatCurrency(totalValuation)}
                         mono
                     />
                     <FieldRow
-                        label="Stok On-Hand"
+                        label={t('products.show.general.onHandStock')}
                         value={`${totalStock.toLocaleString('id-ID')} ${activeUom}`}
                         mono
                     />
                     <FieldRow
-                        label="Batch Aktif / Total"
-                        value={`${activeBatches} / ${totalBatches} batch`}
+                        label={t('products.show.general.activeTotalBatches')}
+                        value={t('products.show.general.batchesCount', {
+                            active: activeBatches,
+                            total: totalBatches,
+                        })}
                         mono
                     />
                     <FieldRow
-                        label="Lokasi Penyimpanan"
-                        value={`${locationsCount} lokasi internal`}
+                        label={t('products.show.general.storageLocations')}
+                        value={t(
+                            'products.show.general.internalLocationsCount',
+                            {
+                                count: locationsCount,
+                            },
+                        )}
                         mono
                     />
                 </dl>

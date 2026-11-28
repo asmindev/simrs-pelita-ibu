@@ -2,6 +2,7 @@ import { router } from '@inertiajs/react';
 import { Receipt, Search } from 'lucide-react';
 import type { FormEvent, ReactNode } from 'react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { TableToolbar } from '@/shared/components/table-toolbar';
 import { route } from '@/shared/lib/route';
@@ -16,7 +17,7 @@ import {
 } from '@/shared/ui/select';
 
 import {
-    tariffCategoryOptions,
+    TARIFF_CATEGORY_VALUES,
     type TariffFilters as Filters,
     type UnitOption,
 } from '../types/tariff';
@@ -36,6 +37,7 @@ export function TariffFilters({
     total,
     actions,
 }: Props) {
+    const { t } = useTranslation(['masterData', 'common']);
     const [search, setSearch] = useState(filters.search);
     const [category, setCategory] = useState(filters.category || 'all');
     const [unitId, setUnitId] = useState(filters.unit_id || 'all');
@@ -71,8 +73,8 @@ export function TariffFilters({
 
     return (
         <TableToolbar
-            title="Daftar Tarif & Layanan"
-            description="Kelola tarif konsultasi, tindakan medis, laboratorium, dan penunjang."
+            title={t('tariffs.title')}
+            description={t('tariffs.description')}
             icon={Receipt}
             current={current}
             total={total}
@@ -85,7 +87,7 @@ export function TariffFilters({
                         onClick={reset}
                         className="h-8 px-2 text-xs text-muted-foreground hover:text-foreground"
                     >
-                        Reset
+                        {t('actions.reset', { ns: 'common' })}
                     </Button>
                     {actions}
                 </div>
@@ -99,7 +101,7 @@ export function TariffFilters({
                     <Search className="absolute top-2.5 left-2.5 size-4 text-muted-foreground" />
                     <Input
                         type="search"
-                        placeholder="Cari kode atau nama tarif..."
+                        placeholder={t('tariffs.searchPlaceholder')}
                         value={search}
                         onChange={(event) => setSearch(event.target.value)}
                         className="h-8 bg-background pl-8 text-xs"
@@ -108,13 +110,21 @@ export function TariffFilters({
 
                 <Select value={category} onValueChange={setCategory}>
                     <SelectTrigger className="h-8 w-36 bg-background text-xs">
-                        <SelectValue placeholder="Semua kategori" />
+                        <SelectValue
+                            placeholder={t('status.allCategories', {
+                                ns: 'common',
+                            })}
+                        />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="all">Semua kategori</SelectItem>
-                        {tariffCategoryOptions.map((option) => (
-                            <SelectItem key={option.value} value={option.value}>
-                                {option.label}
+                        <SelectItem value="all">
+                            {t('status.allCategories', { ns: 'common' })}
+                        </SelectItem>
+                        {TARIFF_CATEGORY_VALUES.map((value) => (
+                            <SelectItem key={value} value={value}>
+                                {t(`enums.tariffCategory.${value}`, {
+                                    ns: 'common',
+                                })}
                             </SelectItem>
                         ))}
                     </SelectContent>
@@ -122,10 +132,14 @@ export function TariffFilters({
 
                 <Select value={unitId} onValueChange={setUnitId}>
                     <SelectTrigger className="h-8 w-36 bg-background text-xs">
-                        <SelectValue placeholder="Semua unit" />
+                        <SelectValue
+                            placeholder={t('status.allUnits', { ns: 'common' })}
+                        />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="all">Semua unit</SelectItem>
+                        <SelectItem value="all">
+                            {t('status.allUnits', { ns: 'common' })}
+                        </SelectItem>
                         {units.map((unit) => (
                             <SelectItem key={unit.id} value={String(unit.id)}>
                                 {unit.name}
@@ -136,17 +150,27 @@ export function TariffFilters({
 
                 <Select value={status} onValueChange={setStatus}>
                     <SelectTrigger className="h-8 w-32 bg-background text-xs">
-                        <SelectValue placeholder="Semua status" />
+                        <SelectValue
+                            placeholder={t('status.allStatus', {
+                                ns: 'common',
+                            })}
+                        />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="all">Semua status</SelectItem>
-                        <SelectItem value="active">Aktif</SelectItem>
-                        <SelectItem value="inactive">Nonaktif</SelectItem>
+                        <SelectItem value="all">
+                            {t('status.allStatus', { ns: 'common' })}
+                        </SelectItem>
+                        <SelectItem value="active">
+                            {t('status.active', { ns: 'common' })}
+                        </SelectItem>
+                        <SelectItem value="inactive">
+                            {t('status.inactive', { ns: 'common' })}
+                        </SelectItem>
                     </SelectContent>
                 </Select>
 
                 <Button type="submit" size="sm" className="h-8 text-xs">
-                    Terapkan
+                    {t('actions.apply', { ns: 'common' })}
                 </Button>
             </form>
         </TableToolbar>

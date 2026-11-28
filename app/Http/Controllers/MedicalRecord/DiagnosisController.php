@@ -17,23 +17,23 @@ class DiagnosisController extends Controller
     {
         $service->addDiagnosis($encounter, $request->validated(), $request->user());
 
-        return back()->with('success', 'Diagnosis ICD-10 berhasil dicatat.');
+        return back()->with('success', __('medical_record.diagnoses.created'));
     }
 
     public function destroy(Request $request, Diagnosis $diagnosis, MedicalRecordService $service): RedirectResponse
     {
         $user = $request->user();
         if (! $user || ! $user->can(MedicalRecordPermission::DiagnosisManage->value)) {
-            abort(403, 'Anda tidak berwenang mengelola data diagnosis.');
+            abort(403, __('medical_record.diagnoses.unauthorized'));
         }
 
         $assignedUnits = $user->unitIds();
         if (! empty($assignedUnits) && ! in_array($diagnosis->encounter->unit_id, $assignedUnits, true)) {
-            abort(403, 'Akses unit dibatasi.');
+            abort(403, __('medical_record.unit_restricted'));
         }
 
         $service->deleteDiagnosis($diagnosis, $user);
 
-        return back()->with('success', 'Diagnosis berhasil dihapus.');
+        return back()->with('success', __('medical_record.diagnoses.deleted'));
     }
 }

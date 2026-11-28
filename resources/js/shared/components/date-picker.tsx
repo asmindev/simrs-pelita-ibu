@@ -1,5 +1,6 @@
 import { Calendar as CalendarIcon, X } from 'lucide-react';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/button';
@@ -55,7 +56,7 @@ export function DatePicker({
     id,
     value,
     onValueChange,
-    placeholder = 'Pilih tanggal...',
+    placeholder,
     disabled = false,
     clearable = false,
     modal = false,
@@ -64,9 +65,11 @@ export function DatePicker({
     disabledDate,
     className,
 }: DatePickerProps) {
+    const { t } = useTranslation('common');
     const [open, setOpen] = React.useState(false);
 
     const selectedDate = React.useMemo(() => parseIsoDate(value), [value]);
+    const resolvedPlaceholder = placeholder ?? t('datePicker.placeholder');
 
     function handleSelect(date: Date | undefined) {
         if (!date) return;
@@ -92,13 +95,13 @@ export function DatePicker({
                     <span className="min-w-0 flex-1 truncate">
                         {selectedDate
                             ? DISPLAY_FORMATTER.format(selectedDate)
-                            : placeholder}
+                            : resolvedPlaceholder}
                     </span>
                     {clearable && selectedDate && (
                         <span
                             role="button"
                             tabIndex={0}
-                            aria-label="Hapus tanggal"
+                            aria-label={t('datePicker.clearLabel')}
                             onClick={(e) => {
                                 e.stopPropagation();
                                 onValueChange('');

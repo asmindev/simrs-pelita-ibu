@@ -1,6 +1,7 @@
 import { router, useForm } from '@inertiajs/react';
 import { AlertCircle, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { route } from '@/shared/lib/route';
 import { Button } from '@/shared/ui/button';
@@ -31,6 +32,7 @@ type Props = {
 };
 
 export function ProcedureEditor({ encounter, doctors }: Props) {
+    const { t } = useTranslation('medicalRecord');
     const [deletingId, setDeletingId] = useState<number | null>(null);
 
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -54,7 +56,7 @@ export function ProcedureEditor({ encounter, doctors }: Props) {
     };
 
     const handleDelete = (id: number) => {
-        if (!confirm('Apakah Anda yakin ingin menghapus tindakan ini?')) return;
+        if (!confirm(t('encounter.procedures.confirmDelete'))) return;
 
         setDeletingId(id);
         router.delete(route('medical-record.procedures.destroy', id), {
@@ -71,7 +73,7 @@ export function ProcedureEditor({ encounter, doctors }: Props) {
             <Card className="border-border bg-card">
                 <CardHeader className="pb-3">
                     <CardTitle className="text-base font-semibold text-foreground">
-                        Catat Tindakan Medis (ICD-9-CM)
+                        {t('encounter.procedures.addCardTitle')}
                     </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -79,11 +81,13 @@ export function ProcedureEditor({ encounter, doctors }: Props) {
                         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                             <div className="space-y-1">
                                 <Label htmlFor="icd9_code">
-                                    Kode ICD-9-CM (Opsional)
+                                    {t('encounter.procedures.codeLabel')}
                                 </Label>
                                 <Input
                                     id="icd9_code"
-                                    placeholder="Contoh: 86.59"
+                                    placeholder={t(
+                                        'encounter.procedures.codePlaceholder',
+                                    )}
                                     value={data.icd9_code}
                                     onChange={(e) =>
                                         setData('icd9_code', e.target.value)
@@ -98,11 +102,13 @@ export function ProcedureEditor({ encounter, doctors }: Props) {
 
                             <div className="space-y-1 sm:col-span-2">
                                 <Label htmlFor="proc_name">
-                                    Nama Tindakan Medis
+                                    {t('encounter.procedures.nameLabel')}
                                 </Label>
                                 <Input
                                     id="proc_name"
-                                    placeholder="Contoh: Penjahitan luka terbuka / Rawat luka..."
+                                    placeholder={t(
+                                        'encounter.procedures.namePlaceholder',
+                                    )}
                                     value={data.name}
                                     onChange={(e) =>
                                         setData('name', e.target.value)
@@ -117,7 +123,7 @@ export function ProcedureEditor({ encounter, doctors }: Props) {
 
                             <div className="space-y-1">
                                 <Label htmlFor="performed_by">
-                                    Dokter Pelaksana
+                                    {t('encounter.procedures.doctorLabel')}
                                 </Label>
                                 <Select
                                     value={data.performed_by || 'none'}
@@ -129,11 +135,17 @@ export function ProcedureEditor({ encounter, doctors }: Props) {
                                     }
                                 >
                                     <SelectTrigger id="performed_by">
-                                        <SelectValue placeholder="Pilih Dokter" />
+                                        <SelectValue
+                                            placeholder={t(
+                                                'encounter.procedures.doctorPlaceholder',
+                                            )}
+                                        />
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="none">
-                                            Pilih Dokter
+                                            {t(
+                                                'encounter.procedures.doctorPlaceholder',
+                                            )}
                                         </SelectItem>
                                         {doctors.map((d) => (
                                             <SelectItem
@@ -151,11 +163,13 @@ export function ProcedureEditor({ encounter, doctors }: Props) {
                         <div className="grid gap-3 sm:grid-cols-3">
                             <div className="space-y-1 sm:col-span-2">
                                 <Label htmlFor="proc_notes">
-                                    Catatan Tindakan
+                                    {t('encounter.procedures.notesLabel')}
                                 </Label>
                                 <Input
                                     id="proc_notes"
-                                    placeholder="Lokasi anatomis, komplikasi, pembiusan..."
+                                    placeholder={t(
+                                        'encounter.procedures.notesPlaceholder',
+                                    )}
                                     value={data.notes}
                                     onChange={(e) =>
                                         setData('notes', e.target.value)
@@ -171,8 +185,8 @@ export function ProcedureEditor({ encounter, doctors }: Props) {
                                 >
                                     <Plus className="mr-1.5 size-4" />
                                     {processing
-                                        ? 'Menyimpan...'
-                                        : 'Tambah Tindakan'}
+                                        ? t('encounter.procedures.submitting')
+                                        : t('encounter.procedures.submit')}
                                 </Button>
                             </div>
                         </div>
@@ -184,7 +198,9 @@ export function ProcedureEditor({ encounter, doctors }: Props) {
             <Card className="border-border bg-card">
                 <CardHeader className="pb-3">
                     <CardTitle className="text-base font-semibold text-foreground">
-                        Daftar Tindakan Medis ({procedures.length})
+                        {t('encounter.procedures.listTitle', {
+                            count: procedures.length,
+                        })}
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
@@ -192,14 +208,24 @@ export function ProcedureEditor({ encounter, doctors }: Props) {
                         <TableHeader>
                             <TableRow>
                                 <TableHead className="w-24">
-                                    Kode ICD-9
+                                    {t('encounter.procedures.columns.code')}
                                 </TableHead>
-                                <TableHead>Nama Tindakan</TableHead>
-                                <TableHead>Dokter Pelaksana</TableHead>
-                                <TableHead>Catatan</TableHead>
-                                <TableHead>Dicatat Oleh</TableHead>
+                                <TableHead>
+                                    {t('encounter.procedures.columns.name')}
+                                </TableHead>
+                                <TableHead>
+                                    {t('encounter.procedures.columns.doctor')}
+                                </TableHead>
+                                <TableHead>
+                                    {t('encounter.procedures.columns.notes')}
+                                </TableHead>
+                                <TableHead>
+                                    {t(
+                                        'encounter.procedures.columns.recordedBy',
+                                    )}
+                                </TableHead>
                                 <TableHead className="w-20 text-right">
-                                    Aksi
+                                    {t('encounter.procedures.columns.action')}
                                 </TableHead>
                             </TableRow>
                         </TableHeader>
@@ -211,8 +237,7 @@ export function ProcedureEditor({ encounter, doctors }: Props) {
                                         className="h-24 text-center text-muted-foreground"
                                     >
                                         <AlertCircle className="mx-auto mb-1 size-5 text-muted-foreground" />
-                                        Belum ada tindakan medis yang dicatat
-                                        pada kunjungan ini.
+                                        {t('encounter.procedures.empty')}
                                     </TableCell>
                                 </TableRow>
                             ) : (

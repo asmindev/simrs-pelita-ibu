@@ -14,14 +14,14 @@ class ProductCategoryController extends Controller
     {
         ProductCategory::create($request->validated());
 
-        return back()->with('success', 'Kategori produk berhasil ditambahkan.');
+        return back()->with('success', __('master_data.product_categories.created'));
     }
 
     public function update(UpdateProductCategoryRequest $request, ProductCategory $productCategory): RedirectResponse
     {
         $productCategory->update($request->validated());
 
-        return back()->with('success', 'Kategori produk berhasil diperbarui.');
+        return back()->with('success', __('master_data.product_categories.updated'));
     }
 
     public function destroy(ProductCategory $productCategory): RedirectResponse
@@ -29,11 +29,11 @@ class ProductCategoryController extends Controller
         Gate::authorize('delete', $productCategory);
 
         if ($productCategory->products()->exists()) {
-            return back()->with('error', 'Kategori tidak dapat dihapus karena masih memiliki produk terkait.');
+            return back()->with('error', __('master_data.product_categories.has_products'));
         }
 
         $productCategory->delete();
 
-        return back()->with('success', 'Kategori produk berhasil dihapus.');
+        return back()->with('success', __('master_data.product_categories.deleted'));
     }
 }

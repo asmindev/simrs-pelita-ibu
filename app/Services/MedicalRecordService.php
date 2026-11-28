@@ -511,7 +511,7 @@ class MedicalRecordService
     {
         if (in_array($encounter->status, [EncounterStatus::Finished, EncounterStatus::Cancelled], true)) {
             throw ValidationException::withMessages([
-                'status' => 'Kunjungan ini sudah selesai atau dibatalkan.',
+                'status' => __('medical_record.encounters.already_completed'),
             ]);
         }
 

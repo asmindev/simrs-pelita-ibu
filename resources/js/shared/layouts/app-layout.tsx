@@ -1,18 +1,19 @@
-import { usePage } from "@inertiajs/react";
-import type { ReactNode } from "react";
+import { usePage } from '@inertiajs/react';
+import type { ReactNode } from 'react';
 
-import { AppBreadcrumb } from "@/shared/components/app-breadcrumb";
-import { ThemeSwitcher } from "@/shared/components/theme-switcher";
-import { Separator } from "@/shared/ui/separator";
+import { AppBreadcrumb } from '@/shared/components/app-breadcrumb';
+import { LocaleSwitcher } from '@/shared/components/locale-switcher';
+import { ThemeSwitcher } from '@/shared/components/theme-switcher';
+import { Separator } from '@/shared/ui/separator';
 import {
     SidebarInset,
     SidebarProvider,
     SidebarTrigger,
-} from "@/shared/ui/sidebar";
-import type { Auth } from "@/types/auth";
-import type { Flash } from "@/types/flash";
+} from '@/shared/ui/sidebar';
+import type { Auth } from '@/types/auth';
+import type { Flash } from '@/types/flash';
 
-import { AppSidebar } from "./app-sidebar";
+import { AppSidebar } from './app-sidebar';
 
 type Props = {
     children: ReactNode;
@@ -50,9 +51,10 @@ export default function AppLayout({ children }: Props) {
                     <AppBreadcrumb />
                     <div className="flex-1" />
                     <div className="flex items-center gap-2">
+                        <LocaleSwitcher />
                         <ThemeSwitcher />
                         <span className="truncate text-sm font-medium">
-                            {auth?.user?.name ?? ""}
+                            {auth?.user?.name ?? ''}
                         </span>
                     </div>
                 </header>

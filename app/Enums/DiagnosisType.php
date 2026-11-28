@@ -10,8 +10,8 @@ enum DiagnosisType: string
     public function label(): string
     {
         return match ($this) {
-            self::Primary => 'Diagnosis Utama',
-            self::Secondary => 'Diagnosis Sekunder',
+            self::Primary => __('enums.diagnosis_type.primary'),
+            self::Secondary => __('enums.diagnosis_type.secondary'),
         };
     }
 }

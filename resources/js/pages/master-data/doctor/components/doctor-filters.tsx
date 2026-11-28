@@ -2,6 +2,7 @@ import { router } from '@inertiajs/react';
 import { Search, Stethoscope } from 'lucide-react';
 import type { FormEvent, ReactNode } from 'react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { TableToolbar } from '@/shared/components/table-toolbar';
 import { route } from '@/shared/lib/route';
@@ -25,6 +26,7 @@ type Props = {
 };
 
 export function DoctorFilters({ filters, current, total, actions }: Props) {
+    const { t } = useTranslation(['masterData', 'common']);
     const [search, setSearch] = useState(filters.search);
     const [status, setStatus] = useState(filters.status || 'all');
 
@@ -54,8 +56,8 @@ export function DoctorFilters({ filters, current, total, actions }: Props) {
 
     return (
         <TableToolbar
-            title="Daftar Dokter"
-            description="Profil dokter dan nomor izin praktik."
+            title={t('doctors.title', { ns: 'masterData' })}
+            description={t('doctors.description', { ns: 'masterData' })}
             icon={Stethoscope}
             current={current}
             total={total}
@@ -71,9 +73,13 @@ export function DoctorFilters({ filters, current, total, actions }: Props) {
                         id="doctor-search"
                         value={search}
                         onChange={(event) => setSearch(event.target.value)}
-                        placeholder="Nama, kode, spesialisasi, atau SIP"
+                        placeholder={t('doctors.searchPlaceholder', {
+                            ns: 'masterData',
+                        })}
                         className="h-8 bg-background pl-8 text-xs"
-                        aria-label="Cari dokter"
+                        aria-label={t('doctors.searchAria', {
+                            ns: 'masterData',
+                        })}
                     />
                 </div>
 
@@ -81,14 +87,26 @@ export function DoctorFilters({ filters, current, total, actions }: Props) {
                     <SelectTrigger
                         id="doctor-status"
                         className="h-8 w-36 bg-background text-xs"
-                        aria-label="Status dokter"
+                        aria-label={t('doctors.statusAria', {
+                            ns: 'masterData',
+                        })}
                     >
-                        <SelectValue placeholder="Semua status" />
+                        <SelectValue
+                            placeholder={t('status.allStatus', {
+                                ns: 'common',
+                            })}
+                        />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="all">Semua status</SelectItem>
-                        <SelectItem value="active">Aktif</SelectItem>
-                        <SelectItem value="inactive">Nonaktif</SelectItem>
+                        <SelectItem value="all">
+                            {t('status.allStatus', { ns: 'common' })}
+                        </SelectItem>
+                        <SelectItem value="active">
+                            {t('status.active', { ns: 'common' })}
+                        </SelectItem>
+                        <SelectItem value="inactive">
+                            {t('status.inactive', { ns: 'common' })}
+                        </SelectItem>
                     </SelectContent>
                 </Select>
 
@@ -97,7 +115,7 @@ export function DoctorFilters({ filters, current, total, actions }: Props) {
                     size="sm"
                     className="h-8 shrink-0 text-xs"
                 >
-                    Cari
+                    {t('actions.search', { ns: 'common' })}
                 </Button>
                 <Button
                     type="button"
@@ -106,7 +124,7 @@ export function DoctorFilters({ filters, current, total, actions }: Props) {
                     className="h-8 shrink-0 text-xs"
                     onClick={reset}
                 >
-                    Reset
+                    {t('actions.reset', { ns: 'common' })}
                 </Button>
             </form>
         </TableToolbar>

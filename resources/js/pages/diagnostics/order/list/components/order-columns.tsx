@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import type { TFunction } from 'i18next';
 import { Eye, MoreHorizontal } from 'lucide-react';
 
 import type { DataTableColumn } from '@/shared/components/data-table';
@@ -18,11 +19,13 @@ import {
     DiagnosticTypeBadge,
 } from '../../components/order-status-badge';
 
-export function getDiagnosticOrderColumns(): DataTableColumn<DiagnosticOrder>[] {
+export function getDiagnosticOrderColumns(
+    t: TFunction<'diagnostics'>,
+): DataTableColumn<DiagnosticOrder>[] {
     return [
         {
             key: 'order_patient',
-            header: 'No. Order & Pasien',
+            header: t('list.columns.orderAndPatient'),
             render: (order) => (
                 <div className="space-y-0.5">
                     <Link
@@ -35,48 +38,53 @@ export function getDiagnosticOrderColumns(): DataTableColumn<DiagnosticOrder>[] 
                         {order.patient?.name}
                     </div>
                     <div className="font-mono text-[11px] text-muted-foreground">
-                        RM: {order.patient?.medical_record_number} &bull;{' '}
-                        {formatDate(order.created_at)}
+                        {t('list.columns.mrnPrefix', {
+                            mrn: order.patient?.medical_record_number ?? '-',
+                        })}{' '}
+                        &bull; {formatDate(order.created_at)}
                     </div>
                 </div>
             ),
         },
         {
             key: 'type',
-            header: 'Jenis Layanan',
+            header: t('list.columns.type'),
             render: (order) => <DiagnosticTypeBadge type={order.type} />,
         },
         {
             key: 'items',
-            header: 'Item Pemeriksaan',
+            header: t('list.columns.items'),
             render: (order) => (
                 <div className="space-y-0.5">
                     <div className="line-clamp-2 text-xs text-foreground">
                         {order.items?.map((i) => i.test_name).join(', ') || '-'}
                     </div>
                     <div className="text-[11px] text-muted-foreground">
-                        {order.items?.length ?? 0} parameter uji
+                        {t('list.columns.itemsCountSuffix', {
+                            count: order.items?.length ?? 0,
+                        })}
                     </div>
                 </div>
             ),
         },
         {
             key: 'doctor_unit',
-            header: 'Dokter Pengirim & Unit',
+            header: t('list.columns.doctorAndUnit'),
             render: (order) => (
                 <div className="space-y-0.5">
                     <div className="text-xs font-medium text-foreground">
-                        {order.doctor?.name ?? 'Dokter Pengirim'}
+                        {order.doctor?.name ??
+                            t('list.columns.requesterFallback')}
                     </div>
                     <div className="text-[11px] text-muted-foreground">
-                        {order.unit?.name ?? 'Poliklinik'}
+                        {order.unit?.name ?? t('list.columns.unitFallback')}
                     </div>
                 </div>
             ),
         },
         {
             key: 'status',
-            header: 'Status',
+            header: t('list.columns.status'),
             render: (order) => <DiagnosticStatusBadge status={order.status} />,
         },
         {
@@ -93,7 +101,9 @@ export function getDiagnosticOrderColumns(): DataTableColumn<DiagnosticOrder>[] 
                                 className="size-8 p-0"
                             >
                                 <MoreHorizontal className="size-4" />
-                                <span className="sr-only">Buka menu aksi</span>
+                                <span className="sr-only">
+                                    {t('list.columns.openActions')}
+                                </span>
                             </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="w-40">
@@ -105,7 +115,7 @@ export function getDiagnosticOrderColumns(): DataTableColumn<DiagnosticOrder>[] 
                                     )}
                                 >
                                     <Eye className="mr-2 size-3.5" />
-                                    Detail & Input Hasil
+                                    {t('list.columns.openDetail')}
                                 </Link>
                             </DropdownMenuItem>
                         </DropdownMenuContent>

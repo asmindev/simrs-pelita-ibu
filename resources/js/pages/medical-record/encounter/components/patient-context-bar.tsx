@@ -1,4 +1,5 @@
 import { Link, router } from '@inertiajs/react';
+import type { TFunction } from 'i18next';
 import {
     AlertTriangle,
     CheckCircle2,
@@ -10,6 +11,7 @@ import {
     User,
 } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import { route } from '@/shared/lib/route';
@@ -31,24 +33,27 @@ type Props = {
     encounter: EncounterWithEmr;
 };
 
-function renderEncounterStatusBadge(status: string) {
+function renderEncounterStatusBadge(
+    status: string,
+    t: TFunction<['medicalRecord', 'common']>,
+) {
     switch (status) {
         case 'arrived':
             return (
                 <Badge variant="secondary" className="text-xs">
-                    Menunggu
+                    {t('encounter.contextBar.statuses.registered')}
                 </Badge>
             );
         case 'in_consultation':
             return (
                 <Badge variant="default" className="text-xs">
-                    Sedang Dilayani
+                    {t('encounter.contextBar.statuses.inConsultation')}
                 </Badge>
             );
         case 'finished':
             return (
                 <Badge variant="outline" className="text-xs">
-                    Selesai
+                    {t('encounter.contextBar.statuses.completed')}
                 </Badge>
             );
         case 'cancelled':
@@ -57,7 +62,7 @@ function renderEncounterStatusBadge(status: string) {
                     variant="outline"
                     className="border-destructive text-xs text-destructive"
                 >
-                    Dibatalkan
+                    {t('encounter.contextBar.statuses.cancelled')}
                 </Badge>
             );
         default:
@@ -70,6 +75,7 @@ function renderEncounterStatusBadge(status: string) {
 }
 
 export function PatientContextBar({ encounter }: Props) {
+    const { t } = useTranslation(['medicalRecord', 'common']);
     const [confirmOpen, setConfirmOpen] = useState(false);
     const [completing, setCompleting] = useState(false);
     const patient = encounter.patient;
@@ -78,7 +84,9 @@ export function PatientContextBar({ encounter }: Props) {
         if (!birthDate) return '-';
         const diff = Date.now() - new Date(birthDate).getTime();
         const age = new Date(diff);
-        return `${Math.abs(age.getUTCFullYear() - 1970)} tahun`;
+        return t('encounter.contextBar.ageYears', {
+            years: Math.abs(age.getUTCFullYear() - 1970),
+        });
     };
 
     const isMale = patient?.gender === 'male';
@@ -117,20 +125,25 @@ export function PatientContextBar({ encounter }: Props) {
                             <div className="space-y-1">
                                 <div className="flex flex-wrap items-center gap-2">
                                     <h2 className="text-lg font-bold text-foreground">
-                                        {patient?.name || 'Pasien Tanpa Nama'}
+                                        {patient?.name ||
+                                            t(
+                                                'encounter.contextBar.patientFallback',
+                                            )}
                                     </h2>
                                     <Badge
                                         variant="default"
                                         className="font-mono text-xs font-semibold"
                                     >
-                                        RM:{' '}
+                                        {t('encounter.contextBar.mrnPrefix')}{' '}
                                         {patient?.medical_record_number || '-'}
                                     </Badge>
                                     <Badge
                                         variant="secondary"
                                         className="text-xs"
                                     >
-                                        {isMale ? 'Laki-laki' : 'Perempuan'}
+                                        {isMale
+                                            ? t('common:enums.gender.male')
+                                            : t('common:enums.gender.female')}
                                     </Badge>
                                     <Badge
                                         variant="outline"
@@ -140,27 +153,35 @@ export function PatientContextBar({ encounter }: Props) {
                                     </Badge>
                                     {renderEncounterStatusBadge(
                                         encounter.status,
+                                        t,
                                     )}
                                 </div>
 
                                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
                                     <span className="flex items-center gap-1 font-mono">
                                         <CreditCard className="size-3 text-muted-foreground" />
-                                        NIK: {patient?.nik || '-'}
+                                        {t('encounter.contextBar.nikPrefix')}{' '}
+                                        {patient?.nik || '-'}
                                     </span>
                                     <span>&bull;</span>
                                     <span className="font-mono">
-                                        No. Rawat: {encounter.encounter_number}
+                                        {t(
+                                            'encounter.contextBar.visitNumberPrefix',
+                                        )}{' '}
+                                        {encounter.encounter_number}
                                     </span>
                                     <span>&bull;</span>
                                     <span>
-                                        Unit: {encounter.unit?.name || '-'}
+                                        {t('encounter.contextBar.unitLabel')}{' '}
+                                        {encounter.unit?.name || '-'}
                                     </span>
                                     <span>&bull;</span>
                                     <span>
-                                        Dokter:{' '}
+                                        {t('encounter.contextBar.doctorLabel')}{' '}
                                         {encounter.doctor?.name ||
-                                            'Belum ditentukan'}
+                                            t(
+                                                'encounter.contextBar.unassignedDoctor',
+                                            )}
                                     </span>
                                 </div>
                             </div>
@@ -171,7 +192,10 @@ export function PatientContextBar({ encounter }: Props) {
                             <div className="flex items-center gap-1.5 rounded-lg border border-border bg-muted/40 px-3 py-1.5 text-xs text-foreground">
                                 <Shield className="size-3.5 text-primary" />
                                 <span className="font-medium">
-                                    {encounter.guarantor?.name || 'Umum'}
+                                    {encounter.guarantor?.name ||
+                                        t(
+                                            'encounter.contextBar.generalGuarantor',
+                                        )}
                                 </span>
                             </div>
 
@@ -179,7 +203,7 @@ export function PatientContextBar({ encounter }: Props) {
                                 <div className="flex items-center gap-1.5 rounded-lg border border-border bg-muted/40 px-3 py-1.5 text-xs text-foreground">
                                     <Clock className="size-3.5 text-muted-foreground" />
                                     <span>
-                                        Antrean:{' '}
+                                        {t('encounter.contextBar.queueLabel')}{' '}
                                         <strong className="font-mono font-bold text-primary">
                                             {encounter.queue.queue_code}
                                         </strong>
@@ -201,7 +225,9 @@ export function PatientContextBar({ encounter }: Props) {
                                         )}
                                     >
                                         <History className="size-3.5" />
-                                        Riwayat Pasien
+                                        {t(
+                                            'encounter.contextBar.patientHistoryButton',
+                                        )}
                                     </Link>
                                 </Button>
                             )}
@@ -215,7 +241,9 @@ export function PatientContextBar({ encounter }: Props) {
                                         className="h-8 gap-1.5 text-xs"
                                     >
                                         <CheckCircle2 className="size-3.5" />
-                                        Selesai Konsultasi
+                                        {t(
+                                            'encounter.contextBar.completeButton',
+                                        )}
                                     </Button>
                                 </Can>
                             )}
@@ -227,7 +255,11 @@ export function PatientContextBar({ encounter }: Props) {
                         <div className="mt-3.5 flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/10 p-2.5 text-xs text-destructive">
                             <AlertTriangle className="size-4 shrink-0 text-destructive" />
                             <div>
-                                <strong>Peringatan Alergi:</strong>{' '}
+                                <strong>
+                                    {t(
+                                        'encounter.contextBar.allergyAlertTitle',
+                                    )}
+                                </strong>{' '}
                                 {latestAllergies}
                             </div>
                         </div>
@@ -238,15 +270,13 @@ export function PatientContextBar({ encounter }: Props) {
             <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
                 <DialogContent className="sm:max-w-md">
                     <DialogHeader>
-                        <DialogTitle>Selesaikan Konsultasi?</DialogTitle>
+                        <DialogTitle>
+                            {t('encounter.contextBar.confirmTitle')}
+                        </DialogTitle>
                         <DialogDescription>
-                            Status kunjungan{' '}
-                            <span className="font-mono font-medium text-foreground">
-                                {encounter.encounter_number}
-                            </span>{' '}
-                            akan diubah menjadi <strong>Selesai</strong> beserta
-                            tiket antreannya. Pastikan asesmen dan e-resep sudah
-                            lengkap.
+                            {t('encounter.contextBar.confirmDescription', {
+                                number: encounter.encounter_number,
+                            })}
                         </DialogDescription>
                     </DialogHeader>
                     <DialogFooter className="gap-2 sm:gap-0">
@@ -256,7 +286,7 @@ export function PatientContextBar({ encounter }: Props) {
                             onClick={() => setConfirmOpen(false)}
                             disabled={completing}
                         >
-                            Batal
+                            {t('common:actions.cancel')}
                         </Button>
                         <Button
                             type="button"
@@ -266,7 +296,9 @@ export function PatientContextBar({ encounter }: Props) {
                             {completing && (
                                 <Loader2 className="mr-1.5 size-3.5 animate-spin" />
                             )}
-                            {completing ? 'Menyelesaikan...' : 'Ya, Selesaikan'}
+                            {completing
+                                ? t('encounter.contextBar.confirmSubmitting')
+                                : t('encounter.contextBar.confirmSubmit')}
                         </Button>
                     </DialogFooter>
                 </DialogContent>

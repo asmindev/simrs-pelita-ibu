@@ -8,6 +8,7 @@ import {
     Save,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { route } from '@/shared/lib/route';
 import { Badge } from '@/shared/ui/badge';
@@ -37,6 +38,7 @@ type Props = {
 };
 
 export function AssessmentForm({ encounter }: Props) {
+    const { t } = useTranslation('medicalRecord');
     const existingAssessment = encounter.assessments?.[0] as
         | Assessment
         | undefined;
@@ -146,11 +148,7 @@ export function AssessmentForm({ encounter }: Props) {
 
     const handleFinalize = () => {
         if (!existingAssessment) return;
-        if (
-            !confirm(
-                'Apakah Anda yakin ingin memfinalisasi asesmen ini? Setelah difinalisasi, rekam medis akan terkunci dan koreksi hanya bisa melalui addendum.',
-            )
-        ) {
+        if (!confirm(t('encounter.assessment.confirmFinalize'))) {
             return;
         }
 
@@ -176,7 +174,7 @@ export function AssessmentForm({ encounter }: Props) {
                         <AlertCircle className="size-5 shrink-0" />
                         <div>
                             <div className="font-semibold">
-                                Konflik Penyimpanan Rekam Medis
+                                {t('encounter.assessment.conflictTitle')}
                             </div>
                             <div className="text-sm">
                                 {errors.last_updated_at}
@@ -190,7 +188,7 @@ export function AssessmentForm({ encounter }: Props) {
                         className="shrink-0"
                     >
                         <RefreshCw className="mr-1.5 size-4" />
-                        Muat Ulang Halaman
+                        {t('encounter.assessment.reloadPage')}
                     </Button>
                 </div>
             )}
@@ -202,17 +200,29 @@ export function AssessmentForm({ encounter }: Props) {
                         <Lock className="size-5 text-muted-foreground" />
                         <div>
                             <div className="font-semibold text-foreground">
-                                Rekam Medis Telah Difinalisasi (Terkunci)
+                                {t('encounter.assessment.finalizedTitle')}
                             </div>
                             <div className="text-xs text-muted-foreground">
-                                Difinalisasi pada{' '}
-                                {existingAssessment?.finalized_at
-                                    ? new Date(
-                                          existingAssessment.finalized_at,
-                                      ).toLocaleString('id-ID')
-                                    : '-'}
-                                {existingAssessment?.finalized_by_user &&
-                                    ` oleh ${existingAssessment.finalized_by_user.name}`}
+                                {existingAssessment?.finalized_by_user
+                                    ? t(
+                                          'encounter.assessment.finalizedByMeta',
+                                          {
+                                              time: existingAssessment?.finalized_at
+                                                  ? new Date(
+                                                        existingAssessment.finalized_at,
+                                                    ).toLocaleString('id-ID')
+                                                  : '-',
+                                              name: existingAssessment
+                                                  .finalized_by_user.name,
+                                          },
+                                      )
+                                    : t('encounter.assessment.finalizedMeta', {
+                                          time: existingAssessment?.finalized_at
+                                              ? new Date(
+                                                    existingAssessment.finalized_at,
+                                                ).toLocaleString('id-ID')
+                                              : '-',
+                                      })}
                             </div>
                         </div>
                     </div>
@@ -221,23 +231,25 @@ export function AssessmentForm({ encounter }: Props) {
             ) : (
                 <div className="flex items-center justify-between text-xs text-muted-foreground">
                     <div className="flex items-center gap-2">
-                        <Badge variant="outline">Mode Pengisian Aktif</Badge>
+                        <Badge variant="outline">
+                            {t('encounter.assessment.editModeTitle')}
+                        </Badge>
                         {draftStatus === 'saving' && (
                             <span className="flex items-center gap-1 text-muted-foreground">
                                 <RefreshCw className="size-3 animate-spin" />
-                                Menyimpan draf ke server...
+                                {t('encounter.assessment.savingDraft')}
                             </span>
                         )}
                         {draftStatus === 'saved' && (
                             <span className="flex items-center gap-1 text-primary">
                                 <CheckCircle2 className="size-3" />
-                                Draf otomatis tersimpan
+                                {t('encounter.assessment.autoSavedDraft')}
                             </span>
                         )}
                     </div>
                     {existingAssessment && (
                         <span>
-                            Terakhir diubah:{' '}
+                            {t('encounter.assessment.lastUpdatedPrefix')}{' '}
                             {new Date(
                                 existingAssessment.updated_at,
                             ).toLocaleTimeString('id-ID')}
@@ -251,14 +263,14 @@ export function AssessmentForm({ encounter }: Props) {
                 <Card className="border-border bg-card">
                     <CardHeader className="pb-3">
                         <CardTitle className="text-base font-semibold text-foreground">
-                            Tanda-tanda Vital & Triase
+                            {t('encounter.assessment.vitalsTitle')}
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                             <div className="space-y-1">
                                 <Label htmlFor="systolic">
-                                    Tekanan Darah (Sistolik / Diastolik)
+                                    {t('encounter.assessment.bpLabel')}
                                 </Label>
                                 <div className="flex items-center gap-1">
                                     <Input
@@ -290,13 +302,15 @@ export function AssessmentForm({ encounter }: Props) {
                                         }
                                     />
                                     <span className="text-xs text-muted-foreground">
-                                        mmHg
+                                        {t('encounter.assessment.bpUnit')}
                                     </span>
                                 </div>
                             </div>
 
                             <div className="space-y-1">
-                                <Label htmlFor="heart_rate">Denyut Nadi</Label>
+                                <Label htmlFor="heart_rate">
+                                    {t('encounter.assessment.hrLabel')}
+                                </Label>
                                 <div className="flex items-center gap-2">
                                     <Input
                                         id="heart_rate"
@@ -313,14 +327,14 @@ export function AssessmentForm({ encounter }: Props) {
                                         }
                                     />
                                     <span className="text-xs text-muted-foreground">
-                                        x/mnt
+                                        {t('encounter.assessment.hrUnit')}
                                     </span>
                                 </div>
                             </div>
 
                             <div className="space-y-1">
                                 <Label htmlFor="respiratory_rate">
-                                    Frekuensi Napas
+                                    {t('encounter.assessment.rrLabel')}
                                 </Label>
                                 <div className="flex items-center gap-2">
                                     <Input
@@ -339,13 +353,15 @@ export function AssessmentForm({ encounter }: Props) {
                                         }
                                     />
                                     <span className="text-xs text-muted-foreground">
-                                        x/mnt
+                                        {t('encounter.assessment.rrUnit')}
                                     </span>
                                 </div>
                             </div>
 
                             <div className="space-y-1">
-                                <Label htmlFor="temperature">Suhu Tubuh</Label>
+                                <Label htmlFor="temperature">
+                                    {t('encounter.assessment.tempLabel')}
+                                </Label>
                                 <div className="flex items-center gap-2">
                                     <Input
                                         id="temperature"
@@ -362,14 +378,14 @@ export function AssessmentForm({ encounter }: Props) {
                                         }
                                     />
                                     <span className="text-xs text-muted-foreground">
-                                        °C
+                                        {t('encounter.assessment.tempUnit')}
                                     </span>
                                 </div>
                             </div>
 
                             <div className="space-y-1">
                                 <Label htmlFor="spo2">
-                                    Saturasi Oksigen (SpO2)
+                                    {t('encounter.assessment.spo2Label')}
                                 </Label>
                                 <div className="flex items-center gap-2">
                                     <Input
@@ -382,13 +398,15 @@ export function AssessmentForm({ encounter }: Props) {
                                         }
                                     />
                                     <span className="text-xs text-muted-foreground">
-                                        %
+                                        {t('encounter.assessment.spo2Unit')}
                                     </span>
                                 </div>
                             </div>
 
                             <div className="space-y-1">
-                                <Label htmlFor="weight">Berat Badan</Label>
+                                <Label htmlFor="weight">
+                                    {t('encounter.assessment.weightLabel')}
+                                </Label>
                                 <div className="flex items-center gap-2">
                                     <Input
                                         id="weight"
@@ -403,13 +421,15 @@ export function AssessmentForm({ encounter }: Props) {
                                         }
                                     />
                                     <span className="text-xs text-muted-foreground">
-                                        kg
+                                        {t('encounter.assessment.weightUnit')}
                                     </span>
                                 </div>
                             </div>
 
                             <div className="space-y-1">
-                                <Label htmlFor="height">Tinggi Badan</Label>
+                                <Label htmlFor="height">
+                                    {t('encounter.assessment.heightLabel')}
+                                </Label>
                                 <div className="flex items-center gap-2">
                                     <Input
                                         id="height"
@@ -424,14 +444,14 @@ export function AssessmentForm({ encounter }: Props) {
                                         }
                                     />
                                     <span className="text-xs text-muted-foreground">
-                                        cm
+                                        {t('encounter.assessment.heightUnit')}
                                     </span>
                                 </div>
                             </div>
 
                             <div className="space-y-1">
                                 <Label htmlFor="triage_level">
-                                    Kategori Triase
+                                    {t('encounter.assessment.triageLabel')}
                                 </Label>
                                 <Select
                                     disabled={isFinal}
@@ -441,20 +461,32 @@ export function AssessmentForm({ encounter }: Props) {
                                     }
                                 >
                                     <SelectTrigger id="triage_level">
-                                        <SelectValue placeholder="Pilih Triase" />
+                                        <SelectValue
+                                            placeholder={t(
+                                                'encounter.assessment.triagePlaceholder',
+                                            )}
+                                        />
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="green">
-                                            Hijau (Tidak Gawat Tidak Darurat)
+                                            {t(
+                                                'encounter.assessment.triageLevels.green',
+                                            )}
                                         </SelectItem>
                                         <SelectItem value="yellow">
-                                            Kuning (Gawat Tidak Darurat)
+                                            {t(
+                                                'encounter.assessment.triageLevels.yellow',
+                                            )}
                                         </SelectItem>
                                         <SelectItem value="red">
-                                            Merah (Gawat Darurat)
+                                            {t(
+                                                'encounter.assessment.triageLevels.red',
+                                            )}
                                         </SelectItem>
                                         <SelectItem value="black">
-                                            Hitam (Meninggal Dunia)
+                                            {t(
+                                                'encounter.assessment.triageLevels.black',
+                                            )}
                                         </SelectItem>
                                     </SelectContent>
                                 </Select>
@@ -463,11 +495,13 @@ export function AssessmentForm({ encounter }: Props) {
 
                         <div className="space-y-1">
                             <Label htmlFor="allergies">
-                                Riwayat Alergi (Makanan / Obat-obatan)
+                                {t('encounter.assessment.allergyLabel')}
                             </Label>
                             <Input
                                 id="allergies"
-                                placeholder="Tuliskan riwayat alergi jika ada, atau 'Tidak Ada Alergi'"
+                                placeholder={t(
+                                    'encounter.assessment.allergyPlaceholder',
+                                )}
                                 disabled={isFinal}
                                 value={data.allergies}
                                 onChange={(e) =>
@@ -482,7 +516,7 @@ export function AssessmentForm({ encounter }: Props) {
                 <Card className="border-border bg-card">
                     <CardHeader className="pb-3">
                         <CardTitle className="text-base font-semibold text-foreground">
-                            Pencatatan Klinis SOAP
+                            {t('encounter.assessment.soapTitle')}
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
@@ -494,12 +528,14 @@ export function AssessmentForm({ encounter }: Props) {
                                 <span className="flex size-5 items-center justify-center rounded-full bg-secondary text-xs font-bold text-foreground">
                                     S
                                 </span>
-                                Subjective (Anamnesis / Keluhan Pasien)
+                                {t('encounter.assessment.subjectiveLabel')}
                             </Label>
                             <Textarea
                                 id="subjective"
                                 rows={3}
-                                placeholder="Keluhan utama, riwayat penyakit sekarang, riwayat penyakit dahulu..."
+                                placeholder={t(
+                                    'encounter.assessment.subjectivePlaceholder',
+                                )}
                                 disabled={isFinal}
                                 value={data.subjective}
                                 onChange={(e) =>
@@ -516,12 +552,14 @@ export function AssessmentForm({ encounter }: Props) {
                                 <span className="flex size-5 items-center justify-center rounded-full bg-secondary text-xs font-bold text-foreground">
                                     O
                                 </span>
-                                Objective (Pemeriksaan Fisik & Penunjang)
+                                {t('encounter.assessment.objectiveLabel')}
                             </Label>
                             <Textarea
                                 id="objective"
                                 rows={3}
-                                placeholder="Keadaan umum, kesadaran, pemeriksaan per organ/sistem tubuh..."
+                                placeholder={t(
+                                    'encounter.assessment.objectivePlaceholder',
+                                )}
                                 disabled={isFinal}
                                 value={data.objective}
                                 onChange={(e) =>
@@ -538,12 +576,14 @@ export function AssessmentForm({ encounter }: Props) {
                                 <span className="flex size-5 items-center justify-center rounded-full bg-secondary text-xs font-bold text-foreground">
                                     A
                                 </span>
-                                Assessment (Diagnosis Kerja & Kesimpulan Klinis)
+                                {t('encounter.assessment.assessmentLabel')}
                             </Label>
                             <Textarea
                                 id="assessment"
                                 rows={2}
-                                placeholder="Diagnosis kerja, diagnosis banding, masalah klinis aktif..."
+                                placeholder={t(
+                                    'encounter.assessment.assessmentPlaceholder',
+                                )}
                                 disabled={isFinal}
                                 value={data.assessment}
                                 onChange={(e) =>
@@ -560,12 +600,14 @@ export function AssessmentForm({ encounter }: Props) {
                                 <span className="flex size-5 items-center justify-center rounded-full bg-secondary text-xs font-bold text-foreground">
                                     P
                                 </span>
-                                Plan (Rencana Terapi, Instruksi, & Edukasi)
+                                {t('encounter.assessment.planLabel')}
                             </Label>
                             <Textarea
                                 id="plan"
                                 rows={3}
-                                placeholder="Resep obat, rencana tindakan, konsultasi penunjang, instruksi rawat, edukasi pasien..."
+                                placeholder={t(
+                                    'encounter.assessment.planPlaceholder',
+                                )}
                                 disabled={isFinal}
                                 value={data.plan}
                                 onChange={(e) =>
@@ -582,8 +624,8 @@ export function AssessmentForm({ encounter }: Props) {
                         <Button type="submit" disabled={processing}>
                             <Save className="mr-1.5 size-4" />
                             {processing
-                                ? 'Menyimpan...'
-                                : 'Simpan Draf Asesmen'}
+                                ? t('encounter.assessment.saving')
+                                : t('encounter.assessment.saveDraft')}
                         </Button>
 
                         {existingAssessment && (
@@ -595,8 +637,8 @@ export function AssessmentForm({ encounter }: Props) {
                             >
                                 <Lock className="mr-1.5 size-4" />
                                 {finalizing
-                                    ? 'Memfinalisasi...'
-                                    : 'Finalisasi Rekam Medis'}
+                                    ? t('encounter.assessment.finalizing')
+                                    : t('encounter.assessment.finalize')}
                             </Button>
                         )}
                     </div>
@@ -610,8 +652,9 @@ export function AssessmentForm({ encounter }: Props) {
                         <CardHeader className="pb-3">
                             <CardTitle className="flex items-center gap-2 text-base font-semibold text-foreground">
                                 <Clock className="size-4 text-primary" />
-                                Catatan Addendum (
-                                {existingAssessment.addenda.length})
+                                {t('encounter.assessment.addendaHeading', {
+                                    count: existingAssessment.addenda.length,
+                                })}
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-3">
@@ -622,7 +665,10 @@ export function AssessmentForm({ encounter }: Props) {
                                 >
                                     <div className="flex items-center justify-between">
                                         <span className="text-sm font-semibold text-foreground">
-                                            Alasan: {addendum.reason}
+                                            {t(
+                                                'encounter.assessment.addendumReason',
+                                                { reason: addendum.reason },
+                                            )}
                                         </span>
                                         <span className="text-xs text-muted-foreground">
                                             {new Date(
@@ -635,8 +681,13 @@ export function AssessmentForm({ encounter }: Props) {
                                     </p>
                                     {addendum.created_by_user && (
                                         <div className="text-xs text-muted-foreground">
-                                            Oleh:{' '}
-                                            {addendum.created_by_user.name}
+                                            {t(
+                                                'encounter.assessment.addendumBy',
+                                                {
+                                                    name: addendum
+                                                        .created_by_user.name,
+                                                },
+                                            )}
                                         </div>
                                     )}
                                 </div>

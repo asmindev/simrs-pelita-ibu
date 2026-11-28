@@ -5,13 +5,6 @@ export type ProductTypeOption = {
     label: string;
 };
 
-export const PRODUCT_TYPE_LABELS: Record<ProductType, string> = {
-    drug: 'Obat',
-    medical_supply: 'Alkes & BMHP',
-    reagent: 'Reagen & Penunjang',
-    general: 'Produk Umum',
-};
-
 export type ProductCategory = {
     id: number;
     name: string;

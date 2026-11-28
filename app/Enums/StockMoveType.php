@@ -15,13 +15,13 @@ enum StockMoveType: string
     public function label(): string
     {
         return match ($this) {
-            self::In => 'Penerimaan Masuk',
-            self::Out => 'Pengeluaran',
-            self::Transfer => 'Transfer Lokasi',
-            self::Dispensing => 'Dispensing Resep',
-            self::Adjustment => 'Penyesuaian',
-            self::Opname => 'Stok Opname',
-            self::Return => 'Retur Pasien',
+            self::In => __('enums.stock_move_type.in'),
+            self::Out => __('enums.stock_move_type.out'),
+            self::Transfer => __('enums.stock_move_type.transfer'),
+            self::Dispensing => __('enums.stock_move_type.dispensing'),
+            self::Adjustment => __('enums.stock_move_type.adjustment'),
+            self::Opname => __('enums.stock_move_type.opname'),
+            self::Return => __('enums.stock_move_type.return'),
         };
     }
 

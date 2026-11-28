@@ -1,5 +1,7 @@
 import { Link } from '@inertiajs/react';
+import type { TFunction } from 'i18next';
 import { ExternalLink, Receipt, Wallet } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { formatCurrency, formatDateTime } from '@/shared/lib/format';
 import { route } from '@/shared/lib/route';
@@ -13,24 +15,27 @@ type Props = {
     encounter: Encounter;
 };
 
-function renderInvoiceBadge(status: string) {
+function renderInvoiceBadge(
+    status: string,
+    t: TFunction<['registration', 'common']>,
+) {
     switch (status) {
         case 'paid':
             return (
                 <Badge variant="default" className="text-xs">
-                    Lunas
+                    {t('enums.invoiceStatus.paid', { ns: 'common' })}
                 </Badge>
             );
         case 'partially_paid':
             return (
                 <Badge variant="secondary" className="text-xs">
-                    Dibayar Sebagian
+                    {t('enums.invoiceStatus.partially_paid', { ns: 'common' })}
                 </Badge>
             );
         case 'finalized':
             return (
                 <Badge variant="secondary" className="text-xs">
-                    Siap Bayar
+                    {t('enums.invoiceStatus.finalized', { ns: 'common' })}
                 </Badge>
             );
         case 'void':
@@ -39,19 +44,20 @@ function renderInvoiceBadge(status: string) {
                     variant="outline"
                     className="border-destructive text-xs text-destructive"
                 >
-                    Dibatalkan
+                    {t('enums.invoiceStatus.void', { ns: 'common' })}
                 </Badge>
             );
         default:
             return (
                 <Badge variant="outline" className="text-xs">
-                    Draft
+                    {t('enums.invoiceStatus.draft', { ns: 'common' })}
                 </Badge>
             );
     }
 }
 
 export function VisitBillingTab({ encounter }: Props) {
+    const { t } = useTranslation(['registration', 'common']);
     const invoices = encounter.invoices ?? [];
 
     if (invoices.length === 0) {
@@ -62,11 +68,10 @@ export function VisitBillingTab({ encounter }: Props) {
                         <Receipt className="size-5" />
                     </div>
                     <p className="text-sm font-medium text-foreground">
-                        Belum Ada Tagihan Kasir
+                        {t('show.billing.emptyTitle')}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                        Tagihan kunjungan akan muncul di sini saat invoice
-                        dibuat.
+                        {t('show.billing.emptyDescription')}
                     </p>
                 </CardContent>
             </Card>
@@ -91,7 +96,7 @@ export function VisitBillingTab({ encounter }: Props) {
                                     <CardTitle className="font-mono text-xs font-bold text-foreground">
                                         {invoice.invoice_number}
                                     </CardTitle>
-                                    {renderInvoiceBadge(invoice.status)}
+                                    {renderInvoiceBadge(invoice.status, t)}
                                     {invoice.created_at && (
                                         <span className="text-[11px] text-muted-foreground">
                                             {formatDateTime(invoice.created_at)}
@@ -111,7 +116,7 @@ export function VisitBillingTab({ encounter }: Props) {
                                         )}
                                     >
                                         <Wallet className="size-3.5" />
-                                        Buka Detail di Kasir
+                                        {t('show.billing.openInCashier')}
                                         <ExternalLink className="size-3" />
                                     </Link>
                                 </Button>
@@ -122,7 +127,7 @@ export function VisitBillingTab({ encounter }: Props) {
                             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                                 <div className="rounded-lg border border-border bg-muted/20 px-3 py-2">
                                     <div className="text-[11px] text-muted-foreground">
-                                        Total Tagihan
+                                        {t('show.billing.totalBilled')}
                                     </div>
                                     <div className="mt-0.5 font-mono text-sm font-bold text-foreground tabular-nums">
                                         {formatCurrency(total)}
@@ -130,7 +135,7 @@ export function VisitBillingTab({ encounter }: Props) {
                                 </div>
                                 <div className="rounded-lg border border-border bg-muted/20 px-3 py-2">
                                     <div className="text-[11px] text-muted-foreground">
-                                        Sudah Dibayar
+                                        {t('show.billing.totalPaid')}
                                     </div>
                                     <div className="mt-0.5 font-mono text-sm font-bold text-foreground tabular-nums">
                                         {formatCurrency(paid)}
@@ -138,7 +143,7 @@ export function VisitBillingTab({ encounter }: Props) {
                                 </div>
                                 <div className="rounded-lg border border-border bg-muted/20 px-3 py-2">
                                     <div className="text-[11px] text-muted-foreground">
-                                        Sisa Tagihan
+                                        {t('show.billing.balance')}
                                     </div>
                                     <div className="mt-0.5 font-mono text-sm font-bold text-primary tabular-nums">
                                         {formatCurrency(balance)}

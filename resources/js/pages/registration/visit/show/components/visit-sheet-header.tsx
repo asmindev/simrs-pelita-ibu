@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import {
     Building2,
     MapPin,
@@ -8,6 +9,7 @@ import {
     Stethoscope,
     Ticket,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { usePermissions } from '@/shared/hooks/use-permissions';
 import { formatCurrency } from '@/shared/lib/format';
@@ -35,54 +37,67 @@ function getInitials(name?: string): string {
         .join('');
 }
 
-function getAgeYears(birthDate?: string): string {
+function getAgeYears(
+    birthDate: string | undefined,
+    t: TFunction<['registration', 'common']>,
+): string {
     if (!birthDate) return '-';
     const dob = new Date(birthDate);
     if (Number.isNaN(dob.getTime())) return '-';
     const diff = Date.now() - dob.getTime();
-    return `${Math.abs(new Date(diff).getUTCFullYear() - 1970)} thn`;
+    return t('show.header.ageYears', {
+        years: Math.abs(new Date(diff).getUTCFullYear() - 1970),
+    });
 }
 
-function getQueueLabel(status?: string): string {
+function getQueueLabel(
+    status: string | undefined,
+    t: TFunction<['registration', 'common']>,
+): string {
     switch (status) {
         case 'waiting':
-            return 'Menunggu';
+            return t('enums.queueStatus.waiting', { ns: 'common' });
         case 'calling':
-            return 'Dipanggil';
+            return t('enums.queueStatus.calling', { ns: 'common' });
         case 'serving':
-            return 'Dilayani';
+            return t('enums.queueStatus.serving', { ns: 'common' });
         case 'completed':
-            return 'Selesai';
+            return t('enums.queueStatus.completed', { ns: 'common' });
         case 'skipped':
-            return 'Dilewati';
+            return t('enums.queueStatus.skipped', { ns: 'common' });
         case 'cancelled':
-            return 'Dibatalkan';
+            return t('enums.queueStatus.cancelled', { ns: 'common' });
         default:
-            return 'Tanpa Antrean';
+            return t('enums.queueStatus.none', { ns: 'common' });
     }
 }
 
-function getInvoiceStatusLabel(status?: string): string {
+function getInvoiceStatusLabel(
+    status: string | undefined,
+    t: TFunction<['registration', 'common']>,
+): string {
     switch (status) {
         case 'paid':
-            return 'Lunas';
+            return t('enums.invoiceStatus.paid', { ns: 'common' });
         case 'partially_paid':
-            return 'Sebagian';
+            return t('enums.invoiceStatus.partiallyPaidShort', {
+                ns: 'common',
+            });
         case 'finalized':
-            return 'Menunggu Bayar';
+            return t('enums.invoiceStatus.finalizedWaiting', { ns: 'common' });
         case 'void':
-            return 'Dibatalkan';
+            return t('enums.invoiceStatus.void', { ns: 'common' });
         default:
-            return 'Draft Tagihan';
+            return t('enums.invoiceStatus.draftFull', { ns: 'common' });
     }
 }
 
 export function VisitSheetHeader({ encounter, activeTab, onSelectTab }: Props) {
+    const { t } = useTranslation(['registration', 'common']);
     const { can } = usePermissions();
     const canViewPrescriptions = can('pharmacy.prescription.view');
 
     const patient = encounter.patient;
-    const isMale = patient?.gender === 'male';
     const activeInvoice = encounter.invoices?.[0];
     const prescriptions = encounter.prescriptions ?? [];
 
@@ -98,7 +113,8 @@ export function VisitSheetHeader({ encounter, activeTab, onSelectTab }: Props) {
                         <div className="space-y-0.5">
                             <div className="flex flex-wrap items-center gap-1.5">
                                 <h1 className="text-base font-bold tracking-tight text-foreground">
-                                    {patient?.name ?? 'Pasien'}
+                                    {patient?.name ??
+                                        t('show.header.patientFallback')}
                                 </h1>
                                 <Badge
                                     variant="secondary"
@@ -110,14 +126,20 @@ export function VisitSheetHeader({ encounter, activeTab, onSelectTab }: Props) {
                                     variant="outline"
                                     className="text-[11px]"
                                 >
-                                    {isMale ? 'Laki-laki' : 'Perempuan'} ·{' '}
-                                    {getAgeYears(patient?.birth_date)}
+                                    {patient?.gender
+                                        ? t(`enums.gender.${patient.gender}`, {
+                                              ns: 'common',
+                                              defaultValue: patient.gender,
+                                          })
+                                        : '-'}{' '}
+                                    · {getAgeYears(patient?.birth_date, t)}
                                 </Badge>
                             </div>
 
                             <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-muted-foreground">
                                 <span className="font-mono">
-                                    NIK: {patient?.nik ?? '-'}
+                                    {t('show.overview.nik')}:{' '}
+                                    {patient?.nik ?? '-'}
                                 </span>
                                 {patient?.phone && (
                                     <span className="inline-flex items-center gap-1">
@@ -143,7 +165,8 @@ export function VisitSheetHeader({ encounter, activeTab, onSelectTab }: Props) {
                         <div className="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted/40 px-2 py-1 text-[11px] font-medium text-foreground">
                             <Stethoscope className="size-3 text-primary" />
                             <span>
-                                {encounter.doctor?.name ?? 'Dokter Jaga'}
+                                {encounter.doctor?.name ??
+                                    t('show.header.dutyDoctor')}
                             </span>
                         </div>
                         <Badge
@@ -155,8 +178,12 @@ export function VisitSheetHeader({ encounter, activeTab, onSelectTab }: Props) {
                             className="text-[11px]"
                         >
                             {encounter.type === 'emergency'
-                                ? 'IGD'
-                                : 'Rawat Jalan'}
+                                ? t('enums.encounterType.emergencyShort', {
+                                      ns: 'common',
+                                  })
+                                : t('enums.encounterType.outpatient', {
+                                      ns: 'common',
+                                  })}
                         </Badge>
                     </div>
                 </div>
@@ -185,13 +212,13 @@ export function VisitSheetHeader({ encounter, activeTab, onSelectTab }: Props) {
                         </div>
                         <div className="min-w-0">
                             <div className="text-[10px] font-medium text-muted-foreground">
-                                Antrean
+                                {t('show.header.queueTile')}
                             </div>
                             <div className="truncate font-mono text-xs font-bold text-foreground tabular-nums">
                                 {encounter.queue?.queue_code ?? '-'}
                             </div>
                             <div className="truncate text-[10px] text-muted-foreground">
-                                {getQueueLabel(encounter.queue?.status)}
+                                {getQueueLabel(encounter.queue?.status, t)}
                             </div>
                         </div>
                     </button>
@@ -206,13 +233,25 @@ export function VisitSheetHeader({ encounter, activeTab, onSelectTab }: Props) {
                         </div>
                         <div className="min-w-0">
                             <div className="text-[10px] font-medium text-muted-foreground">
-                                Penjamin
+                                {t('show.header.guarantorTile')}
                             </div>
                             <div className="truncate text-xs font-semibold text-foreground">
-                                {encounter.guarantor?.name ?? 'Umum'}
+                                {encounter.guarantor?.name ??
+                                    t('show.header.guarantorFallback')}
                             </div>
                             <div className="truncate text-[10px] text-muted-foreground uppercase">
-                                {encounter.guarantor?.type ?? 'General'}
+                                {encounter.guarantor?.type
+                                    ? t(
+                                          `enums.guarantorType.${encounter.guarantor.type}`,
+                                          {
+                                              ns: 'common',
+                                              defaultValue:
+                                                  encounter.guarantor.type,
+                                          },
+                                      )
+                                    : t('enums.guarantorType.general', {
+                                          ns: 'common',
+                                      })}
                             </div>
                         </div>
                     </button>
@@ -233,14 +272,16 @@ export function VisitSheetHeader({ encounter, activeTab, onSelectTab }: Props) {
                             </div>
                             <div className="min-w-0">
                                 <div className="text-[10px] font-medium text-muted-foreground">
-                                    Resep Obat
+                                    {t('show.header.prescriptionsTile')}
                                 </div>
                                 <div className="truncate text-xs font-bold text-foreground tabular-nums">
-                                    {prescriptions.length} E-Resep
+                                    {t('show.header.prescriptionsCount', {
+                                        count: prescriptions.length,
+                                    })}
                                 </div>
                                 <div className="truncate text-[10px] text-muted-foreground">
                                     {prescriptions[0]?.prescription_number ??
-                                        'Belum ada resep'}
+                                        t('show.header.noPrescriptions')}
                                 </div>
                             </div>
                         </button>
@@ -261,7 +302,7 @@ export function VisitSheetHeader({ encounter, activeTab, onSelectTab }: Props) {
                         </div>
                         <div className="min-w-0">
                             <div className="text-[10px] font-medium text-muted-foreground">
-                                Tagihan Kasir
+                                {t('show.header.billingTile')}
                             </div>
                             <div className="truncate font-mono text-xs font-bold text-foreground tabular-nums">
                                 {activeInvoice
@@ -274,8 +315,9 @@ export function VisitSheetHeader({ encounter, activeTab, onSelectTab }: Props) {
                                 {activeInvoice
                                     ? getInvoiceStatusLabel(
                                           activeInvoice.status,
+                                          t,
                                       )
-                                    : 'Belum ada tagihan'}
+                                    : t('show.header.noInvoices')}
                             </div>
                         </div>
                     </button>

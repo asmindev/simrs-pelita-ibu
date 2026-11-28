@@ -1,6 +1,7 @@
 import { useForm } from '@inertiajs/react';
 import { Ban } from 'lucide-react';
 import type { FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { FormField } from '@/shared/components/form-field';
 import { route } from '@/shared/lib/route';
@@ -22,6 +23,7 @@ type Props = {
 };
 
 export function CancelVisitDialog({ encounterId, open, onOpenChange }: Props) {
+    const { t } = useTranslation(['registration', 'common']);
     const { data, setData, post, processing, errors, reset } = useForm({
         cancellation_reason: '',
     });
@@ -43,17 +45,15 @@ export function CancelVisitDialog({ encounterId, open, onOpenChange }: Props) {
                     <DialogHeader>
                         <DialogTitle className="flex items-center gap-2 text-destructive">
                             <Ban className="size-5" />
-                            Batalkan Kunjungan
+                            {t('show.cancelDialog.title')}
                         </DialogTitle>
                         <DialogDescription className="text-xs">
-                            Masukkan alasan pembatalan kunjungan pasien.
-                            Tindakan ini akan membatalkan antrean terkait dan
-                            dicatat dalam audit trail.
+                            {t('show.cancelDialog.description')}
                         </DialogDescription>
                     </DialogHeader>
 
                     <FormField
-                        label="Alasan Pembatalan *"
+                        label={t('show.cancelDialog.reasonLabel')}
                         htmlFor="cancellation_reason"
                         error={errors.cancellation_reason}
                     >
@@ -64,7 +64,9 @@ export function CancelVisitDialog({ encounterId, open, onOpenChange }: Props) {
                             onChange={(e) =>
                                 setData('cancellation_reason', e.target.value)
                             }
-                            placeholder="Contoh: Pasien berhalangan hadir / salah poli / permintaan keluarga..."
+                            placeholder={t(
+                                'show.cancelDialog.reasonPlaceholder',
+                            )}
                             className="bg-background text-xs"
                         />
                     </FormField>
@@ -75,7 +77,7 @@ export function CancelVisitDialog({ encounterId, open, onOpenChange }: Props) {
                             variant="outline"
                             onClick={() => onOpenChange(false)}
                         >
-                            Batal
+                            {t('actions.cancel', { ns: 'common' })}
                         </Button>
                         <Button
                             type="submit"
@@ -84,7 +86,9 @@ export function CancelVisitDialog({ encounterId, open, onOpenChange }: Props) {
                                 processing || !data.cancellation_reason.trim()
                             }
                         >
-                            {processing ? 'Membatalkan...' : 'Konfirmasi Batal'}
+                            {processing
+                                ? t('show.cancelDialog.submitting')
+                                : t('show.cancelDialog.submit')}
                         </Button>
                     </DialogFooter>
                 </form>

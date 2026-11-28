@@ -14,12 +14,12 @@ enum QueueStatus: string
     public function label(): string
     {
         return match ($this) {
-            self::Waiting => 'Menunggu',
-            self::Calling => 'Dipanggil',
-            self::Serving => 'Dilayani',
-            self::Completed => 'Selesai',
-            self::Skipped => 'Dilewati',
-            self::Cancelled => 'Batal',
+            self::Waiting => __('enums.queue_status.waiting'),
+            self::Calling => __('enums.queue_status.calling'),
+            self::Serving => __('enums.queue_status.serving'),
+            self::Completed => __('enums.queue_status.completed'),
+            self::Skipped => __('enums.queue_status.skipped'),
+            self::Cancelled => __('enums.queue_status.cancelled'),
         };
     }
 }

@@ -1,6 +1,7 @@
 import { Head } from '@inertiajs/react';
 import { ClipboardList, Pill, Receipt } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { usePermissions } from '@/shared/hooks/use-permissions';
 import { Badge } from '@/shared/ui/badge';
@@ -22,6 +23,7 @@ type Props = {
 };
 
 export default function EncounterShow({ encounter }: Props) {
+    const { t } = useTranslation('registration');
     const { can } = usePermissions();
     const canViewPrescriptions = can('pharmacy.prescription.view');
 
@@ -34,7 +36,10 @@ export default function EncounterShow({ encounter }: Props) {
     return (
         <div className="space-y-3">
             <Head
-                title={`Kunjungan ${encounter.encounter_number} — ${encounter.patient?.name ?? 'SIMRS'}`}
+                title={t('show.headTitle', {
+                    number: encounter.encounter_number,
+                    patient: encounter.patient?.name ?? 'SIMRS',
+                })}
             />
 
             <VisitControlBar
@@ -59,7 +64,7 @@ export default function EncounterShow({ encounter }: Props) {
                         className="h-7 cursor-pointer gap-1.5 px-2.5 text-xs font-medium"
                     >
                         <ClipboardList className="size-3.5" />
-                        <span>Ringkasan</span>
+                        <span>{t('show.tabs.overview')}</span>
                     </TabsTrigger>
 
                     {canViewPrescriptions && (
@@ -68,7 +73,7 @@ export default function EncounterShow({ encounter }: Props) {
                             className="h-7 cursor-pointer gap-1.5 px-2.5 text-xs font-medium"
                         >
                             <Pill className="size-3.5" />
-                            <span>Resep Obat</span>
+                            <span>{t('show.tabs.prescriptions')}</span>
                             {prescriptionsCount > 0 && (
                                 <Badge
                                     variant="secondary"
@@ -85,7 +90,7 @@ export default function EncounterShow({ encounter }: Props) {
                         className="h-7 cursor-pointer gap-1.5 px-2.5 text-xs font-medium"
                     >
                         <Receipt className="size-3.5" />
-                        <span>Tagihan & Kasir</span>
+                        <span>{t('show.tabs.billing')}</span>
                         {invoicesCount > 0 && (
                             <Badge
                                 variant="secondary"

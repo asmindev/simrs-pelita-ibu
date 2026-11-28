@@ -1,6 +1,7 @@
 import { router } from '@inertiajs/react';
 import { ClipboardList, Search } from 'lucide-react';
 import { type FormEvent, type ReactNode, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { FilterPopover } from '@/shared/components/filter-popover';
 import { TableToolbar } from '@/shared/components/table-toolbar';
@@ -33,6 +34,7 @@ export function EncounterFiltersComponent({
     total,
     actions,
 }: Props) {
+    const { t } = useTranslation(['registration', 'common']);
     const today = new Date().toISOString().slice(0, 10);
     const [search, setSearch] = useState(filters.search || '');
     const [status, setStatus] = useState(filters.status || 'all');
@@ -101,8 +103,8 @@ export function EncounterFiltersComponent({
 
     return (
         <TableToolbar
-            title="Daftar Kunjungan"
-            description="Kunjungan pasien rawat jalan dan gawat darurat."
+            title={t('list.filters.title')}
+            description={t('list.filters.description')}
             icon={ClipboardList}
             current={current}
             total={total}
@@ -118,9 +120,9 @@ export function EncounterFiltersComponent({
                         type="text"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        placeholder="Cari pasien / No. RM..."
+                        placeholder={t('list.filters.searchPlaceholder')}
                         className="h-8 bg-background pl-8 text-xs"
-                        aria-label="Cari kunjungan"
+                        aria-label={t('list.filters.searchAria')}
                     />
                 </div>
 
@@ -129,11 +131,11 @@ export function EncounterFiltersComponent({
                     size="sm"
                     className="h-8 shrink-0 text-xs"
                 >
-                    Cari
+                    {t('actions.search', { ns: 'common' })}
                 </Button>
 
                 <FilterPopover
-                    title="Filter Kunjungan Pasien"
+                    title={t('list.filters.popoverTitle')}
                     activeCount={activeFilterCount}
                     onApply={applyPopoverFilter}
                     onReset={resetPopoverFilters}
@@ -143,7 +145,7 @@ export function EncounterFiltersComponent({
                             htmlFor="reg-filter-date"
                             className="text-xs font-medium"
                         >
-                            Tanggal Kunjungan
+                            {t('list.filters.dateLabel')}
                         </Label>
                         <Input
                             id="reg-filter-date"
@@ -151,7 +153,7 @@ export function EncounterFiltersComponent({
                             value={date}
                             onChange={(e) => setDate(e.target.value)}
                             className="h-8 bg-background text-xs"
-                            aria-label="Filter tanggal"
+                            aria-label={t('list.filters.dateAria')}
                         />
                     </div>
 
@@ -160,18 +162,24 @@ export function EncounterFiltersComponent({
                             htmlFor="reg-filter-unit"
                             className="text-xs font-medium"
                         >
-                            Unit / Poliklinik
+                            {t('list.filters.unitLabel')}
                         </Label>
                         <Select value={unitId} onValueChange={setUnitId}>
                             <SelectTrigger
                                 id="reg-filter-unit"
                                 className="h-8 bg-background text-xs"
-                                aria-label="Filter unit"
+                                aria-label={t('list.filters.unitAria')}
                             >
-                                <SelectValue placeholder="Semua Unit" />
+                                <SelectValue
+                                    placeholder={t('status.allUnits', {
+                                        ns: 'common',
+                                    })}
+                                />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="all">Semua Unit</SelectItem>
+                                <SelectItem value="all">
+                                    {t('status.allUnits', { ns: 'common' })}
+                                </SelectItem>
                                 {units.map((unit) => (
                                     <SelectItem
                                         key={unit.id}
@@ -189,31 +197,43 @@ export function EncounterFiltersComponent({
                             htmlFor="reg-filter-status"
                             className="text-xs font-medium"
                         >
-                            Status Kunjungan
+                            {t('list.filters.statusLabel')}
                         </Label>
                         <Select value={status} onValueChange={setStatus}>
                             <SelectTrigger
                                 id="reg-filter-status"
                                 className="h-8 bg-background text-xs"
-                                aria-label="Filter status"
+                                aria-label={t('list.filters.statusAria')}
                             >
-                                <SelectValue placeholder="Semua Status" />
+                                <SelectValue
+                                    placeholder={t('status.allStatus', {
+                                        ns: 'common',
+                                    })}
+                                />
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem value="all">
-                                    Semua Status
+                                    {t('status.allStatus', { ns: 'common' })}
                                 </SelectItem>
                                 <SelectItem value="arrived">
-                                    Menunggu
+                                    {t('enums.encounterStatus.arrived', {
+                                        ns: 'common',
+                                    })}
                                 </SelectItem>
                                 <SelectItem value="in_consultation">
-                                    Dilayani
+                                    {t('enums.queueStatus.serving', {
+                                        ns: 'common',
+                                    })}
                                 </SelectItem>
                                 <SelectItem value="finished">
-                                    Selesai
+                                    {t('enums.encounterStatus.finished', {
+                                        ns: 'common',
+                                    })}
                                 </SelectItem>
                                 <SelectItem value="cancelled">
-                                    Dibatalkan
+                                    {t('enums.encounterStatus.cancelled', {
+                                        ns: 'common',
+                                    })}
                                 </SelectItem>
                             </SelectContent>
                         </Select>
@@ -228,7 +248,7 @@ export function EncounterFiltersComponent({
                         className="h-8 shrink-0 text-xs text-muted-foreground hover:text-foreground"
                         onClick={resetAll}
                     >
-                        Reset
+                        {t('actions.reset', { ns: 'common' })}
                     </Button>
                 )}
             </form>

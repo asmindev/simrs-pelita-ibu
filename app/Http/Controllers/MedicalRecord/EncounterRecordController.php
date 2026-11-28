@@ -55,6 +55,8 @@ class EncounterRecordController extends Controller
 
         $service->completeEncounter($encounter, $request->user());
 
-        return back()->with('success', "Konsultasi {$encounter->encounter_number} telah diselesaikan.");
+        return back()->with('success', __('medical_record.encounters.completed', [
+            'number' => $encounter->encounter_number,
+        ]));
     }
 }

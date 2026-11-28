@@ -1,5 +1,6 @@
 import { router, useForm } from '@inertiajs/react';
 import type { FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { FormField } from '@/shared/components/form-field';
 import { route } from '@/shared/lib/route';
@@ -14,8 +15,8 @@ import {
 } from '@/shared/ui/select';
 
 import {
-    dayLabels,
-    dayOptions,
+    DAY_VALUES,
+    type DayValue,
     type DoctorSchedule,
     type DoctorScheduleInput,
     type UnitOption,
@@ -28,6 +29,7 @@ type Props = {
 };
 
 export function DoctorScheduleManager({ doctorId, schedules, units }: Props) {
+    const { t } = useTranslation(['masterData', 'common']);
     const { data, setData, post, processing, errors, reset } =
         useForm<DoctorScheduleInput>({
             unit_id: units[0] ? String(units[0].id) : '',
@@ -36,6 +38,12 @@ export function DoctorScheduleManager({ doctorId, schedules, units }: Props) {
             end_time: '12:00',
             quota: '',
         });
+
+    function dayLabel(day: number): string {
+        return DAY_VALUES.includes(day as DayValue)
+            ? t(`enums.days.${day as DayValue}`, { ns: 'common' })
+            : String(day);
+    }
 
     function submit(event: FormEvent) {
         event.preventDefault();
@@ -49,7 +57,12 @@ export function DoctorScheduleManager({ doctorId, schedules, units }: Props) {
     function remove(schedule: DoctorSchedule) {
         if (
             !window.confirm(
-                `Hapus jadwal ${dayLabels[schedule.day_of_week]} ${schedule.start_time.slice(0, 5)}–${schedule.end_time.slice(0, 5)}?`,
+                t('doctors.schedule.confirmDelete', {
+                    ns: 'masterData',
+                    day: dayLabel(schedule.day_of_week),
+                    start: schedule.start_time.slice(0, 5),
+                    end: schedule.end_time.slice(0, 5),
+                }),
             )
         ) {
             return;
@@ -67,15 +80,17 @@ export function DoctorScheduleManager({ doctorId, schedules, units }: Props) {
     return (
         <section className="mt-8 max-w-4xl space-y-4">
             <div>
-                <h2 className="text-base font-semibold">Jadwal praktik</h2>
+                <h2 className="text-base font-semibold">
+                    {t('doctors.schedule.title', { ns: 'masterData' })}
+                </h2>
                 <p className="text-sm text-muted-foreground">
-                    Tambahkan jam praktik dokter per unit.
+                    {t('doctors.schedule.description', { ns: 'masterData' })}
                 </p>
             </div>
 
             {units.length === 0 ? (
                 <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
-                    Belum ada unit aktif. Tambahkan unit terlebih dahulu.
+                    {t('doctors.schedule.noActiveUnits', { ns: 'masterData' })}
                 </p>
             ) : (
                 <form
@@ -83,7 +98,9 @@ export function DoctorScheduleManager({ doctorId, schedules, units }: Props) {
                     className="grid gap-3 rounded-lg border p-4 sm:grid-cols-2 lg:grid-cols-6"
                 >
                     <FormField
-                        label="Unit"
+                        label={t('doctors.schedule.unitLabel', {
+                            ns: 'masterData',
+                        })}
                         htmlFor="schedule-unit"
                         error={errors.unit_id}
                     >
@@ -92,7 +109,12 @@ export function DoctorScheduleManager({ doctorId, schedules, units }: Props) {
                             onValueChange={(value) => setData('unit_id', value)}
                         >
                             <SelectTrigger id="schedule-unit">
-                                <SelectValue placeholder="Pilih unit" />
+                                <SelectValue
+                                    placeholder={t(
+                                        'doctors.schedule.unitPlaceholder',
+                                        { ns: 'masterData' },
+                                    )}
+                                />
                             </SelectTrigger>
                             <SelectContent>
                                 {units.map((unit) => (
@@ -108,7 +130,9 @@ export function DoctorScheduleManager({ doctorId, schedules, units }: Props) {
                     </FormField>
 
                     <FormField
-                        label="Hari"
+                        label={t('doctors.schedule.dayLabel', {
+                            ns: 'masterData',
+                        })}
                         htmlFor="schedule-day"
                         error={errors.day_of_week}
                     >
@@ -119,15 +143,17 @@ export function DoctorScheduleManager({ doctorId, schedules, units }: Props) {
                             }
                         >
                             <SelectTrigger id="schedule-day">
-                                <SelectValue placeholder="Pilih hari" />
+                                <SelectValue
+                                    placeholder={t(
+                                        'doctors.schedule.dayPlaceholder',
+                                        { ns: 'masterData' },
+                                    )}
+                                />
                             </SelectTrigger>
                             <SelectContent>
-                                {dayOptions.map((day) => (
-                                    <SelectItem
-                                        key={day.value}
-                                        value={String(day.value)}
-                                    >
-                                        {day.label}
+                                {DAY_VALUES.map((day) => (
+                                    <SelectItem key={day} value={String(day)}>
+                                        {dayLabel(day)}
                                     </SelectItem>
                                 ))}
                             </SelectContent>
@@ -135,7 +161,9 @@ export function DoctorScheduleManager({ doctorId, schedules, units }: Props) {
                     </FormField>
 
                     <FormField
-                        label="Mulai"
+                        label={t('doctors.schedule.startLabel', {
+                            ns: 'masterData',
+                        })}
                         htmlFor="schedule-start"
                         error={errors.start_time}
                     >
@@ -150,7 +178,9 @@ export function DoctorScheduleManager({ doctorId, schedules, units }: Props) {
                     </FormField>
 
                     <FormField
-                        label="Selesai"
+                        label={t('doctors.schedule.endLabel', {
+                            ns: 'masterData',
+                        })}
                         htmlFor="schedule-end"
                         error={errors.end_time}
                     >
@@ -165,7 +195,9 @@ export function DoctorScheduleManager({ doctorId, schedules, units }: Props) {
                     </FormField>
 
                     <FormField
-                        label="Kuota"
+                        label={t('doctors.schedule.quotaLabel', {
+                            ns: 'masterData',
+                        })}
                         htmlFor="schedule-quota"
                         error={errors.quota}
                     >
@@ -178,13 +210,20 @@ export function DoctorScheduleManager({ doctorId, schedules, units }: Props) {
                             onChange={(event) =>
                                 setData('quota', event.target.value)
                             }
-                            placeholder="Opsional"
+                            placeholder={t(
+                                'doctors.schedule.quotaPlaceholder',
+                                { ns: 'masterData' },
+                            )}
                         />
                     </FormField>
 
                     <div className="flex items-end">
                         <Button type="submit" disabled={processing}>
-                            {processing ? 'Menyimpan...' : 'Tambah jadwal'}
+                            {processing
+                                ? t('actions.saving', { ns: 'common' })
+                                : t('doctors.schedule.addButton', {
+                                      ns: 'masterData',
+                                  })}
                         </Button>
                     </div>
                 </form>
@@ -192,19 +231,37 @@ export function DoctorScheduleManager({ doctorId, schedules, units }: Props) {
 
             {schedules.length === 0 ? (
                 <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
-                    Belum ada jadwal praktik.
+                    {t('doctors.schedule.empty', { ns: 'masterData' })}
                 </p>
             ) : (
                 <div className="overflow-x-auto rounded-lg border">
                     <table className="w-full text-sm">
                         <thead className="bg-muted/50 text-left">
                             <tr>
-                                <th className="px-3 py-2 font-medium">Hari</th>
-                                <th className="px-3 py-2 font-medium">Unit</th>
-                                <th className="px-3 py-2 font-medium">Jam</th>
-                                <th className="px-3 py-2 font-medium">Kuota</th>
+                                <th className="px-3 py-2 font-medium">
+                                    {t('doctors.schedule.columns.day', {
+                                        ns: 'masterData',
+                                    })}
+                                </th>
+                                <th className="px-3 py-2 font-medium">
+                                    {t('doctors.schedule.columns.unit', {
+                                        ns: 'masterData',
+                                    })}
+                                </th>
+                                <th className="px-3 py-2 font-medium">
+                                    {t('doctors.schedule.columns.time', {
+                                        ns: 'masterData',
+                                    })}
+                                </th>
+                                <th className="px-3 py-2 font-medium">
+                                    {t('doctors.schedule.columns.quota', {
+                                        ns: 'masterData',
+                                    })}
+                                </th>
                                 <th className="px-3 py-2 text-right font-medium">
-                                    Aksi
+                                    {t('doctors.schedule.columns.action', {
+                                        ns: 'masterData',
+                                    })}
                                 </th>
                             </tr>
                         </thead>
@@ -215,7 +272,7 @@ export function DoctorScheduleManager({ doctorId, schedules, units }: Props) {
                                     className="border-t hover:bg-muted/30"
                                 >
                                     <td className="px-3 py-2">
-                                        {dayLabels[schedule.day_of_week]}
+                                        {dayLabel(schedule.day_of_week)}
                                     </td>
                                     <td className="px-3 py-2">
                                         {schedule.unit.name}
@@ -234,7 +291,9 @@ export function DoctorScheduleManager({ doctorId, schedules, units }: Props) {
                                             size="sm"
                                             onClick={() => remove(schedule)}
                                         >
-                                            Hapus
+                                            {t('actions.delete', {
+                                                ns: 'common',
+                                            })}
                                         </Button>
                                     </td>
                                 </tr>

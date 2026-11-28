@@ -1,4 +1,5 @@
 import { Link, router } from '@inertiajs/react';
+import type { TFunction } from 'i18next';
 import {
     AlertTriangle,
     ArrowLeft,
@@ -13,6 +14,7 @@ import {
     XCircle,
 } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import { formatDateTime } from '@/shared/lib/format';
@@ -34,27 +36,32 @@ type Props = {
     onOpenCancel: () => void;
 };
 
-function renderVisitStatusBadge(status: Encounter['status']) {
+function renderVisitStatusBadge(
+    status: Encounter['status'],
+    t: TFunction<['registration', 'common']>,
+) {
     switch (status) {
         case 'arrived':
             return (
                 <Badge variant="secondary" className="gap-1 text-xs">
                     <Clock className="size-3" />
-                    Menunggu
+                    {t('enums.encounterStatus.arrived', { ns: 'common' })}
                 </Badge>
             );
         case 'in_consultation':
             return (
                 <Badge variant="default" className="gap-1 text-xs">
                     <Stethoscope className="size-3" />
-                    Sedang Dilayani
+                    {t('enums.encounterStatus.in_consultation', {
+                        ns: 'common',
+                    })}
                 </Badge>
             );
         case 'finished':
             return (
                 <Badge variant="outline" className="gap-1 text-xs">
                     <CheckCircle2 className="size-3" />
-                    Selesai
+                    {t('enums.encounterStatus.finished', { ns: 'common' })}
                 </Badge>
             );
         case 'cancelled':
@@ -64,13 +71,14 @@ function renderVisitStatusBadge(status: Encounter['status']) {
                     className="gap-1 border-destructive text-xs text-destructive"
                 >
                     <XCircle className="size-3" />
-                    Dibatalkan
+                    {t('enums.encounterStatus.cancelled', { ns: 'common' })}
                 </Badge>
             );
     }
 }
 
 export function VisitControlBar({ encounter, onOpenCancel }: Props) {
+    const { t } = useTranslation(['registration', 'common']);
     const [pendingAction, setPendingAction] = useState<QueueActionRoute | null>(
         null,
     );
@@ -117,7 +125,7 @@ export function VisitControlBar({ encounter, onOpenCancel }: Props) {
                     >
                         <Link href={route('registration.visits.index')}>
                             <ArrowLeft className="size-3.5" />
-                            Daftar Kunjungan
+                            {t('show.controlBar.backToList')}
                         </Link>
                     </Button>
 
@@ -137,7 +145,7 @@ export function VisitControlBar({ encounter, onOpenCancel }: Props) {
                         </Badge>
                     )}
 
-                    {renderVisitStatusBadge(encounter.status)}
+                    {renderVisitStatusBadge(encounter.status, t)}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -157,7 +165,7 @@ export function VisitControlBar({ encounter, onOpenCancel }: Props) {
                                     className="h-8 cursor-pointer gap-1.5 text-xs"
                                 >
                                     <Volume2 className="size-3.5" />
-                                    Panggil
+                                    {t('show.controlBar.call')}
                                 </Button>
                             )}
 
@@ -174,7 +182,7 @@ export function VisitControlBar({ encounter, onOpenCancel }: Props) {
                                     className="h-8 cursor-pointer gap-1.5 text-xs"
                                 >
                                     <Play className="size-3.5" />
-                                    Mulai Layani
+                                    {t('show.controlBar.serve')}
                                 </Button>
                             )}
 
@@ -191,7 +199,7 @@ export function VisitControlBar({ encounter, onOpenCancel }: Props) {
                                     className="h-8 cursor-pointer gap-1.5 text-xs"
                                 >
                                     <CheckCircle2 className="size-3.5" />
-                                    Selesai Layani
+                                    {t('show.controlBar.complete')}
                                 </Button>
                             )}
 
@@ -209,7 +217,7 @@ export function VisitControlBar({ encounter, onOpenCancel }: Props) {
                                     className="h-8 cursor-pointer gap-1.5 text-xs text-muted-foreground"
                                 >
                                     <FastForward className="size-3.5" />
-                                    Lewati
+                                    {t('show.controlBar.skip')}
                                 </Button>
                             )}
                         </Can>
@@ -230,7 +238,7 @@ export function VisitControlBar({ encounter, onOpenCancel }: Props) {
                                     )}
                                 >
                                     <Stethoscope className="size-3.5 text-primary" />
-                                    Buka EMR
+                                    {t('show.controlBar.openEmr')}
                                 </Link>
                             </Button>
                         </Can>
@@ -246,7 +254,7 @@ export function VisitControlBar({ encounter, onOpenCancel }: Props) {
                                 className="h-8 cursor-pointer gap-1.5 border-destructive/30 text-xs text-destructive hover:bg-destructive/10"
                             >
                                 <Ban className="size-3.5" />
-                                Batalkan
+                                {t('show.controlBar.cancelVisit')}
                             </Button>
                         </Can>
                     )}
@@ -258,14 +266,16 @@ export function VisitControlBar({ encounter, onOpenCancel }: Props) {
                 <div className="flex flex-col gap-1 rounded-lg border border-destructive/30 bg-destructive/10 px-3.5 py-2 text-xs text-destructive sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-center gap-2 font-semibold">
                         <AlertTriangle className="size-3.5 shrink-0" />
-                        <span>Kunjungan Dibatalkan</span>
+                        <span>{t('show.controlBar.cancelledBanner')}</span>
                     </div>
                     <div className="text-destructive/90">
-                        Alasan:{' '}
+                        {t('show.controlBar.reasonPrefix')}
                         {encounter.cancellation_reason ||
-                            'Tidak ada keterangan'}
+                            t('show.controlBar.noReason')}
                         {encounter.cancelled_by &&
-                            ` · Oleh ${encounter.cancelled_by.name}`}
+                            t('show.controlBar.byPrefix', {
+                                name: encounter.cancelled_by.name,
+                            })}
                         {encounter.cancelled_at &&
                             ` · ${formatDateTime(encounter.cancelled_at)}`}
                     </div>
@@ -285,7 +295,7 @@ export function VisitControlBar({ encounter, onOpenCancel }: Props) {
                         </div>
                         <div className="flex min-w-0 items-baseline gap-1.5 truncate">
                             <span className="text-xs font-semibold text-foreground">
-                                Terdaftar
+                                {t('show.controlBar.stepRegistered')}
                             </span>
                             <span className="truncate text-[11px] text-muted-foreground">
                                 {formatDateTime(encounter.arrived_at)}
@@ -313,7 +323,7 @@ export function VisitControlBar({ encounter, onOpenCancel }: Props) {
                                         : 'text-muted-foreground',
                                 )}
                             >
-                                Pelayanan
+                                {t('show.controlBar.stepService')}
                             </span>
                             <span className="truncate text-[11px] text-muted-foreground">
                                 {encounter.consultation_started_at
@@ -321,8 +331,12 @@ export function VisitControlBar({ encounter, onOpenCancel }: Props) {
                                           encounter.consultation_started_at,
                                       )
                                     : queue?.status === 'calling'
-                                      ? 'Dipanggil'
-                                      : 'Menunggu'}
+                                      ? t('enums.queueStatus.calling', {
+                                            ns: 'common',
+                                        })
+                                      : t('enums.queueStatus.waiting', {
+                                            ns: 'common',
+                                        })}
                             </span>
                         </div>
                     </div>
@@ -347,14 +361,14 @@ export function VisitControlBar({ encounter, onOpenCancel }: Props) {
                                         : 'text-muted-foreground',
                                 )}
                             >
-                                Selesai
+                                {t('show.controlBar.stepCompleted')}
                             </span>
                             <span className="truncate text-[11px] text-muted-foreground">
                                 {encounter.consultation_ended_at
                                     ? formatDateTime(
                                           encounter.consultation_ended_at,
                                       )
-                                    : 'Belum selesai'}
+                                    : t('show.controlBar.notFinished')}
                             </span>
                         </div>
                     </div>

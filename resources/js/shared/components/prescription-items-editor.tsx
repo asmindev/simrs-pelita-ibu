@@ -1,5 +1,6 @@
 import { AlertTriangle, Plus, Trash2 } from 'lucide-react';
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Combobox, type ComboboxOption } from '@/shared/components/combobox';
 import { formatCurrency } from '@/shared/lib/format';
@@ -61,12 +62,12 @@ const ROUTE_OPTIONS = [
     'Rektal',
 ] as const;
 
-const FREQUENCY_PRESETS = [
-    '3x1 sesudah makan',
-    '2x1 sesudah makan',
-    '1x1 sesudah makan',
-    '3x1 sebelum makan',
-    'Bila perlu',
+const FREQUENCY_PRESET_KEYS = [
+    'afterMeal3x1',
+    'afterMeal2x1',
+    'afterMeal1x1',
+    'beforeMeal3x1',
+    'asNeeded',
 ] as const;
 
 type Props = {
@@ -84,6 +85,8 @@ export function PrescriptionItemsEditor({
     errors = {},
     modal = false,
 }: Props) {
+    const { t } = useTranslation('common');
+
     const drugMap = useMemo(
         () => new Map(drugs.map((drug) => [String(drug.id), drug])),
         [drugs],
@@ -103,10 +106,14 @@ export function PrescriptionItemsEditor({
                     value: String(drug.id),
                     label,
                     badge: drug.code,
-                    description: `Stok FEFO: ${drug.available_stock} ${drug.unit_of_measure} · ${formatCurrency(drug.price)}`,
+                    description: t('prescriptionEditor.fefoStockDescription', {
+                        stock: drug.available_stock,
+                        unit: drug.unit_of_measure,
+                        price: formatCurrency(drug.price),
+                    }),
                 };
             }),
-        [drugs],
+        [drugs, t],
     );
 
     function updateItem(index: number, patch: Partial<PrescriptionDraftItem>) {
@@ -166,11 +173,15 @@ export function PrescriptionItemsEditor({
                                     variant="secondary"
                                     className="font-mono text-[10px]"
                                 >
-                                    Obat #{index + 1}
+                                    {t('prescriptionEditor.itemLabel', {
+                                        number: index + 1,
+                                    })}
                                 </Badge>
                                 {selectedDrug && (
                                     <span className="text-[11px] text-muted-foreground tabular-nums">
-                                        Stok tersedia:{' '}
+                                        {t(
+                                            'prescriptionEditor.availableStockLabel',
+                                        )}{' '}
                                         <span
                                             className={
                                                 selectedDrug.available_stock > 0
@@ -194,7 +205,9 @@ export function PrescriptionItemsEditor({
                                 size="icon-xs"
                                 onClick={() => removeItem(index)}
                                 disabled={items.length <= 1}
-                                title="Hapus baris obat"
+                                title={t(
+                                    'prescriptionEditor.removeItemTooltip',
+                                )}
                                 className="text-muted-foreground hover:text-destructive"
                             >
                                 <Trash2 className="size-3.5" />
@@ -204,7 +217,7 @@ export function PrescriptionItemsEditor({
                         <div className="grid gap-3 sm:grid-cols-12">
                             <div className="space-y-1.5 sm:col-span-6">
                                 <Label htmlFor={`rx-product-${index}`}>
-                                    Nama Obat{' '}
+                                    {t('prescriptionEditor.drugLabel')}{' '}
                                     <span className="text-destructive">*</span>
                                 </Label>
                                 <Combobox
@@ -215,9 +228,15 @@ export function PrescriptionItemsEditor({
                                     onValueChange={(val) =>
                                         handleDrugChange(index, val)
                                     }
-                                    placeholder="Pilih obat..."
-                                    searchPlaceholder="Cari nama, kekuatan, atau kode obat..."
-                                    emptyText="Obat tidak ditemukan di master produk."
+                                    placeholder={t(
+                                        'prescriptionEditor.drugPlaceholder',
+                                    )}
+                                    searchPlaceholder={t(
+                                        'prescriptionEditor.drugSearchPlaceholder',
+                                    )}
+                                    emptyText={t(
+                                        'prescriptionEditor.drugEmpty',
+                                    )}
                                 />
                                 {productErr && (
                                     <p className="text-xs text-destructive">
@@ -228,7 +247,7 @@ export function PrescriptionItemsEditor({
 
                             <div className="space-y-1.5 sm:col-span-3">
                                 <Label htmlFor={`rx-dosage-${index}`}>
-                                    Dosis{' '}
+                                    {t('prescriptionEditor.dosageLabel')}{' '}
                                     <span className="text-destructive">*</span>
                                 </Label>
                                 <Input
@@ -239,7 +258,9 @@ export function PrescriptionItemsEditor({
                                             dosage: e.target.value,
                                         })
                                     }
-                                    placeholder="Contoh: 500 mg / 1 tab"
+                                    placeholder={t(
+                                        'prescriptionEditor.dosagePlaceholder',
+                                    )}
                                     className="h-9 bg-background text-xs"
                                 />
                                 {dosageErr && (
@@ -251,7 +272,7 @@ export function PrescriptionItemsEditor({
 
                             <div className="space-y-1.5 sm:col-span-3">
                                 <Label htmlFor={`rx-qty-${index}`}>
-                                    Jumlah{' '}
+                                    {t('prescriptionEditor.quantityLabel')}{' '}
                                     <span className="text-destructive">*</span>
                                 </Label>
                                 <div className="relative">
@@ -284,7 +305,7 @@ export function PrescriptionItemsEditor({
                         <div className="grid gap-3 sm:grid-cols-12">
                             <div className="space-y-1.5 sm:col-span-5">
                                 <Label htmlFor={`rx-freq-${index}`}>
-                                    Aturan Pakai / Frekuensi{' '}
+                                    {t('prescriptionEditor.frequencyLabel')}{' '}
                                     <span className="text-destructive">*</span>
                                 </Label>
                                 <Input
@@ -295,24 +316,32 @@ export function PrescriptionItemsEditor({
                                             frequency: e.target.value,
                                         })
                                     }
-                                    placeholder="Contoh: 3x1 sesudah makan"
+                                    placeholder={t(
+                                        'prescriptionEditor.frequencyPlaceholder',
+                                    )}
                                     className="h-9 bg-background text-xs"
                                 />
                                 <div className="flex flex-wrap gap-1 pt-0.5">
-                                    {FREQUENCY_PRESETS.map((preset) => (
-                                        <button
-                                            key={preset}
-                                            type="button"
-                                            onClick={() =>
-                                                updateItem(index, {
-                                                    frequency: preset,
-                                                })
-                                            }
-                                            className="rounded border border-border bg-background px-1.5 py-0.5 text-[10px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                                        >
-                                            {preset}
-                                        </button>
-                                    ))}
+                                    {FREQUENCY_PRESET_KEYS.map((presetKey) => {
+                                        const presetLabel = t(
+                                            `prescriptionEditor.frequencyPresets.${presetKey}`,
+                                        );
+
+                                        return (
+                                            <button
+                                                key={presetKey}
+                                                type="button"
+                                                onClick={() =>
+                                                    updateItem(index, {
+                                                        frequency: presetLabel,
+                                                    })
+                                                }
+                                                className="rounded border border-border bg-background px-1.5 py-0.5 text-[10px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                                            >
+                                                {presetLabel}
+                                            </button>
+                                        );
+                                    })}
                                 </div>
                                 {frequencyErr && (
                                     <p className="text-xs text-destructive">
@@ -323,7 +352,7 @@ export function PrescriptionItemsEditor({
 
                             <div className="space-y-1.5 sm:col-span-3">
                                 <Label htmlFor={`rx-route-${index}`}>
-                                    Rute Pemberian
+                                    {t('prescriptionEditor.routeLabel')}
                                 </Label>
                                 <Select
                                     value={item.route}
@@ -335,7 +364,11 @@ export function PrescriptionItemsEditor({
                                         id={`rx-route-${index}`}
                                         className="h-9 w-full bg-background text-xs"
                                     >
-                                        <SelectValue placeholder="Pilih rute" />
+                                        <SelectValue
+                                            placeholder={t(
+                                                'prescriptionEditor.routePlaceholder',
+                                            )}
+                                        />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {ROUTE_OPTIONS.map((routeOpt) => (
@@ -343,7 +376,9 @@ export function PrescriptionItemsEditor({
                                                 key={routeOpt}
                                                 value={routeOpt}
                                             >
-                                                {routeOpt}
+                                                {t(
+                                                    `prescriptionEditor.routes.${routeOpt}`,
+                                                )}
                                             </SelectItem>
                                         ))}
                                     </SelectContent>
@@ -352,7 +387,7 @@ export function PrescriptionItemsEditor({
 
                             <div className="space-y-1.5 sm:col-span-2">
                                 <Label htmlFor={`rx-days-${index}`}>
-                                    Durasi (Hari)
+                                    {t('prescriptionEditor.durationLabel')}
                                 </Label>
                                 <Input
                                     id={`rx-days-${index}`}
@@ -364,14 +399,16 @@ export function PrescriptionItemsEditor({
                                             duration_days: e.target.value,
                                         })
                                     }
-                                    placeholder="5"
+                                    placeholder={t(
+                                        'prescriptionEditor.durationPlaceholder',
+                                    )}
                                     className="h-9 bg-background text-xs tabular-nums"
                                 />
                             </div>
 
                             <div className="space-y-1.5 sm:col-span-2">
                                 <Label htmlFor={`rx-inst-${index}`}>
-                                    Instruksi
+                                    {t('prescriptionEditor.instructionsLabel')}
                                 </Label>
                                 <Input
                                     id={`rx-inst-${index}`}
@@ -381,7 +418,9 @@ export function PrescriptionItemsEditor({
                                             instructions: e.target.value,
                                         })
                                     }
-                                    placeholder="Habiskan..."
+                                    placeholder={t(
+                                        'prescriptionEditor.instructionsPlaceholder',
+                                    )}
                                     className="h-9 bg-background text-xs"
                                 />
                             </div>
@@ -391,11 +430,11 @@ export function PrescriptionItemsEditor({
                             <div className="flex items-center gap-1.5 rounded-md border border-destructive/40 bg-destructive/10 px-2.5 py-1.5 text-[11px] text-destructive">
                                 <AlertTriangle className="size-3.5 shrink-0" />
                                 <span>
-                                    Jumlah diminta ({requestedQty}{' '}
-                                    {selectedDrug.unit_of_measure}) melebihi
-                                    stok FEFO tersedia (
-                                    {selectedDrug.available_stock}{' '}
-                                    {selectedDrug.unit_of_measure}).
+                                    {t('prescriptionEditor.stockShortage', {
+                                        requested: requestedQty,
+                                        available: selectedDrug.available_stock,
+                                        unit: selectedDrug.unit_of_measure,
+                                    })}
                                 </span>
                             </div>
                         )}
@@ -415,7 +454,7 @@ export function PrescriptionItemsEditor({
                 className="h-8 gap-1.5 text-xs"
             >
                 <Plus className="size-3.5" />
-                Tambah Baris Obat
+                {t('prescriptionEditor.addDrug')}
             </Button>
         </div>
     );

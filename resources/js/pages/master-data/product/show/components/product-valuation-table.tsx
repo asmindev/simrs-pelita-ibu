@@ -1,5 +1,6 @@
 import { Layers, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
     DataTable,
@@ -20,6 +21,7 @@ type Props = {
 };
 
 export function ProductValuationTable({ layers = [], unitOfMeasure }: Props) {
+    const { t } = useTranslation('masterData');
     const [search, setSearch] = useState('');
 
     const filtered = useMemo(() => {
@@ -41,7 +43,7 @@ export function ProductValuationTable({ layers = [], unitOfMeasure }: Props) {
         () => [
             {
                 key: 'reference',
-                header: 'Referensi & Waktu',
+                header: t('products.show.valuation.columns.reference'),
                 render: (layer) => (
                     <div className="space-y-0.5">
                         <div className="font-mono text-xs font-semibold text-foreground">
@@ -57,7 +59,7 @@ export function ProductValuationTable({ layers = [], unitOfMeasure }: Props) {
             },
             {
                 key: 'batch_location',
-                header: 'Batch & Lokasi',
+                header: t('products.show.valuation.columns.batchLocation'),
                 render: (layer) => (
                     <div className="flex flex-wrap items-center gap-1.5">
                         <span className="font-mono text-xs text-foreground">
@@ -76,7 +78,7 @@ export function ProductValuationTable({ layers = [], unitOfMeasure }: Props) {
             },
             {
                 key: 'quantity',
-                header: 'Qty Layer',
+                header: t('products.show.valuation.columns.qtyLayer'),
                 className: 'text-right',
                 render: (layer) => {
                     const isPositive = layer.quantity > 0;
@@ -94,7 +96,7 @@ export function ProductValuationTable({ layers = [], unitOfMeasure }: Props) {
             },
             {
                 key: 'remaining_qty',
-                header: 'Sisa Layer',
+                header: t('products.show.valuation.columns.remainingQty'),
                 className: 'text-right',
                 render: (layer) => (
                     <span className="font-mono text-xs font-medium text-foreground tabular-nums">
@@ -105,7 +107,7 @@ export function ProductValuationTable({ layers = [], unitOfMeasure }: Props) {
             },
             {
                 key: 'unit_cost',
-                header: 'Unit Cost',
+                header: t('products.show.valuation.columns.unitCost'),
                 className: 'text-right',
                 render: (layer) => (
                     <span className="font-mono text-xs text-muted-foreground tabular-nums">
@@ -115,7 +117,7 @@ export function ProductValuationTable({ layers = [], unitOfMeasure }: Props) {
             },
             {
                 key: 'value',
-                header: 'Nilai Layer',
+                header: t('products.show.valuation.columns.valueLayer'),
                 className: 'text-right',
                 render: (layer) => (
                     <span
@@ -131,7 +133,7 @@ export function ProductValuationTable({ layers = [], unitOfMeasure }: Props) {
             },
             {
                 key: 'remaining_value',
-                header: 'Nilai Tersisa',
+                header: t('products.show.valuation.columns.remainingValue'),
                 className: 'text-right',
                 render: (layer) => (
                     <span className="font-mono text-xs font-semibold text-primary tabular-nums">
@@ -140,7 +142,7 @@ export function ProductValuationTable({ layers = [], unitOfMeasure }: Props) {
                 ),
             },
         ],
-        [unitOfMeasure],
+        [unitOfMeasure, t],
     );
 
     return (
@@ -148,11 +150,11 @@ export function ProductValuationTable({ layers = [], unitOfMeasure }: Props) {
             columns={columns}
             rows={filtered}
             rowKey={(layer) => layer.id}
-            empty="Belum ada catatan Inventory Valuation Layer untuk produk ini."
+            empty={t('products.show.valuation.empty')}
             toolbar={
                 <TableToolbar
-                    title="Inventory Valuation Layers"
-                    description="Lapisan nilai persediaan masuk, konsumsi keluar (FEFO/Batch), dan nilai sisa."
+                    title={t('products.show.valuation.title')}
+                    description={t('products.show.valuation.description')}
                     icon={Layers}
                     current={filtered.length}
                     total={layers.length}
@@ -160,7 +162,9 @@ export function ProductValuationTable({ layers = [], unitOfMeasure }: Props) {
                     <div className="relative min-w-48 sm:w-64">
                         <Search className="absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
                         <Input
-                            placeholder="Cari referensi atau batch..."
+                            placeholder={t(
+                                'products.show.valuation.searchPlaceholder',
+                            )}
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             className="h-8 bg-background pl-8 text-xs"

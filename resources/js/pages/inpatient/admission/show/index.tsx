@@ -11,6 +11,7 @@ import {
     UserCircle,
 } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { formatCurrency, formatDateTime } from '@/shared/lib/format';
 import { route } from '@/shared/lib/route';
@@ -35,27 +36,31 @@ type Props = {
 };
 
 export default function AdmissionShowPage({ admission, availableBeds }: Props) {
+    const { t } = useTranslation('inpatient');
     const [transferOpen, setTransferOpen] = useState(false);
     const [dischargeOpen, setDischargeOpen] = useState(false);
     const [dailyNoteOpen, setDailyNoteOpen] = useState(false);
 
     const currentBed = admission.current_assignment?.bed;
     const isActive = admission.status === 'active';
+    const patientName =
+        admission.patient?.name ?? t('admissions.show.patientFallback');
 
     return (
         <div className="space-y-4">
-            <Head
-                title={`Rawat Inap: ${admission.patient?.name ?? 'Pasien'} — SIMRS`}
-            />
+            <Head title={t('head.admissionShowTitle', { name: patientName })} />
 
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h2 className="text-base font-bold text-foreground">
-                        Rawat Inap: {admission.patient?.name ?? 'Pasien'}
+                        {t('admissions.show.heading', { name: patientName })}
                     </h2>
                     <p className="font-mono text-xs text-muted-foreground">
-                        No. Admisi: {admission.admission_number} | No. RM:{' '}
-                        {admission.patient?.medical_record_number ?? '-'}
+                        {t('admissions.show.admissionMeta', {
+                            admissionNumber: admission.admission_number,
+                            mrn:
+                                admission.patient?.medical_record_number ?? '-',
+                        })}
                     </p>
                 </div>
 
@@ -68,7 +73,7 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                     >
                         <Link href={route('inpatient.admissions.index')}>
                             <ArrowLeft className="size-3.5" />
-                            Kembali
+                            {t('admissions.show.back')}
                         </Link>
                     </Button>
 
@@ -81,7 +86,7 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                                 onClick={() => setTransferOpen(true)}
                             >
                                 <ArrowRightLeft className="size-3.5" />
-                                Pindah Bed
+                                {t('admissions.show.transferBedButton')}
                             </Button>
 
                             <Button
@@ -90,7 +95,7 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                                 onClick={() => setDailyNoteOpen(true)}
                             >
                                 <Plus className="size-3.5" />
-                                Catat CPPT
+                                {t('admissions.show.recordCpptButton')}
                             </Button>
 
                             <Button
@@ -100,7 +105,7 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                                 onClick={() => setDischargeOpen(true)}
                             >
                                 <LogOut className="size-3.5" />
-                                Pulangkan Pasien
+                                {t('admissions.show.dischargeButton')}
                             </Button>
                         </>
                     )}
@@ -115,20 +120,22 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                         <div className="flex items-center justify-between">
                             <CardTitle className="flex items-center gap-2 text-base">
                                 <UserCircle className="size-5 text-primary" />
-                                Profil Pasien & Rincian Admisi
+                                {t('admissions.show.profileCardTitle')}
                             </CardTitle>
                             <Badge
                                 variant={isActive ? 'default' : 'secondary'}
                                 className="text-xs"
                             >
-                                {isActive ? 'Sedang Dirawat' : 'Sudah Pulang'}
+                                {isActive
+                                    ? t('admissions.show.statusActive')
+                                    : t('admissions.show.statusDischarged')}
                             </Badge>
                         </div>
                     </CardHeader>
                     <CardContent className="grid grid-cols-2 gap-4 text-xs sm:grid-cols-3">
                         <div>
                             <span className="block text-muted-foreground">
-                                Nama Lengkap Pasien
+                                {t('admissions.show.patientNameLabel')}
                             </span>
                             <span className="text-sm font-semibold text-foreground">
                                 {admission.patient?.name ?? '-'}
@@ -136,7 +143,7 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                         </div>
                         <div>
                             <span className="block text-muted-foreground">
-                                Nomor Rekam Medis
+                                {t('admissions.show.mrnLabel')}
                             </span>
                             <span className="font-medium text-foreground">
                                 {admission.patient?.medical_record_number ??
@@ -145,17 +152,17 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                         </div>
                         <div>
                             <span className="block text-muted-foreground">
-                                DPJP (Dokter Penanggung Jawab)
+                                {t('admissions.show.dpjpLabel')}
                             </span>
                             <span className="font-medium text-foreground">
                                 {admission.doctor?.name ??
                                     admission.doctor?.user?.name ??
-                                    'Dokter Jaga'}
+                                    t('admissions.show.dutyDoctorFallback')}
                             </span>
                         </div>
                         <div>
                             <span className="block text-muted-foreground">
-                                Tanggal & Waktu Masuk
+                                {t('admissions.show.admittedAtLabel')}
                             </span>
                             <span className="font-medium text-foreground">
                                 {formatDateTime(admission.admitted_at)}
@@ -163,17 +170,17 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                         </div>
                         <div>
                             <span className="block text-muted-foreground">
-                                Tanggal & Waktu Pulang
+                                {t('admissions.show.dischargedAtLabel')}
                             </span>
                             <span className="font-medium text-foreground">
                                 {admission.discharged_at
                                     ? formatDateTime(admission.discharged_at)
-                                    : 'Masih dirawat'}
+                                    : t('admissions.show.stillAdmitted')}
                             </span>
                         </div>
                         <div>
                             <span className="block text-muted-foreground">
-                                Kunjungan Terkait
+                                {t('admissions.show.encounterLabel')}
                             </span>
                             <span className="font-medium text-foreground">
                                 {admission.encounter?.encounter_number ?? '-'}
@@ -182,18 +189,20 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
 
                         <div className="col-span-2 mt-1 border-t border-border pt-3 sm:col-span-3">
                             <span className="mb-1 block text-muted-foreground">
-                                Diagnosa Masuk Awal
+                                {t('admissions.show.initialDiagnosisLabel')}
                             </span>
                             <p className="font-medium text-foreground">
                                 {admission.initial_diagnosis ||
-                                    'Tidak ada catatan diagnosa awal.'}
+                                    t('admissions.show.noInitialDiagnosis')}
                             </p>
                         </div>
 
                         {admission.discharge_diagnosis && (
                             <div className="col-span-2 rounded-lg border border-border bg-muted/40 p-3 sm:col-span-3">
                                 <span className="mb-1 block font-semibold text-foreground">
-                                    Diagnosa Akhir / Pulang:
+                                    {t(
+                                        'admissions.show.dischargeDiagnosisLabel',
+                                    )}
                                 </span>
                                 <p className="mb-2 text-muted-foreground">
                                     {admission.discharge_diagnosis}
@@ -201,8 +210,9 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                                 {admission.discharge_summary && (
                                     <>
                                         <span className="mb-1 block font-semibold text-foreground">
-                                            Ringkasan Pulang (Discharge
-                                            Summary):
+                                            {t(
+                                                'admissions.show.dischargeSummaryLabel',
+                                            )}
                                         </span>
                                         <p className="whitespace-pre-wrap text-muted-foreground">
                                             {admission.discharge_summary}
@@ -219,10 +229,10 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2 text-base">
                             <BedDouble className="size-5 text-primary" />
-                            Tempat Tidur Saat Ini
+                            {t('admissions.show.currentBedTitle')}
                         </CardTitle>
                         <CardDescription>
-                            Lokasi bangsal dan kamar perawatan
+                            {t('admissions.show.currentBedDesc')}
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-3 text-xs">
@@ -231,27 +241,40 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                                 <div className="space-y-2 rounded-lg border border-border bg-card p-4">
                                     <div className="flex items-center justify-between">
                                         <span className="text-lg font-bold text-foreground">
-                                            Bed {currentBed.bed_number}
+                                            {t(
+                                                'admissions.show.bedNumberHeading',
+                                                {
+                                                    number: currentBed.bed_number,
+                                                },
+                                            )}
                                         </span>
                                         <Badge
                                             variant="outline"
                                             className="text-xs uppercase"
                                         >
-                                            Kelas{' '}
-                                            {currentBed.class.replace('_', ' ')}
+                                            {t(
+                                                `bedClasses.${currentBed.class}`,
+                                                {
+                                                    defaultValue:
+                                                        currentBed.class.replace(
+                                                            '_',
+                                                            ' ',
+                                                        ),
+                                                },
+                                            )}
                                         </Badge>
                                     </div>
                                     <div className="text-sm font-medium text-muted-foreground">
                                         {currentBed.room_name}
                                     </div>
                                     <div className="mt-2 border-t border-border pt-2 text-xs text-muted-foreground">
-                                        Tarif:{' '}
+                                        {t('admissions.show.ratePrefix')}{' '}
                                         <span className="font-semibold text-foreground">
                                             {formatCurrency(
                                                 currentBed.daily_rate,
                                             )}
                                         </span>{' '}
-                                        / hari
+                                        {t('admissions.show.ratePerDay')}
                                     </div>
                                 </div>
 
@@ -263,14 +286,15 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                                         onClick={() => setTransferOpen(true)}
                                     >
                                         <ArrowRightLeft className="mr-1.5 size-3.5" />
-                                        Pindah ke Bed Lain
+                                        {t(
+                                            'admissions.show.transferOtherBedButton',
+                                        )}
                                     </Button>
                                 )}
                             </>
                         ) : (
                             <div className="rounded-lg border border-dashed border-border p-4 text-center text-muted-foreground">
-                                Pasien sudah tidak menempati bed (sudah
-                                dipulangkan).
+                                {t('admissions.show.bedReleasedNotice')}
                             </div>
                         )}
                     </CardContent>
@@ -283,11 +307,10 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                     <div>
                         <CardTitle className="flex items-center gap-2 text-base">
                             <Activity className="size-5 text-primary" />
-                            Catatan Perkembangan Pasien Terintegrasi (CPPT)
+                            {t('admissions.show.cpptTitle')}
                         </CardTitle>
                         <CardDescription>
-                            Riwayat evaluasi harian tanda vital, kondisi klinis,
-                            dan instruksi terapi (SOAP)
+                            {t('admissions.show.cpptDesc')}
                         </CardDescription>
                     </div>
                     {isActive && (
@@ -296,7 +319,7 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                             onClick={() => setDailyNoteOpen(true)}
                         >
                             <Plus className="mr-1.5 size-4" />
-                            Tambah CPPT
+                            {t('admissions.show.addCpptButton')}
                         </Button>
                     )}
                 </CardHeader>
@@ -304,8 +327,7 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                     {!admission.daily_notes ||
                     admission.daily_notes.length === 0 ? (
                         <div className="rounded-lg border border-dashed border-border p-8 text-center text-xs text-muted-foreground">
-                            Belum ada catatan CPPT yang dimasukkan untuk pasien
-                            ini.
+                            {t('admissions.show.noCpptNotice')}
                         </div>
                     ) : (
                         <div className="space-y-4">
@@ -327,12 +349,18 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                                             >
                                                 {note.note_type ===
                                                 'doctor_visit'
-                                                    ? 'Visite DPJP / Dokter'
-                                                    : 'Observasi Perawat'}
+                                                    ? t(
+                                                          'admissions.show.doctorVisitBadge',
+                                                      )
+                                                    : t(
+                                                          'admissions.show.nurseNoteBadge',
+                                                      )}
                                             </Badge>
                                             <span className="font-semibold text-foreground">
                                                 {note.author?.name ??
-                                                    'Tenaga Medis'}
+                                                    t(
+                                                        'admissions.show.staffFallback',
+                                                    )}
                                             </span>
                                         </div>
                                         <span className="flex items-center gap-1 text-muted-foreground">
@@ -346,69 +374,91 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                                         <div className="flex flex-wrap gap-2 rounded-md bg-muted/30 p-2.5 text-xs">
                                             <span className="mr-2 flex items-center gap-1 font-medium text-foreground">
                                                 <HeartPulse className="size-3.5 text-primary" />
-                                                TTV:
+                                                {t(
+                                                    'admissions.show.vitalsPrefix',
+                                                )}
                                             </span>
                                             {note.vital_signs
                                                 .blood_pressure && (
                                                 <span className="rounded border border-border bg-background px-2 py-0.5 text-muted-foreground">
-                                                    TD:{' '}
+                                                    {t(
+                                                        'admissions.show.bpLabel',
+                                                    )}{' '}
                                                     <b className="text-foreground">
                                                         {
                                                             note.vital_signs
                                                                 .blood_pressure
                                                         }
                                                     </b>{' '}
-                                                    mmHg
+                                                    {t(
+                                                        'admissions.show.bpUnit',
+                                                    )}
                                                 </span>
                                             )}
                                             {note.vital_signs.heart_rate && (
                                                 <span className="rounded border border-border bg-background px-2 py-0.5 text-muted-foreground">
-                                                    HR:{' '}
+                                                    {t(
+                                                        'admissions.show.hrLabel',
+                                                    )}{' '}
                                                     <b className="text-foreground">
                                                         {
                                                             note.vital_signs
                                                                 .heart_rate
                                                         }
                                                     </b>{' '}
-                                                    x/m
+                                                    {t(
+                                                        'admissions.show.hrUnit',
+                                                    )}
                                                 </span>
                                             )}
                                             {note.vital_signs
                                                 .respiratory_rate && (
                                                 <span className="rounded border border-border bg-background px-2 py-0.5 text-muted-foreground">
-                                                    RR:{' '}
+                                                    {t(
+                                                        'admissions.show.rrLabel',
+                                                    )}{' '}
                                                     <b className="text-foreground">
                                                         {
                                                             note.vital_signs
                                                                 .respiratory_rate
                                                         }
                                                     </b>{' '}
-                                                    x/m
+                                                    {t(
+                                                        'admissions.show.rrUnit',
+                                                    )}
                                                 </span>
                                             )}
                                             {note.vital_signs.temperature && (
                                                 <span className="rounded border border-border bg-background px-2 py-0.5 text-muted-foreground">
-                                                    Suhu:{' '}
+                                                    {t(
+                                                        'admissions.show.tempLabel',
+                                                    )}{' '}
                                                     <b className="text-foreground">
                                                         {
                                                             note.vital_signs
                                                                 .temperature
                                                         }
                                                     </b>{' '}
-                                                    °C
+                                                    {t(
+                                                        'admissions.show.tempUnit',
+                                                    )}
                                                 </span>
                                             )}
                                             {note.vital_signs
                                                 .oxygen_saturation && (
                                                 <span className="rounded border border-border bg-background px-2 py-0.5 text-muted-foreground">
-                                                    SpO2:{' '}
+                                                    {t(
+                                                        'admissions.show.spo2Label',
+                                                    )}{' '}
                                                     <b className="text-foreground">
                                                         {
                                                             note.vital_signs
                                                                 .oxygen_saturation
                                                         }
                                                     </b>{' '}
-                                                    %
+                                                    {t(
+                                                        'admissions.show.spo2Unit',
+                                                    )}
                                                 </span>
                                             )}
                                         </div>
@@ -418,7 +468,7 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                                     <div className="grid grid-cols-1 gap-2 pt-1 text-xs sm:grid-cols-2">
                                         <div className="space-y-0.5">
                                             <span className="font-semibold text-foreground">
-                                                S (Subjektif):
+                                                {t('admissions.show.soapS')}
                                             </span>
                                             <p className="whitespace-pre-wrap text-muted-foreground">
                                                 {note.subjective || '-'}
@@ -426,7 +476,7 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                                         </div>
                                         <div className="space-y-0.5">
                                             <span className="font-semibold text-foreground">
-                                                O (Objektif):
+                                                {t('admissions.show.soapO')}
                                             </span>
                                             <p className="whitespace-pre-wrap text-muted-foreground">
                                                 {note.objective || '-'}
@@ -434,7 +484,7 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                                         </div>
                                         <div className="space-y-0.5">
                                             <span className="font-semibold text-foreground">
-                                                A (Assessment):
+                                                {t('admissions.show.soapA')}
                                             </span>
                                             <p className="whitespace-pre-wrap text-muted-foreground">
                                                 {note.assessment || '-'}
@@ -442,7 +492,7 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                                         </div>
                                         <div className="space-y-0.5">
                                             <span className="font-semibold text-foreground">
-                                                P (Plan / Terapi):
+                                                {t('admissions.show.soapP')}
                                             </span>
                                             <p className="whitespace-pre-wrap text-muted-foreground">
                                                 {note.plan || '-'}
@@ -461,18 +511,17 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2 text-base">
                         <Clock className="size-5 text-primary" />
-                        Riwayat Penempatan & Perpindahan Tempat Tidur
+                        {t('admissions.show.bedHistoryTitle')}
                     </CardTitle>
                     <CardDescription>
-                        Audit alokasi bed pasien sejak pertama kali masuk rawat
-                        inap
+                        {t('admissions.show.bedHistoryDesc')}
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
                     {!admission.assignments ||
                     admission.assignments.length === 0 ? (
                         <div className="p-4 text-center text-xs text-muted-foreground">
-                            Tidak ada riwayat penempatan bed.
+                            {t('admissions.show.noBedHistory')}
                         </div>
                     ) : (
                         <div className="space-y-2">
@@ -485,30 +534,52 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                                         <div className="flex items-center gap-2 font-medium text-foreground">
                                             <BedDouble className="size-3.5 text-muted-foreground" />
                                             {assignment.bed
-                                                ? `${assignment.bed.room_name} — Bed ${assignment.bed.bed_number}`
-                                                : 'Bed'}
+                                                ? t(
+                                                      'admissions.show.bedRoomFormat',
+                                                      {
+                                                          room: assignment.bed
+                                                              .room_name,
+                                                          number: assignment.bed
+                                                              .bed_number,
+                                                      },
+                                                  )
+                                                : t(
+                                                      'admissions.show.bedLabelFallback',
+                                                  )}
                                             {assignment.bed && (
                                                 <Badge
                                                     variant="outline"
                                                     className="text-xs uppercase"
                                                 >
-                                                    Kelas{' '}
-                                                    {assignment.bed.class.replace(
-                                                        '_',
-                                                        ' ',
+                                                    {t(
+                                                        `bedClasses.${assignment.bed.class}`,
+                                                        {
+                                                            defaultValue:
+                                                                assignment.bed.class.replace(
+                                                                    '_',
+                                                                    ' ',
+                                                                ),
+                                                        },
                                                     )}
                                                 </Badge>
                                             )}
                                         </div>
                                         <div className="text-muted-foreground">
-                                            Alasan:{' '}
-                                            {assignment.reason || 'Admisi awal'}
+                                            {t('admissions.show.reasonPrefix', {
+                                                reason:
+                                                    assignment.reason ||
+                                                    t(
+                                                        'admissions.show.initialAdmissionReason',
+                                                    ),
+                                            })}
                                         </div>
                                     </div>
 
                                     <div className="text-right text-xs text-muted-foreground">
                                         <div>
-                                            Masuk:{' '}
+                                            {t(
+                                                'admissions.show.assignedAtPrefix',
+                                            )}{' '}
                                             <b className="text-foreground">
                                                 {formatDateTime(
                                                     assignment.assigned_at,
@@ -516,7 +587,9 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                                             </b>
                                         </div>
                                         <div>
-                                            Selesai:{' '}
+                                            {t(
+                                                'admissions.show.releasedAtPrefix',
+                                            )}{' '}
                                             {assignment.released_at ? (
                                                 <b className="text-foreground">
                                                     {formatDateTime(
@@ -525,7 +598,9 @@ export default function AdmissionShowPage({ admission, availableBeds }: Props) {
                                                 </b>
                                             ) : (
                                                 <span className="font-medium text-primary">
-                                                    Saat Ini
+                                                    {t(
+                                                        'admissions.show.currentAssignmentLabel',
+                                                    )}
                                                 </span>
                                             )}
                                         </div>

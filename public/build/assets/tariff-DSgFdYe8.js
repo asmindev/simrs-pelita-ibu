@@ -1,0 +1,1 @@
+var e=[`consultation`,`procedure`,`laboratory`,`radiology`,`administration`,`other`];export{e as t};

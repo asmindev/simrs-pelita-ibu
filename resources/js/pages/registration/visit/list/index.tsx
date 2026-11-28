@@ -1,6 +1,7 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { Plus } from 'lucide-react';
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import { DataTable } from '@/shared/components/data-table';
@@ -23,11 +24,12 @@ type Props = {
 };
 
 export default function EncounterList({ encounters, units, filters }: Props) {
-    const columns = useMemo(() => getEncounterColumns(), []);
+    const { t } = useTranslation(['registration', 'common']);
+    const columns = useMemo(() => getEncounterColumns(t), [t]);
 
     return (
         <div className="space-y-4">
-            <Head title="Daftar Kunjungan Pasien — SIMRS" />
+            <Head title={t('list.headTitle')} />
 
             <DataTable<Encounter>
                 columns={columns}
@@ -38,7 +40,7 @@ export default function EncounterList({ encounters, units, filters }: Props) {
                         route('registration.visits.show', encounter.id),
                     )
                 }
-                empty="Tidak ada data kunjungan yang cocok dengan filter."
+                empty={t('list.empty')}
                 toolbar={
                     <EncounterFiltersComponent
                         filters={filters}
@@ -58,7 +60,7 @@ export default function EncounterList({ encounters, units, filters }: Props) {
                                         )}
                                     >
                                         <Plus className="size-3.5" />
-                                        Daftarkan Pasien
+                                        {t('list.registerPatient')}
                                     </Link>
                                 </Button>
                             </Can>

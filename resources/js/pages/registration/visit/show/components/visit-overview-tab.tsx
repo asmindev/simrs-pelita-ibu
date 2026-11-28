@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 import { formatDate, formatDateTime } from '@/shared/lib/format';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 
@@ -40,29 +42,43 @@ function DetailList({ rows }: { rows: KeyValueRow[] }) {
 }
 
 export function VisitOverviewTab({ encounter }: Props) {
+    const { t } = useTranslation(['registration', 'common']);
     const patient = encounter.patient;
     const queue = encounter.queue;
 
     const patientRows: KeyValueRow[] = [
-        { label: 'Nama Lengkap', value: patient?.name ?? '-' },
+        { label: t('show.overview.fullName'), value: patient?.name ?? '-' },
         {
-            label: 'No. Rekam Medis',
+            label: t('show.overview.mrn'),
             value: patient?.medical_record_number ?? '-',
             mono: true,
         },
-        { label: 'NIK', value: patient?.nik ?? '-', mono: true },
         {
-            label: 'Tanggal Lahir',
+            label: t('show.overview.nik'),
+            value: patient?.nik ?? '-',
+            mono: true,
+        },
+        {
+            label: t('show.overview.birthDate'),
             value: patient?.birth_date ? formatDate(patient.birth_date) : '-',
         },
-        { label: 'No. Telepon', value: patient?.phone ?? '-', mono: true },
-        { label: 'Alamat', value: patient?.address ?? '-' },
-        { label: 'Penjamin', value: encounter.guarantor?.name ?? 'Umum' },
+        {
+            label: t('show.overview.phone'),
+            value: patient?.phone ?? '-',
+            mono: true,
+        },
+        { label: t('show.overview.address'), value: patient?.address ?? '-' },
+        {
+            label: t('show.overview.guarantor'),
+            value:
+                encounter.guarantor?.name ??
+                t('show.overview.guarantorFallback'),
+        },
     ];
 
     if (encounter.insurance_coverage?.card_number) {
         patientRows.push({
-            label: 'No. Kartu Peserta',
+            label: t('show.overview.cardNumber'),
             value: encounter.insurance_coverage.card_number,
             mono: true,
         });
@@ -70,7 +86,7 @@ export function VisitOverviewTab({ encounter }: Props) {
 
     if (encounter.insurance_coverage?.claim_number) {
         patientRows.push({
-            label: 'No. Rujukan / SEP',
+            label: t('show.overview.claimNumber'),
             value: encounter.insurance_coverage.claim_number,
             mono: true,
         });
@@ -78,59 +94,59 @@ export function VisitOverviewTab({ encounter }: Props) {
 
     const adminRows: KeyValueRow[] = [
         {
-            label: 'No. Kunjungan',
+            label: t('show.overview.encounterNumber'),
             value: encounter.encounter_number,
             mono: true,
         },
         {
-            label: 'Jenis Kunjungan',
+            label: t('show.overview.visitType'),
             value:
                 encounter.type === 'emergency'
-                    ? 'Gawat Darurat (IGD)'
-                    : 'Rawat Jalan',
+                    ? t('enums.encounterType.emergency', { ns: 'common' })
+                    : t('enums.encounterType.outpatient', { ns: 'common' }),
         },
         {
-            label: 'Unit / Poliklinik',
+            label: t('show.overview.unit'),
             value: encounter.unit
                 ? `${encounter.unit.name} (${encounter.unit.code})`
                 : '-',
         },
         {
-            label: 'Dokter Pemeriksa',
-            value: encounter.doctor?.name ?? 'Dokter Jaga / Umum',
+            label: t('show.overview.doctor'),
+            value: encounter.doctor?.name ?? t('show.overview.doctorFallback'),
         },
         {
-            label: 'Nomor Antrean',
+            label: t('show.overview.queueNumber'),
             value: queue?.queue_code
                 ? `${queue.queue_code} (#${queue.queue_number})`
                 : '-',
             mono: true,
         },
         {
-            label: 'Waktu Masuk',
+            label: t('show.overview.arrivedAt'),
             value: formatDateTime(encounter.arrived_at),
         },
         {
-            label: 'Mulai Layanan',
+            label: t('show.overview.startedAt'),
             value: encounter.consultation_started_at
                 ? formatDateTime(encounter.consultation_started_at)
                 : '-',
         },
         {
-            label: 'Selesai Layanan',
+            label: t('show.overview.endedAt'),
             value: encounter.consultation_ended_at
                 ? formatDateTime(encounter.consultation_ended_at)
                 : '-',
         },
         {
-            label: 'Didaftarkan Oleh',
+            label: t('show.overview.createdBy'),
             value: encounter.created_by?.name ?? '-',
         },
     ];
 
     if (queue?.called_by) {
         adminRows.push({
-            label: 'Dipanggil Oleh',
+            label: t('show.overview.calledBy'),
             value: queue.called_by.name,
         });
     }
@@ -140,7 +156,7 @@ export function VisitOverviewTab({ encounter }: Props) {
             <Card className="gap-0 border-border bg-card py-0 shadow-xs">
                 <CardHeader className="border-b border-border px-3.5 py-2.5 [.border-b]:pb-2.5">
                     <CardTitle className="text-xs font-semibold tracking-wide text-foreground uppercase">
-                        Identitas Pasien & Kepesertaan
+                        {t('show.overview.patientCardTitle')}
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="p-3.5">
@@ -152,7 +168,7 @@ export function VisitOverviewTab({ encounter }: Props) {
                 <Card className="gap-0 border-border bg-card py-0 shadow-xs">
                     <CardHeader className="border-b border-border px-3.5 py-2.5 [.border-b]:pb-2.5">
                         <CardTitle className="text-xs font-semibold tracking-wide text-foreground uppercase">
-                            Administrasi Kunjungan
+                            {t('show.overview.adminCardTitle')}
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="p-3.5">
@@ -164,7 +180,7 @@ export function VisitOverviewTab({ encounter }: Props) {
                     <Card className="gap-0 border-border bg-card py-0 shadow-xs">
                         <CardHeader className="border-b border-border px-3.5 py-2.5 [.border-b]:pb-2.5">
                             <CardTitle className="text-xs font-semibold tracking-wide text-foreground uppercase">
-                                Catatan Awal Pendaftaran
+                                {t('show.overview.notesCardTitle')}
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="p-3.5 text-xs leading-relaxed text-foreground">

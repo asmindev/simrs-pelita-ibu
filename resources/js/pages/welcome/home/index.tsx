@@ -1,18 +1,22 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { HeartPulse } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
+import { LocaleSwitcher } from '@/shared/components/locale-switcher';
 import { ThemeSwitcher } from '@/shared/components/theme-switcher';
 import { route } from '@/shared/lib/route';
 import { Button } from '@/shared/ui/button';
 
 export default function Welcome() {
     const { name } = usePage<{ name: string }>().props;
+    const { t } = useTranslation('welcome');
 
     return (
         <>
-            <Head title="Selamat Datang" />
+            <Head title={t('headTitle')} />
             <main className="relative flex min-h-screen flex-col items-center justify-center gap-6 bg-background p-6 text-foreground">
-                <div className="absolute top-4 right-4">
+                <div className="absolute top-4 right-4 flex items-center gap-1">
+                    <LocaleSwitcher />
                     <ThemeSwitcher />
                 </div>
                 <div className="flex flex-col items-center gap-4 text-center">
@@ -24,8 +28,7 @@ export default function Welcome() {
                             {name ?? 'SIMRS'}
                         </h1>
                         <p className="max-w-md text-sm text-muted-foreground">
-                            Sistem Informasi Manajemen Rumah Sakit terpadu untuk
-                            pelayanan klinis, rekam medis, dan administrasi.
+                            {t('description')}
                         </p>
                     </div>
                 </div>
@@ -36,10 +39,10 @@ export default function Welcome() {
                         size="lg"
                         className="px-6 font-medium shadow-xs"
                     >
-                        <Link href={route('login')}>Masuk ke Sistem</Link>
+                        <Link href={route('login')}>{t('enterSystem')}</Link>
                     </Button>
                     <span className="text-xs text-muted-foreground">
-                        Akses khusus staf medis dan administrasi rumah sakit
+                        {t('staffOnlyNotice')}
                     </span>
                 </div>
             </main>

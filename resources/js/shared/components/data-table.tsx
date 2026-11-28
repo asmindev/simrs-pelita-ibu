@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/shared/lib/utils';
 import { Card, CardContent } from '@/shared/ui/card';
@@ -39,6 +40,8 @@ export function DataTable<T>({
     footer,
     className,
 }: Props<T>) {
+    const { t } = useTranslation('common');
+
     return (
         <Card
             className={cn(
@@ -52,7 +55,7 @@ export function DataTable<T>({
                 <div className="overflow-hidden rounded-lg border bg-background">
                     {rows.length === 0 ? (
                         <div className="bg-muted/30 px-3 py-12 text-center text-xs text-muted-foreground sm:text-sm">
-                            {empty ?? 'Tidak ada data.'}
+                            {empty ?? t('table.empty')}
                         </div>
                     ) : (
                         <Table>

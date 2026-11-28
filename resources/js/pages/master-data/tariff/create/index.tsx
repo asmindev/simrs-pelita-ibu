@@ -1,4 +1,5 @@
 import { Head } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
 
 import { Card, CardContent } from '@/shared/ui/card';
 
@@ -10,9 +11,11 @@ type Props = {
 };
 
 export default function TariffCreate({ units }: Props) {
+    const { t } = useTranslation('masterData');
+
     return (
         <div className="space-y-4">
-            <Head title="Tambah Tarif — SIMRS" />
+            <Head title={t('tariffs.createHeadTitle')} />
 
             <Card>
                 <CardContent className="pt-6">

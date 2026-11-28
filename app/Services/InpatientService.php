@@ -30,7 +30,7 @@ class InpatientService
 
             if ($lockedBed->status !== 'available') {
                 throw ValidationException::withMessages([
-                    'bed_id' => "Bed {$lockedBed->bed_number} sedang terisi atau tidak tersedia.",
+                    'bed_id' => __('inpatient.admissions.validation.bed_unavailable', ['bed' => $lockedBed->bed_number]),
                 ]);
             }
 
@@ -58,7 +58,7 @@ class InpatientService
                 'bed_id' => $lockedBed->id,
                 'assigned_at' => now(),
                 'assigned_by' => $user->id,
-                'reason' => 'Admisi awal pasien rawat inap',
+                'reason' => __('inpatient.admissions.initial_bed_reason'),
             ]);
 
             $lockedBed->update(['status' => 'occupied']);
@@ -75,7 +75,7 @@ class InpatientService
         return DB::transaction(function () use ($admission, $targetBed, $reason, $user) {
             if ($admission->status !== 'active') {
                 throw ValidationException::withMessages([
-                    'admission' => 'Hanya pasien rawat inap aktif yang dapat dipindahkan bed.',
+                    'admission' => __('inpatient.admissions.validation.only_active_transfer'),
                 ]);
             }
 
@@ -84,7 +84,7 @@ class InpatientService
 
             if ($lockedTarget->status !== 'available') {
                 throw ValidationException::withMessages([
-                    'target_bed_id' => "Bed tujuan {$lockedTarget->bed_number} tidak tersedia.",
+                    'target_bed_id' => __('inpatient.admissions.validation.target_bed_unavailable', ['bed' => $lockedTarget->bed_number]),
                 ]);
             }
 
@@ -123,7 +123,7 @@ class InpatientService
         return DB::transaction(function () use ($admission, $data) {
             if ($admission->status !== 'active') {
                 throw ValidationException::withMessages([
-                    'admission' => 'Pasien telah dipulangkan sebelumnya.',
+                    'admission' => __('inpatient.admissions.validation.already_discharged'),
                 ]);
             }
 

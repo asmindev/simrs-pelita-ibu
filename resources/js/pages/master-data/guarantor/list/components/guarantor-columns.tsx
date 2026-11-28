@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import type { TFunction } from 'i18next';
 import { Edit2, MoreHorizontal, Trash2 } from 'lucide-react';
 
 import type { DataTableColumn } from '@/shared/components/data-table';
@@ -12,21 +13,23 @@ import {
     DropdownMenuTrigger,
 } from '@/shared/ui/dropdown-menu';
 
-import { type Guarantor, guarantorTypeLabels } from '../../types/guarantor';
+import type { Guarantor } from '../../types/guarantor';
 
 type CreateGuarantorColumnsOptions = {
     canManage: boolean;
     onDeactivate: (guarantor: Guarantor) => void;
+    t: TFunction<['masterData', 'common']>;
 };
 
 export function createGuarantorColumns({
     canManage,
     onDeactivate,
+    t,
 }: CreateGuarantorColumnsOptions): DataTableColumn<Guarantor>[] {
     return [
         {
             key: 'code',
-            header: 'Kode',
+            header: t('guarantors.columns.code'),
             className: 'py-1',
             render: (guarantor) => (
                 <span className="font-mono text-xs font-semibold text-foreground">
@@ -36,7 +39,7 @@ export function createGuarantorColumns({
         },
         {
             key: 'name',
-            header: 'Nama Penjamin',
+            header: t('guarantors.columns.name'),
             className: 'py-1',
             render: (guarantor) => (
                 <Link
@@ -49,17 +52,20 @@ export function createGuarantorColumns({
         },
         {
             key: 'type',
-            header: 'Tipe',
+            header: t('guarantors.columns.type'),
             className: 'py-1',
             render: (guarantor) => (
                 <Badge variant="outline" className="text-[10px]">
-                    {guarantorTypeLabels[guarantor.type] ?? guarantor.type}
+                    {t(`enums.guarantorType.${guarantor.type}`, {
+                        ns: 'common',
+                        defaultValue: guarantor.type,
+                    })}
                 </Badge>
             ),
         },
         {
             key: 'description',
-            header: 'Keterangan',
+            header: t('guarantors.columns.description'),
             className: 'py-1',
             render: (guarantor) => (
                 <span className="line-clamp-1 text-xs text-muted-foreground">
@@ -69,14 +75,16 @@ export function createGuarantorColumns({
         },
         {
             key: 'status',
-            header: 'Status',
+            header: t('guarantors.columns.status'),
             className: 'py-1',
             render: (guarantor) => (
                 <Badge
                     variant={guarantor.is_active ? 'default' : 'outline'}
                     className="text-[10px]"
                 >
-                    {guarantor.is_active ? 'Aktif' : 'Nonaktif'}
+                    {guarantor.is_active
+                        ? t('status.active', { ns: 'common' })
+                        : t('status.inactive', { ns: 'common' })}
                 </Badge>
             ),
         },
@@ -100,7 +108,9 @@ export function createGuarantorColumns({
                                 >
                                     <MoreHorizontal className="size-3.5" />
                                     <span className="sr-only">
-                                        Buka menu aksi
+                                        {t('actions.openMenu', {
+                                            ns: 'common',
+                                        })}
                                     </span>
                                 </Button>
                             </DropdownMenuTrigger>
@@ -113,7 +123,7 @@ export function createGuarantorColumns({
                                         )}
                                     >
                                         <Edit2 className="mr-2 size-3.5" />
-                                        Ubah
+                                        {t('actions.edit', { ns: 'common' })}
                                     </Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem
@@ -121,7 +131,7 @@ export function createGuarantorColumns({
                                     onClick={() => onDeactivate(guarantor)}
                                 >
                                     <Trash2 className="mr-2 size-3.5" />
-                                    Hapus
+                                    {t('actions.delete', { ns: 'common' })}
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>

@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { Hospital, Plus } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { DataTable } from '@/shared/components/data-table';
 import { Pagination } from '@/shared/components/pagination';
@@ -29,12 +30,13 @@ type Props = {
 };
 
 export default function BedIndexPage({ beds, filters, statistics }: Props) {
+    const { t } = useTranslation('inpatient');
     const [newBedOpen, setNewBedOpen] = useState(false);
-    const columns = useMemo(() => getBedColumns(), []);
+    const columns = useMemo(() => getBedColumns(t), [t]);
 
     return (
         <div className="space-y-4">
-            <Head title="Manajemen Bed & Kamar — SIMRS" />
+            <Head title={t('head.bedsTitle')} />
 
             <BedStatistics statistics={statistics} />
 
@@ -42,7 +44,7 @@ export default function BedIndexPage({ beds, filters, statistics }: Props) {
                 columns={columns}
                 rows={beds.data}
                 rowKey={(bed) => bed.id}
-                empty="Belum ada data tempat tidur yang terdaftar."
+                empty={t('beds.empty')}
                 toolbar={
                     <BedFilters
                         filters={filters}
@@ -62,7 +64,7 @@ export default function BedIndexPage({ beds, filters, statistics }: Props) {
                                         )}
                                     >
                                         <Hospital className="size-3.5" />
-                                        Pasien Rawat Inap
+                                        {t('beds.inpatientListButton')}
                                     </Link>
                                 </Button>
                                 <Button
@@ -71,7 +73,7 @@ export default function BedIndexPage({ beds, filters, statistics }: Props) {
                                     className="h-8 gap-1.5 text-xs font-medium"
                                 >
                                     <Plus className="size-3.5" />
-                                    Tambah Bed
+                                    {t('beds.newBedButton')}
                                 </Button>
                             </div>
                         }

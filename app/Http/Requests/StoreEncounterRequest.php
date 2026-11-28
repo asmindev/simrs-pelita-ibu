@@ -67,7 +67,7 @@ class StoreEncounterRequest extends FormRequest
             if ($user && ! empty($user->unitIds()) && ! $user->hasUnitAccess($unitId)) {
                 $validator->errors()->add(
                     'unit_id',
-                    'Anda tidak memiliki akses penugasan untuk mendaftarkan pasien ke unit ini.'
+                    __('registration.encounters.validation.unit_no_access')
                 );
             }
 
@@ -85,7 +85,7 @@ class StoreEncounterRequest extends FormRequest
                     if ($hasActiveEncounter) {
                         $validator->errors()->add(
                             'patient_id',
-                            'Pasien sudah memiliki kunjungan aktif di unit ini hari ini. Konfirmasi jika ingin tetap mendaftarkan kunjungan baru.'
+                            __('registration.encounters.validation.duplicate_today')
                         );
                     }
                 }
@@ -102,7 +102,9 @@ class StoreEncounterRequest extends FormRequest
                 ) {
                     $validator->errors()->add(
                         'card_number',
-                        'Nomor kartu/asuransi wajib diisi untuk penjamin '.$guarantor->name.'.'
+                        __('registration.encounters.validation.card_number_required', [
+                            'guarantor' => $guarantor->name,
+                        ])
                     );
                 }
             }
@@ -115,13 +117,13 @@ class StoreEncounterRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'patient_id.required' => 'Pasien wajib dipilih.',
-            'patient_id.exists' => 'Pasien tidak valid, tidak aktif, atau berkas telah digabungkan.',
-            'unit_id.required' => 'Unit/Poli tujuan wajib dipilih.',
-            'unit_id.exists' => 'Unit tidak ditemukan atau sedang tidak aktif.',
-            'guarantor_id.required' => 'Penjamin pembayaran wajib dipilih.',
-            'guarantor_id.exists' => 'Penjamin tidak valid.',
-            'type.required' => 'Jenis kunjungan wajib dipilih.',
+            'patient_id.required' => __('registration.encounters.validation.patient_required'),
+            'patient_id.exists' => __('registration.encounters.validation.patient_invalid'),
+            'unit_id.required' => __('registration.encounters.validation.unit_required'),
+            'unit_id.exists' => __('registration.encounters.validation.unit_invalid'),
+            'guarantor_id.required' => __('registration.encounters.validation.guarantor_required'),
+            'guarantor_id.exists' => __('registration.encounters.validation.guarantor_invalid'),
+            'type.required' => __('registration.encounters.validation.type_required'),
         ];
     }
 }

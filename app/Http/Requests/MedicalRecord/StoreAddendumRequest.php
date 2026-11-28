@@ -32,9 +32,9 @@ class StoreAddendumRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'reason.required' => 'Alasan pembuatan addendum wajib diisi.',
-            'reason.max' => 'Alasan addendum tidak boleh lebih dari 255 karakter.',
-            'content.required' => 'Isi catatan addendum wajib diisi.',
+            'reason.required' => __('medical_record.assessments.validation.addendum_reason_required'),
+            'reason.max' => __('medical_record.assessments.validation.addendum_reason_max'),
+            'content.required' => __('medical_record.assessments.validation.addendum_content_required'),
         ];
     }
 }

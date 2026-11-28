@@ -12,10 +12,10 @@ enum AssessmentType: string
     public function label(): string
     {
         return match ($this) {
-            self::Initial => 'Asesmen Awal',
-            self::Soap => 'SOAP / Perkembangan',
-            self::Triage => 'Triase IGD',
-            self::Nursing => 'Asesmen Keperawatan',
+            self::Initial => __('enums.assessment_type.initial'),
+            self::Soap => __('enums.assessment_type.soap'),
+            self::Triage => __('enums.assessment_type.triage'),
+            self::Nursing => __('enums.assessment_type.nursing'),
         };
     }
 }

@@ -40,11 +40,11 @@ class FinalizeAssessmentRequest extends FormRequest
                     if ($assessment->updated_at->getTimestamp() !== $clientTime->getTimestamp()) {
                         $validator->errors()->add(
                             'last_updated_at',
-                            'Catatan medis telah diperbarui oleh pengguna lain. Harap muat ulang halaman untuk melihat perubahan terbaru.'
+                            __('medical_record.assessments.validation.stale_conflict')
                         );
                     }
                 } catch (\Throwable) {
-                    $validator->errors()->add('last_updated_at', 'Format waktu pembaruan tidak valid.');
+                    $validator->errors()->add('last_updated_at', __('medical_record.assessments.validation.invalid_version_format'));
                 }
             }
         });
@@ -56,7 +56,7 @@ class FinalizeAssessmentRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'last_updated_at.required' => 'Waktu versi catatan wajib disertakan untuk finalisasi.',
+            'last_updated_at.required' => __('medical_record.assessments.validation.version_required_finalize'),
         ];
     }
 }

@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
-import { route } from '@/shared/lib/route';
+import { useTranslation } from 'react-i18next';
 
+import { route } from '@/shared/lib/route';
 import { Button } from '@/shared/ui/button';
 
 type Props = {
@@ -10,6 +11,8 @@ type Props = {
 };
 
 export function ErrorPage({ status, title, description }: Props) {
+    const { t } = useTranslation('common');
+
     return (
         <>
             <Head title={title} />
@@ -21,7 +24,7 @@ export function ErrorPage({ status, title, description }: Props) {
                 <h1 className="text-2xl font-semibold">{title}</h1>
                 <p className="text-sm text-muted-foreground">{description}</p>
                 <Button asChild>
-                    <Link href={route('home')}>Kembali ke beranda</Link>
+                    <Link href={route('home')}>{t('actions.backHome')}</Link>
                 </Button>
             </div>
         </>

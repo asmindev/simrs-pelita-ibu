@@ -1,6 +1,7 @@
 import { useForm } from '@inertiajs/react';
 import { AlertTriangle, ArrowRight, FileText } from 'lucide-react';
 import { type FormEvent, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import { FormField } from '@/shared/components/form-field';
@@ -34,6 +35,7 @@ export function PatientMergeDialog({
     open,
     onOpenChange,
 }: Props) {
+    const { t } = useTranslation(['masterData', 'common']);
     const [target, setTarget] = useState<PatientSearchResult | null>(
         initialTargetPatient,
     );
@@ -80,29 +82,23 @@ export function PatientMergeDialog({
                     <DialogHeader>
                         <DialogTitle className="flex items-center gap-2">
                             <FileText className="size-5 text-primary" />
-                            Penggabungan Berkas Rekam Medis
+                            {t('patients.mergeDialog.title')}
                         </DialogTitle>
                         <DialogDescription>
-                            Gabungkan berkas rekam medis yang terindikasi ganda.
-                            Berkas sumber akan dinonaktifkan secara permanen dan
-                            ditandai sebagai gabungan ke berkas tujuan.
+                            {t('patients.mergeDialog.description')}
                         </DialogDescription>
                     </DialogHeader>
 
                     <div className="flex items-start gap-2 rounded-lg border border-destructive/20 bg-destructive/10 p-3 text-xs text-destructive">
                         <AlertTriangle className="mt-0.5 size-4 shrink-0" />
-                        <span>
-                            Tindakan ini tidak dapat dibatalkan secara otomatis.
-                            Pastikan data pasien dan nomor rekam medis tujuan
-                            sudah sesuai.
-                        </span>
+                        <span>{t('patients.mergeDialog.warning')}</span>
                     </div>
 
                     <div className="space-y-3">
                         {/* Berkas Sumber */}
                         <div className="space-y-1">
                             <label className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                                Berkas Sumber (Akan Ditutup)
+                                {t('patients.mergeDialog.sourceLabel')}
                             </label>
                             <Card className="border-border bg-muted/40 p-3">
                                 <div className="flex items-center justify-between">
@@ -120,23 +116,35 @@ export function PatientMergeDialog({
                                                 variant="outline"
                                                 className="border-destructive text-[10px] text-destructive"
                                             >
-                                                Sumber
+                                                {t(
+                                                    'patients.mergeDialog.sourceBadge',
+                                                )}
                                             </Badge>
                                         </div>
                                         <div className="flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">
                                             <span>
-                                                NIK: {sourcePatient.nik ?? '-'}
+                                                {t('patients.columns.nik')}:{' '}
+                                                {sourcePatient.nik ?? '-'}
                                             </span>
                                             <span>
-                                                {sourcePatient.gender === 'male'
-                                                    ? 'Laki-laki'
-                                                    : 'Perempuan'}
+                                                {t(
+                                                    `enums.gender.${sourcePatient.gender}`,
+                                                    {
+                                                        ns: 'common',
+                                                        defaultValue:
+                                                            sourcePatient.gender,
+                                                    },
+                                                )}
                                             </span>
                                             <span>
-                                                Lahir:{' '}
-                                                {sourcePatient.birth_date.slice(
-                                                    0,
-                                                    10,
+                                                {t(
+                                                    'patients.mergeDialog.bornPrefix',
+                                                    {
+                                                        date: sourcePatient.birth_date.slice(
+                                                            0,
+                                                            10,
+                                                        ),
+                                                    },
                                                 )}
                                             </span>
                                         </div>
@@ -149,23 +157,25 @@ export function PatientMergeDialog({
                         {/* Berkas Tujuan */}
                         <div className="space-y-1">
                             <label className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                                Berkas Tujuan (Tetap Aktif)
+                                {t('patients.mergeDialog.targetLabel')}
                             </label>
                             <PatientPicker
                                 value={target}
                                 onChange={handleTargetChange}
                                 excludeId={sourcePatient.id}
                                 error={errors.target_patient_id}
-                                placeholder="Cari berkas RM atau nama pasien tujuan..."
+                                placeholder={t(
+                                    'patients.mergeDialog.targetPlaceholder',
+                                )}
                             />
                         </div>
 
                         {/* Alasan Penggabungan */}
                         <FormField
-                            label="Alasan Penggabungan"
+                            label={t('patients.mergeDialog.reasonLabel')}
                             htmlFor="merge_reason"
                             error={errors.reason}
-                            hint="Minimal penjelasan dasar penggabungan berkas untuk keperluan audit."
+                            hint={t('patients.mergeDialog.reasonHint')}
                         >
                             <Textarea
                                 id="merge_reason"
@@ -174,7 +184,9 @@ export function PatientMergeDialog({
                                 onChange={(e) =>
                                     setData('reason', e.target.value)
                                 }
-                                placeholder="Contoh: Terjadi pendaftaran ganda saat pasien masuk IGD tanpa membawa kartu identitas."
+                                placeholder={t(
+                                    'patients.mergeDialog.reasonPlaceholder',
+                                )}
                             />
                         </FormField>
                     </div>
@@ -186,7 +198,7 @@ export function PatientMergeDialog({
                             onClick={() => onOpenChange(false)}
                             disabled={processing}
                         >
-                            Batal
+                            {t('actions.cancel', { ns: 'common' })}
                         </Button>
                         <Can permission="master-data.patient.merge">
                             <Button
@@ -199,8 +211,8 @@ export function PatientMergeDialog({
                                 }
                             >
                                 {processing
-                                    ? 'Memproses...'
-                                    : 'Gabungkan Berkas'}
+                                    ? t('patients.mergeDialog.processing')
+                                    : t('patients.mergeDialog.submit')}
                             </Button>
                         </Can>
                     </DialogFooter>

@@ -1,0 +1,1 @@
+var e=[`Tablet`,`Kapsul`,`Kaplet`,`Sirup`,`Suspensi`,`Salep`,`Krim`,`Gel`,`Injeksi`,`Infus`,`Tetes Mata`,`Tetes Telinga`,`Inhaler`,`Suppositoria`,`Serbuk`],t=[`Pcs`,`Box`,`Pack`,`Unit`,`Set`,`Roll`,`Tablet`,`Kapsul`,`Kaplet`,`Botol`,`Tube`,`Ampul`,`Vial`,`Strip`,`Sachet`,`Kit`];export{t as n,e as t};

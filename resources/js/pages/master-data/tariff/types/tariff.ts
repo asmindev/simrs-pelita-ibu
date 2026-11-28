@@ -6,19 +6,14 @@ export type TariffCategory =
     | 'administration'
     | 'other';
 
-export const tariffCategoryOptions: { value: TariffCategory; label: string }[] =
-    [
-        { value: 'consultation', label: 'Konsultasi' },
-        { value: 'procedure', label: 'Tindakan Medis' },
-        { value: 'laboratory', label: 'Laboratorium' },
-        { value: 'radiology', label: 'Radiologi' },
-        { value: 'administration', label: 'Administrasi' },
-        { value: 'other', label: 'Lainnya' },
-    ];
-
-export const tariffCategoryLabels = Object.fromEntries(
-    tariffCategoryOptions.map((option) => [option.value, option.label]),
-) as Record<TariffCategory, string>;
+export const TARIFF_CATEGORY_VALUES: readonly TariffCategory[] = [
+    'consultation',
+    'procedure',
+    'laboratory',
+    'radiology',
+    'administration',
+    'other',
+] as const;
 
 export type UnitOption = {
     id: number;

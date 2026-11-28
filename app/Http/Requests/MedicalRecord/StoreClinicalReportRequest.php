@@ -39,9 +39,9 @@ class StoreClinicalReportRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'report_type.required' => 'Jenis laporan klinis wajib dipilih.',
-            'title.required' => 'Judul laporan klinis wajib diisi.',
-            'content.required' => 'Isi laporan klinis wajib diisi.',
+            'report_type.required' => __('medical_record.reports.validation.type_required'),
+            'title.required' => __('medical_record.reports.validation.title_required'),
+            'content.required' => __('medical_record.reports.validation.content_required'),
         ];
     }
 }

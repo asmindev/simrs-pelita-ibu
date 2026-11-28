@@ -1,7 +1,9 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import { HeartPulse } from 'lucide-react';
 import type { FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 
+import { LocaleSwitcher } from '@/shared/components/locale-switcher';
 import { ThemeSwitcher } from '@/shared/components/theme-switcher';
 import { route } from '@/shared/lib/route';
 import { Button } from '@/shared/ui/button';
@@ -22,6 +24,7 @@ type Props = {
 };
 
 export default function Login({ canResetPassword, status }: Props) {
+    const { t } = useTranslation('auth');
     const { data, setData, post, processing, errors, reset } = useForm({
         email: '',
         password: '',
@@ -37,9 +40,10 @@ export default function Login({ canResetPassword, status }: Props) {
 
     return (
         <>
-            <Head title="Masuk" />
+            <Head title={t('login.headTitle')} />
             <main className="relative flex min-h-screen items-center justify-center bg-background p-4 sm:p-6">
-                <div className="absolute top-4 right-4">
+                <div className="absolute top-4 right-4 flex items-center gap-1">
+                    <LocaleSwitcher />
                     <ThemeSwitcher />
                 </div>
                 <Card className="w-full max-w-md border-border/80 shadow-xs">
@@ -48,10 +52,10 @@ export default function Login({ canResetPassword, status }: Props) {
                             <HeartPulse className="size-6" />
                         </div>
                         <CardTitle className="text-xl font-bold tracking-tight">
-                            Masuk ke SIMRS
+                            {t('login.title')}
                         </CardTitle>
                         <CardDescription>
-                            Gunakan kredensial akun rumah sakit Anda
+                            {t('login.description')}
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -66,14 +70,16 @@ export default function Login({ canResetPassword, status }: Props) {
                             )}
 
                             <div className="space-y-1.5">
-                                <Label htmlFor="email">Email</Label>
+                                <Label htmlFor="email">
+                                    {t('login.emailLabel')}
+                                </Label>
                                 <Input
                                     id="email"
                                     type="email"
                                     value={data.email}
                                     autoComplete="username"
                                     autoFocus
-                                    placeholder="nama@rumahsakit.id"
+                                    placeholder={t('login.emailPlaceholder')}
                                     onChange={(event) =>
                                         setData('email', event.target.value)
                                     }
@@ -87,13 +93,15 @@ export default function Login({ canResetPassword, status }: Props) {
 
                             <div className="space-y-1.5">
                                 <div className="flex items-center justify-between">
-                                    <Label htmlFor="password">Password</Label>
+                                    <Label htmlFor="password">
+                                        {t('login.passwordLabel')}
+                                    </Label>
                                     {canResetPassword && (
                                         <Link
                                             href={route('password.request')}
                                             className="text-xs text-muted-foreground hover:text-primary hover:underline"
                                         >
-                                            Lupa password?
+                                            {t('login.forgotPassword')}
                                         </Link>
                                     )}
                                 </div>
@@ -126,7 +134,7 @@ export default function Login({ canResetPassword, status }: Props) {
                                     htmlFor="remember"
                                     className="cursor-pointer text-sm font-normal text-muted-foreground"
                                 >
-                                    Ingat saya di perangkat ini
+                                    {t('login.rememberMe')}
                                 </Label>
                             </div>
 
@@ -135,7 +143,9 @@ export default function Login({ canResetPassword, status }: Props) {
                                 disabled={processing}
                                 className="w-full shadow-xs"
                             >
-                                {processing ? 'Memproses...' : 'Masuk'}
+                                {processing
+                                    ? t('login.submitting')
+                                    : t('login.submit')}
                             </Button>
                         </form>
                     </CardContent>

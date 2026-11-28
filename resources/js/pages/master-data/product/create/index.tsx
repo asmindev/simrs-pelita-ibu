@@ -1,4 +1,5 @@
 import { Head } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
 
 import { Card, CardContent } from '@/shared/ui/card';
 
@@ -11,9 +12,11 @@ type Props = {
 };
 
 export default function ProductCreate({ categories, productTypes }: Props) {
+    const { t } = useTranslation('masterData');
+
     return (
         <div className="space-y-4">
-            <Head title="Tambah Produk — SIMRS" />
+            <Head title={t('products.createHeadTitle')} />
 
             <Card>
                 <CardContent className="pt-6">

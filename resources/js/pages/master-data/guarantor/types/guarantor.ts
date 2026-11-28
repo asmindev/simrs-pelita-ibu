@@ -1,15 +1,11 @@
 export type GuarantorType = 'bpjs' | 'general' | 'insurance' | 'company';
 
-export const guarantorTypeOptions: { value: GuarantorType; label: string }[] = [
-    { value: 'bpjs', label: 'BPJS Kesehatan' },
-    { value: 'general', label: 'Umum / Pribadi' },
-    { value: 'insurance', label: 'Asuransi Swasta' },
-    { value: 'company', label: 'Perusahaan' },
-];
-
-export const guarantorTypeLabels = Object.fromEntries(
-    guarantorTypeOptions.map((option) => [option.value, option.label]),
-) as Record<GuarantorType, string>;
+export const GUARANTOR_TYPE_VALUES: readonly GuarantorType[] = [
+    'bpjs',
+    'general',
+    'insurance',
+    'company',
+] as const;
 
 export type Guarantor = {
     id: number;

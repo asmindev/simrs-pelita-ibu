@@ -1,6 +1,7 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { Plus } from 'lucide-react';
 import { useCallback, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import { DataTable } from '@/shared/components/data-table';
@@ -23,37 +24,49 @@ type Props = {
 };
 
 export default function GuarantorIndex({ guarantors, filters }: Props) {
+    const { t } = useTranslation(['masterData', 'common']);
     const { can } = usePermissions();
     const canManage = can('master-data.guarantor.manage');
 
-    const handleDeactivate = useCallback((guarantor: Guarantor) => {
-        if (!window.confirm(`Hapus penjamin ${guarantor.name}?`)) {
-            return;
-        }
+    const handleDeactivate = useCallback(
+        (guarantor: Guarantor) => {
+            if (
+                !window.confirm(
+                    t('guarantors.confirmDelete', { name: guarantor.name }),
+                )
+            ) {
+                return;
+            }
 
-        router.delete(route('master-data.guarantors.destroy', guarantor.id), {
-            preserveScroll: true,
-        });
-    }, []);
+            router.delete(
+                route('master-data.guarantors.destroy', guarantor.id),
+                {
+                    preserveScroll: true,
+                },
+            );
+        },
+        [t],
+    );
 
     const columns = useMemo(
         () =>
             createGuarantorColumns({
                 canManage,
                 onDeactivate: handleDeactivate,
+                t,
             }),
-        [canManage, handleDeactivate],
+        [canManage, handleDeactivate, t],
     );
 
     return (
         <div className="space-y-4">
-            <Head title="Master Data Penjamin — SIMRS" />
+            <Head title={t('guarantors.listHeadTitle')} />
 
             <DataTable
                 columns={columns}
                 rows={guarantors.data}
                 rowKey={(guarantor) => guarantor.id}
-                empty="Tidak ada penjamin yang ditemukan."
+                empty={t('guarantors.empty')}
                 toolbar={
                     <GuarantorFilters
                         filters={filters}
@@ -72,7 +85,7 @@ export default function GuarantorIndex({ guarantors, filters }: Props) {
                                         )}
                                     >
                                         <Plus className="size-3.5" />
-                                        Tambah Penjamin
+                                        {t('guarantors.add')}
                                     </Link>
                                 </Button>
                             </Can>

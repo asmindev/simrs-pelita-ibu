@@ -1,6 +1,7 @@
 import { router, useForm } from '@inertiajs/react';
 import { AlertCircle, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { route } from '@/shared/lib/route';
 import { Badge } from '@/shared/ui/badge';
@@ -34,6 +35,7 @@ type Props = {
 };
 
 export function DiagnosisEditor({ encounter }: Props) {
+    const { t } = useTranslation('medicalRecord');
     const [deletingId, setDeletingId] = useState<number | null>(null);
 
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -54,8 +56,7 @@ export function DiagnosisEditor({ encounter }: Props) {
     };
 
     const handleDelete = (id: number) => {
-        if (!confirm('Apakah Anda yakin ingin menghapus diagnosis ini?'))
-            return;
+        if (!confirm(t('encounter.diagnoses.confirmDelete'))) return;
 
         setDeletingId(id);
         router.delete(route('medical-record.diagnoses.destroy', id), {
@@ -72,17 +73,21 @@ export function DiagnosisEditor({ encounter }: Props) {
             <Card className="border-border bg-card">
                 <CardHeader className="pb-3">
                     <CardTitle className="text-base font-semibold text-foreground">
-                        Tambah Diagnosis ICD-10
+                        {t('encounter.diagnoses.addCardTitle')}
                     </CardTitle>
                 </CardHeader>
                 <CardContent>
                     <form onSubmit={handleAdd} className="space-y-4">
                         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                             <div className="space-y-1">
-                                <Label htmlFor="icd10_code">Kode ICD-10</Label>
+                                <Label htmlFor="icd10_code">
+                                    {t('encounter.diagnoses.codeLabel')}
+                                </Label>
                                 <Input
                                     id="icd10_code"
-                                    placeholder="Contoh: A09 / I10"
+                                    placeholder={t(
+                                        'encounter.diagnoses.codePlaceholder',
+                                    )}
                                     value={data.icd10_code}
                                     onChange={(e) =>
                                         setData(
@@ -100,11 +105,13 @@ export function DiagnosisEditor({ encounter }: Props) {
 
                             <div className="space-y-1 sm:col-span-2">
                                 <Label htmlFor="icd10_name">
-                                    Nama Diagnosis ICD-10
+                                    {t('encounter.diagnoses.nameLabel')}
                                 </Label>
                                 <Input
                                     id="icd10_name"
-                                    placeholder="Contoh: Infectious gastroenteritis and colitis..."
+                                    placeholder={t(
+                                        'encounter.diagnoses.namePlaceholder',
+                                    )}
                                     value={data.icd10_name}
                                     onChange={(e) =>
                                         setData('icd10_name', e.target.value)
@@ -118,7 +125,9 @@ export function DiagnosisEditor({ encounter }: Props) {
                             </div>
 
                             <div className="space-y-1">
-                                <Label htmlFor="type">Tipe Diagnosis</Label>
+                                <Label htmlFor="type">
+                                    {t('encounter.diagnoses.typeLabel')}
+                                </Label>
                                 <Select
                                     value={data.type}
                                     onValueChange={(val) =>
@@ -126,14 +135,22 @@ export function DiagnosisEditor({ encounter }: Props) {
                                     }
                                 >
                                     <SelectTrigger id="type">
-                                        <SelectValue placeholder="Pilih Tipe" />
+                                        <SelectValue
+                                            placeholder={t(
+                                                'encounter.diagnoses.typePlaceholder',
+                                            )}
+                                        />
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="primary">
-                                            Primer (Utama)
+                                            {t(
+                                                'encounter.diagnoses.typePrimary',
+                                            )}
                                         </SelectItem>
                                         <SelectItem value="secondary">
-                                            Sekunder (Penyerta)
+                                            {t(
+                                                'encounter.diagnoses.typeSecondary',
+                                            )}
                                         </SelectItem>
                                     </SelectContent>
                                 </Select>
@@ -143,11 +160,13 @@ export function DiagnosisEditor({ encounter }: Props) {
                         <div className="grid gap-3 sm:grid-cols-3">
                             <div className="space-y-1 sm:col-span-2">
                                 <Label htmlFor="notes">
-                                    Keterangan Tambahan / Lokalisasi
+                                    {t('encounter.diagnoses.notesLabel')}
                                 </Label>
                                 <Input
                                     id="notes"
-                                    placeholder="Keterangan klinis tambahan (opsional)"
+                                    placeholder={t(
+                                        'encounter.diagnoses.notesPlaceholder',
+                                    )}
                                     value={data.notes}
                                     onChange={(e) =>
                                         setData('notes', e.target.value)
@@ -163,8 +182,8 @@ export function DiagnosisEditor({ encounter }: Props) {
                                 >
                                     <Plus className="mr-1.5 size-4" />
                                     {processing
-                                        ? 'Menambahkan...'
-                                        : 'Tambah Diagnosis'}
+                                        ? t('encounter.diagnoses.submitting')
+                                        : t('encounter.diagnoses.submit')}
                                 </Button>
                             </div>
                         </div>
@@ -176,20 +195,36 @@ export function DiagnosisEditor({ encounter }: Props) {
             <Card className="border-border bg-card">
                 <CardHeader className="pb-3">
                     <CardTitle className="text-base font-semibold text-foreground">
-                        Daftar Diagnosis Kunjungan Ini ({diagnoses.length})
+                        {t('encounter.diagnoses.listTitle', {
+                            count: diagnoses.length,
+                        })}
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead className="w-24">Tipe</TableHead>
-                                <TableHead className="w-28">Kode</TableHead>
-                                <TableHead>Deskripsi Penyakit</TableHead>
-                                <TableHead>Keterangan</TableHead>
-                                <TableHead>Dicatat Oleh</TableHead>
+                                <TableHead className="w-24">
+                                    {t('encounter.diagnoses.columns.type')}
+                                </TableHead>
+                                <TableHead className="w-28">
+                                    {t('encounter.diagnoses.columns.code')}
+                                </TableHead>
+                                <TableHead>
+                                    {t(
+                                        'encounter.diagnoses.columns.description',
+                                    )}
+                                </TableHead>
+                                <TableHead>
+                                    {t('encounter.diagnoses.columns.notes')}
+                                </TableHead>
+                                <TableHead>
+                                    {t(
+                                        'encounter.diagnoses.columns.recordedBy',
+                                    )}
+                                </TableHead>
                                 <TableHead className="w-20 text-right">
-                                    Aksi
+                                    {t('encounter.diagnoses.columns.action')}
                                 </TableHead>
                             </TableRow>
                         </TableHeader>
@@ -201,8 +236,7 @@ export function DiagnosisEditor({ encounter }: Props) {
                                         className="h-24 text-center text-muted-foreground"
                                     >
                                         <AlertCircle className="mx-auto mb-1 size-5 text-muted-foreground" />
-                                        Belum ada diagnosis yang dicatat untuk
-                                        kunjungan ini.
+                                        {t('encounter.diagnoses.empty')}
                                     </TableCell>
                                 </TableRow>
                             ) : (
@@ -218,8 +252,12 @@ export function DiagnosisEditor({ encounter }: Props) {
                                                 className="text-xs"
                                             >
                                                 {d.type === 'primary'
-                                                    ? 'Primer'
-                                                    : 'Sekunder'}
+                                                    ? t(
+                                                          'encounter.diagnoses.badgePrimary',
+                                                      )
+                                                    : t(
+                                                          'encounter.diagnoses.badgeSecondary',
+                                                      )}
                                             </Badge>
                                         </TableCell>
                                         <TableCell className="font-mono font-bold text-foreground">

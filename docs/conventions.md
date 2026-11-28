@@ -2,10 +2,10 @@
 
 ## Bahasa
 
-- Teks UI: Bahasa Indonesia.
+- Teks UI: Multi-bahasa (`id` sebagai default, `en` sebagai bahasa kedua) melalui sistem i18n (`lang/` di backend dan `react-i18next` di frontend).
 - Identifier kode (variabel, fungsi, tipe, route, permission): Bahasa Inggris.
 - Dokumen dan komentar penjelas: Bahasa Indonesia.
-- Format tanggal dan uang: `Asia/Jakarta` dan `id-ID`, terpusat di
+- Format tanggal dan uang: selalu `Asia/Jakarta` dan `id-ID`, terpusat di
   `shared/lib/format.ts`.
 
 ## Frontend
@@ -68,7 +68,7 @@
   `shared/`.
 - `DataTable` memakai API props-only: `columns`, `rows`, `rowKey`, `empty`,
   `toolbar`, `footer`.
-- **Standar Tampilan Tabel**: Seluruh tabel wajib konsisten menggunakan `DataTable` dengan `TableToolbar` sebagai header (wajib menyertakan icon, title, description, counter `current`/`total`, dan minimal field pencarian *search*). Field input pada toolbar selain tombol (seperti `Input` dan `SelectTrigger`) wajib menggunakan kelas `bg-background` agar kontras terhadap background toolbar `bg-muted` konsisten di seluruh aplikasi. Dilarang membuat wrapper tabel kardus manual atau tabel tanpa header/search field yang memecah konsistensi layout.
+- **Standar Tampilan Tabel**: Seluruh tabel wajib konsisten menggunakan `DataTable` dengan `TableToolbar` sebagai header (wajib menyertakan icon, title, description, counter `current`/`total`, dan minimal field pencarian _search_). Field input pada toolbar selain tombol (seperti `Input` dan `SelectTrigger`) wajib menggunakan kelas `bg-background` agar kontras terhadap background toolbar `bg-muted` konsisten di seluruh aplikasi. Dilarang membuat wrapper tabel kardus manual atau tabel tanpa header/search field yang memecah konsistensi layout.
 
 ### Styling dan Palet Warna
 

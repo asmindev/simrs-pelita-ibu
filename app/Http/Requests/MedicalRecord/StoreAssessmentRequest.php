@@ -49,8 +49,8 @@ class StoreAssessmentRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'type.required' => 'Jenis asesmen klinis wajib dipilih.',
-            'triage_level.in' => 'Kategori triase tidak valid (pilihan: green, yellow, red, black).',
+            'type.required' => __('medical_record.assessments.validation.type_required'),
+            'triage_level.in' => __('medical_record.assessments.validation.triage_invalid'),
         ];
     }
 }

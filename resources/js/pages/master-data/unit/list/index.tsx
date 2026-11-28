@@ -1,6 +1,7 @@
 import { Head, router } from '@inertiajs/react';
 import { Plus } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Can } from '@/shared/components/can';
 import { DataTable } from '@/shared/components/data-table';
@@ -21,6 +22,7 @@ type Props = {
 
 export default function UnitIndex({ units, filters }: Props) {
     const { can } = usePermissions();
+    const { t } = useTranslation(['masterData', 'common']);
     const [formOpen, setFormOpen] = useState(false);
     const [selectedUnit, setSelectedUnit] = useState<Unit | null>(null);
 
@@ -36,15 +38,25 @@ export default function UnitIndex({ units, filters }: Props) {
         setFormOpen(true);
     }, []);
 
-    const handleDeactivate = useCallback((unit: Unit) => {
-        if (!window.confirm(`Nonaktifkan unit ${unit.name}?`)) {
-            return;
-        }
+    const handleDeactivate = useCallback(
+        (unit: Unit) => {
+            if (
+                !window.confirm(
+                    t('units.confirmDeactivate', {
+                        ns: 'masterData',
+                        name: unit.name,
+                    }),
+                )
+            ) {
+                return;
+            }
 
-        router.delete(route('master-data.units.destroy', unit.id), {
-            preserveScroll: true,
-        });
-    }, []);
+            router.delete(route('master-data.units.destroy', unit.id), {
+                preserveScroll: true,
+            });
+        },
+        [t],
+    );
 
     const columns = useMemo(
         () =>
@@ -52,19 +64,20 @@ export default function UnitIndex({ units, filters }: Props) {
                 canManage,
                 onEdit: handleEdit,
                 onDeactivate: handleDeactivate,
+                t,
             }),
-        [canManage, handleEdit, handleDeactivate],
+        [canManage, handleEdit, handleDeactivate, t],
     );
 
     return (
         <div className="space-y-4">
-            <Head title="Master Data Unit — SIMRS" />
+            <Head title={t('units.listHeadTitle', { ns: 'masterData' })} />
 
             <DataTable<Unit>
                 columns={columns}
                 rows={units.data}
                 rowKey={(unit) => unit.id}
-                empty="Tidak ada unit yang ditemukan."
+                empty={t('units.empty', { ns: 'masterData' })}
                 toolbar={
                     <UnitFilters
                         filters={filters}
@@ -78,7 +91,7 @@ export default function UnitIndex({ units, filters }: Props) {
                                     className="h-8 gap-1.5 text-xs font-medium"
                                 >
                                     <Plus className="size-3.5" />
-                                    Tambah Unit
+                                    {t('units.add', { ns: 'masterData' })}
                                 </Button>
                             </Can>
                         }

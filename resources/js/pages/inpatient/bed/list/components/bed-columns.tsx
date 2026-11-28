@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import type { TFunction } from 'i18next';
 import { BedDouble } from 'lucide-react';
 
 import type { DataTableColumn } from '@/shared/components/data-table';
@@ -8,11 +9,13 @@ import { route } from '@/shared/lib/route';
 import type { Bed } from '../../../types/inpatient';
 import { BedClassBadge, BedStatusBadge } from './bed-status-badge';
 
-export function getBedColumns(): DataTableColumn<Bed>[] {
+export function getBedColumns(
+    t: TFunction<'inpatient'>,
+): DataTableColumn<Bed>[] {
     return [
         {
             key: 'bed_info',
-            header: 'Bed & Ruangan',
+            header: t('beds.columns.bedAndRoom'),
             render: (bed: Bed) => (
                 <div>
                     <div className="flex items-center gap-1.5 font-semibold text-foreground">
@@ -27,12 +30,12 @@ export function getBedColumns(): DataTableColumn<Bed>[] {
         },
         {
             key: 'class',
-            header: 'Kelas',
+            header: t('beds.columns.class'),
             render: (bed: Bed) => <BedClassBadge bedClass={bed.class} />,
         },
         {
             key: 'daily_rate',
-            header: 'Tarif / Hari',
+            header: t('beds.columns.dailyRate'),
             render: (bed: Bed) => (
                 <div className="text-xs font-medium">
                     {formatCurrency(bed.daily_rate)}
@@ -41,12 +44,12 @@ export function getBedColumns(): DataTableColumn<Bed>[] {
         },
         {
             key: 'status',
-            header: 'Status',
+            header: t('beds.columns.status'),
             render: (bed: Bed) => <BedStatusBadge status={bed.status} />,
         },
         {
             key: 'current_patient',
-            header: 'Pasien Terdaftar',
+            header: t('beds.columns.currentPatient'),
             render: (bed: Bed) => {
                 const admission = bed.current_assignment?.admission;
                 if (!admission || !admission.patient) {
@@ -66,7 +69,9 @@ export function getBedColumns(): DataTableColumn<Bed>[] {
                             {admission.patient.name}
                         </Link>
                         <div className="text-xs text-muted-foreground">
-                            RM: {admission.patient.medical_record_number}
+                            {t('beds.columns.mrnPrefix', {
+                                mrn: admission.patient.medical_record_number,
+                            })}
                         </div>
                     </div>
                 );

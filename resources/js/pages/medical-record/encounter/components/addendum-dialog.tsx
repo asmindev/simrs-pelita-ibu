@@ -1,6 +1,7 @@
 import { useForm } from '@inertiajs/react';
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { route } from '@/shared/lib/route';
 import { Button } from '@/shared/ui/button';
@@ -24,6 +25,7 @@ type Props = {
 };
 
 export function AddendumDialog({ assessment }: Props) {
+    const { t } = useTranslation('medicalRecord');
     const [open, setOpen] = useState(false);
 
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -46,26 +48,30 @@ export function AddendumDialog({ assessment }: Props) {
             <DialogTrigger asChild>
                 <Button size="sm" variant="outline">
                     <Plus className="mr-1.5 size-3.5" />
-                    Tambah Addendum
+                    {t('encounter.addendum.trigger')}
                 </Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-md">
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <DialogHeader>
-                        <DialogTitle>Buat Catatan Addendum</DialogTitle>
+                        <DialogTitle>
+                            {t('encounter.addendum.title')}
+                        </DialogTitle>
                         <DialogDescription>
-                            Rekam medis ini telah difinalisasi. Tambahkan
-                            keterangan atau koreksi tambahan dengan alasan yang
-                            jelas.
+                            {t('encounter.addendum.description')}
                         </DialogDescription>
                     </DialogHeader>
 
                     <div className="space-y-3">
                         <div className="space-y-1.5">
-                            <Label htmlFor="reason">Alasan Addendum</Label>
+                            <Label htmlFor="reason">
+                                {t('encounter.addendum.reasonLabel')}
+                            </Label>
                             <Input
                                 id="reason"
-                                placeholder="Contoh: Klarifikasi hasil lab susulan"
+                                placeholder={t(
+                                    'encounter.addendum.reasonPlaceholder',
+                                )}
                                 value={data.reason}
                                 onChange={(e) =>
                                     setData('reason', e.target.value)
@@ -80,12 +86,14 @@ export function AddendumDialog({ assessment }: Props) {
 
                         <div className="space-y-1.5">
                             <Label htmlFor="content">
-                                Catatan Medis Tambahan
+                                {t('encounter.addendum.contentLabel')}
                             </Label>
                             <Textarea
                                 id="content"
                                 rows={4}
-                                placeholder="Tuliskan isi catatan addendum..."
+                                placeholder={t(
+                                    'encounter.addendum.contentPlaceholder',
+                                )}
                                 value={data.content}
                                 onChange={(e) =>
                                     setData('content', e.target.value)
@@ -106,10 +114,12 @@ export function AddendumDialog({ assessment }: Props) {
                             onClick={() => setOpen(false)}
                             disabled={processing}
                         >
-                            Batal
+                            {t('encounter.addendum.cancel')}
                         </Button>
                         <Button type="submit" disabled={processing}>
-                            {processing ? 'Menyimpan...' : 'Simpan Addendum'}
+                            {processing
+                                ? t('encounter.addendum.submitting')
+                                : t('encounter.addendum.submit')}
                         </Button>
                     </DialogFooter>
                 </form>

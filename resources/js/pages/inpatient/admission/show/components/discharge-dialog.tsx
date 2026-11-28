@@ -1,6 +1,7 @@
 import { useForm } from '@inertiajs/react';
 import { LogOut, Loader2 } from 'lucide-react';
 import type { FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { route } from '@/shared/lib/route';
 import { Button } from '@/shared/ui/button';
@@ -24,6 +25,7 @@ type Props = {
 };
 
 export function DischargeDialog({ open, onOpenChange, admission }: Props) {
+    const { t } = useTranslation('inpatient');
     const { data, setData, post, processing, errors, reset } = useForm({
         discharge_diagnosis: '',
         discharge_summary: '',
@@ -45,11 +47,10 @@ export function DischargeDialog({ open, onOpenChange, admission }: Props) {
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2">
                         <LogOut className="size-5 text-destructive" />
-                        Pulangkan Pasien Rawat Inap
+                        {t('admissions.show.dischargeDialog.title')}
                     </DialogTitle>
                     <DialogDescription>
-                        Proses pemulangan pasien akan otomatis melepaskan tempat
-                        tidur (bed) menjadi kosong (tersedia kembali).
+                        {t('admissions.show.dischargeDialog.description')}
                     </DialogDescription>
                 </DialogHeader>
 
@@ -59,7 +60,9 @@ export function DischargeDialog({ open, onOpenChange, admission }: Props) {
                             htmlFor="discharge_diagnosis"
                             className="text-xs font-medium"
                         >
-                            Diagnosa Akhir / Pulang{' '}
+                            {t(
+                                'admissions.show.dischargeDialog.diagnosisLabel',
+                            )}{' '}
                             <span className="text-destructive">*</span>
                         </Label>
                         <Textarea
@@ -68,7 +71,9 @@ export function DischargeDialog({ open, onOpenChange, admission }: Props) {
                             onChange={(e) =>
                                 setData('discharge_diagnosis', e.target.value)
                             }
-                            placeholder="Contoh: Demam Berdarah Dengue derajat II membaik..."
+                            placeholder={t(
+                                'admissions.show.dischargeDialog.diagnosisPlaceholder',
+                            )}
                             className="min-h-20 text-xs"
                             required
                         />
@@ -84,7 +89,7 @@ export function DischargeDialog({ open, onOpenChange, admission }: Props) {
                             htmlFor="discharge_summary"
                             className="text-xs font-medium"
                         >
-                            Ringkasan Pulang (Discharge Summary)
+                            {t('admissions.show.dischargeDialog.summaryLabel')}
                         </Label>
                         <Textarea
                             id="discharge_summary"
@@ -92,7 +97,9 @@ export function DischargeDialog({ open, onOpenChange, admission }: Props) {
                             onChange={(e) =>
                                 setData('discharge_summary', e.target.value)
                             }
-                            placeholder="Kondisi keluar, edukasi obat pulang, tanggal kontrol ulang..."
+                            placeholder={t(
+                                'admissions.show.dischargeDialog.summaryPlaceholder',
+                            )}
                             className="min-h-24 text-xs"
                         />
                         {errors.discharge_summary && (
@@ -110,7 +117,7 @@ export function DischargeDialog({ open, onOpenChange, admission }: Props) {
                             onClick={() => onOpenChange(false)}
                             disabled={processing}
                         >
-                            Batal
+                            {t('admissions.show.dischargeDialog.cancel')}
                         </Button>
                         <Button
                             type="submit"
@@ -121,7 +128,7 @@ export function DischargeDialog({ open, onOpenChange, admission }: Props) {
                             {processing && (
                                 <Loader2 className="mr-1.5 size-3.5 animate-spin" />
                             )}
-                            Konfirmasi Pulangkan Pasien
+                            {t('admissions.show.dischargeDialog.submit')}
                         </Button>
                     </DialogFooter>
                 </form>

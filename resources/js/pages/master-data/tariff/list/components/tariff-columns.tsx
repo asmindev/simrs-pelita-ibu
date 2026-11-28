@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import type { TFunction } from 'i18next';
 import { Edit2, MoreHorizontal, Trash2 } from 'lucide-react';
 
 import type { DataTableColumn } from '@/shared/components/data-table';
@@ -13,21 +14,23 @@ import {
     DropdownMenuTrigger,
 } from '@/shared/ui/dropdown-menu';
 
-import { type Tariff, tariffCategoryLabels } from '../../types/tariff';
+import type { Tariff } from '../../types/tariff';
 
 type CreateTariffColumnsOptions = {
     canManage: boolean;
     onDeactivate: (tariff: Tariff) => void;
+    t: TFunction<['masterData', 'common']>;
 };
 
 export function createTariffColumns({
     canManage,
     onDeactivate,
+    t,
 }: CreateTariffColumnsOptions): DataTableColumn<Tariff>[] {
     return [
         {
             key: 'code',
-            header: 'Kode',
+            header: t('tariffs.columns.code'),
             className: 'py-1',
             render: (tariff) => (
                 <span className="font-mono text-xs font-semibold text-foreground">
@@ -37,7 +40,7 @@ export function createTariffColumns({
         },
         {
             key: 'name',
-            header: 'Nama Layanan / Tindakan',
+            header: t('tariffs.columns.name'),
             className: 'py-1',
             render: (tariff) => (
                 <Link
@@ -50,27 +53,30 @@ export function createTariffColumns({
         },
         {
             key: 'category',
-            header: 'Kategori',
+            header: t('tariffs.columns.category'),
             className: 'py-1',
             render: (tariff) => (
                 <Badge variant="outline" className="text-[10px]">
-                    {tariffCategoryLabels[tariff.category] ?? tariff.category}
+                    {t(`enums.tariffCategory.${tariff.category}`, {
+                        ns: 'common',
+                        defaultValue: tariff.category,
+                    })}
                 </Badge>
             ),
         },
         {
             key: 'unit',
-            header: 'Unit Terkait',
+            header: t('tariffs.columns.unit'),
             className: 'py-1',
             render: (tariff) => (
                 <span className="text-xs text-muted-foreground">
-                    {tariff.unit?.name ?? 'Semua Unit'}
+                    {tariff.unit?.name ?? t('tariffs.allUnitsOption')}
                 </span>
             ),
         },
         {
             key: 'price',
-            header: 'Nominal Tarif',
+            header: t('tariffs.columns.price'),
             className: 'py-1',
             render: (tariff) => (
                 <span className="font-mono text-xs font-medium tabular-nums">
@@ -80,14 +86,16 @@ export function createTariffColumns({
         },
         {
             key: 'status',
-            header: 'Status',
+            header: t('tariffs.columns.status'),
             className: 'py-1',
             render: (tariff) => (
                 <Badge
                     variant={tariff.is_active ? 'default' : 'outline'}
                     className="text-[10px]"
                 >
-                    {tariff.is_active ? 'Aktif' : 'Nonaktif'}
+                    {tariff.is_active
+                        ? t('status.active', { ns: 'common' })
+                        : t('status.inactive', { ns: 'common' })}
                 </Badge>
             ),
         },
@@ -111,7 +119,9 @@ export function createTariffColumns({
                                 >
                                     <MoreHorizontal className="size-3.5" />
                                     <span className="sr-only">
-                                        Buka menu aksi
+                                        {t('actions.openMenu', {
+                                            ns: 'common',
+                                        })}
                                     </span>
                                 </Button>
                             </DropdownMenuTrigger>
@@ -124,7 +134,7 @@ export function createTariffColumns({
                                         )}
                                     >
                                         <Edit2 className="mr-2 size-3.5" />
-                                        Ubah
+                                        {t('actions.edit', { ns: 'common' })}
                                     </Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem
@@ -132,7 +142,7 @@ export function createTariffColumns({
                                     onClick={() => onDeactivate(tariff)}
                                 >
                                     <Trash2 className="mr-2 size-3.5" />
-                                    Hapus
+                                    {t('actions.delete', { ns: 'common' })}
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>

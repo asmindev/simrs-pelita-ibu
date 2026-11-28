@@ -1,6 +1,14 @@
-import { Building2, Globe, Image as ImageIcon, Printer, Save, Upload } from 'lucide-react';
+import {
+    Building2,
+    Globe,
+    Image as ImageIcon,
+    Printer,
+    Save,
+    Upload,
+} from 'lucide-react';
 import { type ChangeEvent, type FormEvent, useState } from 'react';
 import { useForm } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
 
 import { FormField } from '@/shared/components/form-field';
 import { route } from '@/shared/lib/route';
@@ -17,8 +25,13 @@ interface SettingFormProps {
 }
 
 export function SettingForm({ setting }: SettingFormProps) {
-    const [logoPreview, setLogoPreview] = useState<string | null>(setting.logo_url);
-    const [faviconPreview, setFaviconPreview] = useState<string | null>(setting.favicon_url);
+    const { t } = useTranslation('settings');
+    const [logoPreview, setLogoPreview] = useState<string | null>(
+        setting.logo_url,
+    );
+    const [faviconPreview, setFaviconPreview] = useState<string | null>(
+        setting.favicon_url,
+    );
 
     const { data, setData, post, processing, errors } = useForm({
         app_name: setting.app_name || '',
@@ -72,62 +85,76 @@ export function SettingForm({ setting }: SettingFormProps) {
                             className="gap-2 px-3 py-1.5 text-xs font-medium data-[state=active]:bg-background data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-xs"
                         >
                             <ImageIcon className="size-3.5" />
-                            <span>Branding & Tampilan</span>
+                            <span>{t('tabs.branding')}</span>
                         </TabsTrigger>
                         <TabsTrigger
                             value="facility"
                             className="gap-2 px-3 py-1.5 text-xs font-medium data-[state=active]:bg-background data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-xs"
                         >
                             <Building2 className="size-3.5" />
-                            <span>Profil Fasilitas</span>
+                            <span>{t('tabs.facility')}</span>
                         </TabsTrigger>
                         <TabsTrigger
                             value="print"
                             className="gap-2 px-3 py-1.5 text-xs font-medium data-[state=active]:bg-background data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-xs"
                         >
                             <Printer className="size-3.5" />
-                            <span>Kop & Cetak Dokumen</span>
+                            <span>{t('tabs.print')}</span>
                         </TabsTrigger>
                     </TabsList>
                 </div>
 
                 {/* Tab 1: Branding & Identitas Visual */}
-                <TabsContent value="branding" className="m-0 space-y-4 focus-visible:outline-none">
+                <TabsContent
+                    value="branding"
+                    className="m-0 space-y-4 focus-visible:outline-none"
+                >
                     <Card className="border-border bg-card shadow-xs">
                         <CardHeader className="border-b border-border pb-3">
                             <CardTitle className="text-sm font-semibold text-foreground">
-                                Identitas Aplikasi & Logo
+                                {t('branding.cardTitle')}
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4 pt-4">
                             <div className="grid gap-4 sm:grid-cols-2">
                                 <FormField
-                                    label="Nama Aplikasi"
+                                    label={t('branding.appNameLabel')}
                                     htmlFor="app_name"
                                     error={errors.app_name}
-                                    hint="Tampil di browser tab, sidebar atas, dan sistem."
+                                    hint={t('branding.appNameHint')}
                                 >
                                     <Input
                                         id="app_name"
                                         value={data.app_name}
-                                        onChange={(e) => setData('app_name', e.target.value)}
-                                        placeholder="Contoh: SIMRS Pelita Ibu"
+                                        onChange={(e) =>
+                                            setData('app_name', e.target.value)
+                                        }
+                                        placeholder={t(
+                                            'branding.appNamePlaceholder',
+                                        )}
                                         className="h-8 bg-background text-xs"
                                         required
                                     />
                                 </FormField>
 
                                 <FormField
-                                    label="Tagline / Sub-Nama Aplikasi"
+                                    label={t('branding.appTaglineLabel')}
                                     htmlFor="app_tagline"
                                     error={errors.app_tagline}
-                                    hint="Deskripsi singkat di bawah nama aplikasi sidebar."
+                                    hint={t('branding.appTaglineHint')}
                                 >
                                     <Input
                                         id="app_tagline"
                                         value={data.app_tagline}
-                                        onChange={(e) => setData('app_tagline', e.target.value)}
-                                        placeholder="Contoh: Sistem Informasi Manajemen Rumah Sakit"
+                                        onChange={(e) =>
+                                            setData(
+                                                'app_tagline',
+                                                e.target.value,
+                                            )
+                                        }
+                                        placeholder={t(
+                                            'branding.appTaglinePlaceholder',
+                                        )}
                                         className="h-8 bg-background text-xs"
                                     />
                                 </FormField>
@@ -138,10 +165,10 @@ export function SettingForm({ setting }: SettingFormProps) {
                                 <div className="space-y-3">
                                     <div className="space-y-1">
                                         <label className="text-xs font-medium text-foreground">
-                                            Logo Aplikasi & Dokumen
+                                            {t('branding.logoLabel')}
                                         </label>
                                         <p className="text-[11px] text-muted-foreground">
-                                            Format PNG, JPG, atau SVG (Maks. 2MB). Ditampilkan di sidebar dan cetak kuitansi.
+                                            {t('branding.logoDescription')}
                                         </p>
                                     </div>
 
@@ -150,7 +177,7 @@ export function SettingForm({ setting }: SettingFormProps) {
                                             {logoPreview ? (
                                                 <img
                                                     src={logoPreview}
-                                                    alt="Preview Logo"
+                                                    alt={t('branding.logoAlt')}
                                                     className="size-full object-contain"
                                                 />
                                             ) : (
@@ -170,14 +197,22 @@ export function SettingForm({ setting }: SettingFormProps) {
                                                 type="button"
                                                 variant="outline"
                                                 size="sm"
-                                                onClick={() => document.getElementById('logo-input')?.click()}
+                                                onClick={() =>
+                                                    document
+                                                        .getElementById(
+                                                            'logo-input',
+                                                        )
+                                                        ?.click()
+                                                }
                                                 className="h-8 gap-1.5 text-xs font-medium"
                                             >
                                                 <Upload className="size-3.5" />
-                                                Pilih File Logo
+                                                {t('branding.chooseLogo')}
                                             </Button>
                                             {errors.logo && (
-                                                <p className="text-xs text-destructive">{errors.logo}</p>
+                                                <p className="text-xs text-destructive">
+                                                    {errors.logo}
+                                                </p>
                                             )}
                                         </div>
                                     </div>
@@ -187,10 +222,10 @@ export function SettingForm({ setting }: SettingFormProps) {
                                 <div className="space-y-3">
                                     <div className="space-y-1">
                                         <label className="text-xs font-medium text-foreground">
-                                            Favicon Browser Tab
+                                            {t('branding.faviconLabel')}
                                         </label>
                                         <p className="text-[11px] text-muted-foreground">
-                                            Format ICO, PNG, atau SVG (Maks. 1MB). Icon tab jendela browser.
+                                            {t('branding.faviconDescription')}
                                         </p>
                                     </div>
 
@@ -199,7 +234,9 @@ export function SettingForm({ setting }: SettingFormProps) {
                                             {faviconPreview ? (
                                                 <img
                                                     src={faviconPreview}
-                                                    alt="Preview Favicon"
+                                                    alt={t(
+                                                        'branding.faviconAlt',
+                                                    )}
                                                     className="size-8 object-contain"
                                                 />
                                             ) : (
@@ -219,14 +256,22 @@ export function SettingForm({ setting }: SettingFormProps) {
                                                 type="button"
                                                 variant="outline"
                                                 size="sm"
-                                                onClick={() => document.getElementById('favicon-input')?.click()}
+                                                onClick={() =>
+                                                    document
+                                                        .getElementById(
+                                                            'favicon-input',
+                                                        )
+                                                        ?.click()
+                                                }
                                                 className="h-8 gap-1.5 text-xs font-medium"
                                             >
                                                 <Upload className="size-3.5" />
-                                                Pilih File Favicon
+                                                {t('branding.chooseFavicon')}
                                             </Button>
                                             {errors.favicon && (
-                                                <p className="text-xs text-destructive">{errors.favicon}</p>
+                                                <p className="text-xs text-destructive">
+                                                    {errors.favicon}
+                                                </p>
                                             )}
                                         </div>
                                     </div>
@@ -237,76 +282,104 @@ export function SettingForm({ setting }: SettingFormProps) {
                 </TabsContent>
 
                 {/* Tab 2: Profil Fasilitas Kesehatan */}
-                <TabsContent value="facility" className="m-0 space-y-4 focus-visible:outline-none">
+                <TabsContent
+                    value="facility"
+                    className="m-0 space-y-4 focus-visible:outline-none"
+                >
                     <Card className="border-border bg-card shadow-xs">
                         <CardHeader className="border-b border-border pb-3">
                             <CardTitle className="text-sm font-semibold text-foreground">
-                                Data Faskes & Kontak Resmi
+                                {t('facility.cardTitle')}
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4 pt-4">
                             <div className="grid gap-4 sm:grid-cols-3">
                                 <FormField
-                                    label="Nama Rumah Sakit / Faskes"
+                                    label={t('facility.hospitalNameLabel')}
                                     htmlFor="hospital_name"
                                     error={errors.hospital_name}
                                 >
                                     <Input
                                         id="hospital_name"
                                         value={data.hospital_name}
-                                        onChange={(e) => setData('hospital_name', e.target.value)}
-                                        placeholder="Contoh: RS Pelita Ibu"
+                                        onChange={(e) =>
+                                            setData(
+                                                'hospital_name',
+                                                e.target.value,
+                                            )
+                                        }
+                                        placeholder={t(
+                                            'facility.hospitalNamePlaceholder',
+                                        )}
                                         className="h-8 bg-background text-xs"
                                         required
                                     />
                                 </FormField>
 
                                 <FormField
-                                    label="Kode Faskes (Kemenkes / BPJS)"
+                                    label={t('facility.hospitalCodeLabel')}
                                     htmlFor="hospital_code"
                                     error={errors.hospital_code}
                                 >
                                     <Input
                                         id="hospital_code"
                                         value={data.hospital_code}
-                                        onChange={(e) => setData('hospital_code', e.target.value)}
-                                        placeholder="Contoh: 7371001"
-                                        className="h-8 bg-background text-xs font-mono"
+                                        onChange={(e) =>
+                                            setData(
+                                                'hospital_code',
+                                                e.target.value,
+                                            )
+                                        }
+                                        placeholder={t(
+                                            'facility.hospitalCodePlaceholder',
+                                        )}
+                                        className="h-8 bg-background font-mono text-xs"
                                     />
                                 </FormField>
 
                                 <FormField
-                                    label="Nomor Izin Operasional"
+                                    label={t('facility.licenseNumberLabel')}
                                     htmlFor="license_number"
                                     error={errors.license_number}
                                 >
                                     <Input
                                         id="license_number"
                                         value={data.license_number}
-                                        onChange={(e) => setData('license_number', e.target.value)}
-                                        placeholder="Contoh: 503/001/IO-RS/DPMPTSP"
-                                        className="h-8 bg-background text-xs font-mono"
+                                        onChange={(e) =>
+                                            setData(
+                                                'license_number',
+                                                e.target.value,
+                                            )
+                                        }
+                                        placeholder={t(
+                                            'facility.licenseNumberPlaceholder',
+                                        )}
+                                        className="h-8 bg-background font-mono text-xs"
                                     />
                                 </FormField>
                             </div>
 
                             <div className="grid gap-4 sm:grid-cols-2">
                                 <FormField
-                                    label="Nomor Telepon / Hotline"
+                                    label={t('facility.phoneLabel')}
                                     htmlFor="phone"
                                     error={errors.phone}
                                 >
                                     <Input
                                         id="phone"
                                         value={data.phone}
-                                        onChange={(e) => setData('phone', e.target.value)}
-                                        placeholder="Contoh: (0411) 872222"
+                                        onChange={(e) =>
+                                            setData('phone', e.target.value)
+                                        }
+                                        placeholder={t(
+                                            'facility.phonePlaceholder',
+                                        )}
                                         className="h-8 bg-background text-xs"
                                     />
                                 </FormField>
 
                                 <FormField
-                                    label="Email Resmi"
+                                    label={t('facility.emailLabel')}
                                     htmlFor="email"
                                     error={errors.email}
                                 >
@@ -314,15 +387,19 @@ export function SettingForm({ setting }: SettingFormProps) {
                                         id="email"
                                         type="email"
                                         value={data.email}
-                                        onChange={(e) => setData('email', e.target.value)}
-                                        placeholder="Contoh: info@pelita-ibu.ac.id"
+                                        onChange={(e) =>
+                                            setData('email', e.target.value)
+                                        }
+                                        placeholder={t(
+                                            'facility.emailPlaceholder',
+                                        )}
                                         className="h-8 bg-background text-xs"
                                     />
                                 </FormField>
                             </div>
 
                             <FormField
-                                label="Alamat Lengkap"
+                                label={t('facility.addressLabel')}
                                 htmlFor="address"
                                 error={errors.address}
                             >
@@ -330,52 +407,71 @@ export function SettingForm({ setting }: SettingFormProps) {
                                     id="address"
                                     rows={2}
                                     value={data.address}
-                                    onChange={(e) => setData('address', e.target.value)}
-                                    placeholder="Jalan, nomor, kelurahan, kecamatan..."
+                                    onChange={(e) =>
+                                        setData('address', e.target.value)
+                                    }
+                                    placeholder={t(
+                                        'facility.addressPlaceholder',
+                                    )}
                                     className="bg-background text-xs"
                                 />
                             </FormField>
 
                             <div className="grid gap-4 sm:grid-cols-3">
                                 <FormField
-                                    label="Kota / Kabupaten"
+                                    label={t('facility.cityLabel')}
                                     htmlFor="city"
                                     error={errors.city}
                                 >
                                     <Input
                                         id="city"
                                         value={data.city}
-                                        onChange={(e) => setData('city', e.target.value)}
-                                        placeholder="Contoh: Makassar"
+                                        onChange={(e) =>
+                                            setData('city', e.target.value)
+                                        }
+                                        placeholder={t(
+                                            'facility.cityPlaceholder',
+                                        )}
                                         className="h-8 bg-background text-xs"
                                     />
                                 </FormField>
 
                                 <FormField
-                                    label="Provinsi"
+                                    label={t('facility.provinceLabel')}
                                     htmlFor="province"
                                     error={errors.province}
                                 >
                                     <Input
                                         id="province"
                                         value={data.province}
-                                        onChange={(e) => setData('province', e.target.value)}
-                                        placeholder="Contoh: Sulawesi Selatan"
+                                        onChange={(e) =>
+                                            setData('province', e.target.value)
+                                        }
+                                        placeholder={t(
+                                            'facility.provincePlaceholder',
+                                        )}
                                         className="h-8 bg-background text-xs"
                                     />
                                 </FormField>
 
                                 <FormField
-                                    label="Kode Pos"
+                                    label={t('facility.postalCodeLabel')}
                                     htmlFor="postal_code"
                                     error={errors.postal_code}
                                 >
                                     <Input
                                         id="postal_code"
                                         value={data.postal_code}
-                                        onChange={(e) => setData('postal_code', e.target.value)}
-                                        placeholder="Contoh: 90222"
-                                        className="h-8 bg-background text-xs font-mono"
+                                        onChange={(e) =>
+                                            setData(
+                                                'postal_code',
+                                                e.target.value,
+                                            )
+                                        }
+                                        placeholder={t(
+                                            'facility.postalCodePlaceholder',
+                                        )}
+                                        className="h-8 bg-background font-mono text-xs"
                                     />
                                 </FormField>
                             </div>
@@ -384,42 +480,49 @@ export function SettingForm({ setting }: SettingFormProps) {
                 </TabsContent>
 
                 {/* Tab 3: Kop & Catatan Dokumen Cetak */}
-                <TabsContent value="print" className="m-0 space-y-4 focus-visible:outline-none">
+                <TabsContent
+                    value="print"
+                    className="m-0 space-y-4 focus-visible:outline-none"
+                >
                     <Card className="border-border bg-card shadow-xs">
                         <CardHeader className="border-b border-border pb-3">
                             <CardTitle className="text-sm font-semibold text-foreground">
-                                Format Kop Surat & Dokumen Cetak
+                                {t('print.cardTitle')}
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4 pt-4">
                             <FormField
-                                label="Kop Dokumen Resmi (Header)"
+                                label={t('print.headerLabel')}
                                 htmlFor="print_header"
                                 error={errors.print_header}
-                                hint="Teks baris atas pada cetak kuitansi, resep, dan laporan klinis."
+                                hint={t('print.headerHint')}
                             >
                                 <Textarea
                                     id="print_header"
                                     rows={2}
                                     value={data.print_header}
-                                    onChange={(e) => setData('print_header', e.target.value)}
-                                    placeholder="RUMAH SAKIT UMUM PELITA IBU&#10;Jl. Kemerdekaan KM. 12 No. 8, Telp. (0411) 872222"
-                                    className="bg-background text-xs font-mono"
+                                    onChange={(e) =>
+                                        setData('print_header', e.target.value)
+                                    }
+                                    placeholder={t('print.headerPlaceholder')}
+                                    className="bg-background font-mono text-xs"
                                 />
                             </FormField>
 
                             <FormField
-                                label="Catatan Kaki Dokumen (Footer)"
+                                label={t('print.footerLabel')}
                                 htmlFor="print_footer"
                                 error={errors.print_footer}
-                                hint="Pesan penutup pada struk kasir atau lembar serah obat."
+                                hint={t('print.footerHint')}
                             >
                                 <Textarea
                                     id="print_footer"
                                     rows={2}
                                     value={data.print_footer}
-                                    onChange={(e) => setData('print_footer', e.target.value)}
-                                    placeholder="Semoga lekas sembuh. Simpan kuitansi ini sebagai bukti pembayaran yang sah."
+                                    onChange={(e) =>
+                                        setData('print_footer', e.target.value)
+                                    }
+                                    placeholder={t('print.footerPlaceholder')}
                                     className="bg-background text-xs"
                                 />
                             </FormField>
@@ -435,7 +538,7 @@ export function SettingForm({ setting }: SettingFormProps) {
                     className="h-8.5 gap-1.5 text-xs font-medium"
                 >
                     <Save className="size-3.5" />
-                    {processing ? 'Menyimpan...' : 'Simpan Perubahan Pengaturan'}
+                    {processing ? t('submitting') : t('submit')}
                 </Button>
             </div>
         </form>

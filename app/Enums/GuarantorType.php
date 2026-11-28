@@ -12,10 +12,10 @@ enum GuarantorType: string
     public function label(): string
     {
         return match ($this) {
-            self::Bpjs => 'BPJS Kesehatan',
-            self::General => 'Umum / Pribadi',
-            self::Insurance => 'Asuransi Swasta',
-            self::Company => 'Perusahaan',
+            self::Bpjs => __('enums.guarantor_type.bpjs'),
+            self::General => __('enums.guarantor_type.general'),
+            self::Insurance => __('enums.guarantor_type.insurance'),
+            self::Company => __('enums.guarantor_type.company'),
         };
     }
 }

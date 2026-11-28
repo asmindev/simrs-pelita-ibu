@@ -8,6 +8,8 @@ import {
     Stethoscope,
     Users,
 } from 'lucide-react';
+import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
     DataTable,
@@ -54,191 +56,208 @@ export default function MedicalRecordIndex({
     filters,
     statistics,
 }: Props) {
-    const formatAge = (birthDate: string): string => {
-        const diffMs = Date.now() - new Date(birthDate).getTime();
-        const ageDate = new Date(diffMs);
-        return `${Math.abs(ageDate.getUTCFullYear() - 1970)} thn`;
-    };
+    const { t } = useTranslation('medicalRecord');
 
-    const columns: DataTableColumn<EncounterWithEmr>[] = [
-        {
-            key: 'queue',
-            header: 'Antrean',
-            className: 'w-28',
-            render: (item) => (
-                <div>
-                    <div className="font-semibold text-foreground">
-                        {item.queue?.queue_code || '-'}
-                    </div>
-                    <Badge
-                        variant={
-                            item.status === 'in_consultation'
-                                ? 'default'
-                                : item.status === 'finished'
-                                  ? 'outline'
-                                  : 'secondary'
-                        }
-                        className="mt-1 text-xs"
-                    >
-                        {item.status === 'in_consultation'
-                            ? 'Konsultasi'
-                            : item.status === 'finished'
-                              ? 'Selesai'
-                              : 'Menunggu'}
-                    </Badge>
-                </div>
-            ),
-        },
-        {
-            key: 'patient',
-            header: 'Pasien',
-            render: (item) => (
-                <div>
-                    <div className="font-medium text-foreground">
-                        {item.patient?.name}
-                    </div>
-                    <div className="text-xs text-muted-foreground">
-                        RM: {item.patient?.medical_record_number} •{' '}
-                        {item.patient?.gender === 'male' ? 'L' : 'P'} •{' '}
-                        {item.patient?.birth_date
-                            ? formatAge(item.patient.birth_date)
-                            : '-'}
-                    </div>
-                </div>
-            ),
-        },
-        {
-            key: 'encounter',
-            header: 'No. Rawat & Jam',
-            render: (item) => (
-                <div>
-                    <div className="font-mono text-xs font-medium text-foreground tabular-nums">
-                        {item.encounter_number}
-                    </div>
-                    <div className="text-xs text-muted-foreground">
-                        {new Date(item.arrived_at).toLocaleTimeString('id-ID', {
-                            hour: '2-digit',
-                            minute: '2-digit',
-                        })}
-                    </div>
-                </div>
-            ),
-        },
-        {
-            key: 'unit_doctor',
-            header: 'Unit & Dokter',
-            render: (item) => (
-                <div>
-                    <div className="text-sm font-medium text-foreground">
-                        {item.unit?.name}
-                    </div>
-                    <div className="text-xs text-muted-foreground">
-                        {item.doctor?.name || 'Dokter belum ditentukan'}
-                    </div>
-                </div>
-            ),
-        },
-        {
-            key: 'emr_status',
-            header: 'Status Rekam Medis',
-            render: (item) => {
-                const hasFinal = item.assessments?.some((a) => a.is_final);
-                const hasDraft = item.assessments?.some((a) => !a.is_final);
+    const columns = useMemo<DataTableColumn<EncounterWithEmr>[]>(() => {
+        const formatAge = (birthDate: string): string => {
+            const diffMs = Date.now() - new Date(birthDate).getTime();
+            const ageDate = new Date(diffMs);
+            return t('home.ageYears', {
+                years: Math.abs(ageDate.getUTCFullYear() - 1970),
+            });
+        };
 
-                return (
+        return [
+            {
+                key: 'queue',
+                header: t('home.columns.queue'),
+                className: 'w-28',
+                render: (item) => (
                     <div>
-                        {hasFinal ? (
-                            <Badge
-                                variant="outline"
-                                className="border-border text-foreground"
-                            >
-                                <CheckCircle2 className="mr-1 size-3" />
-                                Final (Terkunci)
-                            </Badge>
-                        ) : hasDraft ? (
-                            <Badge variant="secondary">
-                                <Clock className="mr-1 size-3" />
-                                Draft Klinis
-                            </Badge>
-                        ) : (
-                            <Badge
-                                variant="outline"
-                                className="text-muted-foreground"
-                            >
-                                Belum Diperiksa
-                            </Badge>
-                        )}
-                        {item.diagnoses && item.diagnoses.length > 0 && (
-                            <div className="mt-1 text-xs text-muted-foreground">
-                                Dx:{' '}
-                                {item.diagnoses
-                                    .map((d) => d.icd10_code)
-                                    .join(', ')}
-                            </div>
-                        )}
+                        <div className="font-semibold text-foreground">
+                            {item.queue?.queue_code || '-'}
+                        </div>
+                        <Badge
+                            variant={
+                                item.status === 'in_consultation'
+                                    ? 'default'
+                                    : item.status === 'finished'
+                                      ? 'outline'
+                                      : 'secondary'
+                            }
+                            className="mt-1 text-xs"
+                        >
+                            {item.status === 'in_consultation'
+                                ? t('home.columns.queueInConsultation')
+                                : item.status === 'finished'
+                                  ? t('home.columns.queueFinished')
+                                  : t('home.columns.queueWaiting')}
+                        </Badge>
                     </div>
-                );
+                ),
             },
-        },
-        {
-            key: 'actions',
-            header: '',
-            className: 'w-12 text-right',
-            render: (item) => (
-                <div className="flex justify-end">
-                    <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                            <Button
-                                size="sm"
-                                variant="ghost"
-                                className="size-8 p-0"
-                            >
-                                <MoreHorizontal className="size-4" />
-                                <span className="sr-only">Buka menu aksi</span>
-                            </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="w-44">
-                            <DropdownMenuItem asChild>
-                                <Link
-                                    href={route(
-                                        'medical-record.encounters.show',
-                                        item.id,
-                                    )}
+            {
+                key: 'patient',
+                header: t('home.columns.patient'),
+                render: (item) => (
+                    <div>
+                        <div className="font-medium text-foreground">
+                            {item.patient?.name}
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                            {t('home.columns.mrnPrefix', {
+                                mrn: item.patient?.medical_record_number ?? '-',
+                            })}{' '}
+                            •{' '}
+                            {item.patient?.gender === 'male'
+                                ? t('home.columns.genderMaleShort')
+                                : t('home.columns.genderFemaleShort')}{' '}
+                            •{' '}
+                            {item.patient?.birth_date
+                                ? formatAge(item.patient.birth_date)
+                                : '-'}
+                        </div>
+                    </div>
+                ),
+            },
+            {
+                key: 'encounter',
+                header: t('home.columns.visitAndTime'),
+                render: (item) => (
+                    <div>
+                        <div className="font-mono text-xs font-medium text-foreground tabular-nums">
+                            {item.encounter_number}
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                            {new Date(item.arrived_at).toLocaleTimeString(
+                                'id-ID',
+                                {
+                                    hour: '2-digit',
+                                    minute: '2-digit',
+                                },
+                            )}
+                        </div>
+                    </div>
+                ),
+            },
+            {
+                key: 'unit_doctor',
+                header: t('home.columns.unitAndDoctor'),
+                render: (item) => (
+                    <div>
+                        <div className="text-sm font-medium text-foreground">
+                            {item.unit?.name}
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                            {item.doctor?.name || t('home.columns.unassigned')}
+                        </div>
+                    </div>
+                ),
+            },
+            {
+                key: 'emr_status',
+                header: t('home.columns.recordStatus'),
+                render: (item) => {
+                    const hasFinal = item.assessments?.some((a) => a.is_final);
+                    const hasDraft = item.assessments?.some((a) => !a.is_final);
+
+                    return (
+                        <div>
+                            {hasFinal ? (
+                                <Badge
+                                    variant="outline"
+                                    className="border-border text-foreground"
                                 >
-                                    <Stethoscope className="mr-2 size-3.5" />
-                                    Buka EMR
-                                </Link>
-                            </DropdownMenuItem>
-                            {item.patient_id && (
+                                    <CheckCircle2 className="mr-1 size-3" />
+                                    {t('home.columns.emrFinal')}
+                                </Badge>
+                            ) : hasDraft ? (
+                                <Badge variant="secondary">
+                                    <Clock className="mr-1 size-3" />
+                                    {t('home.columns.clinicalDraft')}
+                                </Badge>
+                            ) : (
+                                <Badge
+                                    variant="outline"
+                                    className="text-muted-foreground"
+                                >
+                                    {t('home.columns.notExamined')}
+                                </Badge>
+                            )}
+                            {item.diagnoses && item.diagnoses.length > 0 && (
+                                <div className="mt-1 text-xs text-muted-foreground">
+                                    {t('home.columns.dxPrefix')}{' '}
+                                    {item.diagnoses
+                                        .map((d) => d.icd10_code)
+                                        .join(', ')}
+                                </div>
+                            )}
+                        </div>
+                    );
+                },
+            },
+            {
+                key: 'actions',
+                header: '',
+                className: 'w-12 text-right',
+                render: (item) => (
+                    <div className="flex justify-end">
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                                <Button
+                                    size="sm"
+                                    variant="ghost"
+                                    className="size-8 p-0"
+                                >
+                                    <MoreHorizontal className="size-4" />
+                                    <span className="sr-only">
+                                        {t('home.columns.openActions')}
+                                    </span>
+                                </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end" className="w-44">
                                 <DropdownMenuItem asChild>
                                     <Link
                                         href={route(
-                                            'medical-record.patient.history',
-                                            item.patient_id,
+                                            'medical-record.encounters.show',
+                                            item.id,
                                         )}
                                     >
-                                        <History className="mr-2 size-3.5" />
-                                        Riwayat Rekam Medis
+                                        <Stethoscope className="mr-2 size-3.5" />
+                                        {t('home.columns.openEmr')}
                                     </Link>
                                 </DropdownMenuItem>
-                            )}
-                        </DropdownMenuContent>
-                    </DropdownMenu>
-                </div>
-            ),
-        },
-    ];
+                                {item.patient_id && (
+                                    <DropdownMenuItem asChild>
+                                        <Link
+                                            href={route(
+                                                'medical-record.patient.history',
+                                                item.patient_id,
+                                            )}
+                                        >
+                                            <History className="mr-2 size-3.5" />
+                                            {t('home.columns.medicalHistory')}
+                                        </Link>
+                                    </DropdownMenuItem>
+                                )}
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                    </div>
+                ),
+            },
+        ];
+    }, [t]);
 
     return (
         <div className="space-y-4">
-            <Head title="Pusat Rekam Medis Elektronik — SIMRS" />
+            <Head title={t('head.workspaceTitle')} />
 
             {/* Statistik Hari Ini */}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <Card className="border-border bg-card">
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
                         <CardTitle className="text-sm font-medium text-muted-foreground">
-                            Total Pasien
+                            {t('home.statTotalLabel')}
                         </CardTitle>
                         <Users className="size-4 text-primary" />
                     </CardHeader>
@@ -247,7 +266,7 @@ export default function MedicalRecordIndex({
                             {statistics.total_today}
                         </div>
                         <p className="text-xs text-muted-foreground">
-                            Kunjungan pada tanggal terpilih
+                            {t('home.statTotalDesc')}
                         </p>
                     </CardContent>
                 </Card>
@@ -255,7 +274,7 @@ export default function MedicalRecordIndex({
                 <Card className="border-border bg-card">
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
                         <CardTitle className="text-sm font-medium text-muted-foreground">
-                            Sedang Ditangani
+                            {t('home.statActiveLabel')}
                         </CardTitle>
                         <Stethoscope className="size-4 text-primary" />
                     </CardHeader>
@@ -264,7 +283,7 @@ export default function MedicalRecordIndex({
                             {statistics.in_consultation}
                         </div>
                         <p className="text-xs text-muted-foreground">
-                            Dalam penanganan di ruang periksa
+                            {t('home.statActiveDesc')}
                         </p>
                     </CardContent>
                 </Card>
@@ -272,7 +291,7 @@ export default function MedicalRecordIndex({
                 <Card className="border-border bg-card">
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
                         <CardTitle className="text-sm font-medium text-muted-foreground">
-                            Menunggu Dokter
+                            {t('home.statWaitingLabel')}
                         </CardTitle>
                         <Clock className="size-4 text-muted-foreground" />
                     </CardHeader>
@@ -281,7 +300,7 @@ export default function MedicalRecordIndex({
                             {statistics.waiting}
                         </div>
                         <p className="text-xs text-muted-foreground">
-                            Pasien sudah hadir di poliklinik
+                            {t('home.statWaitingDesc')}
                         </p>
                     </CardContent>
                 </Card>
@@ -289,7 +308,7 @@ export default function MedicalRecordIndex({
                 <Card className="border-border bg-card">
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
                         <CardTitle className="text-sm font-medium text-muted-foreground">
-                            Selesai Pelayanan
+                            {t('home.statCompletedLabel')}
                         </CardTitle>
                         <CheckCircle2 className="size-4 text-primary" />
                     </CardHeader>
@@ -298,7 +317,7 @@ export default function MedicalRecordIndex({
                             {statistics.finished}
                         </div>
                         <p className="text-xs text-muted-foreground">
-                            Asesmen medis telah ditutup
+                            {t('home.statCompletedDesc')}
                         </p>
                     </CardContent>
                 </Card>
@@ -308,7 +327,7 @@ export default function MedicalRecordIndex({
                 columns={columns}
                 rows={encounters.data}
                 rowKey={(item) => item.id}
-                empty="Tidak ada daftar pasien untuk kriteria filter ini."
+                empty={t('home.empty')}
                 toolbar={
                     <MedicalRecordFilters
                         filters={filters}
@@ -326,7 +345,7 @@ export default function MedicalRecordIndex({
                                     href={route('medical-record.reports.index')}
                                 >
                                     <FileText className="size-3.5" />
-                                    Laporan Klinis
+                                    {t('home.toolbar.reportsButton')}
                                 </Link>
                             </Button>
                         }

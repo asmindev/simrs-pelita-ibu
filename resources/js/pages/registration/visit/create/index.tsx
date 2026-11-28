@@ -1,4 +1,5 @@
 import { Head } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
 
 import type { PatientSearchResult } from '@/shared/types/patient';
 
@@ -51,9 +52,11 @@ export default function EncounterCreate({
     types,
     preselectedPatient,
 }: Props) {
+    const { t } = useTranslation('registration');
+
     return (
         <div className="space-y-4">
-            <Head title="Pendaftaran Kunjungan Baru — SIMRS" />
+            <Head title={t('create.headTitle')} />
 
             <EncounterForm
                 units={units}

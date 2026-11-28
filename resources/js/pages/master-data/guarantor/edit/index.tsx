@@ -1,4 +1,5 @@
 import { Head } from '@inertiajs/react';
+import { useTranslation } from 'react-i18next';
 
 import { Card, CardContent } from '@/shared/ui/card';
 
@@ -10,9 +11,13 @@ type Props = {
 };
 
 export default function GuarantorEdit({ guarantor }: Props) {
+    const { t } = useTranslation('masterData');
+
     return (
         <div className="space-y-4">
-            <Head title={`Edit Penjamin — ${guarantor.name}`} />
+            <Head
+                title={t('guarantors.editHeadTitle', { name: guarantor.name })}
+            />
 
             <Card>
                 <CardContent className="pt-6">

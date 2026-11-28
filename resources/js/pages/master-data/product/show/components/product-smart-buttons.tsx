@@ -5,6 +5,7 @@ import {
     MapPin,
     PackageCheck,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { formatCurrency } from '@/shared/lib/format';
 
@@ -35,6 +36,7 @@ export function ProductSmartButtons({
     activeTab,
     onSelectTab,
 }: Props) {
+    const { t } = useTranslation('masterData');
     const totalStock = statistics.total_stock ?? 0;
     const activeBatches = statistics.active_batches ?? 0;
     const totalBatches = statistics.total_batches ?? 0;
@@ -52,31 +54,33 @@ export function ProductSmartButtons({
             tab: 'quants',
             icon: PackageCheck,
             value: `${totalStock.toLocaleString('id-ID')} ${unitOfMeasure}`,
-            label: 'On Hand',
+            label: t('products.show.smartButtons.onHand'),
         },
         {
             tab: 'quants',
             icon: MapPin,
-            value: `${locationsCount} Lokasi`,
-            label: 'Stok Lokasi',
+            value: t('products.show.smartButtons.locationsValue', {
+                count: locationsCount,
+            }),
+            label: t('products.show.smartButtons.stockLocation'),
         },
         {
             tab: 'batches',
             icon: Boxes,
             value: `${activeBatches} / ${totalBatches}`,
-            label: 'Lot / Batch',
+            label: t('products.show.smartButtons.lotBatch'),
         },
         {
             tab: 'movements',
             icon: ArrowLeftRight,
             value: `${movementsCount}`,
-            label: 'In / Out Moves',
+            label: t('products.show.smartButtons.moves'),
         },
         {
             tab: 'valuation',
             icon: Layers,
             value: formatCurrency(totalValuation),
-            label: 'Valuasi Layer',
+            label: t('products.show.smartButtons.valuationLayer'),
         },
     ];
 

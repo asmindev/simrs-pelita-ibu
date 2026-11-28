@@ -65,7 +65,7 @@ class GuarantorController extends Controller
 
         return redirect()
             ->route('master-data.guarantors.index')
-            ->with('success', 'Penjamin berhasil ditambahkan.');
+            ->with('success', __('master_data.guarantors.created'));
     }
 
     public function edit(Guarantor $guarantor): Response
@@ -87,7 +87,7 @@ class GuarantorController extends Controller
 
         return redirect()
             ->route('master-data.guarantors.index')
-            ->with('success', 'Penjamin berhasil diperbarui.');
+            ->with('success', __('master_data.guarantors.updated'));
     }
 
     public function destroy(Guarantor $guarantor): RedirectResponse
@@ -98,6 +98,6 @@ class GuarantorController extends Controller
 
         return redirect()
             ->route('master-data.guarantors.index')
-            ->with('success', 'Penjamin berhasil dihapus.');
+            ->with('success', __('master_data.guarantors.deleted'));
     }
 }

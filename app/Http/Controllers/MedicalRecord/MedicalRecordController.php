@@ -93,7 +93,7 @@ class MedicalRecordController extends Controller
     {
         $user = $request->user();
         if (! $user || ! $user->can(MedicalRecordPermission::EncounterView->value)) {
-            abort(403, 'Anda tidak memiliki hak akses melihat riwayat rekam medis pasien.');
+            abort(403, __('medical_record.history.unauthorized'));
         }
 
         $canViewSensitive = $user->can(MedicalRecordPermission::SensitiveNoteView->value)

@@ -83,12 +83,12 @@ class DashboardController extends Controller
                     'category' => 'clinical',
                     'badge' => $enc->unit->name,
                     'title' => $enc->patient->name,
-                    'subtitle' => 'RM: '.$enc->patient->medical_record_number.($enc->queue ? ' • Antrean '.$enc->queue->queue_code : ''),
+                    'subtitle' => __('dashboard.feed.mr_prefix', ['mrn' => $enc->patient->medical_record_number]).($enc->queue ? __('dashboard.feed.queue_suffix', ['code' => $enc->queue->queue_code]) : ''),
                     'status' => $enc->status->value,
                     'status_label' => $enc->status->label(),
                     'time' => $enc->arrived_at->format('H:i'),
                     'timestamp' => $enc->arrived_at->timestamp,
-                    'action_label' => 'Buka EMR',
+                    'action_label' => __('dashboard.feed.open_emr'),
                     'action_route' => route('medical-record.encounters.show', $enc->id),
                     'action_icon' => 'stethoscope',
                 ]);
@@ -106,14 +106,20 @@ class DashboardController extends Controller
                 ->map(fn ($rx) => [
                     'id' => 'rx-'.$rx->id,
                     'category' => 'pharmacy',
-                    'badge' => 'Farmasi',
-                    'title' => 'Resep '.$rx->prescription_number,
-                    'subtitle' => $rx->patient->name.' (RM: '.$rx->patient->medical_record_number.') • '.$rx->items->count().' R/ obat',
+                    'badge' => __('dashboard.feed.pharmacy_badge'),
+                    'title' => __('dashboard.feed.prescription_title', ['number' => $rx->prescription_number]),
+                    'subtitle' => __('dashboard.feed.prescription_subtitle', [
+                        'patient' => $rx->patient->name,
+                        'mrn' => $rx->patient->medical_record_number,
+                        'count' => $rx->items->count(),
+                    ]),
                     'status' => $rx->status,
-                    'status_label' => $rx->status === 'submitted' ? 'Menunggu Telaah' : 'Siap Racik',
+                    'status_label' => $rx->status === 'submitted'
+                        ? __('dashboard.feed.rx_waiting_verification')
+                        : __('dashboard.feed.rx_ready_to_dispense'),
                     'time' => $rx->created_at?->format('H:i') ?? '-',
                     'timestamp' => $rx->created_at?->timestamp ?? 0,
-                    'action_label' => 'Telaah & Racik',
+                    'action_label' => __('dashboard.feed.rx_action'),
                     'action_route' => route('pharmacy.prescriptions.show', $rx->id),
                     'action_icon' => 'pill',
                 ]);
@@ -131,14 +137,16 @@ class DashboardController extends Controller
                 ->map(fn ($inv) => [
                     'id' => 'inv-'.$inv->id,
                     'category' => 'cashier',
-                    'badge' => 'Kasir Billing',
-                    'title' => 'Invoice '.$inv->invoice_number,
-                    'subtitle' => $inv->patient->name.' • '.($inv->guarantor?->name ?? 'Pribadi').' • Rp '.number_format((float) $inv->total_amount, 0, ',', '.'),
+                    'badge' => __('dashboard.feed.cashier_badge'),
+                    'title' => __('dashboard.feed.invoice_title', ['number' => $inv->invoice_number]),
+                    'subtitle' => $inv->patient->name.' • '.($inv->guarantor?->name ?? __('dashboard.feed.self_pay')).' • Rp '.number_format((float) $inv->total_amount, 0, ',', '.'),
                     'status' => $inv->status,
-                    'status_label' => $inv->status === 'finalized' ? 'Siap Bayar' : 'Draft Tagihan',
+                    'status_label' => $inv->status === 'finalized'
+                        ? __('dashboard.feed.invoice_ready')
+                        : __('dashboard.feed.invoice_draft'),
                     'time' => $inv->created_at?->format('H:i') ?? '-',
                     'timestamp' => $inv->created_at?->timestamp ?? 0,
-                    'action_label' => 'Detail Tagihan',
+                    'action_label' => __('dashboard.feed.invoice_action'),
                     'action_route' => route('cashier.invoices.show', $inv->id),
                     'action_icon' => 'wallet',
                 ]);
@@ -156,14 +164,21 @@ class DashboardController extends Controller
                 ->map(fn ($order) => [
                     'id' => 'diag-'.$order->id,
                     'category' => 'diagnostics',
-                    'badge' => $order->type === 'laboratory' ? 'Laboratorium' : 'Radiologi',
-                    'title' => 'Order '.$order->order_number,
-                    'subtitle' => $order->patient->name.' • DPJP: '.$order->doctor->name,
+                    'badge' => $order->type === 'laboratory'
+                        ? __('dashboard.feed.lab_badge')
+                        : __('dashboard.feed.radiology_badge'),
+                    'title' => __('dashboard.feed.order_title', ['number' => $order->order_number]),
+                    'subtitle' => __('dashboard.feed.dpjp_subtitle', [
+                        'patient' => $order->patient->name,
+                        'doctor' => $order->doctor->name,
+                    ]),
                     'status' => $order->status,
-                    'status_label' => $order->status === 'ordered' ? 'Sampel Masuk' : 'Sedang Diperiksa',
+                    'status_label' => $order->status === 'ordered'
+                        ? __('dashboard.feed.diag_ordered')
+                        : __('dashboard.feed.diag_in_progress'),
                     'time' => $order->created_at?->format('H:i') ?? '-',
                     'timestamp' => $order->created_at?->timestamp ?? 0,
-                    'action_label' => 'Input Hasil',
+                    'action_label' => __('dashboard.feed.diag_action'),
                     'action_route' => route('diagnostics.orders.show', $order->id),
                     'action_icon' => 'microscope',
                 ]);
@@ -183,13 +198,13 @@ class DashboardController extends Controller
                     'id' => 'queue-'.$q->id,
                     'category' => 'registration',
                     'badge' => $q->unit->name,
-                    'title' => 'Antrean '.$q->queue_code,
-                    'subtitle' => ($q->encounter?->patient->name ?? 'Pasien').' • RM: '.($q->encounter?->patient->medical_record_number ?? '-'),
+                    'title' => __('dashboard.feed.queue_title', ['code' => $q->queue_code]),
+                    'subtitle' => ($q->encounter?->patient->name ?? __('dashboard.feed.patient_fallback')).' • '.__('dashboard.feed.mr_prefix', ['mrn' => $q->encounter?->patient->medical_record_number ?? '-']),
                     'status' => 'waiting',
-                    'status_label' => 'Menunggu Panggilan',
+                    'status_label' => __('dashboard.feed.waiting_call'),
                     'time' => $q->created_at?->format('H:i') ?? '-',
                     'timestamp' => $q->created_at?->timestamp ?? 0,
-                    'action_label' => 'Detail Kunjungan',
+                    'action_label' => __('dashboard.feed.visit_action'),
                     'action_route' => route('registration.visits.show', $q->encounter_id),
                     'action_icon' => 'ticket',
                 ]);
@@ -207,14 +222,17 @@ class DashboardController extends Controller
                 ->map(fn ($adm) => [
                     'id' => 'adm-'.$adm->id,
                     'category' => 'nurse',
-                    'badge' => 'Rawat Inap',
+                    'badge' => __('dashboard.feed.inpatient_badge'),
                     'title' => $adm->patient->name.' ('.$adm->admission_number.')',
-                    'subtitle' => ($adm->currentAssignment?->bed ? $adm->currentAssignment->bed->room_name.' - '.$adm->currentAssignment->bed->bed_number : 'Bed belum dialokasikan').' • DPJP: '.$adm->doctor->name,
+                    'subtitle' => __('dashboard.feed.dpjp_subtitle', [
+                        'patient' => $adm->currentAssignment?->bed ? $adm->currentAssignment->bed->room_name.' - '.$adm->currentAssignment->bed->bed_number : __('dashboard.feed.bed_unassigned'),
+                        'doctor' => $adm->doctor->name,
+                    ]),
                     'status' => $adm->status,
-                    'status_label' => 'Dirawat',
+                    'status_label' => __('dashboard.feed.admitted_status'),
                     'time' => $adm->admitted_at->format('d/m H:i'),
                     'timestamp' => $adm->admitted_at->timestamp,
-                    'action_label' => 'Detail Admisi',
+                    'action_label' => __('dashboard.feed.admission_action'),
                     'action_route' => route('inpatient.admissions.show', $adm->id),
                     'action_icon' => 'bed',
                 ]);
@@ -232,14 +250,17 @@ class DashboardController extends Controller
                 ->map(fn ($bg) => [
                     'id' => 'bg-'.$bg->id,
                     'category' => 'audit',
-                    'badge' => 'Break-Glass',
-                    'title' => 'Akses Darurat: '.$bg->user->name,
-                    'subtitle' => 'Pasien: '.$bg->patient->name.' • "'.$bg->reason.'"',
+                    'badge' => __('dashboard.feed.break_glass_badge'),
+                    'title' => __('dashboard.feed.break_glass_title', ['user' => $bg->user->name]),
+                    'subtitle' => __('dashboard.feed.break_glass_subtitle', [
+                        'patient' => $bg->patient->name,
+                        'reason' => $bg->reason,
+                    ]),
                     'status' => 'pending_review',
-                    'status_label' => 'Perlu Review',
+                    'status_label' => __('dashboard.feed.pending_review'),
                     'time' => $bg->granted_at ? Carbon::parse($bg->granted_at)->format('H:i') : '-',
                     'timestamp' => $bg->granted_at ? Carbon::parse($bg->granted_at)->timestamp : 0,
-                    'action_label' => 'Tinjau Audit',
+                    'action_label' => __('dashboard.feed.review_audit'),
                     'action_route' => route('rbac.break-glass.index'),
                     'action_icon' => 'shield',
                 ]);
@@ -257,11 +278,11 @@ class DashboardController extends Controller
             ->map(fn ($b) => [
                 'class' => $b->class,
                 'class_label' => match ($b->class) {
-                    'vip' => 'Paviliun VIP',
-                    'class_1' => 'Kelas I',
-                    'class_2' => 'Kelas II',
-                    'class_3' => 'Kelas III',
-                    'icu' => 'ICU / ICCU',
+                    'vip' => __('dashboard.bed_classes.vip'),
+                    'class_1' => __('dashboard.bed_classes.class_1'),
+                    'class_2' => __('dashboard.bed_classes.class_2'),
+                    'class_3' => __('dashboard.bed_classes.class_3'),
+                    'icu' => __('dashboard.bed_classes.icu'),
                     default => ucfirst($b->class),
                 },
                 'total' => (int) $b->total,
@@ -278,7 +299,7 @@ class DashboardController extends Controller
             ->map(fn ($s) => [
                 'id' => $s->id,
                 'doctor_name' => $s->doctor->name,
-                'specialization' => $s->doctor->specialization ?? 'Dokter Spesialis',
+                'specialization' => $s->doctor->specialization ?? __('dashboard.specialist_fallback'),
                 'unit_name' => $s->unit->name,
                 'time_range' => substr($s->start_time, 0, 5).' - '.substr($s->end_time, 0, 5),
                 'quota' => $s->quota,
@@ -296,7 +317,11 @@ class DashboardController extends Controller
                 ->map(fn ($b) => [
                     'id' => 'exp-'.$b->id,
                     'type' => 'warning',
-                    'message' => 'Batch '.$b->batch_number.' ('.$b->product->name.') kedaluwarsa '.$b->expiry_date->format('d/m/Y'),
+                    'message' => __('dashboard.alerts.expiring_batch', [
+                        'batch' => $b->batch_number,
+                        'product' => $b->product->name,
+                        'date' => $b->expiry_date->format('d/m/Y'),
+                    ]),
                 ]);
 
             $lowStock = ProductBatch::where('is_active', true)
@@ -307,7 +332,11 @@ class DashboardController extends Controller
                 ->map(fn ($b) => [
                     'id' => 'low-'.$b->id,
                     'type' => 'critical',
-                    'message' => 'Stok kritis '.$b->product->name.' tersisa '.$b->current_quantity.' '.$b->product->unit_of_measure,
+                    'message' => __('dashboard.alerts.low_stock', [
+                        'product' => $b->product->name,
+                        'qty' => $b->current_quantity,
+                        'unit' => $b->product->unit_of_measure,
+                    ]),
                 ]);
 
             $criticalAlerts = $criticalAlerts->concat($expiringBatches)->concat($lowStock);
@@ -334,7 +363,7 @@ class DashboardController extends Controller
                     'id' => $u->id,
                     'unit_name' => $u->name,
                     'unit_code' => $u->code,
-                    'doctor_name' => $activeSchedule?->doctor?->name ?? 'Dokter Jaga',
+                    'doctor_name' => $activeSchedule?->doctor?->name ?? __('dashboard.duty_doctor_fallback'),
                     'waiting' => (int) $u->waiting_count,
                     'serving' => (int) $u->serving_count,
                     'completed' => (int) $u->completed_count,
@@ -352,11 +381,13 @@ class DashboardController extends Controller
             ->get()
             ->map(fn ($inv) => [
                 'guarantor_id' => $inv->guarantor_id,
-                'guarantor_name' => $inv->guarantor?->name ?? 'Umum / Pribadi',
+                'guarantor_name' => $inv->guarantor?->name ?? __('dashboard.general_guarantor_fallback'),
                 'invoice_count' => (int) $inv->invoice_count,
                 'total_billed' => (float) $inv->total_billed,
                 'total_paid' => (float) $inv->total_paid,
-                'status_label' => (float) $inv->total_paid >= (float) $inv->total_billed ? 'Lunas' : 'Tertunda / Siap Klaim',
+                'status_label' => (float) $inv->total_paid >= (float) $inv->total_billed
+                    ? __('dashboard.financial.paid')
+                    : __('dashboard.financial.pending'),
             ])
             ->values()
             ->all();

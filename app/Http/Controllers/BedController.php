@@ -56,6 +56,9 @@ class BedController extends Controller
 
         $bed = Bed::create($request->validated());
 
-        return back()->with('success', "Bed {$bed->bed_number} di {$bed->room_name} berhasil didaftarkan.");
+        return back()->with('success', __('inpatient.beds.created', [
+            'bed' => $bed->bed_number,
+            'room' => $bed->room_name,
+        ]));
     }
 }

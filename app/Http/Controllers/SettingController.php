@@ -64,6 +64,6 @@ class SettingController extends Controller
 
         $setting->update($validated);
 
-        return back()->with('success', 'Pengaturan sistem & profil faskes berhasil diperbarui.');
+        return back()->with('success', __('settings.updated'));
     }
 }

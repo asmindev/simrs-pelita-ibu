@@ -10,8 +10,8 @@ enum PatientGender: string
     public function label(): string
     {
         return match ($this) {
-            self::Male => 'Laki-laki',
-            self::Female => 'Perempuan',
+            self::Male => __('enums.patient_gender.male'),
+            self::Female => __('enums.patient_gender.female'),
         };
     }
 }

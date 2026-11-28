@@ -14,12 +14,12 @@ enum TariffCategory: string
     public function label(): string
     {
         return match ($this) {
-            self::Consultation => 'Konsultasi',
-            self::Procedure => 'Tindakan Medis',
-            self::Laboratory => 'Laboratorium',
-            self::Radiology => 'Radiologi',
-            self::Administration => 'Administrasi',
-            self::Other => 'Lainnya',
+            self::Consultation => __('enums.tariff_category.consultation'),
+            self::Procedure => __('enums.tariff_category.procedure'),
+            self::Laboratory => __('enums.tariff_category.laboratory'),
+            self::Radiology => __('enums.tariff_category.radiology'),
+            self::Administration => __('enums.tariff_category.administration'),
+            self::Other => __('enums.tariff_category.other'),
         };
     }
 }
