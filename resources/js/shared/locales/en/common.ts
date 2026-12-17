@@ -161,6 +161,7 @@ export const common: DeepStringRecord<typeof idCommon> = {
     theme: {
         label: 'Select theme appearance',
         srOnly: 'Switch theme',
+        section: 'Theme',
         light: 'Light',
         dark: 'Dark',
         system: 'System',
@@ -168,8 +169,12 @@ export const common: DeepStringRecord<typeof idCommon> = {
     locale: {
         label: 'Select language',
         srOnly: 'Switch language',
+        section: 'Language',
         id: 'Indonesia (ID)',
         en: 'English (EN)',
+    },
+    userMenu: {
+        label: 'User menu',
     },
     patientPicker: {
         placeholder: 'Select or search patient (Name / National ID / MRN)...',

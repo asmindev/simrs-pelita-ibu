@@ -158,6 +158,7 @@ export const common = {
     theme: {
         label: 'Pilih tema tampilan',
         srOnly: 'Ganti tema',
+        section: 'Tema',
         light: 'Terang',
         dark: 'Gelap',
         system: 'Sistem',
@@ -165,8 +166,12 @@ export const common = {
     locale: {
         label: 'Pilih bahasa',
         srOnly: 'Ganti bahasa',
+        section: 'Bahasa',
         id: 'Indonesia (ID)',
         en: 'English (EN)',
+    },
+    userMenu: {
+        label: 'Menu pengguna',
     },
     patientPicker: {
         placeholder: 'Pilih atau cari pasien (Nama / NIK / No. RM)...',

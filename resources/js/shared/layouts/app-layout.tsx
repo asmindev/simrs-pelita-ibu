@@ -2,8 +2,7 @@ import { usePage } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 
 import { AppBreadcrumb } from '@/shared/components/app-breadcrumb';
-import { LocaleSwitcher } from '@/shared/components/locale-switcher';
-import { ThemeSwitcher } from '@/shared/components/theme-switcher';
+import { HeaderUserMenu } from '@/shared/components/header-user-menu';
 import { Separator } from '@/shared/ui/separator';
 import {
     SidebarInset,
@@ -50,13 +49,7 @@ export default function AppLayout({ children }: Props) {
                     <Separator orientation="vertical" className="mr-1 h-4" />
                     <AppBreadcrumb />
                     <div className="flex-1" />
-                    <div className="flex items-center gap-2">
-                        <LocaleSwitcher />
-                        <ThemeSwitcher />
-                        <span className="truncate text-sm font-medium">
-                            {auth?.user?.name ?? ''}
-                        </span>
-                    </div>
+                    <HeaderUserMenu />
                 </header>
 
                 <main className="flex min-w-0 flex-1 flex-col gap-4 overflow-auto p-2">

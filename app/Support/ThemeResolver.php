@@ -166,7 +166,7 @@ final class ThemeResolver
         $card = self::mix($background, $isDark ? 90 : 55, '#ffffff');
         $popover = self::mix($background, $isDark ? 86 : 35, '#ffffff');
         $sidebar = self::mix($background, $isDark ? 93 : 45, '#ffffff');
-        $muted = self::mix($background, $isDark ? 90 : 92, $foreground);
+        $muted = self::mix($background, $isDark ? 76 : 93, $foreground);
         $border = self::mix($background, $isDark ? 82 : 86, $foreground);
 
         return [
@@ -182,7 +182,7 @@ final class ThemeResolver
             '--secondary' => self::mix($accent, 70, $background),
             '--secondary-foreground' => $accentForeground,
             '--muted' => $muted,
-            '--muted-foreground' => self::mix($foreground, 65, $background),
+            '--muted-foreground' => self::mix($foreground, 65, $muted),
             '--accent' => $accent,
             '--accent-foreground' => $accentForeground,
             '--destructive' => $destructive,

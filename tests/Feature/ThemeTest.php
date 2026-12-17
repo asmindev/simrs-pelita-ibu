@@ -97,6 +97,23 @@ test('theme resolver derives every semantic color token from the base tokens', f
         ->toContain('--sidebar-border:');
 });
 
+test('muted surface token does not collide with other surface tokens', function () {
+    foreach (array_keys(config('theme.presets')) as $preset) {
+        $theme = ThemeResolver::resolve(new User(['theme_preset' => $preset]));
+
+        foreach (['light', 'dark'] as $mode) {
+            $muted = $theme[$mode]['--muted'];
+
+            expect($muted)->toBeString()
+                ->and($muted)->not->toBe($theme[$mode]['--background'])
+                ->and($muted)->not->toBe($theme[$mode]['--card'])
+                ->and($muted)->not->toBe($theme[$mode]['--popover'])
+                ->and($muted)->not->toBe($theme[$mode]['--border'])
+                ->and($muted)->not->toBe($theme[$mode]['--sidebar']);
+        }
+    }
+});
+
 test('login page receives the global theme on blade and inertia props', function () {
     HospitalSetting::instance()->update(['theme_preset' => 'teal']);
     ThemeResolver::forgetGlobalCache();
