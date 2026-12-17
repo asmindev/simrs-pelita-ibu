@@ -16,6 +16,7 @@ export const common: DeepStringRecord<typeof idCommon> = {
         deactivate: 'Deactivate',
         backHome: 'Back to home',
         logout: 'Log out',
+        appearance: 'Account Appearance',
         openMenu: 'Open action menu',
     },
     status: {

@@ -66,6 +66,7 @@ class RoleSeeder extends Seeder
                 RbacPermission::RoleView->value,
                 RbacPermission::PermissionView->value,
                 RbacPermission::SettingManage->value,
+                RbacPermission::SettingTheme->value,
                 AuditPermission::LogView->value,
             ],
             RoleName::Registration->value => [

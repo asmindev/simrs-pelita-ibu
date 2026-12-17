@@ -15,6 +15,8 @@ class HospitalSetting extends Model
         'app_tagline',
         'logo_path',
         'favicon_path',
+        'theme_preset',
+        'theme_overrides',
         'hospital_name',
         'hospital_code',
         'license_number',
@@ -28,10 +30,24 @@ class HospitalSetting extends Model
         'print_footer',
     ];
 
+    protected $attributes = [
+        'theme_preset' => 'klinis',
+    ];
+
     protected $appends = [
         'logo_url',
         'favicon_url',
     ];
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'theme_overrides' => 'array',
+        ];
+    }
 
     public static function instance(): self
     {

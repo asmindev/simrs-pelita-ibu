@@ -67,6 +67,7 @@ export type PermissionName =
     | 'rbac.role.assign'
     | 'rbac.role.view'
     | 'rbac.setting.manage'
+    | 'rbac.setting.theme'
     | 'rbac.user.manage'
     | 'rbac.user.view'
     | 'registration.guarantor.manage'

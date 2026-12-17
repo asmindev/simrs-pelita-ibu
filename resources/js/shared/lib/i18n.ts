@@ -48,6 +48,7 @@ function buildInitOptions(locale: Locale) {
             'auth',
             'welcome',
             'errors',
+            'appearance',
             'settings',
             'dashboard',
             'masterData',

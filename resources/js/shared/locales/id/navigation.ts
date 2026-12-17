@@ -40,6 +40,7 @@ export const navigation = {
         activityLogs: 'Log Aktivitas',
         medicalRecordAccess: 'Akses Rekam Medis',
         systemSettings: 'Pengaturan Sistem',
+        themeSettings: 'Tema Tampilan',
     },
     breadcrumbs: {
         createPrefix: 'Tambah {{title}}',

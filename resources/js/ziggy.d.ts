@@ -275,6 +275,13 @@ declare module 'ziggy-js' {
             "binding": "id"
         }
     ],
+    "medical-record.encounters.complete": [
+        {
+            "name": "encounter",
+            "required": true,
+            "binding": "id"
+        }
+    ],
     "medical-record.encounters.assessments.store": [
         {
             "name": "encounter",
@@ -612,6 +619,8 @@ declare module 'ziggy-js' {
     ],
     "settings.edit": [],
     "settings.update": [],
+    "settings.theme.edit": [],
+    "settings.theme.update": [],
     "audit.index": [],
     "audit.logs.index": [],
     "audit.patient-access.index": [],

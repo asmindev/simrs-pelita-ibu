@@ -1,7 +1,11 @@
-import { usePage } from '@inertiajs/react';
-import { useCallback, useEffect, useState } from 'react';
+import { router, usePage } from '@inertiajs/react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
-export type Appearance = 'light' | 'dark' | 'system';
+import { route } from '@/shared/lib/route';
+import type { AppearanceMode } from '@/shared/types/theme';
+import type { Auth } from '@/types/auth';
+
+export type Appearance = AppearanceMode;
 
 function applyTheme(appearance: Appearance) {
     if (typeof window === 'undefined') {
@@ -26,15 +30,49 @@ function setCookie(name: string, value: string, days = 365) {
 }
 
 export function useAppearance() {
-    const pageAppearance =
-        usePage<{ appearance?: Appearance }>().props.appearance ?? 'system';
+    const { appearance: pageAppearanceValue, auth } = usePage<{
+        appearance?: Appearance;
+        auth?: Auth;
+    }>().props;
+    const pageAppearance = pageAppearanceValue ?? 'system';
+    const isAuthenticated = Boolean(auth?.user);
     const [appearance, setAppearance] = useState<Appearance>(pageAppearance);
+    const appearanceRef = useRef(appearance);
+    appearanceRef.current = appearance;
 
-    const updateAppearance = useCallback((mode: Appearance) => {
-        setAppearance(mode);
-        setCookie('appearance', mode);
-        applyTheme(mode);
-    }, []);
+    useEffect(() => {
+        setAppearance(pageAppearance);
+    }, [pageAppearance]);
+
+    const updateAppearance = useCallback(
+        (mode: Appearance) => {
+            const previous = appearanceRef.current;
+
+            setAppearance(mode);
+            applyTheme(mode);
+
+            if (isAuthenticated) {
+                router.post(
+                    route('account.appearance.update'),
+                    { appearance: mode },
+                    {
+                        preserveScroll: true,
+                        preserveState: true,
+                        only: ['appearance', 'flash'],
+                        onError: () => {
+                            setAppearance(previous);
+                            applyTheme(previous);
+                        },
+                    },
+                );
+
+                return;
+            }
+
+            setCookie('appearance', mode);
+        },
+        [isAuthenticated],
+    );
 
     useEffect(() => {
         applyTheme(appearance);

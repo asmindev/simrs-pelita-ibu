@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AccountAppearanceController;
 use App\Http\Controllers\AdmissionController;
 use App\Http\Controllers\Audit\ActivityLogController;
 use App\Http\Controllers\Audit\PatientAccessLogController;
@@ -31,6 +32,7 @@ use App\Http\Controllers\Registration\EncounterController;
 use App\Http\Controllers\Registration\QueueController;
 use App\Http\Controllers\Registration\RegistrationController;
 use App\Http\Controllers\SettingController;
+use App\Http\Controllers\SettingThemeController;
 use App\Http\Controllers\StockLocationController;
 use App\Http\Controllers\TariffController;
 use App\Http\Controllers\UnitController;
@@ -615,6 +617,25 @@ Route::middleware(['auth', 'verified'])
         Route::post('/', [SettingController::class, 'update'])
             ->middleware('permission:rbac.setting.manage')
             ->name('update');
+
+        Route::get('theme', [SettingThemeController::class, 'edit'])
+            ->middleware('permission:rbac.setting.theme')
+            ->name('theme.edit');
+
+        Route::post('theme', [SettingThemeController::class, 'update'])
+            ->middleware('permission:rbac.setting.theme')
+            ->name('theme.update');
+    });
+
+Route::middleware(['auth', 'verified'])
+    ->prefix('account')
+    ->name('account.')
+    ->group(function (): void {
+        Route::get('appearance', [AccountAppearanceController::class, 'edit'])
+            ->name('appearance.edit');
+
+        Route::post('appearance', [AccountAppearanceController::class, 'update'])
+            ->name('appearance.update');
     });
 
 Route::middleware(['auth', 'verified'])

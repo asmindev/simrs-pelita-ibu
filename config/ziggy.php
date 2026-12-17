@@ -19,6 +19,7 @@ return [
         'inpatient.*',
         'rbac.*',
         'settings.*',
+        'account.*',
         'audit.*',
     ],
 ];

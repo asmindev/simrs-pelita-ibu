@@ -59,7 +59,9 @@ export default defineConfig({
         ignorePatterns: [
             '.github/**',
             'composer.json',
+            'public/**',
             'resources/js/ziggy.js',
+            'resources/js/ziggy.d.ts',
             'resources/js/types/ziggy.d.ts',
             'resources/views/mail/*',
         ],

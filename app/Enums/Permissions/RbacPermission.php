@@ -12,4 +12,5 @@ enum RbacPermission: string
     case UserView = 'rbac.user.view';
     case UserManage = 'rbac.user.manage';
     case SettingManage = 'rbac.setting.manage';
+    case SettingTheme = 'rbac.setting.theme';
 }

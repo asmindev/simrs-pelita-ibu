@@ -1,5 +1,12 @@
 import { Link, router } from '@inertiajs/react';
-import { ChevronRight, ChevronsUpDown, HeartPulse, LogOut } from 'lucide-react';
+import {
+    ChevronRight,
+    ChevronsUpDown,
+    HeartPulse,
+    LogOut,
+    Paintbrush,
+    Palette,
+} from 'lucide-react';
 import type { ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -393,6 +400,32 @@ export function AppSidebar({ name, logoUrl, tagline, user, ...props }: Props) {
                                         </div>
                                     </DropdownMenuLabel>
                                     <DropdownMenuSeparator />
+                                    {can('rbac.setting.theme') && (
+                                        <DropdownMenuItem asChild>
+                                            <Link
+                                                href={route(
+                                                    'settings.theme.edit',
+                                                )}
+                                            >
+                                                <Paintbrush className="mr-2 size-4" />
+                                                {t('items.themeSettings', {
+                                                    ns: 'navigation',
+                                                })}
+                                            </Link>
+                                        </DropdownMenuItem>
+                                    )}
+                                    <DropdownMenuItem asChild>
+                                        <Link
+                                            href={route(
+                                                'account.appearance.edit',
+                                            )}
+                                        >
+                                            <Palette className="mr-2 size-4" />
+                                            {t('actions.appearance', {
+                                                ns: 'common',
+                                            })}
+                                        </Link>
+                                    </DropdownMenuItem>
                                     <DropdownMenuItem onClick={logout}>
                                         <LogOut className="mr-2 size-4" />
                                         {t('actions.logout', { ns: 'common' })}

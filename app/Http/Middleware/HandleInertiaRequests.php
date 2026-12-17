@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use App\Enums\RoleName;
 use App\Models\HospitalSetting;
 use App\Support\PermissionRegistry;
+use App\Support\ThemeResolver;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -62,7 +63,8 @@ class HandleInertiaRequests extends Middleware
                 'error' => $request->session()->get('error'),
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
-            'appearance' => $request->cookie('appearance') ?? 'system',
+            'appearance' => $user?->appearance ?? $request->cookie('appearance') ?? 'system',
+            'theme' => ThemeResolver::resolve($user),
             'locale' => app()->getLocale(),
         ];
     }

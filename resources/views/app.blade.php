@@ -19,14 +19,17 @@
             })();
         </script>
 
-        {{-- Inline style to set the HTML background color based on our theme in app.css --}}
+        {{-- Inline style to set the HTML background color based on the resolved theme --}}
+        @php
+            $resolvedTheme = $theme ?? \App\Support\ThemeResolver::resolve();
+        @endphp
         <style>
             html {
-                background-color: oklch(0.96 0.008 252);
+                background-color: {{ $resolvedTheme['light']['--background'] ?? 'oklch(0.96 0.008 252)' }};
             }
 
             html.dark {
-                background-color: oklch(0.14 0.022 256);
+                background-color: {{ $resolvedTheme['dark']['--background'] ?? 'oklch(0.14 0.022 256)' }};
             }
         </style>
 
@@ -44,6 +47,7 @@
         @routes
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
+        <style id="app-theme">{!! \App\Support\ThemeResolver::toCss($resolvedTheme) !!}</style>
         <x-inertia::head>
             <title>{{ $hospitalSetting->app_name ?: config('app.name', 'Laravel') }}</title>
         </x-inertia::head>

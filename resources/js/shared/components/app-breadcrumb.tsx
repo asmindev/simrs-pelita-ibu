@@ -1,6 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
 import { Home } from 'lucide-react';
-import { useMemo } from 'react';
+import { Fragment, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { navigationSections } from '@/shared/config/navigation';
@@ -150,39 +150,41 @@ export function AppBreadcrumb() {
                     const isLast = index === segments.length - 1;
 
                     return (
-                        <BreadcrumbItem key={`${segment.title}-${index}`}>
+                        <Fragment key={`${segment.title}-${index}`}>
                             {index > 0 && <BreadcrumbSeparator />}
-                            {isLast ? (
-                                <BreadcrumbPage className="font-semibold text-foreground">
-                                    {segment.title}
-                                </BreadcrumbPage>
-                            ) : segment.routeName ? (
-                                <BreadcrumbLink asChild>
-                                    <Link
-                                        href={route(segment.routeName)}
-                                        className="transition-colors hover:text-foreground"
-                                    >
-                                        {index === 0 && (
-                                            <Home className="mr-1 inline-block size-3 -translate-y-0.5 text-muted-foreground" />
-                                        )}
+                            <BreadcrumbItem>
+                                {isLast ? (
+                                    <BreadcrumbPage className="font-semibold text-foreground">
                                         {segment.title}
-                                    </Link>
-                                </BreadcrumbLink>
-                            ) : segment.url ? (
-                                <BreadcrumbLink asChild>
-                                    <Link
-                                        href={segment.url}
-                                        className="transition-colors hover:text-foreground"
-                                    >
+                                    </BreadcrumbPage>
+                                ) : segment.routeName ? (
+                                    <BreadcrumbLink asChild>
+                                        <Link
+                                            href={route(segment.routeName)}
+                                            className="transition-colors hover:text-foreground"
+                                        >
+                                            {index === 0 && (
+                                                <Home className="mr-1 inline-block size-3 -translate-y-0.5 text-muted-foreground" />
+                                            )}
+                                            {segment.title}
+                                        </Link>
+                                    </BreadcrumbLink>
+                                ) : segment.url ? (
+                                    <BreadcrumbLink asChild>
+                                        <Link
+                                            href={segment.url}
+                                            className="transition-colors hover:text-foreground"
+                                        >
+                                            {segment.title}
+                                        </Link>
+                                    </BreadcrumbLink>
+                                ) : (
+                                    <span className="text-muted-foreground">
                                         {segment.title}
-                                    </Link>
-                                </BreadcrumbLink>
-                            ) : (
-                                <span className="text-muted-foreground">
-                                    {segment.title}
-                                </span>
-                            )}
-                        </BreadcrumbItem>
+                                    </span>
+                                )}
+                            </BreadcrumbItem>
+                        </Fragment>
                     );
                 })}
             </BreadcrumbList>

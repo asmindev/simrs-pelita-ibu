@@ -13,6 +13,7 @@ export const common = {
         deactivate: 'Nonaktifkan',
         backHome: 'Kembali ke beranda',
         logout: 'Keluar',
+        appearance: 'Tampilan Akun',
         openMenu: 'Buka menu aksi',
     },
     status: {

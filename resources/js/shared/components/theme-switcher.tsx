@@ -1,14 +1,19 @@
-import { Check, Monitor, Moon, Sun } from 'lucide-react';
+import { Link, usePage } from '@inertiajs/react';
+import { Check, Monitor, Moon, Palette, Paintbrush, Sun } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { useAppearance, type Appearance } from '@/shared/hooks/use-appearance';
+import { usePermissions } from '@/shared/hooks/use-permissions';
+import { route } from '@/shared/lib/route';
 import { Button } from '@/shared/ui/button';
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
+    DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/shared/ui/dropdown-menu';
+import type { Auth } from '@/types/auth';
 
 type Props = {
     className?: string;
@@ -17,7 +22,9 @@ type Props = {
 
 export function ThemeSwitcher({ className, align = 'end' }: Props) {
     const { appearance, updateAppearance } = useAppearance();
-    const { t } = useTranslation('common');
+    const { can } = usePermissions();
+    const { user } = usePage<{ auth?: Auth }>().props.auth ?? {};
+    const { t } = useTranslation(['common', 'navigation']);
 
     const options: Array<{
         value: Appearance;
@@ -43,7 +50,7 @@ export function ThemeSwitcher({ className, align = 'end' }: Props) {
                     <span className="sr-only">{t('theme.srOnly')}</span>
                 </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align={align} className="min-w-36">
+            <DropdownMenuContent align={align} className="min-w-48">
                 {options.map((option) => {
                     const Icon = option.icon;
                     const isActive = appearance === option.value;
@@ -64,6 +71,36 @@ export function ThemeSwitcher({ className, align = 'end' }: Props) {
                         </DropdownMenuItem>
                     );
                 })}
+
+                {user && (
+                    <>
+                        <DropdownMenuSeparator />
+                        {can('rbac.setting.theme') && (
+                            <DropdownMenuItem asChild>
+                                <Link
+                                    href={route('settings.theme.edit')}
+                                    className="cursor-pointer"
+                                >
+                                    <Paintbrush className="size-4 text-muted-foreground" />
+                                    <span>
+                                        {t('items.themeSettings', {
+                                            ns: 'navigation',
+                                        })}
+                                    </span>
+                                </Link>
+                            </DropdownMenuItem>
+                        )}
+                        <DropdownMenuItem asChild>
+                            <Link
+                                href={route('account.appearance.edit')}
+                                className="cursor-pointer"
+                            >
+                                <Palette className="size-4 text-muted-foreground" />
+                                <span>{t('actions.appearance')}</span>
+                            </Link>
+                        </DropdownMenuItem>
+                    </>
+                )}
             </DropdownMenuContent>
         </DropdownMenu>
     );

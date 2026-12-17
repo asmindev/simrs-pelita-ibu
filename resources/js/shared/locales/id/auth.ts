@@ -1,15 +1,33 @@
 export const auth = {
     login: {
         headTitle: 'Masuk',
-        title: 'Masuk ke SIMRS',
-        description: 'Gunakan kredensial akun rumah sakit Anda',
+        welcomeTitle: 'Masuk ke SIMRS',
+        description: 'Gunakan akun staf rumah sakit Anda untuk melanjutkan.',
         emailLabel: 'Email',
         emailPlaceholder: 'nama@rumahsakit.id',
         passwordLabel: 'Password',
+        showPassword: 'Tampilkan password',
+        hidePassword: 'Sembunyikan password',
         forgotPassword: 'Lupa password?',
         rememberMe: 'Ingat saya di perangkat ini',
         submit: 'Masuk',
         submitting: 'Memproses...',
+        brandTitle:
+            'Catatan pasien yang rapi, dari pendaftaran sampai pembayaran.',
+        brandDescription:
+            'Pendaftaran, rekam medis, rawat inap, farmasi, dan kasir tersambung dalam satu alur kerja.',
+        featureRecordsTitle: 'Rekam medis terintegrasi',
+        featureRecordsDescription:
+            'Riwayat kunjungan, diagnosis, dan tindakan pasien tersimpan dalam satu riwayat.',
+        featureScheduleTitle: 'Antrean dan jadwal',
+        featureScheduleDescription:
+            'Pendaftaran, jadwal dokter, dan antrean unit mengikuti data yang sama.',
+        featureBillingTitle: 'Farmasi dan kasir',
+        featureBillingDescription:
+            'Resep, stok obat, dan tagihan pasien tercatat tanpa input ulang.',
+        secureNote:
+            'Akses khusus staf rumah sakit. Setiap aktivitas tercatat di log audit.',
+        copyright: '© {{year}} {{app}}. Seluruh hak cipta dilindungi.',
     },
     forgotPassword: {
         headTitle: 'Lupa Password',

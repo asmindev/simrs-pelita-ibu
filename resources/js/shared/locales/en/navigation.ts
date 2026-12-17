@@ -43,6 +43,7 @@ export const navigation: DeepStringRecord<typeof idNavigation> = {
         activityLogs: 'Activity Logs',
         medicalRecordAccess: 'Medical Record Access',
         systemSettings: 'System Settings',
+        themeSettings: 'Appearance Theme',
     },
     breadcrumbs: {
         createPrefix: 'Add {{title}}',

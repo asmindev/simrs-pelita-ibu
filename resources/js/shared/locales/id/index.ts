@@ -1,3 +1,4 @@
+import { appearance } from './appearance';
 import { audit } from './audit';
 import { auth } from './auth';
 import { cashier } from './cashier';
@@ -22,6 +23,7 @@ export const id = {
     auth,
     welcome,
     errors,
+    appearance,
     settings,
     dashboard,
     masterData,

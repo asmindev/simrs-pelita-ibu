@@ -1,155 +1,63 @@
-import { Head, Link, useForm } from '@inertiajs/react';
-import { HeartPulse } from 'lucide-react';
-import type { FormEvent } from 'react';
+import { Head, usePage } from '@inertiajs/react';
 import { useTranslation } from 'react-i18next';
 
 import { LocaleSwitcher } from '@/shared/components/locale-switcher';
 import { ThemeSwitcher } from '@/shared/components/theme-switcher';
-import { route } from '@/shared/lib/route';
-import { Button } from '@/shared/ui/button';
-import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
-} from '@/shared/ui/card';
-import { Checkbox } from '@/shared/ui/checkbox';
-import { Input } from '@/shared/ui/input';
-import { Label } from '@/shared/ui/label';
+
+import { LoginBrand } from './components/login-brand';
+import { LoginBrandPanel } from './components/login-brand-panel';
+import { LoginFooter } from './components/login-footer';
+import { LoginForm } from './components/login-form';
 
 type Props = {
     canResetPassword: boolean;
     status?: string;
 };
 
+type PageProps = {
+    name: string;
+    setting?: {
+        app_name: string;
+        logo_url: string | null;
+    };
+};
+
 export default function Login({ canResetPassword, status }: Props) {
     const { t } = useTranslation('auth');
-    const { data, setData, post, processing, errors, reset } = useForm({
-        email: '',
-        password: '',
-        remember: false,
-    });
-
-    function submit(event: FormEvent) {
-        event.preventDefault();
-        post(route('login'), {
-            onFinish: () => reset('password'),
-        });
-    }
+    const { name, setting } = usePage<PageProps>().props;
+    const appName = setting?.app_name || name || 'SIMRS';
 
     return (
         <>
             <Head title={t('login.headTitle')} />
-            <main className="relative flex min-h-screen items-center justify-center bg-background p-4 sm:p-6">
-                <div className="absolute top-4 right-4 flex items-center gap-1">
-                    <LocaleSwitcher />
-                    <ThemeSwitcher />
-                </div>
-                <Card className="w-full max-w-md border-border/80 shadow-xs">
-                    <CardHeader className="space-y-1 text-center">
-                        <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
-                            <HeartPulse className="size-6" />
+            <main className="flex min-h-svh items-center justify-center bg-muted/40 p-3 sm:p-6">
+                <div className="grid w-full max-w-6xl overflow-hidden rounded-2xl border border-border bg-card shadow-sm lg:min-h-[calc(100svh-3rem)] lg:grid-cols-[1.05fr_0.95fr]">
+                    <section className="flex flex-col p-6 sm:p-10 lg:p-14">
+                        <div className="flex items-center justify-between gap-4">
+                            <LoginBrand
+                                name={appName}
+                                logoUrl={setting?.logo_url}
+                            />
+                            <div className="flex items-center gap-1">
+                                <LocaleSwitcher />
+                                <ThemeSwitcher />
+                            </div>
                         </div>
-                        <CardTitle className="text-xl font-bold tracking-tight">
-                            {t('login.title')}
-                        </CardTitle>
-                        <CardDescription>
-                            {t('login.description')}
-                        </CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <form onSubmit={submit} className="space-y-4">
-                            {status && (
-                                <div
-                                    role="status"
-                                    className="rounded-lg border border-border bg-secondary p-3 text-xs text-secondary-foreground"
-                                >
-                                    {status}
-                                </div>
-                            )}
 
-                            <div className="space-y-1.5">
-                                <Label htmlFor="email">
-                                    {t('login.emailLabel')}
-                                </Label>
-                                <Input
-                                    id="email"
-                                    type="email"
-                                    value={data.email}
-                                    autoComplete="username"
-                                    autoFocus
-                                    placeholder={t('login.emailPlaceholder')}
-                                    onChange={(event) =>
-                                        setData('email', event.target.value)
-                                    }
+                        <div className="flex flex-1 items-center py-12">
+                            <div className="w-full max-w-sm">
+                                <LoginForm
+                                    canResetPassword={canResetPassword}
+                                    status={status}
                                 />
-                                {errors.email && (
-                                    <p className="text-xs text-destructive">
-                                        {errors.email}
-                                    </p>
-                                )}
                             </div>
+                        </div>
 
-                            <div className="space-y-1.5">
-                                <div className="flex items-center justify-between">
-                                    <Label htmlFor="password">
-                                        {t('login.passwordLabel')}
-                                    </Label>
-                                    {canResetPassword && (
-                                        <Link
-                                            href={route('password.request')}
-                                            className="text-xs text-muted-foreground hover:text-primary hover:underline"
-                                        >
-                                            {t('login.forgotPassword')}
-                                        </Link>
-                                    )}
-                                </div>
-                                <Input
-                                    id="password"
-                                    type="password"
-                                    value={data.password}
-                                    autoComplete="current-password"
-                                    placeholder="••••••••"
-                                    onChange={(event) =>
-                                        setData('password', event.target.value)
-                                    }
-                                />
-                                {errors.password && (
-                                    <p className="text-xs text-destructive">
-                                        {errors.password}
-                                    </p>
-                                )}
-                            </div>
+                        <LoginFooter appName={appName} />
+                    </section>
 
-                            <div className="flex items-center gap-2">
-                                <Checkbox
-                                    id="remember"
-                                    checked={data.remember}
-                                    onCheckedChange={(checked) =>
-                                        setData('remember', checked === true)
-                                    }
-                                />
-                                <Label
-                                    htmlFor="remember"
-                                    className="cursor-pointer text-sm font-normal text-muted-foreground"
-                                >
-                                    {t('login.rememberMe')}
-                                </Label>
-                            </div>
-
-                            <Button
-                                type="submit"
-                                disabled={processing}
-                                className="w-full shadow-xs"
-                            >
-                                {processing
-                                    ? t('login.submitting')
-                                    : t('login.submit')}
-                            </Button>
-                        </form>
-                    </CardContent>
-                </Card>
+                    <LoginBrandPanel />
+                </div>
             </main>
         </>
     );
