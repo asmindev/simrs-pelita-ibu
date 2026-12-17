@@ -45,6 +45,21 @@ export const appearance: DeepStringRecord<typeof idAppearance> = {
         light: 'Light',
         dark: 'Dark',
     },
+    custom: {
+        optionLabel: 'Custom Colors',
+        optionDescription: 'Set your own primary, accent, and background',
+        title: 'Custom Colors',
+        description:
+            'Adjust the base colors for light and dark mode. Other colors are derived automatically to keep contrast accessible.',
+        light: 'Light Mode',
+        dark: 'Dark Mode',
+        primary: 'Primary color',
+        accent: 'Accent color',
+        background: 'Background color',
+        radius: 'Corner radius',
+        radiusUnit: 'px',
+        hexPlaceholder: '#RRGGBB',
+    },
     preview: {
         title: 'Preview',
         description: 'Preview how the palette looks in light and dark mode.',

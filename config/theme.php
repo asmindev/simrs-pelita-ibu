@@ -30,8 +30,8 @@ return [
     | Hanya token semantik di bawah ini yang boleh ditimpa dari database.
     | Seluruh token warna lain (card, muted, border, sidebar, chart, dan
     | sebagainya) dihitung server dari primary, accent, dan background agar
-    | kontras dan konsistensi tetap terjaga. UI saat ini hanya memilih preset,
-    | tetapi kolom override tetap tersedia untuk kebutuhan lanjutan.
+    | kontras dan konsistensi tetap terjaga. UI menyediakan preset dan editor
+    | warna kustom yang memakai kolom override ini.
     |
     */
     'tokens' => [
@@ -216,6 +216,23 @@ return [
     'contrast' => [
         'minimum' => 4.5,
         'candidates' => ['#ffffff', '#0b1220'],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Konstanta derivasi tema
+    |--------------------------------------------------------------------------
+    |
+    | Nilai ini dipakai server untuk menurunkan token turunan dan juga dikirim
+    | ke frontend agar pratinjau warna kustom memakai rumus yang sama.
+    |
+    */
+    'derivation' => [
+        'surface' => '#ffffff',
+        'destructive' => [
+            'light' => '#b91c1c',
+            'dark' => '#f87171',
+        ],
     ],
 
     /*

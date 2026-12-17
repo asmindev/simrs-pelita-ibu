@@ -89,6 +89,24 @@ final class ThemeResolver
     }
 
     /**
+     * Derivation constants for the client-side custom color preview.
+     *
+     * @return array{
+     *     contrastCandidates: array<int, string>,
+     *     surface: string,
+     *     destructive: array{light: string, dark: string}
+     * }
+     */
+    public static function frontendConfig(): array
+    {
+        return [
+            'contrastCandidates' => config('theme.contrast.candidates'),
+            'surface' => config('theme.derivation.surface'),
+            'destructive' => config('theme.derivation.destructive'),
+        ];
+    }
+
+    /**
      * @return array{preset: string|null, overrides: array<string, mixed>}
      */
     private static function globalTheme(): array
@@ -160,12 +178,13 @@ final class ThemeResolver
         $foreground = self::bestContrast($background);
         $primaryForeground = self::bestContrast($primary);
         $accentForeground = self::bestContrast($accent);
-        $destructive = $isDark ? '#f87171' : '#b91c1c';
+        $destructive = config("theme.derivation.destructive.{$mode}");
         $destructiveForeground = self::bestContrast($destructive);
+        $surface = config('theme.derivation.surface');
 
-        $card = self::mix($background, $isDark ? 90 : 55, '#ffffff');
-        $popover = self::mix($background, $isDark ? 86 : 35, '#ffffff');
-        $sidebar = self::mix($background, $isDark ? 93 : 45, '#ffffff');
+        $card = self::mix($background, $isDark ? 90 : 55, $surface);
+        $popover = self::mix($background, $isDark ? 86 : 35, $surface);
+        $sidebar = self::mix($background, $isDark ? 93 : 45, $surface);
         $muted = self::mix($background, $isDark ? 76 : 93, $foreground);
         $border = self::mix($background, $isDark ? 82 : 86, $foreground);
 

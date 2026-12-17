@@ -21,7 +21,9 @@ class SettingThemeController extends Controller
 
         return Inertia::render('settings/theme/index', [
             'themePreset' => $setting->theme_preset,
+            'themeOverrides' => $setting->theme_overrides ?? [],
             'presets' => ThemeResolver::presets(),
+            'themeDerivation' => ThemeResolver::frontendConfig(),
         ]);
     }
 

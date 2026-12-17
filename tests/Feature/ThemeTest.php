@@ -159,6 +159,8 @@ test('admin can view and update the global theme', function () {
         ->assertInertia(fn (Assert $page) => $page
             ->component('settings/theme/index')
             ->where('themePreset', 'klinis')
+            ->where('themeOverrides', [])
+            ->where('themeDerivation.surface', config('theme.derivation.surface'))
             ->has('presets', count(config('theme.presets')))
         );
 
@@ -219,6 +221,15 @@ test('global theme overrides are resolved with derived contrast tokens', functio
         ->and($theme['light']['--foreground'])->toBe('#0b1220')
         ->and($theme['dark']['--primary'])->toBe('#dbeafe')
         ->and($theme['dark']['--accent-foreground'])->toBe('#ffffff');
+
+    $this->actingAs($admin)
+        ->get(route('settings.theme.edit'))
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('themeOverrides.light.primary', '#112233')
+            ->where('themeOverrides.light.background', '#f8fafc')
+            ->where('themeOverrides.dark.primary', '#dbeafe')
+            ->where('themeOverrides.dark.accent', '#1e3a5f')
+        );
 });
 
 test('account appearance page requires authentication', function () {
@@ -329,6 +340,14 @@ test('account theme overrides global only for the authenticated user', function 
         ->and($userTheme['light']['--accent'])->toBe('#e0f2f1')
         ->and(ThemeResolver::resolve($otherUser)['preset'])->toBe('klinis')
         ->and(ThemeResolver::resolve()['preset'])->toBe('klinis');
+
+    $this->actingAs($user)
+        ->get(route('account.appearance.edit'))
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('themePreset', 'teal')
+            ->where('themeOverrides.light.accent', '#e0f2f1')
+            ->where('themeDerivation.surface', config('theme.derivation.surface'))
+        );
 });
 
 test('all configured preset colors meet the minimum contrast requirement', function () {

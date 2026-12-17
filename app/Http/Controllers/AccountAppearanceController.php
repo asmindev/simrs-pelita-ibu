@@ -20,9 +20,11 @@ class AccountAppearanceController extends Controller
         return Inertia::render('account/appearance/index', [
             'appearance' => $user->appearance,
             'themePreset' => $user->theme_preset,
+            'themeOverrides' => $user->theme_overrides ?? [],
             'globalThemePreset' => $setting->theme_preset,
             'globalTheme' => ThemeResolver::resolve(),
             'presets' => ThemeResolver::presets(),
+            'themeDerivation' => ThemeResolver::frontendConfig(),
         ]);
     }
 

@@ -1,12 +1,18 @@
 import { useForm } from '@inertiajs/react';
 import { Save } from 'lucide-react';
-import { type FormEvent } from 'react';
+import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ThemePresetPicker } from '@/shared/components/theme-preset-picker';
-import { ThemePreview } from '@/shared/components/theme-preview';
+import { ThemePaletteEditor } from '@/shared/components/theme-palette-editor';
 import { route } from '@/shared/lib/route';
-import type { ThemePreset } from '@/shared/types/theme';
+import { createThemePalette, toThemeFormData } from '@/shared/lib/theme';
+import type {
+    ThemeDerivationConfig,
+    ThemeFormData,
+    ThemeOverrides,
+    ThemePaletteValue,
+    ThemePreset,
+} from '@/shared/types/theme';
 import { Button } from '@/shared/ui/button';
 import {
     Card,
@@ -19,19 +25,29 @@ import {
 
 type Props = {
     themePreset: string | null;
+    themeOverrides: ThemeOverrides;
     presets: ThemePreset[];
+    themeDerivation: ThemeDerivationConfig;
 };
 
-export function ThemeForm({ themePreset, presets }: Props) {
+export function ThemeForm({
+    themePreset,
+    themeOverrides,
+    presets,
+    themeDerivation,
+}: Props) {
     const { t } = useTranslation(['appearance', 'common']);
-    const initialPreset = themePreset ?? presets[0]?.key ?? '';
-    const { data, setData, post, processing, errors } = useForm({
-        theme_preset: initialPreset,
-    });
+    const [palette, setPalette] = useState<ThemePaletteValue>(() =>
+        createThemePalette({ presets, themePreset, themeOverrides }),
+    );
+    const { setData, post, processing, errors } = useForm<ThemeFormData>(
+        toThemeFormData(palette),
+    );
 
-    const selectedPreset =
-        presets.find((preset) => preset.key === data.theme_preset) ??
-        presets[0];
+    function handlePaletteChange(next: ThemePaletteValue) {
+        setPalette(next);
+        setData(toThemeFormData(next));
+    }
 
     function handleSubmit(event: FormEvent) {
         event.preventDefault();
@@ -53,23 +69,15 @@ export function ThemeForm({ themePreset, presets }: Props) {
                     </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-5 pt-4">
-                    <ThemePresetPicker
-                        name="theme_preset"
+                    <ThemePaletteEditor
                         legend={t('presets.title')}
                         description={t('presets.description')}
                         presets={presets}
-                        value={data.theme_preset || null}
-                        onChange={(value) =>
-                            setData('theme_preset', value ?? '')
-                        }
-                        error={errors.theme_preset}
+                        value={palette}
+                        onChange={handlePaletteChange}
+                        derivation={themeDerivation}
+                        errors={errors as Record<string, string | undefined>}
                     />
-                    {selectedPreset && (
-                        <ThemePreview
-                            light={selectedPreset.light}
-                            dark={selectedPreset.dark}
-                        />
-                    )}
                 </CardContent>
                 <CardFooter className="justify-end">
                     <Button type="submit" disabled={processing}>

@@ -1,16 +1,27 @@
 import { Head } from '@inertiajs/react';
 import { useTranslation } from 'react-i18next';
 
-import type { ThemePreset } from '@/shared/types/theme';
+import type {
+    ThemeDerivationConfig,
+    ThemeOverrides,
+    ThemePreset,
+} from '@/shared/types/theme';
 
 import { ThemeForm } from './components/theme-form';
 
 type Props = {
     themePreset: string | null;
+    themeOverrides: ThemeOverrides;
     presets: ThemePreset[];
+    themeDerivation: ThemeDerivationConfig;
 };
 
-export default function SettingThemeIndex({ themePreset, presets }: Props) {
+export default function SettingThemeIndex({
+    themePreset,
+    themeOverrides,
+    presets,
+    themeDerivation,
+}: Props) {
     const { t } = useTranslation('appearance');
 
     return (
@@ -24,7 +35,12 @@ export default function SettingThemeIndex({ themePreset, presets }: Props) {
                     {t('global.description')}
                 </p>
             </div>
-            <ThemeForm themePreset={themePreset} presets={presets} />
+            <ThemeForm
+                themePreset={themePreset}
+                themeOverrides={themeOverrides}
+                presets={presets}
+                themeDerivation={themeDerivation}
+            />
         </div>
     );
 }

@@ -1,5 +1,6 @@
-import { Check, Globe } from 'lucide-react';
+import { Check, Globe, Palette } from 'lucide-react';
 
+import { CUSTOM_THEME_PALETTE } from '@/shared/lib/theme';
 import { cn } from '@/shared/lib/utils';
 import type { ThemePreset, ThemeVariables } from '@/shared/types/theme';
 
@@ -13,6 +14,11 @@ type Props = {
     allowInherit?: boolean;
     inheritLabel?: string;
     inheritDescription?: string;
+    allowCustom?: boolean;
+    customLabel?: string;
+    customDescription?: string;
+    customLight?: ThemeVariables;
+    customDark?: ThemeVariables;
     error?: string;
 };
 
@@ -43,6 +49,11 @@ export function ThemePresetPicker({
     allowInherit = false,
     inheritLabel,
     inheritDescription,
+    allowCustom = false,
+    customLabel,
+    customDescription,
+    customLight,
+    customDark,
     error,
 }: Props) {
     return (
@@ -133,6 +144,51 @@ export function ThemePresetPicker({
                         </label>
                     );
                 })}
+
+                {allowCustom && (
+                    <label
+                        className={cn(
+                            'relative flex cursor-pointer flex-col gap-2 rounded-xl border bg-card p-3 transition-colors focus-within:ring-2 focus-within:ring-ring/50',
+                            value === CUSTOM_THEME_PALETTE
+                                ? 'border-primary ring-2 ring-primary/20'
+                                : 'border-border hover:border-primary/40 hover:bg-muted/40',
+                        )}
+                    >
+                        <input
+                            type="radio"
+                            name={name}
+                            value={CUSTOM_THEME_PALETTE}
+                            className="sr-only"
+                            checked={value === CUSTOM_THEME_PALETTE}
+                            onChange={() => onChange(CUSTOM_THEME_PALETTE)}
+                        />
+                        {customLight && customDark ? (
+                            <div className="grid grid-cols-2 gap-1.5">
+                                <PresetSwatches variables={customLight} />
+                                <PresetSwatches variables={customDark} />
+                            </div>
+                        ) : (
+                            <div className="flex h-9 items-center justify-center rounded-lg border border-border bg-muted text-muted-foreground">
+                                <Palette className="size-4" />
+                            </div>
+                        )}
+                        <div className="flex items-center justify-between gap-2">
+                            <div className="min-w-0 space-y-0.5">
+                                <span className="block text-sm font-medium text-foreground">
+                                    {customLabel}
+                                </span>
+                                {customDescription && (
+                                    <span className="block text-xs text-muted-foreground">
+                                        {customDescription}
+                                    </span>
+                                )}
+                            </div>
+                            {value === CUSTOM_THEME_PALETTE && (
+                                <Check className="size-4 shrink-0 text-primary" />
+                            )}
+                        </div>
+                    </label>
+                )}
             </div>
 
             {error && <p className="text-xs text-destructive">{error}</p>}

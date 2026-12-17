@@ -43,6 +43,21 @@ export const appearance = {
         light: 'Terang',
         dark: 'Gelap',
     },
+    custom: {
+        optionLabel: 'Warna Kustom',
+        optionDescription: 'Atur sendiri warna utama, aksen, dan latar',
+        title: 'Atur Warna Sendiri',
+        description:
+            'Ubah warna dasar untuk mode terang dan gelap. Warna lain dihitung otomatis agar kontras tetap terjaga.',
+        light: 'Mode Terang',
+        dark: 'Mode Gelap',
+        primary: 'Warna utama',
+        accent: 'Warna aksen',
+        background: 'Warna latar',
+        radius: 'Radius sudut',
+        radiusUnit: 'px',
+        hexPlaceholder: '#RRGGBB',
+    },
     preview: {
         title: 'Pratinjau',
         description: 'Gambaran tampilan palet pada mode terang dan gelap.',
