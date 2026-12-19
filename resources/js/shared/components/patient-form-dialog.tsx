@@ -1,4 +1,4 @@
-import { useForm } from '@inertiajs/react';
+import { useHttp } from '@inertiajs/react';
 import { Loader2, UserPlus } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useEffect } from 'react';
@@ -67,19 +67,19 @@ export function PatientFormDialog({
     const { t } = useTranslation('common');
     const isEdit = Boolean(patient);
 
-    const { data, setData, post, put, processing, errors, reset } =
-        useForm<PatientDialogInput>({
-            medical_record_number: patient?.medical_record_number ?? '',
-            nik: patient?.nik ?? '',
-            name: patient?.name ?? '',
-            gender: patient?.gender ?? 'male',
-            birth_date: patient?.birth_date
-                ? patient.birth_date.slice(0, 10)
-                : '',
-            address: patient?.address ?? '',
-            phone: patient?.phone ?? '',
-            is_active: patient?.is_active ?? true,
-        });
+    const { data, setData, post, put, processing, errors, reset } = useHttp<
+        PatientDialogInput,
+        { data: PatientSearchResult }
+    >({
+        medical_record_number: patient?.medical_record_number ?? '',
+        nik: patient?.nik ?? '',
+        name: patient?.name ?? '',
+        gender: patient?.gender ?? 'male',
+        birth_date: patient?.birth_date ? patient.birth_date.slice(0, 10) : '',
+        address: patient?.address ?? '',
+        phone: patient?.phone ?? '',
+        is_active: patient?.is_active ?? true,
+    });
 
     useEffect(() => {
         if (open) {
@@ -102,7 +102,8 @@ export function PatientFormDialog({
         event.preventDefault();
 
         if (patient) {
-            put(route('master-data.patients.update', patient.id), {
+            void put(route('master-data.patients.update', patient.id), {
+                headers: { Accept: 'application/json' },
                 onSuccess: () => {
                     onOpenChange(false);
                     reset();
@@ -110,11 +111,12 @@ export function PatientFormDialog({
                 },
             });
         } else {
-            post(route('master-data.patients.store'), {
-                onSuccess: () => {
+            void post(route('master-data.patients.store'), {
+                headers: { Accept: 'application/json' },
+                onSuccess: (response) => {
                     onOpenChange(false);
                     reset();
-                    onSuccess?.();
+                    onSuccess?.(response.data);
                 },
             });
         }

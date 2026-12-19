@@ -49,9 +49,13 @@ class PatientController extends Controller
         return Inertia::render('master-data/patient/create/index');
     }
 
-    public function store(StorePatientRequest $request): RedirectResponse
+    public function store(StorePatientRequest $request): RedirectResponse|JsonResponse
     {
-        Patient::create($request->validated());
+        $patient = Patient::create($request->validated());
+
+        if ($request->wantsJson()) {
+            return response()->json(['data' => $this->patientPayload($patient)], 201);
+        }
 
         return redirect()
             ->route('master-data.patients.index')
@@ -153,29 +157,41 @@ class PatientController extends Controller
             ->orderBy('name')
             ->limit(15)
             ->get()
-            ->map(fn (Patient $patient): array => [
-                'id' => $patient->id,
-                'medical_record_number' => $patient->medical_record_number,
-                'nik' => $patient->nik,
-                'name' => $patient->name,
-                'gender' => $patient->gender->value,
-                'birth_date' => $patient->birth_date->toDateString(),
-                'address' => $patient->address,
-                'phone' => $patient->phone,
-                'is_active' => $patient->is_active,
-                'merged_to_patient_id' => $patient->merged_to_patient_id,
-            ]);
+            ->map(fn (Patient $patient): array => $this->patientPayload($patient));
 
         return response()->json(['data' => $patients]);
     }
 
-    public function update(UpdatePatientRequest $request, Patient $patient): RedirectResponse
+    public function update(UpdatePatientRequest $request, Patient $patient): RedirectResponse|JsonResponse
     {
         $patient->update($request->validated());
+
+        if ($request->wantsJson()) {
+            return response()->json(['data' => $this->patientPayload($patient->refresh())]);
+        }
 
         return redirect()
             ->route('master-data.patients.index')
             ->with('success', __('master_data.patients.updated'));
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function patientPayload(Patient $patient): array
+    {
+        return [
+            'id' => $patient->id,
+            'medical_record_number' => $patient->medical_record_number,
+            'nik' => $patient->nik,
+            'name' => $patient->name,
+            'gender' => $patient->gender->value,
+            'birth_date' => $patient->birth_date->toDateString(),
+            'address' => $patient->address,
+            'phone' => $patient->phone,
+            'is_active' => $patient->is_active,
+            'merged_to_patient_id' => $patient->merged_to_patient_id,
+        ];
     }
 
     public function destroy(Patient $patient): RedirectResponse

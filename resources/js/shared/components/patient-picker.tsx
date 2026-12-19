@@ -336,23 +336,10 @@ export function PatientPicker({
                 <PatientFormDialog
                     open={createDialogOpen}
                     onOpenChange={setCreateDialogOpen}
-                    onSuccess={() => {
-                        void fetch(
-                            route('master-data.patients.search', { limit: 1 }),
-                            {
-                                headers: {
-                                    Accept: 'application/json',
-                                    'X-Requested-With': 'XMLHttpRequest',
-                                },
-                            },
-                        )
-                            .then((res) => res.json())
-                            .then((json: { data?: PatientSearchResult[] }) => {
-                                if (json.data && json.data.length > 0) {
-                                    onChange?.(json.data[0]);
-                                }
-                            })
-                            .catch(() => {});
+                    onSuccess={(newPatient) => {
+                        if (newPatient) {
+                            onChange?.(newPatient);
+                        }
                     }}
                 />
             )}

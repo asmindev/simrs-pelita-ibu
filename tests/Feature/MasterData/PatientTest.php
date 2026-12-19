@@ -95,6 +95,36 @@ test('patient can be created and validated', function () {
     ]);
 });
 
+test('patient creation returns created patient for json requests', function () {
+    $payload = [
+        'medical_record_number' => 'RM-000003',
+        'nik' => '1234567890123457',
+        'name' => 'Siti Aminah',
+        'gender' => 'female',
+        'birth_date' => '1992-02-02',
+        'address' => 'Jl. Contoh 2',
+        'phone' => '081234567891',
+        'is_active' => true,
+    ];
+
+    $this->actingAs($this->admin)
+        ->postJson(route('master-data.patients.store'), $payload)
+        ->assertCreated()
+        ->assertJsonPath('data.medical_record_number', 'RM-000003')
+        ->assertJsonPath('data.nik', '1234567890123457')
+        ->assertJsonPath('data.name', 'Siti Aminah')
+        ->assertJsonPath('data.gender', 'female')
+        ->assertJsonPath('data.birth_date', '1992-02-02')
+        ->assertJsonPath('data.is_active', true)
+        ->assertJsonPath('data.merged_to_patient_id', null);
+
+    $this->assertDatabaseHas('patients', [
+        'medical_record_number' => 'RM-000003',
+        'nik' => '1234567890123457',
+        'name' => 'Siti Aminah',
+    ]);
+});
+
 test('patient creation rejects invalid and duplicate data', function () {
     $existing = Patient::factory()->create([
         'medical_record_number' => 'RM-EXISTING',
@@ -140,6 +170,37 @@ test('patient can be updated without changing medical record number', function (
     $this->assertDatabaseHas('patients', [
         'id' => $patient->id,
         'medical_record_number' => 'RM-000002',
+        'name' => 'Nama Baru',
+        'gender' => 'female',
+        'is_active' => false,
+    ]);
+});
+
+test('patient update returns updated patient for json requests', function () {
+    $patient = Patient::factory()->create([
+        'medical_record_number' => 'RM-000004',
+        'name' => 'Nama Lama',
+    ]);
+
+    $this->actingAs($this->admin)
+        ->putJson(route('master-data.patients.update', $patient), [
+            'nik' => $patient->nik,
+            'name' => 'Nama Baru',
+            'gender' => 'female',
+            'birth_date' => $patient->birth_date->toDateString(),
+            'address' => 'Alamat baru',
+            'phone' => '081200000001',
+            'is_active' => false,
+        ])
+        ->assertOk()
+        ->assertJsonPath('data.id', $patient->id)
+        ->assertJsonPath('data.medical_record_number', 'RM-000004')
+        ->assertJsonPath('data.name', 'Nama Baru')
+        ->assertJsonPath('data.gender', 'female')
+        ->assertJsonPath('data.is_active', false);
+
+    $this->assertDatabaseHas('patients', [
+        'id' => $patient->id,
         'name' => 'Nama Baru',
         'gender' => 'female',
         'is_active' => false,
