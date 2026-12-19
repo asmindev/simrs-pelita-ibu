@@ -39,6 +39,7 @@ use App\Http\Controllers\UnitController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome/home/index')->name('home');
+Route::inertia('/tutorial', 'auth/tutorial/index')->name('tutorial');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware(['auth', 'verified'])

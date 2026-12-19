@@ -3,6 +3,7 @@
 namespace App\Policies;
 
 use App\Enums\EncounterStatus;
+use App\Enums\Permissions\MedicalRecordPermission;
 use App\Enums\Permissions\RegistrationPermission;
 use App\Models\Encounter;
 use App\Models\User;
@@ -11,12 +12,13 @@ class EncounterPolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->can(RegistrationPermission::VisitView->value);
+        return $user->can(RegistrationPermission::VisitView->value)
+            || $user->can(MedicalRecordPermission::EncounterView->value);
     }
 
     public function view(User $user, Encounter $encounter): bool
     {
-        if (! $user->can(RegistrationPermission::VisitView->value)) {
+        if (! $this->viewAny($user)) {
             return false;
         }
 

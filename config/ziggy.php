@@ -3,6 +3,7 @@
 return [
     'only' => [
         'home',
+        'tutorial',
         'dashboard',
         'login',
         'login.store',

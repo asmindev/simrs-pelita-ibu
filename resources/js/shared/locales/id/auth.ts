@@ -12,6 +12,7 @@ export const auth = {
         rememberMe: 'Ingat saya di perangkat ini',
         submit: 'Masuk',
         submitting: 'Memproses...',
+        watchTutorial: 'Lihat Video Tutorial',
         brandTitle:
             'Catatan pasien yang rapi, dari pendaftaran sampai pembayaran.',
         brandDescription:
@@ -50,5 +51,26 @@ export const auth = {
         submit: 'Simpan Password Baru',
         submitting: 'Menyimpan...',
         backToLogin: 'Kembali ke halaman masuk',
+    },
+    tutorial: {
+        headTitle: 'Video Tutorial SIMRS',
+        badge: 'Panduan Pengguna',
+        title: 'Video Tutorial Alur Layanan Pasien',
+        description:
+            'Panduan lengkap bernarasi dari penerimaan pasien di loket pendaftaran, pemeriksaan klinis dokter (EMR), hingga pembayaran di kasir.',
+        durationBadge: 'Durasi 1:38 • 3 Role Utama',
+        backToLogin: 'Kembali ke Halaman Masuk',
+        downloadLabel: 'Unduh Video (MP4)',
+        unsupportedVideo: 'Browser Anda tidak mendukung pemutar video HTML5.',
+        stepsTitle: 'Ringkasan Alur di Video',
+        step1Title: '1. Petugas Pendaftaran',
+        step1Desc:
+            'Registrasi pasien ke poliklinik, terbitkan tiket antrean, panggil pasien, dan mulai layanan.',
+        step2Title: '2. Dokter Poliklinik (EMR)',
+        step2Desc:
+            'Isi tanda vital & catatan SOAP, finalisasi rekam medis, tambah diagnosis ICD-10 & tindakan ICD-9, lalu selesaikan konsultasi.',
+        step3Title: '3. Kasir & Billing',
+        step3Desc:
+            'Periksa rincian tagihan, terima pembayaran tunai hingga lunas, dan lihat riwayat kuitansi.',
     },
 } as const;

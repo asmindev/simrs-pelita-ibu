@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { Eye, EyeOff, Loader2 } from 'lucide-react';
+import { Eye, EyeOff, Loader2, PlayCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { route } from '@/shared/lib/route';
@@ -146,6 +146,18 @@ export function LoginForm({ canResetPassword, status }: Props) {
                 >
                     {processing && <Loader2 className="size-4 animate-spin" />}
                     {processing ? t('login.submitting') : t('login.submit')}
+                </Button>
+
+                <Button
+                    type="button"
+                    variant="outline"
+                    className="h-11 w-full"
+                    asChild
+                >
+                    <Link href={route('tutorial')}>
+                        <PlayCircle className="size-4" />
+                        {t('login.watchTutorial')}
+                    </Link>
                 </Button>
             </form>
         </div>

@@ -2,6 +2,7 @@
 
 use App\Enums\AssessmentType;
 use App\Enums\EncounterStatus;
+use App\Enums\Permissions\MedicalRecordPermission;
 use App\Enums\QueueStatus;
 use App\Enums\RoleName;
 use App\Models\Assessment;
@@ -10,6 +11,7 @@ use App\Models\Queue;
 use App\Models\User;
 use Database\Seeders\PermissionSeeder;
 use Database\Seeders\RoleSeeder;
+use Spatie\Permission\Models\Role;
 
 beforeEach(function () {
     $this->seed([PermissionSeeder::class, RoleSeeder::class]);
@@ -198,4 +200,30 @@ test('doctor can complete an active encounter from emr and closes linked queue',
     $this->actingAs($this->doctor)
         ->post(route('medical-record.encounters.complete', $encounter))
         ->assertSessionHasErrors('status');
+});
+
+test('role with only medical record encounter view permission can access emr without registration visit view', function () {
+    $customRole = Role::create(['name' => 'medical-record-only', 'guard_name' => 'web']);
+    $customRole->givePermissionTo(MedicalRecordPermission::EncounterView->value);
+
+    $user = User::factory()->create();
+    $user->assignRole($customRole);
+
+    $encounter = Encounter::factory()->create();
+
+    $this->actingAs($user)
+        ->get(route('medical-record.index'))
+        ->assertOk();
+
+    $this->actingAs($user)
+        ->get(route('medical-record.encounters.show', $encounter))
+        ->assertOk();
+
+    $this->actingAs($user)
+        ->get(route('registration.visits.index'))
+        ->assertForbidden();
+
+    $this->actingAs($user)
+        ->get(route('registration.visits.show', $encounter))
+        ->assertForbidden();
 });
