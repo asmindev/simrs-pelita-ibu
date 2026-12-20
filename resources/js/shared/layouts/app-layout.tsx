@@ -46,7 +46,10 @@ export default function AppLayout({ children }: Props) {
             <SidebarInset className="flex min-w-0 flex-col">
                 <header className="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-2.5 border-b bg-background/95 px-2 shadow-xs backdrop-blur supports-backdrop-filter:bg-background/60">
                     <SidebarTrigger className="-ml-1" />
-                    <Separator orientation="vertical" className="mr-1 h-4" />
+                    <Separator
+                        orientation="vertical"
+                        className="mr-1 h-4 self-center"
+                    />
                     <AppBreadcrumb />
                     <div className="flex-1" />
                     <HeaderUserMenu />

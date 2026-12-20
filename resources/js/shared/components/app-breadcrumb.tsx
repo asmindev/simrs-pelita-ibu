@@ -1,5 +1,4 @@
 import { Link, usePage } from '@inertiajs/react';
-import { Home } from 'lucide-react';
 import { Fragment, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -145,7 +144,7 @@ export function AppBreadcrumb() {
 
     return (
         <Breadcrumb className="hidden sm:flex">
-            <BreadcrumbList className="text-xs">
+            <BreadcrumbList className="text-xs tracking-wide uppercase">
                 {segments.map((segment, index) => {
                     const isLast = index === segments.length - 1;
 
@@ -163,9 +162,6 @@ export function AppBreadcrumb() {
                                             href={route(segment.routeName)}
                                             className="transition-colors hover:text-foreground"
                                         >
-                                            {index === 0 && (
-                                                <Home className="mr-1 inline-block size-3 -translate-y-0.5 text-muted-foreground" />
-                                            )}
                                             {segment.title}
                                         </Link>
                                     </BreadcrumbLink>

@@ -1,11 +1,5 @@
 import { Link } from '@inertiajs/react';
-import {
-    ArrowLeft,
-    ChevronRight,
-    Loader2,
-    PackagePlus,
-    Save,
-} from 'lucide-react';
+import { ArrowLeft, Loader2, PackagePlus, Save } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { route } from '@/shared/lib/route';
@@ -36,15 +30,7 @@ export function ProductCreateHeader({ processing }: Props) {
                 </Button>
 
                 <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
-                        <span>{t('products.title')}</span>
-                        <ChevronRight className="size-3" />
-                        <span className="text-foreground">
-                            {t('products.create.title')}
-                        </span>
-                    </div>
-
-                    <div className="mt-1.5 flex items-center gap-2.5">
+                    <div className="flex items-center gap-2.5">
                         <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary shadow-xs">
                             <PackagePlus className="size-5" />
                         </div>
