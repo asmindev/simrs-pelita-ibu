@@ -37,9 +37,11 @@ export function ProductCategoryDialog({ categories }: Props) {
 
     function submit(event: FormEvent) {
         event.preventDefault();
+        event.stopPropagation();
 
         post(route('master-data.product-categories.store'), {
             preserveScroll: true,
+            preserveState: true,
             onSuccess: () => {
                 reset();
             },

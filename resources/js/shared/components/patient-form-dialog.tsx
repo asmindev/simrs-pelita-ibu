@@ -100,6 +100,7 @@ export function PatientFormDialog({
 
     function handleSubmit(event: FormEvent) {
         event.preventDefault();
+        event.stopPropagation();
 
         if (patient) {
             void put(route('master-data.patients.update', patient.id), {
