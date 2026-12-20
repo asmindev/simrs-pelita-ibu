@@ -294,6 +294,51 @@ export const masterData: DeepStringRecord<typeof idMasterData> = {
             'Unified product master: medications, medical supplies, reagents, and general items.',
         empty: 'No matching products found.',
         add: 'Add Product',
+        create: {
+            back: 'Back to Product List',
+            title: 'Add Product',
+            description:
+                'Complete the product identity, classification, and base price so it is ready for the inventory catalog and transactions.',
+            save: 'Save Product',
+            saveHint:
+                'Review the details before saving. The product will be available in the catalog right away.',
+            section: {
+                basicTitle: 'Basic Information',
+                basicDescription:
+                    'Complete the product identity, classification, pricing, and unit.',
+                specificationTitle: 'Dosage Specification',
+                specificationDescription:
+                    'Form and strength details for drug products.',
+                descriptionTitle: 'Description & Notes',
+                descriptionDescription:
+                    'Add any additional information about the product.',
+            },
+            typePicker: {
+                hint: 'Choose a product type to adjust the specification fields.',
+                descriptions: {
+                    drug: 'Pharmaceutical preparations and prescription drugs',
+                    medical_supply: 'Medical devices and consumables',
+                    reagent: 'Laboratory and diagnostic materials',
+                    general: 'General non-medical supplies',
+                },
+            },
+            preview: {
+                title: 'Product Preview',
+                badge: 'Catalog View',
+                emptyImage: 'No product photo yet',
+                removeImage: 'Remove',
+                emptyName: 'Product name is not set',
+                emptyCode: 'Code is not set',
+                noCategory: 'No category selected',
+                categoryLabel: 'Category',
+                priceLabel: 'Base price',
+                statusLabel: 'Product Status',
+                statusHint:
+                    'Product is active and available for inventory transactions.',
+                active: 'Active',
+                inactive: 'Inactive',
+            },
+        },
         searchPlaceholder: 'Name, code, or manufacturer',
         searchAria: 'Search products',
         filterTitle: 'Filter Products',
@@ -346,7 +391,7 @@ export const masterData: DeepStringRecord<typeof idMasterData> = {
             submitCreate: 'Save Product',
         },
         categoryDialog: {
-            trigger: 'Product Categories',
+            trigger: 'Manage Categories',
             title: 'Manage Product Categories',
             description:
                 'Add or remove product categories (e.g. Antibiotics, Consumables, Lab Reagents).',

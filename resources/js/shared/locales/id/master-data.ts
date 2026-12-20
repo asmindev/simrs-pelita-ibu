@@ -289,6 +289,51 @@ export const masterData = {
             'Manajemen master produk terpadu: obat, alat kesehatan/BMHP, reagen, dan perlengkapan umum.',
         empty: 'Belum ada data produk yang sesuai.',
         add: 'Tambah Produk',
+        create: {
+            back: 'Kembali ke Daftar Produk',
+            title: 'Tambah Produk',
+            description:
+                'Lengkapi identitas, klasifikasi, dan harga dasar produk agar siap digunakan di katalog inventaris serta transaksi.',
+            save: 'Simpan Produk',
+            saveHint:
+                'Periksa kembali data sebelum menyimpan. Produk akan langsung tersedia di katalog.',
+            section: {
+                basicTitle: 'Informasi Dasar',
+                basicDescription:
+                    'Lengkapi identitas, klasifikasi, harga, dan satuan produk.',
+                specificationTitle: 'Spesifikasi Sediaan',
+                specificationDescription:
+                    'Detail bentuk dan kekuatan untuk produk bertipe obat.',
+                descriptionTitle: 'Deskripsi & Catatan',
+                descriptionDescription:
+                    'Tambahkan informasi tambahan mengenai produk.',
+            },
+            typePicker: {
+                hint: 'Pilih jenis produk untuk menyesuaikan field spesifikasi.',
+                descriptions: {
+                    drug: 'Sediaan farmasi dan obat resep',
+                    medical_supply: 'Alat kesehatan dan bahan habis pakai',
+                    reagent: 'Bahan laboratorium dan diagnostik',
+                    general: 'Perlengkapan umum non-medis',
+                },
+            },
+            preview: {
+                title: 'Pratinjau Produk',
+                badge: 'Tampilan Katalog',
+                emptyImage: 'Belum ada foto produk',
+                removeImage: 'Hapus',
+                emptyName: 'Nama produk belum diisi',
+                emptyCode: 'Kode belum diisi',
+                noCategory: 'Kategori belum dipilih',
+                categoryLabel: 'Kategori',
+                priceLabel: 'Harga dasar',
+                statusLabel: 'Status Produk',
+                statusHint:
+                    'Produk aktif dan dapat digunakan dalam transaksi inventaris.',
+                active: 'Aktif',
+                inactive: 'Nonaktif',
+            },
+        },
         searchPlaceholder: 'Nama, kode, atau produsen',
         searchAria: 'Cari produk',
         filterTitle: 'Filter Produk',
@@ -340,7 +385,7 @@ export const masterData = {
             submitCreate: 'Simpan Produk',
         },
         categoryDialog: {
-            trigger: 'Kategori Produk',
+            trigger: 'Kelola Kategori',
             title: 'Kelola Kategori Produk',
             description:
                 'Tambah atau hapus kategori produk (contoh: Obat Antibiotik, Alkes Habis Pakai, Reagen Laboratorium).',

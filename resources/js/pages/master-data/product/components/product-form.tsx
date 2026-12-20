@@ -1,6 +1,5 @@
-import { Link, useForm } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { Package, Trash2, Upload } from 'lucide-react';
-import { type ChangeEvent, type FormEvent, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { FormField } from '@/shared/components/form-field';
@@ -18,13 +17,12 @@ import {
 } from '@/shared/ui/select';
 import { Textarea } from '@/shared/ui/textarea';
 
+import { useProductForm } from '../hooks/use-product-form';
 import {
     commonDrugForms,
     commonProductUnits,
     type Product,
     type ProductCategory,
-    type ProductInput,
-    type ProductType,
     type ProductTypeOption,
 } from '../types/product';
 import { ProductCategoryDialog } from './product-category-dialog';
@@ -37,90 +35,19 @@ type Props = {
 
 export function ProductForm({ product, categories, productTypes }: Props) {
     const { t } = useTranslation(['masterData', 'common']);
-    const fileInputRef = useRef<HTMLInputElement>(null);
-    const [imagePreview, setImagePreview] = useState<string | null>(
-        product?.image_url ?? null,
-    );
-
-    const { data, setData, post, transform, processing, errors } =
-        useForm<ProductInput>({
-            code: product?.code ?? '',
-            name: product?.name ?? '',
-            product_type: product?.product_type ?? 'drug',
-            product_category_id: product?.product_category_id ?? '',
-            form: product?.form ?? 'Tablet',
-            strength: product?.strength ?? '',
-            unit_of_measure: product?.unit_of_measure ?? 'Pcs',
-            price: product?.price ?? '',
-            manufacturer: product?.manufacturer ?? '',
-            description: product?.description ?? '',
-            image: null,
-            remove_image: false,
-            is_active: product?.is_active ?? true,
-        });
-
-    const isDrug = data.product_type === 'drug';
-
-    function handleImageChange(event: ChangeEvent<HTMLInputElement>) {
-        const file = event.target.files?.[0];
-        if (!file) {
-            return;
-        }
-
-        setData((prev) => ({
-            ...prev,
-            image: file,
-            remove_image: false,
-        }));
-        setImagePreview(URL.createObjectURL(file));
-    }
-
-    function handleRemoveImage() {
-        setData((prev) => ({
-            ...prev,
-            image: null,
-            remove_image: true,
-        }));
-        setImagePreview(null);
-        if (fileInputRef.current) {
-            fileInputRef.current.value = '';
-        }
-    }
-
-    function handleTypeChange(value: string) {
-        const nextType = value as ProductType;
-        setData((prev) => ({
-            ...prev,
-            product_type: nextType,
-            form: nextType === 'drug' ? prev.form || 'Tablet' : '',
-            strength: nextType === 'drug' ? prev.strength : '',
-            unit_of_measure:
-                nextType === 'drug' && prev.unit_of_measure === 'Pcs'
-                    ? 'Tablet'
-                    : nextType !== 'drug' && prev.unit_of_measure === 'Tablet'
-                      ? 'Pcs'
-                      : prev.unit_of_measure,
-        }));
-    }
-
-    function submit(event: FormEvent) {
-        event.preventDefault();
-
-        if (product) {
-            transform((values) => ({
-                ...values,
-                _method: 'put',
-            }));
-            post(route('master-data.products.update', product.id), {
-                forceFormData: true,
-            });
-        } else {
-            transform((values) => values);
-            post(route('master-data.products.store'), {
-                forceFormData: true,
-            });
-        }
-    }
+    const {
+        data,
+        setData,
+        errors,
+        processing,
+        isDrug,
+        imagePreview,
+        fileInputRef,
+        handleImageChange,
+        handleRemoveImage,
+        handleTypeChange,
+        submit,
+    } = useProductForm(product);
 
     return (
         <form onSubmit={submit} className="max-w-2xl space-y-4">
